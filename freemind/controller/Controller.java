@@ -181,6 +181,8 @@ public class Controller implements MapModuleChangeObserver {
 	public Action keyDocumentation;
 	public Action commandPalette;
 	public Action searchPanel;
+	public Action outlinePanel;
+	private SideBar sideBar;
 	public Action webDocu;
 	public Action documentation;
 	public Action license;
@@ -250,7 +252,10 @@ public class Controller implements MapModuleChangeObserver {
 				getProperty("webFAQLocation"));
 		keyDocumentation = new KeyDocumentationAction(this);
 		commandPalette = new CommandPalette.OpenAction(this);
-		searchPanel = new SearchPanel.ToggleAction(this);
+		searchPanel = new SideBar.ToggleAction(this, SideBar.SEARCH,
+				"search_panel");
+		outlinePanel = new SideBar.ToggleAction(this, SideBar.OUTLINE,
+				"outline_panel");
 		webDocu = new OpenURLAction(this, getResourceString("webDocu"),
 				getProperty("webDocuLocation"));
 		documentation = new DocumentationAction(this);
@@ -380,6 +385,14 @@ public class Controller implements MapModuleChangeObserver {
 	 * @return the current modeController, or null, if FreeMind is just starting
 	 *         and there is no modeController present.
 	 */
+	/** The panel with outline and search, created on first use. */
+	public SideBar getSideBar() {
+		if (sideBar == null) {
+			sideBar = new SideBar(this);
+		}
+		return sideBar;
+	}
+
 	public ModeController getModeController() {
 		if (getMapModule() != null) {
 			return getMapModule().getModeController();

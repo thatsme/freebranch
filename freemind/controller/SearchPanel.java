@@ -67,7 +67,7 @@ import freemind.modes.ModeController;
  * note), including nodes in folded branches. Choosing a result unfolds the
  * path to the node, selects it and scrolls it into view.
  */
-public class SearchPanel extends JPanel {
+public class SearchPanel extends JPanel implements SideBar.Tab {
 
 	private static final int MAX_RESULTS = 500;
 	private static final int MAX_TEXT = 90;
@@ -87,24 +87,6 @@ public class SearchPanel extends JPanel {
 		}
 	}
 
-	/** Shows or hides the panel. */
-	public static class ToggleAction extends AbstractAction {
-		private final Controller mController;
-		private SearchPanel mPanel;
-
-		public ToggleAction(Controller controller) {
-			super(controller.getResourceString("search_panel"));
-			mController = controller;
-		}
-
-		public void actionPerformed(ActionEvent e) {
-			if (mPanel == null) {
-				mPanel = new SearchPanel(mController);
-			}
-			mPanel.toggle();
-		}
-	}
-
 	private final Controller mController;
 	private final ShortcutSafeTextField mQuery = new ShortcutSafeTextField();
 	private final JCheckBox mInNotes;
@@ -116,22 +98,6 @@ public class SearchPanel extends JPanel {
 	SearchPanel(Controller controller) {
 		super(new BorderLayout());
 		mController = controller;
-		setPreferredSize(new Dimension(320, 100));
-		Color line = UIManager.getColor("Component.borderColor");
-		setBorder(BorderFactory.createMatteBorder(0, 1, 0, 0,
-				line != null ? line : Color.GRAY));
-
-		JLabel title = new JLabel(controller.getResourceString("search_panel"));
-		title.setFont(title.getFont().deriveFont(java.awt.Font.BOLD));
-		JButton close = new JButton("✕");
-		close.putClientProperty("JButton.buttonType", "toolBarButton");
-		close.setFocusable(false);
-		close.addActionListener(e -> hidePanel());
-		JPanel header = new JPanel(new BorderLayout());
-		header.setBorder(BorderFactory.createEmptyBorder(6, 10, 2, 4));
-		header.add(title, BorderLayout.CENTER);
-		header.add(close, BorderLayout.EAST);
-
 		mQuery.putClientProperty("JTextField.placeholderText",
 				controller.getResourceString("search_panel_hint"));
 		mQuery.putClientProperty("JTextField.showClearButton", Boolean.TRUE);
@@ -143,17 +109,14 @@ public class SearchPanel extends JPanel {
 		mInNotes.addActionListener(e -> search());
 
 		JPanel top = new JPanel(new BorderLayout(0, 4));
-		top.setBorder(BorderFactory.createEmptyBorder(4, 8, 6, 8));
+		top.setBorder(BorderFactory.createEmptyBorder(8, 8, 6, 8));
 		top.add(mQuery, BorderLayout.NORTH);
 		JPanel options = new JPanel(new BorderLayout());
 		options.add(mInNotes, BorderLayout.WEST);
 		options.add(mStatus, BorderLayout.EAST);
 		top.add(options, BorderLayout.SOUTH);
 
-		JPanel north = new JPanel(new BorderLayout());
-		north.add(header, BorderLayout.NORTH);
-		north.add(top, BorderLayout.SOUTH);
-		add(north, BorderLayout.NORTH);
+		add(top, BorderLayout.NORTH);
 
 		mList = new JList(mModel) {
 			public boolean getScrollableTracksViewportWidth() {
@@ -207,9 +170,11 @@ public class SearchPanel extends JPanel {
 						search();
 					}
 					goTo((Result) mList.getSelectedValue(), true);
+					NodeNavigator.keepUnfolded();
 					e.consume();
 					break;
 				case KeyEvent.VK_ESCAPE:
+					NodeNavigator.keepUnfolded();
 					mController.obtainFocusForSelected();
 					e.consume();
 					break;
@@ -225,6 +190,7 @@ public class SearchPanel extends JPanel {
 					// double click: continue working on the map
 					goTo((Result) mModel.get(index), e.getClickCount() < 2);
 					if (e.getClickCount() >= 2) {
+						NodeNavigator.keepUnfolded();
 						mController.obtainFocusForSelected();
 					}
 				}
@@ -232,39 +198,13 @@ public class SearchPanel extends JPanel {
 		});
 	}
 
-	private Container contentPane() {
-		return mController.getFrame().getContentPane();
+	public void mapChanged(MindMap map) {
+		search();
 	}
 
-	void toggle() {
-		if (getParent() != null) {
-			if (mQuery.isFocusOwner()) {
-				hidePanel();
-			} else {
-				focusQuery();
-			}
-			return;
-		}
-		contentPane().add(this, BorderLayout.EAST);
-		contentPane().validate();
-		focusQuery();
-	}
-
-	private void focusQuery() {
-		SwingUtilities.invokeLater(() -> {
-			mQuery.requestFocusInWindow();
-			mQuery.selectAll();
-		});
-	}
-
-	void hidePanel() {
-		Container parent = getParent();
-		if (parent != null) {
-			parent.remove(this);
-			parent.validate();
-			parent.repaint();
-		}
-		mController.obtainFocusForSelected();
+	public void focusTab() {
+		mQuery.requestFocusInWindow();
+		mQuery.selectAll();
 	}
 
 	private void search() {
@@ -365,43 +305,12 @@ public class SearchPanel extends JPanel {
 
 	/** Unfolds the path to the node, selects it and scrolls to it. */
 	private void goTo(Result result, boolean keepFocusHere) {
-		ModeController modeController = mController.getModeController();
-		if (result == null || modeController == null
-				|| !isInCurrentMap(result.node)) {
+		if (result == null || !NodeNavigator.reveal(mController, result.node)) {
 			return;
 		}
-		List ancestors = new ArrayList();
-		for (MindMapNode n = result.node.getParentNode(); n != null; n = n
-				.getParentNode()) {
-			ancestors.add(0, n);
-		}
-		for (int i = 0; i < ancestors.size(); i++) {
-			MindMapNode ancestor = (MindMapNode) ancestors.get(i);
-			if (ancestor.isFolded()) {
-				modeController.setFolded(ancestor, false);
-			}
-		}
-		modeController.centerNode(result.node);
 		if (keepFocusHere) {
 			SwingUtilities.invokeLater(() -> mQuery.requestFocusInWindow());
 		}
-	}
-
-	/** False if the node was deleted or belongs to another map. */
-	private boolean isInCurrentMap(MindMapNode node) {
-		MindMap map = mController.getMap();
-		if (map == null) {
-			return false;
-		}
-		MindMapNode n = node;
-		while (n.getParentNode() != null) {
-			MindMapNode parent = n.getParentNode();
-			if (parent.getChildPosition(n) < 0) {
-				return false;
-			}
-			n = parent;
-		}
-		return n == map.getRootNode();
 	}
 
 	/** Node text, with its path below in a lighter color. */

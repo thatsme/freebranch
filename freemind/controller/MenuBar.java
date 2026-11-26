@@ -389,6 +389,13 @@ public class MenuBar extends JMenuBar {
 		JMenuItem toggleLeftToolbar = menuHolder.addAction(c.toggleLeftToolbar,
 				VIEW_MENU + "toolbars/toggleLeftToolbar");
 
+		JMenuItem outline = menuHolder.addAction(c.outlinePanel, VIEW_MENU
+				+ "toolbars/outlinePanel");
+		String outlineKey = c.getFrame().getAdjustableProperty(
+				"keystroke_outline_panel");
+		if (outlineKey != null) {
+			outline.setAccelerator(KeyStroke.getKeyStroke(outlineKey));
+		}
 		menuHolder.addSeparator(VIEW_MENU);
 
 		JMenuItem showSelectionAsRectangle = menuHolder.addAction(
