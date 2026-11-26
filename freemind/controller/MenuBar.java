@@ -180,6 +180,14 @@ public class MenuBar extends JMenuBar {
 
 		menuHolder.addMenu(new JMenu(c.getResourceString("help")), HELP_MENU
 				+ ".");
+		JMenuItem palette = menuHolder.addAction(c.commandPalette, HELP_MENU
+				+ "palette/commandPalette");
+		String paletteKey = c.getFrame().getAdjustableProperty(
+				"keystroke_command_palette");
+		if (paletteKey != null) {
+			palette.setAccelerator(KeyStroke.getKeyStroke(paletteKey));
+		}
+		menuHolder.addSeparator(HELP_MENU);
 		menuHolder.addAction(c.documentation, HELP_MENU + "doc/documentation");
 		menuHolder.addAction(c.freemindUrl, HELP_MENU + "doc/freemind");
 		menuHolder.addAction(c.faq, HELP_MENU + "doc/faq");

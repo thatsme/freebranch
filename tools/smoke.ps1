@@ -5,7 +5,11 @@ param(
   [string]$Out = 'smoke',
   [int]$Seconds = 15,
   [string]$Map = '',
-  [string]$Dist = 'bin\dist'
+  [string]$Dist = 'bin\dist',
+  # Optional SendKeys sequence typed into the test window before the
+  # screenshot (e.g. '^+p' then text). Sent only while that window is the
+  # foreground window.
+  [string[]]$Keys = @()
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -31,6 +35,8 @@ public static class W {
   [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out R r);
   [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
   [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int c);
+  [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+  [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
 }
 '@
 # Only ever touch the JVMs started here: they are the ones whose command
@@ -60,6 +66,20 @@ Start-Sleep -Seconds 3
 [W]::ShowWindow($win.MainWindowHandle, 9) | Out-Null
 [W]::SetForegroundWindow($win.MainWindowHandle) | Out-Null
 Start-Sleep -Milliseconds 800
+if ($Keys.Count -gt 0) {
+  Add-Type -AssemblyName System.Windows.Forms
+  foreach ($k in $Keys) {
+    # never type into anything but our own test process
+    $fgPid = [uint32]0
+    [W]::GetWindowThreadProcessId([W]::GetForegroundWindow(), [ref]$fgPid) | Out-Null
+    if (@(Get-OwnJavaIds) -notcontains [int]$fgPid) {
+      Stop-OwnJava
+      throw "Test window is not in the foreground; no keys sent."
+    }
+    [System.Windows.Forms.SendKeys]::SendWait($k)
+    Start-Sleep -Milliseconds 600
+  }
+}
 $r = New-Object W+R
 [W]::GetWindowRect($win.MainWindowHandle, [ref]$r) | Out-Null
 $w = $r.Rt - $r.L; $h = $r.B - $r.T

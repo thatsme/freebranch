@@ -179,6 +179,7 @@ public class Controller implements MapModuleChangeObserver {
 	public Action about;
 	public Action faq;
 	public Action keyDocumentation;
+	public Action commandPalette;
 	public Action webDocu;
 	public Action documentation;
 	public Action license;
@@ -247,6 +248,7 @@ public class Controller implements MapModuleChangeObserver {
 		faq = new OpenURLAction(this, getResourceString("FAQ"),
 				getProperty("webFAQLocation"));
 		keyDocumentation = new KeyDocumentationAction(this);
+		commandPalette = new CommandPalette.OpenAction(this);
 		webDocu = new OpenURLAction(this, getResourceString("webDocu"),
 				getProperty("webDocuLocation"));
 		documentation = new DocumentationAction(this);
