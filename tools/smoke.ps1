@@ -9,7 +9,10 @@ param(
   # Optional SendKeys sequence typed into the test window before the
   # screenshot (e.g. '^+p' then text). Sent only while that window is the
   # foreground window.
-  [string[]]$Keys = @()
+  [string[]]$Keys = @(),
+  # Optional folder whose files are copied into the test's .freemind
+  # folder before starting (e.g. leftover automatic saves).
+  [string]$Seed = ''
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -17,6 +20,13 @@ $dist = Join-Path $root $Dist
 $fmHome = Join-Path $root "bin\home-$Out"
 Remove-Item -Recurse -Force $fmHome -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force (Join-Path $fmHome '.freemind') | Out-Null
+if ($Seed) {
+  Get-ChildItem $Seed | ForEach-Object {
+    Copy-Item $_.FullName (Join-Path $fmHome '.freemind')
+    # keep modification times (they decide what is offered)
+    (Get-Item (Join-Path (Join-Path $fmHome '.freemind') $_.Name)).LastWriteTime = $_.LastWriteTime
+  }
+}
 if ($LookAndFeel) {
   Set-Content -Encoding ascii (Join-Path $fmHome '.freemind\auto.properties') "lookandfeel=$LookAndFeel"
 }

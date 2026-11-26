@@ -751,6 +751,60 @@ public class MindMapMapModel extends MapAdapter {
 		}
 	}
 
+	/** Suffix of the file naming the map an automatic save belongs to. */
+	public static final String ORIGIN_SUFFIX = ".origin";
+
+	/**
+	 * Writes, next to an automatic save, which map file it belongs to (empty
+	 * for a map that was never saved), so it can be restored after a crash.
+	 */
+	public static void writeOrigin(File autoSave, File mapFile, boolean deleteOnExit) {
+		File origin = new File(autoSave.getPath() + ORIGIN_SUFFIX);
+		try (java.io.Writer out = new java.io.OutputStreamWriter(
+				new java.io.FileOutputStream(origin), "UTF-8")) {
+			out.write(mapFile != null ? mapFile.getAbsolutePath() : "");
+		} catch (IOException e) {
+			freemind.main.Resources.getInstance().logException(e);
+		}
+		if (deleteOnExit) {
+			origin.deleteOnExit();
+		}
+	}
+
+	/**
+	 * The folder automatic saves go to (see path_to_automatic_saves), or null
+	 * if it does not exist.
+	 */
+	public static File automaticSaveDirectory(FreeMindMain frame) {
+		String path = frame.getProperty("path_to_automatic_saves");
+		File dir;
+		if (path == null || Tools.safeEquals(path, "default")) {
+			dir = new File(System.getProperty("java.io.tmpdir"));
+		} else if (Tools.safeEquals(path, "freemind_home")) {
+			dir = new File(frame.getFreemindDirectory());
+		} else {
+			dir = new File(path);
+		}
+		return dir.isDirectory() ? dir : null;
+	}
+
+	/**
+	 * After loading an automatic save: make the map belong to its original
+	 * file again (null for a map that was never saved) and mark it changed,
+	 * so saving writes the restored content there.
+	 */
+	public void restoreFromBackup(File originalFile) {
+		setFile(originalFile);
+		if (originalFile != null) {
+			try {
+				tryToLock(originalFile);
+			} catch (Exception e) {
+				freemind.main.Resources.getInstance().logException(e);
+			}
+		}
+		setSaved(false);
+	}
+
 	static private class DoAutomaticSave extends TimerTask {
 		private MindMapMapModel model;
 		private Vector tempFileStack;
@@ -812,6 +866,8 @@ public class MindMapMapModel extends MapAdapter {
 						}
 						try {
 							model.saveInternal(tempFile, true /* =internal call */);
+							writeOrigin(tempFile, model.getFile(),
+									filesShouldBeDeletedAfterShutdown);
 							model.getFrame()
 									.out(Resources
 											.getInstance()

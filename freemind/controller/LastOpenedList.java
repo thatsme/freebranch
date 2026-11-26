@@ -87,6 +87,12 @@ public class LastOpenedList {
 		}
 	}
 
+	/** Forgets an entry (e.g. a backup file that was restored elsewhere). */
+	public void remove(String restoreString) {
+		mlastOpenedList.remove(restoreString);
+		mRestorableToMapName.remove(restoreString);
+	}
+
 	void mapClosed(MapModule map) {
 		// hash.remove(map.getModel().getRestoreable());
 		// not needed

@@ -63,6 +63,9 @@
 	<path id="jars.path">
 	  <fileset dir="${src}">
 	    <include name="**/*.jar" />
+	    <!-- not build output (an older freemind.jar would shadow the classes under test) -->
+	    <exclude name="bin/**" />
+	    <exclude name="tools/**" />
 	  </fileset>
 	</path>
 

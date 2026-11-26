@@ -982,6 +982,12 @@ public class FreeMind extends JFrame implements FreeMindMain {
 			splash.setVisible(false);
 		}
 		frame.fireStartupDone();
+		// automatic saves left by a crashed session: offer to restore them
+		SwingUtilities.invokeLater(new Runnable() {
+			public void run() {
+				freemind.modes.mindmapmode.AutosaveRecovery.offer(frame);
+			}
+		});
 	}
 
 	private void setupSpellChecking() {
