@@ -31,7 +31,7 @@ import javax.swing.tree.MutableTreeNode;
 
 import freemind.main.FreeMindMain;
 import freemind.main.HtmlTools;
-import freemind.main.Tools.SingleDesEncrypter;
+import freemind.main.MapEncryption;
 import freemind.main.XMLElement;
 import freemind.modes.MindIcon;
 import freemind.modes.MindMap;
@@ -62,6 +62,9 @@ public class EncryptedMindMapNode extends MindMapNodeModel {
 	 * or overwritten.
 	 */
 	private StringBuffer password = null;
+
+	/** Key cache for the current password (see cryptoFor). */
+	private MapEncryption mCrypto;
 
 	private String encryptedContent;
 
@@ -340,13 +343,8 @@ public class EncryptedMindMapNode extends MindMapNodeModel {
      */
 	private String encryptXml(StringBuffer childXml) {
 		try {
-			// Create encrypter/decrypter class
-			// FIXME: Use char[] instead of toString.
-			SingleDesEncrypter encrypter = new SingleDesEncrypter(password);
-
-			// Encrypt
-			String encrypted = encrypter.encrypt(childXml.toString());
-			return encrypted;
+			// always the current format (older content is upgraded here)
+			return cryptoFor(password).encrypt(childXml.toString());
 		} catch (Exception e) {
 			freemind.main.Resources.getInstance().logException(e);
 		}
@@ -354,22 +352,22 @@ public class EncryptedMindMapNode extends MindMapNodeModel {
 	}
 
 	/**
-	 * @return null if the password is wrong.
+	 * @return null if the password is wrong (or the content was altered).
 	 */
 	private String decryptXml(String encryptedString, StringBuffer pwd) {
-		SingleDesEncrypter encrypter = new SingleDesEncrypter(pwd);
+		// reads the current format and the DES format of FreeMind 1.0
+		return cryptoFor(pwd).decrypt(encryptedString);
+	}
 
-		// // Decrypt
-		String decrypted = encrypter.decrypt(encryptedString);
-
-		// fc, only in case, it is needed, we can activate this code.
-		// if (decrypted == null || decrypted.isEmpty()) {
-		// logger.warning("Perhaps wrong algorithm used (due to a Java bug, in FreeMind 0.8.0 and Java4-5 DES whereas with Java6 Triple DES was used. Trying Triple DES...");
-		// decrypted = new
-		// Tools.TripleDesEncrypter(pwd).decrypt(encryptedString);
-		// }
-
-		return decrypted;
+	/**
+	 * The encryption for this password. Kept while the password stays the
+	 * same, as deriving the key is deliberately slow.
+	 */
+	private MapEncryption cryptoFor(StringBuffer pwd) {
+		if (mCrypto == null || !mCrypto.isFor(pwd)) {
+			mCrypto = new MapEncryption(pwd);
+		}
+		return mCrypto;
 	}
 
 	/**

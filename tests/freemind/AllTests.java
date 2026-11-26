@@ -55,6 +55,8 @@ public class AllTests {
 		suite.addTest(new TestSuite(XsltExportTests.class));
 		suite.addTest(new TestSuite(VectorExportTests.class));
 		suite.addTest(new TestSuite(MarkdownTests.class));
+		suite.addTest(new TestSuite(MapEncryptionTests.class));
+		suite.addTest(new TestSuite(EncryptedMapTests.class));
 		// $JUnit-END$
 		return suite;
 	}

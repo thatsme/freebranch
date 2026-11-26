@@ -906,6 +906,9 @@ public class Controller implements MapModuleChangeObserver {
 	 * Set the Frame title with mode and file if exist
 	 */
 	public void setTitle() {
+		if (getMode() == null) {
+			return; // no mode yet (e.g. maps opened without a main window)
+		}
 		Object[] messageArguments = { getMode().toLocalizedString() };
 		MessageFormat formatter = new MessageFormat(
 				getResourceString("mode_title"));

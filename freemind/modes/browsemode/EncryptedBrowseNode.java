@@ -29,7 +29,7 @@ import java.util.HashMap;
 import javax.swing.ImageIcon;
 
 import freemind.main.FreeMindMain;
-import freemind.main.Tools.SingleDesEncrypter;
+import freemind.main.MapEncryption;
 import freemind.main.XMLParseException;
 import freemind.modes.ControllerAdapter;
 import freemind.modes.MapAdapter;
@@ -99,8 +99,8 @@ public class EncryptedBrowseNode extends BrowseNodeModel {
 		if (pwdDialog.getResult() == EnterPasswordDialog.CANCEL) {
 			return;
 		}
-		SingleDesEncrypter encrypter = new SingleDesEncrypter(
-				pwdDialog.getPassword());
+		// current format and FreeMind 1.0 DES content
+		MapEncryption encrypter = new MapEncryption(pwdDialog.getPassword());
 		// Decrypt
 		String decrypted = encrypter.decrypt(encryptedContent);
 		if (decrypted == null)
