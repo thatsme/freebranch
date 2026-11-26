@@ -26,7 +26,6 @@ import java.awt.datatransfer.DataFlavor;
 import java.awt.datatransfer.Transferable;
 import java.awt.datatransfer.UnsupportedFlavorException;
 import java.awt.event.ActionEvent;
-import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.io.StringReader;
@@ -41,7 +40,6 @@ import java.util.Vector;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import javax.imageio.ImageIO;
 import javax.swing.AbstractAction;
 import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
@@ -54,7 +52,6 @@ import freemind.controller.actions.generated.instance.TransferableImage;
 import freemind.controller.actions.generated.instance.UndoPasteNodeAction;
 import freemind.controller.actions.generated.instance.XmlAction;
 import freemind.main.FreeMind;
-import freemind.main.FreeMindCommon;
 import freemind.main.HtmlTools;
 import freemind.main.Resources;
 import freemind.main.Tools;
@@ -250,7 +247,11 @@ public class PasteAction extends AbstractAction implements ActorXml {
 			List fileList = (List) TransferData;
 			for (ListIterator it = fileList.listIterator(); it.hasNext();) {
 				File file = (File) it.next();
-				MindMapNode node = mMindMapController.newNode(file.getName(),
+				// image files show the picture (and still link to the file)
+				String text = PastedImages.isImageFile(file) ? PastedImages
+						.nodeHtml(file, mMindMapController.getModel().getFile())
+						: file.getName();
+				MindMapNode node = mMindMapController.newNode(text,
 						target.getMap());
 				node.setLeft(isLeft);
 				node.setLink(Tools.fileToRelativeUrlString(file,
@@ -505,9 +506,10 @@ public class PasteAction extends AbstractAction implements ActorXml {
 			 */
 
 			String imgfile = "" + transferData;
-
-			String strText = "<html><body><img src=\"" + imgfile
-					+ "\"/></body></html>";
+			// normally the finished node text (see getTransferableContent);
+			// a plain file name comes from older undo information
+			String strText = imgfile.startsWith("<html>") ? imgfile
+					: "<html><body><img src=\"" + imgfile + "\"/></body></html>";
 
 			MindMapNode node = mMindMapController.newNode(strText,
 					mMindMapController.getMap());
@@ -845,17 +847,17 @@ public class PasteAction extends AbstractAction implements ActorXml {
 					amountAlreadySet = true;
 				}
 			}
-			if (t.isDataFlavorSupported(DataFlavor.imageFlavor)) {
+			// Text wins over an image (e.g. Office puts a picture of copied
+			// text on the clipboard too), so only store images pasted alone.
+			if (t.isDataFlavorSupported(DataFlavor.imageFlavor)
+					&& !t.isDataFlavorSupported(DataFlavor.stringFlavor)
+					&& !t.isDataFlavorSupported(MindMapNodesSelection.mindMapNodesFlavor)
+					&& !t.isDataFlavorSupported(MindMapNodesSelection.fileListFlavor)) {
 				logger.info("image...");
 
 				try {
-					// Get data from clipboard and assign it to an image.
-					// clipboard.getData() returns an object, so we need to cast
-					// it to a BufferdImage.
-					BufferedImage image = (BufferedImage) t
+					java.awt.Image image = (java.awt.Image) t
 							.getTransferData(DataFlavor.imageFlavor);
-
-					TransferableImage timg = new TransferableImage();
 
 					File mindmapFile = mMindMapController.getMap().getFile();
 					if (mindmapFile == null) {
@@ -865,28 +867,15 @@ public class PasteAction extends AbstractAction implements ActorXml {
 								"FreeMind", JOptionPane.ERROR_MESSAGE);
 						return null;
 					}
-					File tempFile = File
-							.createTempFile(
-									mindmapFile
-											.getName()
-											.replace(
-													FreeMindCommon.FREEMIND_FILE_EXTENSION,
-													"_"), ".jpeg", mindmapFile
-											.getParentFile());
+					// PNG: lossless (screenshots), keeps transparency
+					File imageFile = PastedImages.store(image, mindmapFile);
+					logger.info("Stored clipboard image in " + imageFile);
+					String html = PastedImages.nodeHtml(imageFile, mindmapFile);
 
-					String imgfilepath = tempFile.getName();
-					timg.setImage(imgfilepath);
-
+					TransferableImage timg = new TransferableImage();
+					timg.setImage(html);
 					trans.addTransferableImage(timg);
-
-					// class to write image to disk. You specify the image to be
-					// saved, its type,
-					// and then the file in which to write the image data.
-					logger.info("Starting to write clipboard image " + image
-							+ " to " + tempFile);
-					ImageIO.write(image, "jpg", tempFile);
-
-					trans.setTransferableAsImage(imgfilepath);
+					trans.setTransferableAsImage(html);
 
 					if (pUndoAction != null && !amountAlreadySet) {
 						pUndoAction.setNodeAmount(1);
