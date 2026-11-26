@@ -396,6 +396,13 @@ public class MenuBar extends JMenuBar {
 		if (outlineKey != null) {
 			outline.setAccelerator(KeyStroke.getKeyStroke(outlineKey));
 		}
+		JMenuItem properties = menuHolder.addAction(c.propertiesPanel,
+				VIEW_MENU + "toolbars/propertiesPanel");
+		String propertiesKey = c.getFrame().getAdjustableProperty(
+				"keystroke_properties_panel");
+		if (propertiesKey != null) {
+			properties.setAccelerator(KeyStroke.getKeyStroke(propertiesKey));
+		}
 		menuHolder.addSeparator(VIEW_MENU);
 
 		JMenuItem showSelectionAsRectangle = menuHolder.addAction(

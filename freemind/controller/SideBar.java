@@ -73,11 +73,13 @@ public class SideBar extends JPanel {
 
 	public static final String OUTLINE = "outline";
 	public static final String SEARCH = "search";
+	public static final String PROPERTIES = "properties";
 
 	private final Controller mController;
 	private final JTabbedPane mTabs = new JTabbedPane();
 	private final OutlinePanel mOutline;
 	private final SearchPanel mSearch;
+	private final PropertiesPanel mProperties;
 
 	SideBar(Controller controller) {
 		super(new BorderLayout());
@@ -89,8 +91,11 @@ public class SideBar extends JPanel {
 
 		mOutline = new OutlinePanel(controller);
 		mSearch = new SearchPanel(controller);
+		mProperties = new PropertiesPanel(controller);
 		mTabs.addTab(controller.getResourceString("outline_panel"), mOutline);
 		mTabs.addTab(controller.getResourceString("search_tab"), mSearch);
+		mTabs.addTab(controller.getResourceString("properties_panel"),
+				mProperties);
 		mTabs.addChangeListener(e -> {
 			Tab tab = (Tab) mTabs.getSelectedComponent();
 			if (tab != null && isShowing()) {
@@ -142,9 +147,13 @@ public class SideBar extends JPanel {
 		MindMap map = mController.getMap();
 		mOutline.mapChanged(map);
 		mSearch.mapChanged(map);
+		mProperties.mapChanged(map);
 	}
 
 	private Component tabFor(String name) {
+		if (PROPERTIES.equals(name)) {
+			return mProperties;
+		}
 		return SEARCH.equals(name) ? mSearch : mOutline;
 	}
 

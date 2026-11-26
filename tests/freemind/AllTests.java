@@ -58,6 +58,7 @@ public class AllTests {
 		suite.addTest(new TestSuite(MapEncryptionTests.class));
 		suite.addTest(new TestSuite(EncryptedMapTests.class));
 		suite.addTest(new TestSuite(ScriptGuardTests.class));
+		suite.addTest(new TestSuite(PropertyTypeTests.class));
 		// $JUnit-END$
 		return suite;
 	}

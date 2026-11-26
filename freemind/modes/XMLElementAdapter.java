@@ -32,6 +32,7 @@ import freemind.main.XMLElement;
 import freemind.modes.attributes.Attribute;
 import freemind.modes.attributes.AttributeRegistry;
 import freemind.modes.attributes.AttributeTableLayoutModel;
+import freemind.modes.attributes.PropertyType;
 
 public abstract class XMLElementAdapter extends XMLElement {
 
@@ -521,6 +522,12 @@ public abstract class XMLElementAdapter extends XMLElement {
 			if (null != getAttribute("RESTRICTED")) {
 				getMap().getRegistry().getAttributes()
 						.getElement(attributeName).setRestriction(true);
+			}
+			PropertyType type = PropertyType
+					.fromId((String) getAttribute("TYPE"));
+			if (type != null) {
+				getMap().getRegistry().getAttributes()
+						.getElement(attributeName).setExplicitType(type);
 			}
 			return;
 		}

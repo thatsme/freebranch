@@ -77,6 +77,8 @@ public class AttributeRegistryElement {
 	private boolean isRestricted;
 	private Boolean visibilityModel;
 	private Boolean restrictionModel;
+	/** Explicit type of the property, or null to infer it from the values. */
+	private PropertyType type;
 
 	public AttributeRegistryElement(AttributeRegistry registry, String key) {
 		super();
@@ -91,6 +93,39 @@ public class AttributeRegistryElement {
 
 	public boolean isVisible() {
 		return isVisible;
+	}
+
+	/** The type set for this property, or null if it is inferred. */
+	public PropertyType getExplicitType() {
+		return type;
+	}
+
+	public void setExplicitType(PropertyType type) {
+		this.type = type;
+		registry.fireAttributesChanged();
+	}
+
+	/** The set type, or the one that fits all values used so far. */
+	public PropertyType getType() {
+		if (type != null) {
+			return type;
+		}
+		final javax.swing.ListModel model = values;
+		return PropertyType.infer(new java.util.Iterator() {
+			int i = 0;
+
+			public boolean hasNext() {
+				return i < model.getSize();
+			}
+
+			public Object next() {
+				return model.getElementAt(i++);
+			}
+
+			public void remove() {
+				throw new UnsupportedOperationException();
+			}
+		});
 	}
 
 	public SortedComboBoxModel getValues() {
@@ -130,6 +165,10 @@ public class AttributeRegistryElement {
 		XMLElement element = new XMLElement();
 		if (isVisible()) {
 			element.setAttribute("VISIBLE", "true");
+		}
+		if (type != null) {
+			// ignored by FreeMind 1.0, values stay plain text
+			element.setAttribute("TYPE", type.getId());
 		}
 		if (isRestricted()) {
 			element.setAttribute("RESTRICTED", "true");

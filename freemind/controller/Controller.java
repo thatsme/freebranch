@@ -182,6 +182,7 @@ public class Controller implements MapModuleChangeObserver {
 	public Action commandPalette;
 	public Action searchPanel;
 	public Action outlinePanel;
+	public Action propertiesPanel;
 	private SideBar sideBar;
 	public Action webDocu;
 	public Action documentation;
@@ -256,6 +257,8 @@ public class Controller implements MapModuleChangeObserver {
 				"search_panel");
 		outlinePanel = new SideBar.ToggleAction(this, SideBar.OUTLINE,
 				"outline_panel");
+		propertiesPanel = new SideBar.ToggleAction(this,
+				SideBar.PROPERTIES, "properties_panel");
 		webDocu = new OpenURLAction(this, getResourceString("webDocu"),
 				getProperty("webDocuLocation"));
 		documentation = new DocumentationAction(this);
