@@ -165,6 +165,17 @@ public enum PropertyType {
 			return "";
 		}
 		switch (this) {
+		case NUMBER: {
+			BigDecimal n = number(value);
+			if (n == null) {
+				return value;
+			}
+			java.text.NumberFormat f = java.text.NumberFormat
+					.getNumberInstance(locale);
+			f.setMaximumFractionDigits(Math.max(0, n.stripTrailingZeros()
+					.scale()));
+			return f.format(n);
+		}
 		case DATE: {
 			LocalDate d = date(value);
 			return d == null ? value : d.format(DateTimeFormatter

@@ -33,6 +33,7 @@ import javax.swing.event.TableModelListener;
 import javax.swing.table.JTableHeader;
 
 import freemind.modes.MindMapNode;
+import freemind.main.MapStyle;
 import freemind.modes.ModeController;
 import freemind.modes.attributes.AttributeRegistry;
 import freemind.modes.attributes.AttributeTableLayoutModel;
@@ -79,11 +80,26 @@ public class AttributeView implements ChangeListener, TableModelListener {
 	}
 
 	public void syncronizeAttributeView() {
+		if (MapStyle.isModern()) {
+			// labels instead of a table (edited in the Properties tab)
+			if (chips == null) {
+				chips = new PropertyChips(this);
+				getNodeView().getContentPane().add(chips);
+			}
+			chips.setAlignmentX(getNodeView().isLeft() ? 1f : 0f);
+			chips.setVisible(currentAttributeTableModel.areAttributesVisible());
+			chips.revalidate();
+			chips.repaint();
+			return;
+		}
 		if (attributeTable == null
 				&& currentAttributeTableModel.areAttributesVisible()) {
 			provideAttributeTable();
 		}
 	}
+
+	/** Property labels (modern map style), or null. */
+	private PropertyChips chips;
 
 	private void provideAttributeTable() {
 		if (attributeTable == null) {
@@ -148,6 +164,9 @@ public class AttributeView implements ChangeListener, TableModelListener {
 	/**
      */
 	public void update() {
+		if (chips != null) {
+			syncronizeAttributeView();
+		}
 		if (attributeTable != null && attributeTable.isVisible()) {
 			attributeTable.updateAttributeTable();
 		}
@@ -203,6 +222,9 @@ public class AttributeView implements ChangeListener, TableModelListener {
 	public void stateChanged(ChangeEvent event) {
 		setViewType(getAttributeRegistry().getAttributeViewType());
 		reducedAttributeTableModel.stateChanged(null);
+		if (chips != null) {
+			syncronizeAttributeView();
+		}
 		getNodeView().revalidate();
 	}
 
@@ -233,6 +255,9 @@ public class AttributeView implements ChangeListener, TableModelListener {
 			extendedAttributeTableModel.viewRemoved();
 		if (attributeTable != null)
 			attributeTable.viewRemoved();
+		if (chips != null && chips.getParent() != null) {
+			chips.getParent().remove(chips);
+		}
 	}
 
 	/*
@@ -256,6 +281,12 @@ public class AttributeView implements ChangeListener, TableModelListener {
 
 	public void startEditing() {
 		if (getNode().getMap().isReadOnly()) {
+			return;
+		}
+		if (MapStyle.isModern()) {
+			// properties are edited in the side bar
+			getNode().getMap().getModeController().getController()
+					.getSideBar().show(freemind.controller.SideBar.PROPERTIES);
 			return;
 		}
 		provideAttributeTable();

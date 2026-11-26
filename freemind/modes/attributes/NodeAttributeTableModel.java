@@ -108,7 +108,9 @@ public class NodeAttributeTableModel extends AbstractTableModel implements
 	}
 
 	public void enableStateIcon() {
-		if (SHOW_ATTRIBUTE_ICON && getRowCount() == 1) {
+		// the modern map style shows properties as labels instead
+		if (SHOW_ATTRIBUTE_ICON && getRowCount() == 1
+				&& !freemind.main.MapStyle.isModern()) {
 			if (noteIcon == null) {
 				noteIcon = new ImageIcon(Resources.getInstance().getResource(
 						"images/showAttributes.gif"));

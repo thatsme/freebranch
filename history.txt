@@ -34,6 +34,14 @@ User interface
 * First start uses most of the screen; fixed the map pane collapsing to
   zero height.
 Features
+* Typed node properties (attributes): text, number, date, yes/no,
+  choice, link. Values stay plain text in maps; the type is stored per
+  property name (TYPE in the attribute registry) or inferred.
+* Properties tab in the side bar (View > Properties, Ctrl+Shift+E) with
+  an editor per type (calendar for dates, check box, choice list, link).
+* With the modern map style, properties are shown as compact labels
+  below the node text instead of a table; clicking them opens the
+  Properties tab.
 * Offers to restore unsaved changes from automatic saves after FreeMind
   was not closed normally.
 * Markdown export (map or branch), import, and pasting of Markdown

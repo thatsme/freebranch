@@ -166,6 +166,12 @@ public class SideBar extends JPanel {
 			hideBar();
 			return;
 		}
+		show(name);
+	}
+
+	/** Shows the side bar with the given tab (never hides it). */
+	public void show(String name) {
+		final Component tab = tabFor(name);
 		if (getParent() == null) {
 			Container content = mController.getFrame().getContentPane();
 			content.add(this, BorderLayout.EAST);

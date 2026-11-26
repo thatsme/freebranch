@@ -54,6 +54,7 @@ public static class W {
   [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int c);
   [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
   [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
+  [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h, IntPtr hdc, uint flags);
 }
 '@
 # Only ever touch the JVMs started here: they are the ones whose command
@@ -102,7 +103,10 @@ $r = New-Object W+R
 $w = $r.Rt - $r.L; $h = $r.B - $r.T
 $bmp = New-Object System.Drawing.Bitmap $w, $h
 $g = [System.Drawing.Graphics]::FromImage($bmp)
-$g.CopyFromScreen($r.L, $r.T, 0, 0, (New-Object System.Drawing.Size $w, $h))
+# the window draws itself (works even when other windows cover it)
+$hdc = $g.GetHdc()
+[W]::PrintWindow($win.MainWindowHandle, $hdc, 2) | Out-Null
+$g.ReleaseHdc($hdc)
 $png = Join-Path $root "bin\$Out.png"
 $bmp.Save($png); $g.Dispose(); $bmp.Dispose()
 "title=$($win.MainWindowTitle) size=${w}x$h png=$png"
