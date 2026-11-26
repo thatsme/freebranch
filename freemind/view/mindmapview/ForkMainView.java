@@ -24,8 +24,10 @@ import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Point;
+import java.awt.RenderingHints;
 import java.util.Iterator;
 
+import freemind.main.MapStyle;
 import freemind.main.Tools;
 import freemind.modes.EdgeAdapter;
 import freemind.modes.MindMapEdge;
@@ -46,11 +48,29 @@ class ForkMainView extends MainView {
 
 		int edgeWidth = getEdgeWidth();
 		Color oldColor = g.getColor();
-		g.setStroke(new BasicStroke(edgeWidth));
+		int y = getHeight() - edgeWidth / 2 - 1;
+		int x0 = 0;
+		int x1 = getWidth();
+		if (MapStyle.isModern()
+				&& model.getEdge().getWidth() == EdgeAdapter.WIDTH_THIN) {
+			// Underline continues the tapered edge in the branch color.
+			float w = Math.max(1f, MapStyle.edgeWidth(model.getNodeLevel())
+					* nodeView.getMap().getZoom());
+			g.setStroke(new BasicStroke(w, BasicStroke.CAP_ROUND,
+					BasicStroke.JOIN_ROUND));
+			// keep the whole stroke, including round caps, inside the view
+			int half = (int) Math.ceil(w / 2);
+			y = getHeight() - half - 1;
+			x0 = half;
+			x1 = getWidth() - half - 1;
+			g.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+					RenderingHints.VALUE_ANTIALIAS_ON);
+		} else {
+			g.setStroke(new BasicStroke(edgeWidth));
+		}
 		// Draw a standard node
 		g.setColor(model.getEdge().getColor());
-		g.drawLine(0, getHeight() - edgeWidth / 2 - 1, getWidth(), getHeight()
-				- edgeWidth / 2 - 1);
+		g.drawLine(x0, y, x1, y);
 		g.setColor(oldColor);
 		Tools.restoreAntialiasing(g, renderingHint);
 		super.paint(g);

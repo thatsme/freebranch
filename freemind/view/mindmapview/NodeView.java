@@ -55,6 +55,7 @@ import freemind.controller.Controller;
 import freemind.main.FreeMind;
 import freemind.main.FreeMindMain;
 import freemind.main.HtmlTools;
+import freemind.main.MapStyle;
 import freemind.main.Resources;
 import freemind.main.Tools;
 import freemind.modes.MindIcon;
@@ -1040,12 +1041,7 @@ public class NodeView extends JComponent implements TreeModelListener {
 	}
 
 	private void updateTextColor() {
-		Color color;
-		color = getModel().getColor();
-		if (color == null) {
-			color = MapView.standardNodeTextColor;
-		}
-		mainView.setForeground(color);
+		mainView.setForeground(getTextColor());
 	}
 
 	boolean useSelectionColors() {
@@ -1230,11 +1226,35 @@ public class NodeView extends JComponent implements TreeModelListener {
 
 	public Color getTextColor() {
 		Color color = getModel().getColor();
-		if (color == null) {
-			color = MapView.standardNodeTextColor;
+		if (!MapStyle.isModern()) {
+			return color != null ? color : MapView.standardNodeTextColor;
 		}
-		return color;
+		boolean filledRoot = isRoot() && getModel().getBackgroundColor() == null;
+		if (color == null) {
+			return filledRoot ? MapStyle.rootText()
+					: MapView.standardNodeTextColor;
+		}
+		// Stored colors were chosen for some background; keep them readable.
+		Color background = filledRoot ? MapStyle.rootFill()
+				: backgroundBehindText();
+		return MapStyle.ensureContrast(color, background);
+	}
 
+	/** Like getTextBackground(), but safe while the view is not attached. */
+	private Color backgroundBehindText() {
+		for (NodeView view = this; view != null; view = view.getParentView()) {
+			MindMapNode node = view.getModel();
+			if (node == null) {
+				break;
+			}
+			if (node.getBackgroundColor() != null && view == this) {
+				return node.getBackgroundColor();
+			}
+			if (node.getCloud() != null) {
+				return node.getCloud().getColor();
+			}
+		}
+		return map != null ? map.getBackground() : null;
 	}
 
 	/**

@@ -26,8 +26,10 @@ import java.awt.GradientPaint;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Point;
+import java.awt.RenderingHints;
 
 import freemind.main.FreeMind;
+import freemind.main.MapStyle;
 import freemind.main.Resources;
 import freemind.main.Tools;
 
@@ -51,6 +53,11 @@ class RootMainView extends MainView {
 		if (getNodeView().getModel() == null)
 			return;
 
+		if (MapStyle.isModern()) {
+			paintModern(g);
+			super.paint(g);
+			return;
+		}
 		Object renderingHint = getController().setEdgesRenderingHint(g);
 		paintSelected(g);
 		paintDragOver(g);
@@ -61,6 +68,29 @@ class RootMainView extends MainView {
 		g.drawOval(0, 0, getWidth() - 1, getHeight() - 1);
 		Tools.restoreAntialiasing(g, renderingHint);
 		super.paint(g);
+	}
+
+	/** Filled pill; a ring marks the selection. */
+	private void paintModern(Graphics2D g) {
+		Object oldAntialias = g
+				.getRenderingHint(RenderingHints.KEY_ANTIALIASING);
+		g.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+				RenderingHints.VALUE_ANTIALIAS_ON);
+		paintDragOver(g);
+		Color background = getNodeView().getModel().getBackgroundColor();
+		int inset = getNodeView().getMap().getZoomed(2);
+		int w = getWidth() - 2 * inset - 1;
+		int h = getHeight() - 2 * inset - 1;
+		g.setColor(background != null ? background : MapStyle.rootFill());
+		g.fillRoundRect(inset, inset, w, h, h, h);
+		if (getNodeView().isSelected() && !getNodeView().getMap()
+				.isCurrentlyPrinting()) {
+			g.setColor(MapStyle.branchColor(0));
+			g.setStroke(new BasicStroke(Math.max(1.5f, 2.5f * getNodeView()
+					.getMap().getZoom())));
+			g.drawRoundRect(inset, inset, w, h, h, h);
+		}
+		g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, oldAntialias);
 	}
 
 	public void paintDragOver(Graphics2D graphics) {

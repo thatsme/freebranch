@@ -25,8 +25,10 @@ import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Point;
+import java.awt.RenderingHints;
 import java.awt.Stroke;
 
+import freemind.main.MapStyle;
 import freemind.main.Tools;
 import freemind.modes.MindMapNode;
 
@@ -54,6 +56,11 @@ class BubbleMainView extends MainView {
 		if (model == null)
 			return;
 
+		if (MapStyle.isModern()) {
+			paintModern(g, nodeView, model);
+			super.paint(g);
+			return;
+		}
 		Object renderingHint = getController().setEdgesRenderingHint(g);
 		paintSelected(g);
 		paintDragOver(g);
@@ -71,6 +78,31 @@ class BubbleMainView extends MainView {
 		Tools.restoreAntialiasing(g, renderingHint);
 
 		super.paint(g);
+	}
+
+	/** Soft fill tinted with the branch color, thin border in that color. */
+	private void paintModern(Graphics2D g, NodeView nodeView, MindMapNode model) {
+		Object oldAntialias = g
+				.getRenderingHint(RenderingHints.KEY_ANTIALIASING);
+		g.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+				RenderingHints.VALUE_ANTIALIAS_ON);
+		Color edgeColor = model.getEdge().getColor();
+		Color fill = model.getBackgroundColor();
+		if (nodeView.useSelectionColors()) {
+			fill = nodeView.getSelectedColor();
+		} else if (fill == null) {
+			fill = MapStyle.tint(edgeColor, nodeView.getMap().getBackground(),
+					MapStyle.isDark() ? 0.22f : 0.12f);
+		}
+		int arc = nodeView.getMap().getZoomed(14);
+		g.setColor(fill);
+		g.fillRoundRect(0, 0, getWidth() - 1, getHeight() - 1, arc, arc);
+		paintDragOver(g);
+		g.setColor(edgeColor);
+		g.setStroke(new BasicStroke(Math.max(1f, 1.2f * nodeView.getMap()
+				.getZoom())));
+		g.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1, arc, arc);
+		g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, oldAntialias);
 	}
 
 	public void paintSelected(Graphics2D graphics) {

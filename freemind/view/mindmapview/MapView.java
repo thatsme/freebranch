@@ -67,6 +67,7 @@ import freemind.controller.NodeKeyListener;
 import freemind.controller.NodeMotionListener;
 import freemind.controller.NodeMouseMotionListener;
 import freemind.main.FreeMind;
+import freemind.main.MapStyle;
 import freemind.main.Resources;
 import freemind.main.Tools;
 import freemind.main.Tools.Pair;
@@ -284,6 +285,33 @@ public class MapView extends JPanel implements Printable, Autoscroll {
 	static boolean NEED_PREF_SIZE_BUG_FIX = Controller.JAVA_VERSION
 			.compareTo("1.5.0") < 0;
 
+	/**
+	 * With the modern style on a dark look and feel, replace light-theme
+	 * defaults (white canvas, black text, light selection) by dark ones.
+	 * Colors that are clearly not light-theme defaults are kept.
+	 */
+	private static void adaptStandardColorsToDarkTheme() {
+		if (!MapStyle.isModern() || !MapStyle.isDark()) {
+			return;
+		}
+		if (standardMapBackgroundColor != null
+				&& brightness(standardMapBackgroundColor) > 0.9f) {
+			standardMapBackgroundColor = MapStyle.darkBackground();
+		}
+		if (standardNodeTextColor != null
+				&& brightness(standardNodeTextColor) < 0.25f) {
+			standardNodeTextColor = MapStyle.darkText();
+		}
+		if (standardSelectColor != null
+				&& brightness(standardSelectColor) > 0.6f) {
+			standardSelectColor = MapStyle.darkSelection();
+		}
+	}
+
+	private static float brightness(Color c) {
+		return Color.RGBtoHSB(c.getRed(), c.getGreen(), c.getBlue(), null)[2];
+	}
+
 	public MapView(MindMap model, Controller controller) {
 		super();
 		this.model = model;
@@ -347,6 +375,7 @@ public class MapView extends JPanel implements Printable, Autoscroll {
 				printOnWhiteBackground = true;
 			}
 
+			adaptStandardColorsToDarkTheme();
 			createPropertyChangeListener();
 
 		}

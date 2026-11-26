@@ -26,6 +26,7 @@ import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.Stroke;
 
+import freemind.main.MapStyle;
 import freemind.main.Tools;
 import freemind.modes.EdgeAdapter;
 import freemind.modes.MindMapEdge;
@@ -80,6 +81,13 @@ public abstract class EdgeView {
 	public Stroke getStroke() {
 		int width = getWidth();
 		if (width == EdgeAdapter.WIDTH_THIN) {
+			if (MapStyle.isModern()) {
+				// Tapered: thick near the root, thinner further out.
+				float w = MapStyle.edgeWidth(getTarget().getModel()
+						.getNodeLevel()) * getMap().getZoom();
+				return new BasicStroke(Math.max(1f, w), BasicStroke.CAP_ROUND,
+						BasicStroke.JOIN_ROUND);
+			}
 			return DEF_STROKE;
 		}
 		return new BasicStroke(width * getMap().getZoom(),

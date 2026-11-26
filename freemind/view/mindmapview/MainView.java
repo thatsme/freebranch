@@ -26,6 +26,7 @@ import java.awt.GradientPaint;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Point;
+import java.awt.RenderingHints;
 import java.awt.event.KeyEvent;
 import java.awt.geom.AffineTransform;
 
@@ -38,6 +39,7 @@ import javax.swing.SwingUtilities;
 import freemind.controller.Controller;
 import freemind.controller.MenuBar;
 import freemind.main.HtmlTools;
+import freemind.main.MapStyle;
 import freemind.main.Tools;
 import freemind.modes.MindMapNode;
 
@@ -168,6 +170,18 @@ public abstract class MainView extends JLabel {
 
 	protected void paintBackground(Graphics2D graphics, Color color) {
 		graphics.setColor(color);
+		if (MapStyle.isModern()) {
+			Object oldAntialias = graphics
+					.getRenderingHint(RenderingHints.KEY_ANTIALIASING);
+			graphics.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+					RenderingHints.VALUE_ANTIALIAS_ON);
+			int arc = getNodeView().getMap().getZoomed(10);
+			graphics.fillRoundRect(0, 0, getWidth() - 1, getHeight() - 1, arc,
+					arc);
+			graphics.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+					oldAntialias);
+			return;
+		}
 		graphics.fillRect(0, 0, getWidth() - 1, getHeight() - 1);
 	}
 

@@ -25,6 +25,7 @@ import java.awt.Color;
 import freemind.controller.Controller;
 import freemind.main.FreeMind;
 import freemind.main.FreeMindMain;
+import freemind.main.MapStyle;
 import freemind.main.Tools;
 import freemind.main.XMLElement;
 import freemind.preferences.FreemindPropertyListener;
@@ -69,7 +70,15 @@ public abstract class EdgeAdapter extends LineAdapter implements MindMapEdge {
 			if (getTarget().isRoot()) {
 				return getStandardColor();
 			}
-			return getSource().getEdge().getColor();
+			MindMapNode source = getSource();
+			if (source.isRoot() && MapStyle.isModern()
+					&& source.getEdge() instanceof EdgeAdapter
+					&& ((EdgeAdapter) source.getEdge()).getRealColor() == null) {
+				// Each main branch gets its own color.
+				return MapStyle.branchColor(source
+						.getChildPosition(getTarget()));
+			}
+			return source.getEdge().getColor();
 		}
 		return color;
 	}
