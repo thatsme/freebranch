@@ -52,12 +52,13 @@
 	<property name="formsLib" location="lib/forms-1.0.5.jar:lib/SimplyHTML/SimplyHTML.jar"/>
 	<property name="simplyHtml" location="lib/SimplyHTML/SimplyHTML.jar"/>
 	<property name="spellLib" location="lib/jortho.jar"/>
+	<property name="lafLib" location="lib/flatlaf-3.8.jar"/>
 	<property name="xsltLib" location="lib/xalan.jar"/>
 	<property name="xsltLib2" location="lib/serializer.jar"/>
 	<property name="xsltLib3" location="lib/xml-apis.jar"/>
 	<property name="xsltLib4" location="lib/xercesImpl.jar"/>
 
-	<property name="classpath" value="${jibxruntimelibs}:${jibxjar}:${formsLib}:${simplyHtml}:${spellLib}:${xsltLib}:${xsltLib2}:${xsltLib3}:${xsltLib4}"/>
+	<property name="classpath" value="${lafLib}:${jibxruntimelibs}:${jibxjar}:${formsLib}:${simplyHtml}:${spellLib}:${xsltLib}:${xsltLib2}:${xsltLib3}:${xsltLib4}"/>
 	<path id="jars.path">
 	  <fileset dir="${src}">
 	    <include name="**/*.jar" />
@@ -161,6 +162,7 @@
 		<!-- Currently, JUnit tests are only supported inside eclipse due to
 		     classpath problems of the plugins. -->
 			<exclude name="tests/**" />
+			<exclude name="bin/**" />
 			<exclude name="plugins/**" />
 		</javac>
 		<ant antfile="${acc_build}" target="build"/>
@@ -178,6 +180,7 @@
 			<classpath refid="jars.path"></classpath>
 			<exclude name="${gen.dir}/**" />
 			<exclude name="plugins/collaboration/jabber/**" />
+			<exclude name="bin/**" />
 		</javac>
 		<copy todir="${testbuild}" file="${src}/freemind.properties"/>
 	</target>
@@ -243,6 +246,7 @@
 		<copy todir="${dist.lib}">
 			<fileset dir="${src}/lib">
 				<include name="jortho.jar"/>
+				<include name="flatlaf-3.8.jar"/>
 				<include name="xalan.jar"/>
 				<include name="serializer.jar"/>
 				<include name="xml-apis.jar"/>
@@ -459,7 +463,7 @@
 			<attribute name="Built-Number" value="${build.number}" />
 			<attribute name="Created-By" value="Joerg Mueller, Daniel Polansky, Christian Foltin, Dimitry Polivaev, and others." />
 			<attribute name="Main-Class" value="freemind.main.FreeMindStarter" />
-			<attribute name="Class-Path" value="freemind.jar .. commons-lang-2.0.jar forms-1.0.5.jar jibx/jibx-run.jar jibx/xpp3.jar jibx-run.jar xpp3.jar bindings.jar jortho.jar xalan.jar serializer.jar xml-apis.jar xercesImpl.jar SimplyHTML/gnu-regexp-1.1.4.jar gnu-regexp-1.1.4.jar SimplyHTML/SimplyHTML.jar SimplyHTML.jar"/>
+			<attribute name="Class-Path" value="freemind.jar .. flatlaf-3.8.jar commons-lang-2.0.jar forms-1.0.5.jar jibx/jibx-run.jar jibx/xpp3.jar jibx-run.jar xpp3.jar bindings.jar jortho.jar xalan.jar serializer.jar xml-apis.jar xercesImpl.jar SimplyHTML/gnu-regexp-1.1.4.jar gnu-regexp-1.1.4.jar SimplyHTML/SimplyHTML.jar SimplyHTML.jar"/>
 		</manifest>
 		<jar jarfile="${FM.jar}"
 		     manifest="${temp.manifest.file}"

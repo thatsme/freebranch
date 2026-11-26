@@ -653,21 +653,20 @@ public class OptionPanel implements TextTranslator {
 		controls.add(new NewTabProperty("Appearance"));
 		controls.add(new SeparatorProperty("look_and_feel"));
 		LookAndFeelInfo[] lafInfo = UIManager.getInstalledLookAndFeels();
-		int reservedCount = 6;
+		String[] fixedNames = new String[FreeMind.FLATLAF_NAMES.length + 6];
+		System.arraycopy(FreeMind.FLATLAF_NAMES, 0, fixedNames, 0,
+				FreeMind.FLATLAF_NAMES.length);
+		String[] classicNames = { "default", "metal", "windows", "motif",
+				"gtk", "nothing" };
+		System.arraycopy(classicNames, 0, fixedNames,
+				FreeMind.FLATLAF_NAMES.length, classicNames.length);
+		int reservedCount = fixedNames.length;
 		String[] lafNames = new String[lafInfo.length + reservedCount];
 		Vector translatedLafNames = new Vector();
-		lafNames[0] = "default";
-		translatedLafNames.add(getText("default"));
-		lafNames[1] = "metal";
-		translatedLafNames.add(getText("metal"));
-		lafNames[2] = "windows";
-		translatedLafNames.add(getText("windows"));
-		lafNames[3] = "motif";
-		translatedLafNames.add(getText("motif"));
-		lafNames[4] = "gtk";
-		translatedLafNames.add(getText("gtk"));
-		lafNames[5] = "nothing";
-		translatedLafNames.add(getText("nothing"));
+		for (int i = 0; i < reservedCount; i++) {
+			lafNames[i] = fixedNames[i];
+			translatedLafNames.add(getText(fixedNames[i]));
+		}
 		for (int i = 0; i < lafInfo.length; i++) {
 			LookAndFeelInfo info = lafInfo[i];
 			String className = info.getClassName();

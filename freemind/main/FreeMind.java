@@ -390,7 +390,10 @@ public class FreeMind extends JFrame implements FreeMindMain {
 		// set Look&Feel
 		try {
 			String lookAndFeel = props.getProperty(RESOURCE_LOOKANDFEEL);
-			if (lookAndFeel.equals("windows")) {
+			String flatLafClass = getFlatLafClassName(lookAndFeel);
+			if (flatLafClass != null) {
+				UIManager.setLookAndFeel(flatLafClass);
+			} else if (lookAndFeel.equals("windows")) {
 				UIManager
 						.setLookAndFeel("com.sun.java.swing.plaf.windows.WindowsLookAndFeel");
 			} else if (lookAndFeel.equals("motif")) {
@@ -421,6 +424,34 @@ public class FreeMind extends JFrame implements FreeMindMain {
 			System.err.println("Unable to set Look & Feel.");
 		}
 		mFreeMindCommon.loadUIProperties(defProps);
+	}
+
+	/**
+	 * Preferred height of the notes editor below the map when no divider
+	 * position is saved yet. The editor's natural preferred height is most of
+	 * the window, which would leave little room for the map.
+	 */
+	private static final int DEFAULT_NOTES_HEIGHT = 280;
+
+	/** Look and feel names offered for the bundled FlatLaf themes. */
+	public static final String[] FLATLAF_NAMES = { "flatlight", "flatdark",
+			"flatintellij", "flatdarcula" };
+
+	/**
+	 * @return the FlatLaf class for one of {@link #FLATLAF_NAMES}, or null if
+	 *         the name is not a FlatLaf theme.
+	 */
+	public static String getFlatLafClassName(String lookAndFeel) {
+		if ("flatlight".equals(lookAndFeel)) {
+			return "com.formdev.flatlaf.FlatLightLaf";
+		} else if ("flatdark".equals(lookAndFeel)) {
+			return "com.formdev.flatlaf.FlatDarkLaf";
+		} else if ("flatintellij".equals(lookAndFeel)) {
+			return "com.formdev.flatlaf.FlatIntelliJLaf";
+		} else if ("flatdarcula".equals(lookAndFeel)) {
+			return "com.formdev.flatlaf.FlatDarculaLaf";
+		}
+		return null;
 	}
 
 	public boolean isApplet() {
@@ -1166,22 +1197,27 @@ public class FreeMind extends JFrame implements FreeMindMain {
 		int win_height = getIntProperty("appwindow_height", 0);
 		int win_x = getIntProperty("appwindow_x", 0);
 		int win_y = getIntProperty("appwindow_y", 0);
-		win_width = (win_width > 0) ? win_width : 640;
-		win_height = (win_height > 0) ? win_height : 440;
 		final Toolkit defaultToolkit = Toolkit.getDefaultToolkit();
 		final Insets screenInsets = defaultToolkit
 				.getScreenInsets(getGraphicsConfiguration());
 		Dimension screenSize = defaultToolkit.getScreenSize();
 		final int screenWidth = screenSize.width - screenInsets.left
 				- screenInsets.right;
-		win_width = Math.min(win_width, screenWidth);
 		final int screenHeight = screenSize.height - screenInsets.top
 				- screenInsets.bottom;
+		if (win_width <= 0 || win_height <= 0) {
+			// First start: use most of the screen, centered.
+			win_width = Math.max(640, screenWidth * 4 / 5);
+			win_height = Math.max(440, screenHeight * 4 / 5);
+			win_x = screenInsets.left + (screenWidth - win_width) / 2;
+			win_y = screenInsets.top + (screenHeight - win_height) / 2;
+		}
+		win_width = Math.min(win_width, screenWidth);
 		win_height = Math.min(win_height, screenHeight);
 		win_x = Math.max(screenInsets.left, win_x);
 		win_x = Math.min(screenWidth + screenInsets.left - win_width, win_x);
 		win_y = Math.max(screenInsets.top, win_y);
-		win_y = Math.min(screenWidth + screenInsets.top - win_height, win_y);
+		win_y = Math.min(screenHeight + screenInsets.top - win_height, win_y);
 		setBounds(win_x, win_y, win_width, win_height);
 		// set the default state (normal/maximized) (PN)
 		// (note: this must be done later when partucular
@@ -1393,6 +1429,9 @@ public class FreeMind extends JFrame implements FreeMindMain {
 		} else {
 			logger.warning("Split type not known: " + splitProperty);
 		}
+		// The map scroll pane may still be hidden by the tabbed pane it was
+		// in before (see Controller); a hidden left side gets no space.
+		mScrollPane.setVisible(true);
 		mSplitPane = new JSplitPane(splitType, mScrollPane, pMindMapComponent);
 		mSplitPane.setContinuousLayout(true);
 		mSplitPane.setOneTouchExpandable(false);
@@ -1411,6 +1450,18 @@ public class FreeMind extends JFrame implements FreeMindMain {
 		if (splitPanePosition != -1 && lastSplitPanePosition != -1) {
 			mSplitPane.setDividerLocation(splitPanePosition);
 			mSplitPane.setLastDividerLocation(lastSplitPanePosition);
+		} else if (splitType == JSplitPane.VERTICAL_SPLIT) {
+			// No saved position: Swing splits by preferred sizes, which are
+			// unsuitable here (the map's grows with the map, the editor's is
+			// most of the window). Give the editor a fixed height and the map
+			// a small one; the map then takes the remaining space because of
+			// the resize weight.
+			Dimension pref = pMindMapComponent.getPreferredSize();
+			int height = Math.max(pMindMapComponent.getMinimumSize().height,
+					DEFAULT_NOTES_HEIGHT);
+			pMindMapComponent.setPreferredSize(new Dimension(pref.width, height));
+			mScrollPane.setPreferredSize(new Dimension(
+					mScrollPane.getPreferredSize().width, 100));
 		}
 		return mSplitPane;
 	}

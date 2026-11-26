@@ -25,6 +25,7 @@ import java.awt.Graphics;
 import java.awt.Rectangle;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.net.URISyntaxException;
@@ -33,6 +34,7 @@ import javax.swing.JDialog;
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 
+import freemind.main.FreeMind;
 import freemind.main.XMLParseException;
 import freemind.view.mindmapview.IndependantMapViewCreator;
 import freemind.view.mindmapview.MapView;
@@ -46,8 +48,15 @@ public class ExportTests extends FreeMindTestBase {
 
 	public void testExportPng() throws Exception {
 		System.setProperty("java.awt.headless", "true");
+		// testmap.mm is in an older format: accept the conversion instead of
+		// waiting for an answer in a modal dialog.
+		mFreeMindMain.getProperties().setProperty(
+				FreeMind.RESOURCES_CONVERT_TO_CURRENT_VERSION, "true");
+		new File("bin").mkdirs();
 		IndependantMapViewCreator creator = new IndependantMapViewCreator();
-		creator.exportFileToPng(TESTMAP_MM, "/tmp/test.png", mFreeMindMain);
+		creator.exportFileToPng(TESTMAP_MM, "bin/test-export.png",
+				mFreeMindMain);
+		assertTrue(new File("bin/test-export.png").length() > 0);
 
 		System.out.println("Done.");
 	}
