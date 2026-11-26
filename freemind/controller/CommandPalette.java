@@ -27,7 +27,6 @@ import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
-import java.awt.event.InputEvent;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
@@ -117,26 +116,7 @@ public class CommandPalette {
 		}
 		mLayers = rootPane.getLayeredPane();
 
-		mQuery = new JTextField() {
-			/*
-			 * FreeMind binds plain keys window-wide (e.g. F/E/S/D move the
-			 * selection, Delete removes nodes). Keys without Ctrl/Alt/Meta
-			 * that the field itself does not use must not reach those
-			 * bindings while typing here.
-			 */
-			protected boolean processKeyBinding(KeyStroke ks, KeyEvent e,
-					int condition, boolean pressed) {
-				boolean handled = super.processKeyBinding(ks, e, condition,
-						pressed);
-				int commandModifiers = InputEvent.CTRL_DOWN_MASK
-						| InputEvent.ALT_DOWN_MASK | InputEvent.META_DOWN_MASK;
-				if (!handled && condition == WHEN_FOCUSED
-						&& (e.getModifiersEx() & commandModifiers) == 0) {
-					return true;
-				}
-				return handled;
-			}
-		};
+		mQuery = new ShortcutSafeTextField();
 		mQuery.putClientProperty("JTextField.placeholderText",
 				mController.getResourceString("command_palette_hint"));
 		mQuery.setBorder(BorderFactory.createEmptyBorder(8, 10, 8, 10));

@@ -128,6 +128,13 @@ public class MenuBar extends JMenuBar {
 		menuHolder.addCategory(EDIT_MENU + "edit");
 		menuHolder.addSeparator(EDIT_MENU);
 		menuHolder.addCategory(EDIT_MENU + "find");
+		JMenuItem searchPanelItem = menuHolder.addAction(c.searchPanel,
+				EDIT_MENU + "find/searchPanel");
+		String searchPanelKey = c.getFrame().getAdjustableProperty(
+				"keystroke_search_panel");
+		if (searchPanelKey != null) {
+			searchPanelItem.setAccelerator(KeyStroke.getKeyStroke(searchPanelKey));
+		}
 
 		// view menu
 		menuHolder.addMenu(new JMenu(c.getResourceString("menu_view")),
