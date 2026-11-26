@@ -212,11 +212,16 @@
 
 	
 	<target name="dist" depends="jar, browser">
+		<!-- launchers for the built program (they need lib/ next to them) -->
 		<copy todir="${dist}">
-			<fileset dir="${src}">
+			<fileset dir="${src}/launchers">
 				  <include name="freemind.bat"/>
 				  <include name="freemindw.bat"/>
 				  <include name="freemind.sh"/>
+			</fileset>
+		</copy>
+		<copy todir="${dist}">
+			<fileset dir="${src}">
 				  <include name="license"/>
 				  <include name="patterns.xml"/>
 				  <include name="dictionaries.properties"/>
