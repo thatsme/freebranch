@@ -60,6 +60,7 @@ import freemind.modes.ControllerAdapter;
 import freemind.modes.MindMapNode;
 import freemind.modes.ModeController;
 import freemind.modes.NodeAdapter;
+import freemind.modes.mindmapmode.MarkdownConverter;
 import freemind.modes.mindmapmode.MindMapController;
 import freemind.modes.mindmapmode.MindMapMapModel;
 import freemind.modes.mindmapmode.MindMapNodeModel;
@@ -626,12 +627,50 @@ public class PasteAction extends AbstractAction implements ActorXml {
 	 * @param isLeft
 	 *            TODO
 	 */
+	/**
+	 * Pastes Markdown (headings, nested lists) as branches below parent. Also
+	 * used when counting the pasted nodes for undo, so it must create the
+	 * same top-level nodes every time.
+	 *
+	 * @return the pasted node if it is a single one, null otherwise.
+	 */
+	private MindMapNode pasteMarkdown(String markdown, MindMapNode parent,
+			boolean isLeft) {
+		String mapContent = MindMapMapModel.MAP_INITIAL_START
+				+ FreeMind.XML_VERSION + "\"><node TEXT=\"DUMMY\">"
+				+ MarkdownConverter.toNodesXml(markdown) + "</node></map>";
+		MindMapNode pasted = null;
+		try {
+			MindMapNode dummy = mMindMapController.getMindMapMapModel()
+					.loadTree(new MindMapMapModel.StringReaderCreator(
+							mapContent), false);
+			List children = new ArrayList();
+			for (ListIterator i = dummy.childrenUnfolded(); i.hasNext();) {
+				children.add(i.next());
+			}
+			for (int i = 0; i < children.size(); i++) {
+				MindMapNode node = (MindMapNode) children.get(i);
+				node.setLeft(isLeft);
+				insertNodeInto(node, parent);
+			}
+			if (children.size() == 1) {
+				pasted = (MindMapNode) children.get(0);
+			}
+		} catch (Exception e) {
+			freemind.main.Resources.getInstance().logException(e);
+		}
+		return pasted;
+	}
+
 	private MindMapNode pasteStringWithoutRedisplay(Transferable t,
 			MindMapNode parent, boolean asSibling, boolean isLeft)
 			throws UnsupportedFlavorException, IOException {
 
 		String textFromClipboard = (String) t
 				.getTransferData(DataFlavor.stringFlavor);
+		if (MarkdownConverter.looksLikeMarkdown(textFromClipboard)) {
+			return pasteMarkdown(textFromClipboard, parent, isLeft);
+		}
 		Pattern mailPattern = Pattern.compile("([^@ <>\\*']+@[^@ <>\\*']+)");
 
 		String[] textLines = textFromClipboard.split("\n");

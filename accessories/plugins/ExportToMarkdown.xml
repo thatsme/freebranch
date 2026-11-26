@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<plugin label="accessories/plugins/ExportToMarkdown">
+	<plugin_action documentation="%accessories/plugins/ExportToMarkdown.properties_documentation"
+		name="%accessories/plugins/ExportToMarkdown.properties_name"
+		base="freemind.extensions.ModeControllerHookAdapter"
+		label="accessories/plugins/ExportToMarkdown.properties"
+		class_name="accessories.plugins.ExportToMarkdown">
+		<plugin_mode class_name="freemind.modes.mindmapmode"/>
+		<plugin_menu location="menu_bar/file/export/other/exportMarkdown"/>
+		<plugin_property name="scope" value="map"/>
+		<plugin_property name="file_description" value="Markdown (*.md)"/>
+	</plugin_action>
+	<plugin_action documentation="%accessories/plugins/ExportBranchToMarkdown.properties_documentation"
+		name="%accessories/plugins/ExportBranchToMarkdown.properties_name"
+		base="freemind.extensions.ModeControllerHookAdapter"
+		label="accessories/plugins/ExportBranchToMarkdown.properties"
+		class_name="accessories.plugins.ExportToMarkdown">
+		<plugin_mode class_name="freemind.modes.mindmapmode"/>
+		<plugin_menu location="menu_bar/file/export/other/exportBranchMarkdown"/>
+		<plugin_property name="scope" value="branch"/>
+		<plugin_property name="file_description" value="Markdown (*.md)"/>
+	</plugin_action>
+</plugin>

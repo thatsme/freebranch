@@ -54,6 +54,7 @@ public class AllTests {
 		suite.addTest(new TestSuite(AutosaveRecoveryTests.class));
 		suite.addTest(new TestSuite(XsltExportTests.class));
 		suite.addTest(new TestSuite(VectorExportTests.class));
+		suite.addTest(new TestSuite(MarkdownTests.class));
 		// $JUnit-END$
 		return suite;
 	}
