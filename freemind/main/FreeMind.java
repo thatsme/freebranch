@@ -274,7 +274,17 @@ public class FreeMind extends JFrame implements FreeMindMain {
 			Properties pUserPreferences, File pAutoPropertiesFile) {
 		super("FreeMind");
 		// Focus searcher
-		System.setSecurityManager(new FreeMindSecurityManager());
+		try {
+			System.setSecurityManager(new FreeMindSecurityManager());
+		} catch (UnsupportedOperationException e) {
+			// Java 18+ refuses this unless started with
+			// -Djava.security.manager=allow (impossible on Java 24+). Without
+			// it, the script sandbox is unavailable and scripts refuse to run.
+			System.err.println("FreeMind: security manager not available ("
+					+ e.getMessage()
+					+ "). Start with -Djava.security.manager=allow to enable"
+					+ " sandboxed scripting.");
+		}
 		defProps = pDefaultPreferences;
 		props = pUserPreferences;
 		autoPropertiesFile = pAutoPropertiesFile;
