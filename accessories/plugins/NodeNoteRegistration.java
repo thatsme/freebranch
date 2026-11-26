@@ -41,6 +41,7 @@ import javax.swing.JMenuItem;
 import javax.swing.JPanel;
 import javax.swing.JSplitPane;
 import javax.swing.KeyStroke;
+import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.text.html.HTMLDocument;
@@ -197,6 +198,7 @@ public class NodeNoteRegistration implements HookRegistration, ActorXml,
 			}
 			mNoteDocumentListener.setNode(node);
 			document.addDocumentListener(mNoteDocumentListener);
+			updateAutomaticNotesPanel(note != null);
 		}
 
 		public void onUpdateNodeHook(MindMapNode node) {
@@ -292,6 +294,8 @@ public class NodeNoteRegistration implements HookRegistration, ActorXml,
 	static Integer sPositionToRecover = null;
 
 	private JSplitPane mSplitPane = null;
+	/** True if the notes panel was opened because a node has a note. */
+	private boolean mAutomaticallyShown = false;
 
 	public NodeNoteRegistration(ModeController controller, MindMap map) {
 		this.controller = (MindMapController) controller;
@@ -355,6 +359,34 @@ public class NodeNoteRegistration implements HookRegistration, ActorXml,
 		}
 		logger.fine("Deregistration of note undo handler.");
 		controller.getActionFactory().deregisterActor(getDoActionClass());
+	}
+
+	/**
+	 * While the notes panel is switched off, it is shown automatically for
+	 * nodes that have a note and hidden again for nodes without one (only if
+	 * it was shown automatically). Switching the panel on explicitly keeps it
+	 * open as before.
+	 */
+	private void updateAutomaticNotesPanel(final boolean nodeHasNote) {
+		if (shouldUseSplitPane()) {
+			mAutomaticallyShown = false;
+			return;
+		}
+		SwingUtilities.invokeLater(new Runnable() {
+			public void run() {
+				if (noteViewerComponent == null || shouldUseSplitPane()) {
+					return;
+				}
+				if (nodeHasNote && mSplitPane == null) {
+					showNotesPanel();
+					mAutomaticallyShown = true;
+				} else if (!nodeHasNote && mSplitPane != null
+						&& mAutomaticallyShown) {
+					hideNotesPanel();
+					mAutomaticallyShown = false;
+				}
+			}
+		});
 	}
 
 	public void showNotesPanel() {

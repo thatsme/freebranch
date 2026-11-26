@@ -341,14 +341,6 @@
 				<menu_action field="newMap" key_ref="keystroke_newMap"/>
 				<menu_action field="open" key_ref="keystroke_open"/>
 				<menu_action field="save" key_ref="keystroke_save"/>
-				<menu_action field="saveAs" key_ref="keystroke_saveAs"/>
-				<menu_action name="printDirect" field="printDirect"/>
-			</menu_category>
-			<menu_separator/>
-			<menu_category name="paste">
-				<menu_action name="cut" field="cut" key_ref="keystroke_cut"/>
-				<menu_action name="copy" field="copy" key_ref="keystroke_copy"/>
-				<menu_action name="paste" field="paste" key_ref="keystroke_paste"/>
 			</menu_category>
 			<menu_separator/>
 			<menu_category name="undo">
@@ -374,6 +366,8 @@
 				<menu_action field="cloud" key_ref="keystroke_node_toggle_cloud"/>
 			</menu_category>
 			<menu_separator/>
+			<menu_category name="notes">
+			</menu_category>
 			<menu_category name="filter">
 				<menu_action name="showFilterToolbarAction" field="showFilterToolbarAction"/>
 			</menu_category>
