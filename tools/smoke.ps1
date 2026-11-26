@@ -12,7 +12,11 @@ param(
   [string[]]$Keys = @(),
   # Optional folder whose files are copied into the test's .freemind
   # folder before starting (e.g. leftover automatic saves).
-  [string]$Seed = ''
+  [string]$Seed = '',
+  # Extra JVM arguments, e.g. '-Dstartup_groovy_script=D:\x.groovy'
+  [string[]]$JvmArgs = @(),
+  # Extra preferences for the test's auto.properties ("key=value")
+  [string[]]$Prefs = @()
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -27,13 +31,16 @@ if ($Seed) {
     (Get-Item (Join-Path (Join-Path $fmHome '.freemind') $_.Name)).LastWriteTime = $_.LastWriteTime
   }
 }
-if ($LookAndFeel) {
-  Set-Content -Encoding ascii (Join-Path $fmHome '.freemind\auto.properties') "lookandfeel=$LookAndFeel"
+$prefLines = @()
+if ($LookAndFeel) { $prefLines += "lookandfeel=$LookAndFeel" }
+$prefLines += $Prefs
+if ($prefLines.Count -gt 0) {
+  Set-Content -Encoding ascii (Join-Path $fmHome '.freemind\auto.properties') $prefLines
 }
 $cp = 'lib\freemind.jar;lib\forms-1.0.5.jar;lib\jibx\jibx-run.jar;lib\jibx\xpp3.jar;lib\bindings.jar;lib\xalan.jar;lib\serializer.jar;lib\xml-apis.jar;lib\xercesImpl.jar;lib\jortho.jar;lib\flatlaf-3.8.jar;lib\flatlaf-extras-3.8.jar;lib\jsvg-2.2.0.jar'
 $log = Join-Path $root "bin\$Out.log"
 $javaArgs = @('-Djava.security.manager=allow', "-Duser.home=$fmHome",
-  '-Xmx512M', '-Xss8M', '-cp', $cp, 'freemind.main.FreeMindStarter')
+  '-Xmx512M', '-Xss8M') + $JvmArgs + @('-cp', $cp, 'freemind.main.FreeMindStarter')
 if ($Map) { $javaArgs += $Map }
 $p = Start-Process java -WorkingDirectory $dist -PassThru -RedirectStandardError $log -ArgumentList $javaArgs
 

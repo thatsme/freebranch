@@ -23,20 +23,19 @@
 package plugins.script;
 
 import java.io.File;
-import java.io.InputStream;
 import java.io.PrintStream;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.List;
 import java.util.regex.Matcher;
 
-import javax.swing.JOptionPane;
 
 import org.codehaus.groovy.ast.ASTNode;
 import org.codehaus.groovy.ast.ModuleNode;
-import org.codehaus.groovy.control.CompilationFailedException;
 import org.codehaus.groovy.runtime.InvokerHelper;
 
-import freemind.common.OptionalDontShowMeAgainDialog;
 import freemind.main.FreeMind;
 import freemind.main.FreeMindMain;
 import freemind.main.FreeMindSecurityManager;
@@ -100,32 +99,72 @@ public class ScriptingEngine extends MindMapHookAdapter {
 
 	private void performScriptOperation(MindMapNode node,
 			BooleanHolder pAlreadyAScriptExecuted) {
-		// depth first:
-		for (Iterator iter = node.childrenUnfolded(); iter.hasNext();) {
-			MindMapNode element = (MindMapNode) iter.next();
-			performScriptOperation(element, pAlreadyAScriptExecuted);
-		}
-		NodeAttributeTableModel attributes = node.getAttributes();
-		if (attributes == null)
+		// all scripts of the map first, so they can be shown together
+		List nodes = new ArrayList();
+		List scripts = new ArrayList();
+		collectScripts(node, nodes, scripts);
+		if (scripts.isEmpty()) {
 			return;
-		for (int row = 0; row < attributes.getRowCount(); ++row) {
-			String attrKey = (String) attributes.getName(row);
-			String script = (String) attributes.getValue(row);
-			logger.info("Found key = " + attrKey);
-			if (attrKey.startsWith(SCRIPT_PREFIX)) {
-				// get cookies from base plugin:
-				ScriptingRegistration reg = (ScriptingRegistration) getPluginBaseClass();
-
-				boolean result = executeScript(node, pAlreadyAScriptExecuted,
-						script, getMindMapController(), new ErrorHandler() {
-							public void gotoLine(int pLineNumber) {
-							}
-						}, System.out, reg.getScriptCookies());
-				if (!result) {
-					break;
-				}
+		}
+		if (!pAlreadyAScriptExecuted.getValue()
+				&& !mayRun(getMindMapController(), scripts)) {
+			return;
+		}
+		pAlreadyAScriptExecuted.setValue(true);
+		ScriptingRegistration reg = (ScriptingRegistration) getPluginBaseClass();
+		for (int i = 0; i < scripts.size(); i++) {
+			boolean result = executeScript((MindMapNode) nodes.get(i),
+					pAlreadyAScriptExecuted, (String) scripts.get(i),
+					getMindMapController(), new ErrorHandler() {
+						public void gotoLine(int pLineNumber) {
+						}
+					}, System.out, reg.getScriptCookies());
+			if (!result) {
+				break;
 			}
 		}
+	}
+
+	/** Scripts of the branch in evaluation order (children first). */
+	private static void collectScripts(MindMapNode node, List nodes,
+			List scripts) {
+		for (Iterator iter = node.childrenUnfolded(); iter.hasNext();) {
+			collectScripts((MindMapNode) iter.next(), nodes, scripts);
+		}
+		NodeAttributeTableModel attributes = node.getAttributes();
+		if (attributes == null) {
+			return;
+		}
+		for (int row = 0; row < attributes.getRowCount(); ++row) {
+			String attrKey = (String) attributes.getName(row);
+			if (attrKey.startsWith(SCRIPT_PREFIX)) {
+				nodes.add(node);
+				scripts.add((String) attributes.getValue(row));
+			}
+		}
+	}
+
+	/**
+	 * Trust check: scripts not trusted yet are shown and the user decides
+	 * (unless scripts are set to run without asking).
+	 */
+	static boolean mayRun(MindMapController controller, List scripts) {
+		FreeMindMain frame = controller.getFrame();
+		if (Tools.isPreferenceTrue(frame
+				.getProperty(FreeMind.RESOURCES_EXECUTE_SCRIPTS_WITHOUT_ASKING))) {
+			return true;
+		}
+		List untrusted = ScriptTrust.untrusted(frame, scripts);
+		if (untrusted.isEmpty()) {
+			return true;
+		}
+		File file = controller.getMap().getFile();
+		int answer = ScriptTrust.ask(frame, file != null ? file.getName()
+				: controller.getMap().toString(), untrusted);
+		if (answer == ScriptTrust.ALWAYS) {
+			ScriptTrust.trust(frame, untrusted);
+		}
+		return answer != ScriptTrust.CANCEL;
 	}
 
 	public static int findLineNumberInString(String resultString, int lineNumber) {
@@ -148,25 +187,15 @@ public class ScriptingEngine extends MindMapHookAdapter {
 	 * @return true, if further scripts can be executed, false, if the user
 	 *         canceled or an error occurred.
 	 */
-	static boolean executeScript(MindMapNode node,
+	public static boolean executeScript(MindMapNode node,
 			BooleanHolder pAlreadyAScriptExecuted, String script,
 			MindMapController pMindMapController, ErrorHandler pErrorHandler,
 			PrintStream pOutStream, HashMap pScriptCookies) {
 		// ask user if first script:
 		FreeMindMain frame = pMindMapController.getFrame();
-		if (!pAlreadyAScriptExecuted.getValue()) {
-			int showResult = new OptionalDontShowMeAgainDialog(
-					frame.getJFrame(), pMindMapController.getSelectedView(),
-					"really_execute_script", "confirmation",
-					pMindMapController,
-					new OptionalDontShowMeAgainDialog.StandardPropertyHandler(
-							pMindMapController.getController(),
-							FreeMind.RESOURCES_EXECUTE_SCRIPTS_WITHOUT_ASKING),
-					OptionalDontShowMeAgainDialog.ONLY_OK_SELECTION_IS_STORED)
-					.show().getResult();
-			if (showResult != JOptionPane.OK_OPTION) {
-				return false;
-			}
+		if (!pAlreadyAScriptExecuted.getValue()
+				&& !mayRun(pMindMapController, Collections.singletonList(script))) {
+			return false;
 		}
 		pAlreadyAScriptExecuted.setValue(true);
 		Binding binding = new Binding();
@@ -228,45 +257,33 @@ public class ScriptingEngine extends MindMapHookAdapter {
 		}
 		final ScriptingSecurityManager scriptingSecurityManager = new ScriptingSecurityManager(
 				filePerm, networkPerm, execPerm);
-		final FreeMindSecurityManager securityManager = (FreeMindSecurityManager) System
-				.getSecurityManager();
+		// Only present on Java versions that still allow a security manager
+		// (started with -Djava.security.manager=allow); otherwise the
+		// compile-time guard below is what enforces the restrictions.
+		final FreeMindSecurityManager securityManager = System
+				.getSecurityManager() instanceof FreeMindSecurityManager ? (FreeMindSecurityManager) System
+				.getSecurityManager() : null;
 		try {
 			System.setOut(pOutStream);
-			// copied from freeplane from
-			// http://freeplane.bzr.sourceforge.net/bzr/freeplane/freeplane_program/release_branches/1_0_x/annotate/head%3A/freeplane_plugin_script/src/org/freeplane/plugin/script/ScriptingEngine.java
-			final GroovyShell shell = new GroovyShell(binding) {
-				/**
-				 * Evaluates some script against the current Binding and returns
-				 * the result
-				 * 
-				 * @param in
-				 *            the stream reading the script
-				 * @param fileName
-				 *            is the logical file name of the script (which is
-				 *            used to create the class name of the script)
-				 */
-				public Object evaluate(final InputStream in,
-						final String fileName)
-						throws CompilationFailedException {
-					Script script = null;
-					try {
-						script = parse(in, fileName);
-						securityManager
-								.setFinalSecurityManager(scriptingSecurityManager);
-						return script.run();
-					} finally {
-						if (script != null) {
-							InvokerHelper.removeClass(script.getClass());
-							// setting the same security manager the second time
-							// causes it to be
-							// removed.
-							securityManager
-									.setFinalSecurityManager(scriptingSecurityManager);
-						}
-					}
+			GroovyShell shell = ScriptGuard.unrestricted(filePerm, networkPerm,
+					execPerm) ? new GroovyShell(binding) : new GroovyShell(
+					binding, ScriptGuard.configuration(script, filePerm,
+							networkPerm, execPerm));
+			Script compiled = shell.parse(script);
+			try {
+				if (securityManager != null) {
+					securityManager
+							.setFinalSecurityManager(scriptingSecurityManager);
 				}
-			};
-			value = shell.evaluate(script);
+				value = compiled.run();
+			} finally {
+				InvokerHelper.removeClass(compiled.getClass());
+				if (securityManager != null) {
+					// setting the same one again removes it
+					securityManager
+							.setFinalSecurityManager(scriptingSecurityManager);
+				}
+			}
 		} catch (final GroovyRuntimeException e) {
 			e1 = e;
 		} catch (final Throwable e) {
