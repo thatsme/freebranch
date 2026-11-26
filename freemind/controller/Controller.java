@@ -92,6 +92,7 @@ import freemind.controller.printpreview.PreviewDialog;
 import freemind.main.FreeMind;
 import freemind.main.FreeMindCommon;
 import freemind.main.FreeMindMain;
+import freemind.main.IconTheme;
 import freemind.main.Resources;
 import freemind.main.Tools;
 import freemind.modes.MindMap;
@@ -637,6 +638,8 @@ public class Controller implements MapModuleChangeObserver {
 		toolbar.repaint();
 		MenuBar menuBar = getFrame().getFreeMindMenuBar();
 		menuBar.updateMenus(newModeController);
+		IconTheme.apply(toolbar);
+		IconTheme.apply(menuBar);
 		menuBar.revalidate();
 		menuBar.repaint();
 		// new

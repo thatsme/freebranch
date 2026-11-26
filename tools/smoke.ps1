@@ -15,7 +15,7 @@ New-Item -ItemType Directory -Force (Join-Path $fmHome '.freemind') | Out-Null
 if ($LookAndFeel) {
   Set-Content -Encoding ascii (Join-Path $fmHome '.freemind\auto.properties') "lookandfeel=$LookAndFeel"
 }
-$cp = 'lib\freemind.jar;lib\forms-1.0.5.jar;lib\jibx\jibx-run.jar;lib\jibx\xpp3.jar;lib\bindings.jar;lib\xalan.jar;lib\serializer.jar;lib\xml-apis.jar;lib\xercesImpl.jar;lib\jortho.jar;lib\flatlaf-3.8.jar'
+$cp = 'lib\freemind.jar;lib\forms-1.0.5.jar;lib\jibx\jibx-run.jar;lib\jibx\xpp3.jar;lib\bindings.jar;lib\xalan.jar;lib\serializer.jar;lib\xml-apis.jar;lib\xercesImpl.jar;lib\jortho.jar;lib\flatlaf-3.8.jar;lib\flatlaf-extras-3.8.jar;lib\jsvg-2.2.0.jar'
 $log = Join-Path $root "bin\$Out.log"
 $javaArgs = @('-Djava.security.manager=allow', "-Duser.home=$fmHome",
   '-Xmx512M', '-Xss8M', '-cp', $cp, 'freemind.main.FreeMindStarter')

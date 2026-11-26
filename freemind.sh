@@ -203,6 +203,8 @@ ${freedir}/lib/commons-lang-2.0.jar:\
 ${freedir}/lib/forms-1.0.5.jar:\
 ${freedir}/lib/jortho.jar:\
 ${freedir}/lib/flatlaf-3.8.jar:\
+${freedir}/lib/flatlaf-extras-3.8.jar:\
+${freedir}/lib/jsvg-2.2.0.jar:\
 ${freedir}/lib/xalan.jar:\
 ${freedir}/lib/serializer.jar:\
 ${freedir}/lib/xml-apis.jar:\

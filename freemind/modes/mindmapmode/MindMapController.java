@@ -1019,6 +1019,7 @@ public class MindMapController extends ControllerAdapter implements
 	}
 
 	public JPopupMenu getPopupMenu() {
+		freemind.main.IconTheme.apply(popupmenu);
 		return popupmenu;
 	}
 
