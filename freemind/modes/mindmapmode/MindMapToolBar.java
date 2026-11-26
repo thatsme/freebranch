@@ -61,6 +61,8 @@ public class MindMapToolBar extends FreeMindToolBar implements ZoomListener {
 	private JComboBox fonts, size;
 	private JAutoScrollBarPane iconToolBarScrollPane;
 	private JToolBar iconToolBar;
+	/** Node icons in a floating window, or null for the docked column. */
+	private FloatingIconPalette iconPalette;
 	private boolean fontSize_IgnoreChangeEvent = false;
 	private boolean fontFamily_IgnoreChangeEvent = false;
 	private ItemListener fontsListener;
@@ -87,6 +89,9 @@ public class MindMapToolBar extends FreeMindToolBar implements ZoomListener {
 		iconToolBar.setOrientation(JToolBar.VERTICAL);
 		iconToolBar.setRollover(true);
 		iconToolBarScrollPane.getVerticalScrollBar().setUnitIncrement(100);
+		if (FloatingIconPalette.isFloating(controller.getFrame())) {
+			iconPalette = new FloatingIconPalette(controller.getFrame());
+		}
 		fontsListener = new ItemListener() {
 			public void itemStateChanged(ItemEvent e) {
 				if (e.getStateChange() != ItemEvent.SELECTED) {
@@ -181,6 +186,13 @@ public class MindMapToolBar extends FreeMindToolBar implements ZoomListener {
 		for (int i = 0; i < c.iconActions.size(); ++i) {
 			iconToolBar.add((Action) c.iconActions.get(i));
 		}
+		if (iconPalette != null) {
+			java.util.List paletteActions = new java.util.ArrayList();
+			paletteActions.add(c.removeLastIconAction);
+			paletteActions.add(c.removeAllIconsAction);
+			paletteActions.addAll(c.iconActions);
+			iconPalette.setActions(paletteActions);
+		}
 	}
 
 	// Daniel Polansky: both the following methods trigger item listeners above.
@@ -197,6 +209,9 @@ public class MindMapToolBar extends FreeMindToolBar implements ZoomListener {
 	}
 
 	Component getLeftToolBar() {
+		if (iconPalette != null) {
+			return iconPalette;
+		}
 		return iconToolBarScrollPane;
 	}
 

@@ -4,11 +4,12 @@ param(
   [string]$LookAndFeel = '',
   [string]$Out = 'smoke',
   [int]$Seconds = 15,
-  [string]$Map = ''
+  [string]$Map = '',
+  [string]$Dist = 'bin\dist'
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-$dist = Join-Path $root 'bin\dist'
+$dist = Join-Path $root $Dist
 $fmHome = Join-Path $root "bin\home-$Out"
 Remove-Item -Recurse -Force $fmHome -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force (Join-Path $fmHome '.freemind') | Out-Null
@@ -32,16 +33,29 @@ public static class W {
   [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int c);
 }
 '@
+# Only ever touch the JVMs started here: they are the ones whose command
+# line contains this run's private home folder. (The java.exe launcher may
+# start a second JVM process, so match by command line, not by $p.Id.)
+function Get-OwnJavaIds {
+  Get-CimInstance Win32_Process -Filter "Name='java.exe' or Name='javaw.exe'" |
+    Where-Object { $_.CommandLine -and $_.CommandLine.Contains("-Duser.home=$fmHome") } |
+    ForEach-Object { $_.ProcessId }
+}
+function Stop-OwnJava {
+  $ids = @(Get-OwnJavaIds)
+  if ($ids.Count -gt 0) { Stop-Process -Id $ids -Force -ErrorAction SilentlyContinue }
+}
 $deadline = (Get-Date).AddSeconds($Seconds)
 $win = $null
 while ((Get-Date) -lt $deadline) {
   Start-Sleep -Milliseconds 500
-  $win = Get-Process java, javaw -ErrorAction SilentlyContinue |
+  $own = @(Get-OwnJavaIds)
+  $win = Get-Process -Id $own -ErrorAction SilentlyContinue |
     Where-Object { $_.MainWindowTitle -like '*FreeMind*' -and $_.MainWindowTitle -notlike '*Splash*' } |
     Select-Object -First 1
   if ($win -and $win.MainWindowTitle -like '*Map*') { break }
 }
-if (-not $win) { Stop-Process -Id $p.Id -Force; throw 'FreeMind window did not appear' }
+if (-not $win) { Stop-OwnJava; throw 'FreeMind window did not appear' }
 Start-Sleep -Seconds 3
 [W]::ShowWindow($win.MainWindowHandle, 9) | Out-Null
 [W]::SetForegroundWindow($win.MainWindowHandle) | Out-Null
@@ -55,4 +69,4 @@ $g.CopyFromScreen($r.L, $r.T, 0, 0, (New-Object System.Drawing.Size $w, $h))
 $png = Join-Path $root "bin\$Out.png"
 $bmp.Save($png); $g.Dispose(); $bmp.Dispose()
 "title=$($win.MainWindowTitle) size=${w}x$h png=$png"
-Stop-Process -Id $win.Id -Force
+Stop-OwnJava
