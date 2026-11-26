@@ -179,12 +179,12 @@
     </xsl:template>
     <xsl:template match="code" mode="html">
         <xsl:text> =</xsl:text>
-        <xsl:copy-of select="." mode="html" />
+        <xsl:value-of select="." />
         <xsl:text>= </xsl:text>
     </xsl:template>
     <xsl:template match="pre" mode="html">
         <xsl:text>&#xA;&lt;verbatim&gt;&#xA;</xsl:text>
-        <xsl:copy-of select="." mode="html"/>
+        <xsl:value-of select="."/>
         <xsl:text>&#xA;&lt;/verbatim&gt;&#xA;</xsl:text>
     </xsl:template>
 </xsl:stylesheet>
