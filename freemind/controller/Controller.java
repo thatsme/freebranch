@@ -185,6 +185,7 @@ public class Controller implements MapModuleChangeObserver {
 	public Action propertiesPanel;
 	public Action propertyTable;
 	public Action tasksPanel;
+	public Action findReplace;
 	private SideBar sideBar;
 	private PropertyTable propertyTableWindow;
 	public Action webDocu;
@@ -265,6 +266,11 @@ public class Controller implements MapModuleChangeObserver {
 		propertyTable = new PropertyTable.ToggleAction(this);
 		tasksPanel = new SideBar.ToggleAction(this, SideBar.TASKS,
 				"tasks_panel");
+		findReplace = new AbstractAction(getResourceString("search_replace_menu")) {
+			public void actionPerformed(ActionEvent e) {
+				getSideBar().showReplace();
+			}
+		};
 		webDocu = new OpenURLAction(this, getResourceString("webDocu"),
 				getProperty("webDocuLocation"));
 		documentation = new DocumentationAction(this);

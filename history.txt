@@ -58,6 +58,16 @@ Features
   date property (e.g. Due) or a Status, grouped into overdue, today, next
   7 days, later and no due date. The check box (or Space) marks a task
   done by setting its Done property or its Status; a click shows the node.
+  Nodes with a reminder are listed too (with its time).
+* Reminder popup (Tools > Reminder, Ctrl+T) replaces the old calendar
+  window: quick choices (in 1 hour, tomorrow 9:00, Monday 9:00), a month
+  picker, a time field, set or remove the reminder, and insert the date
+  into the node text or as a new child or sibling. Reminders are stored
+  as before. The Properties tab uses the same month picker.
+* Find and replace in the Search panel (Ctrl+Shift+F, or the button in
+  the search box) replaces the old time scheduler / node list windows.
+* The Attribute Manager is no longer in the Tools menu; renaming and
+  deleting a property on all nodes is in the property menu.
 * Offers to restore unsaved changes from automatic saves after FreeMind
   was not closed normally.
 * Markdown export (map or branch), import, and pasting of Markdown

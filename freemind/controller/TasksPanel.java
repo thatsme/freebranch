@@ -104,9 +104,20 @@ public class TasksPanel extends JPanel implements SideBar.Tab {
 		String text;
 		String parent;
 		LocalDate due;
+		/** Reminder (alarm) of the node, or null. */
+		java.time.LocalDateTime reminder;
 		String status;
 		boolean done;
 		int order;
+
+		/** The date that decides the group: the reminder if it is earlier. */
+		LocalDate when() {
+			if (reminder != null
+					&& (due == null || reminder.toLocalDate().isBefore(due))) {
+				return reminder.toLocalDate();
+			}
+			return due;
+		}
 	}
 
 	private final Controller mController;
@@ -293,14 +304,14 @@ public class TasksPanel extends JPanel implements SideBar.Tab {
 			int g;
 			if (t.done) {
 				g = 5;
-			} else if (t.due == null) {
+			} else if (t.when() == null) {
 				g = 4;
-			} else if (t.due.isBefore(today)) {
+			} else if (t.when().isBefore(today)) {
 				g = 0;
 				overdue++;
-			} else if (t.due.equals(today)) {
+			} else if (t.when().equals(today)) {
 				g = 1;
-			} else if (!t.due.isAfter(today.plusDays(7))) {
+			} else if (!t.when().isAfter(today.plusDays(7))) {
 				g = 2;
 			} else {
 				g = 3;
@@ -322,8 +333,9 @@ public class TasksPanel extends JPanel implements SideBar.Tab {
 				continue;
 			}
 			group.sort((a, b) -> {
-				if (a.due != null && b.due != null && !a.due.equals(b.due)) {
-					return a.due.compareTo(b.due);
+				if (a.when() != null && b.when() != null
+						&& !a.when().equals(b.when())) {
+					return a.when().compareTo(b.when());
 				}
 				return Integer.compare(a.order, b.order);
 			});
@@ -394,6 +406,10 @@ public class TasksPanel extends JPanel implements SideBar.Tab {
 				}
 			}
 		}
+		java.time.LocalDateTime reminder = reminderOf(node);
+		if (due == null && reminder != null) {
+			due = reminder.toLocalDate();
+		}
 		if (due == null && status == null && doneFlag == null) {
 			return null;
 		}
@@ -403,10 +419,27 @@ public class TasksPanel extends JPanel implements SideBar.Tab {
 		MindMapNode parent = node.getParentNode();
 		t.parent = parent == null ? "" : oneLine(parent);
 		t.due = due;
+		t.reminder = reminder;
 		t.status = status;
 		t.done = doneFlag != null ? doneFlag.booleanValue() : status != null
 				&& DONE_VALUES.contains(status.toLowerCase(Locale.ROOT));
 		return t;
+	}
+
+	/** The node's reminder (Tools > Reminder), or null. */
+	private static java.time.LocalDateTime reminderOf(MindMapNode node) {
+		for (Object hook : node.getActivatedHooks()) {
+			if (hook instanceof freemind.modes.common.plugins.ReminderHookBase) {
+				long at = ((freemind.modes.common.plugins.ReminderHookBase) hook)
+						.getRemindUserAt();
+				if (at > 0) {
+					return java.time.LocalDateTime.ofInstant(
+							java.time.Instant.ofEpochMilli(at),
+							java.time.ZoneId.systemDefault());
+				}
+			}
+		}
+		return null;
 	}
 
 	/** Lower is a better match for the due date. */
@@ -589,6 +622,11 @@ public class TasksPanel extends JPanel implements SideBar.Tab {
 				}
 				parts.add(t.due.format(mDates.withLocale(Locale.getDefault()))
 						+ " (" + when + ")");
+			}
+			if (t.reminder != null) {
+				parts.add("🔔 " + t.reminder.toLocalTime().format(
+						DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT)
+								.withLocale(Locale.getDefault())));
 			}
 			if (t.status != null && !t.status.isEmpty()) {
 				parts.add(t.status);

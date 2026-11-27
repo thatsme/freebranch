@@ -91,6 +91,9 @@ public class SearchPanel extends JPanel implements SideBar.Tab {
 	private final ShortcutSafeTextField mQuery = new ShortcutSafeTextField();
 	private final JCheckBox mInNotes;
 	private final JLabel mStatus = new JLabel(" ");
+	/** Replace row (hidden until asked for). */
+	private final ShortcutSafeTextField mReplace = new ShortcutSafeTextField();
+	private final JPanel mReplaceRow = new JPanel(new BorderLayout(6, 0));
 	private final DefaultListModel mModel = new DefaultListModel();
 	private final JList mList;
 	private final Timer mDelay;
@@ -115,6 +118,31 @@ public class SearchPanel extends JPanel implements SideBar.Tab {
 		options.add(mInNotes, BorderLayout.WEST);
 		options.add(mStatus, BorderLayout.EAST);
 		top.add(options, BorderLayout.SOUTH);
+
+		// find & replace: toggle in the search box, Ctrl+Shift+F
+		JButton toggleReplace = new JButton("⇄");
+		toggleReplace.putClientProperty("JButton.buttonType", "toolBarButton");
+		toggleReplace.setFocusable(false);
+		toggleReplace.setToolTipText(controller
+				.getResourceString("search_replace_toggle"));
+		toggleReplace.addActionListener(e -> showReplace(!mReplaceRow
+				.isVisible()));
+		mQuery.putClientProperty("JTextField.trailingComponent", toggleReplace);
+		mReplace.putClientProperty("JTextField.placeholderText",
+				controller.getResourceString("search_replace_with"));
+		JButton replaceAll = new JButton(
+				controller.getResourceString("search_replace_all"));
+		replaceAll.setFocusable(false);
+		replaceAll.addActionListener(e -> replaceAll());
+		mReplace.addActionListener(e -> replaceAll());
+		mReplaceRow.add(mReplace, BorderLayout.CENTER);
+		mReplaceRow.add(replaceAll, BorderLayout.EAST);
+		mReplaceRow.setVisible(false);
+		JPanel queryRows = new JPanel(new BorderLayout(0, 4));
+		queryRows.add(mQuery, BorderLayout.NORTH);
+		queryRows.add(mReplaceRow, BorderLayout.SOUTH);
+		top.remove(mQuery);
+		top.add(queryRows, BorderLayout.NORTH);
 
 		add(top, BorderLayout.NORTH);
 
@@ -205,6 +233,65 @@ public class SearchPanel extends JPanel implements SideBar.Tab {
 	public void focusTab() {
 		mQuery.requestFocusInWindow();
 		mQuery.selectAll();
+	}
+
+	/** Shows or hides the replace row. */
+	void showReplace(boolean show) {
+		mReplaceRow.setVisible(show);
+		revalidate();
+		if (show) {
+			SwingUtilities.invokeLater(() -> {
+				if (mQuery.getText().trim().isEmpty()) {
+					mQuery.requestFocusInWindow();
+				} else {
+					mReplace.requestFocusInWindow();
+					mReplace.selectAll();
+				}
+			});
+		}
+	}
+
+	/**
+	 * Replaces the searched text (as typed, ignoring case) in the text of
+	 * every found node. Each change can be undone.
+	 */
+	private void replaceAll() {
+		String find = mQuery.getText().trim();
+		ModeController mc = mController.getModeController();
+		if (find.isEmpty() || !(mc instanceof freemind.modes.mindmapmode.MindMapController)
+				|| mController.getMap() == null
+				|| mController.getMap().isReadOnly()) {
+			return;
+		}
+		freemind.modes.mindmapmode.MindMapController mmc = (freemind.modes.mindmapmode.MindMapController) mc;
+		java.util.regex.Pattern pattern = java.util.regex.Pattern.compile(
+				java.util.regex.Pattern.quote(find),
+				java.util.regex.Pattern.CASE_INSENSITIVE
+						| java.util.regex.Pattern.UNICODE_CASE);
+		String replacement = java.util.regex.Matcher
+				.quoteReplacement(mReplace.getText());
+		List nodes = new ArrayList();
+		for (int i = 0; i < mModel.getSize(); i++) {
+			nodes.add(((Result) mModel.get(i)).node);
+		}
+		int changed = 0;
+		for (int i = 0; i < nodes.size(); i++) {
+			MindMapNode node = (MindMapNode) nodes.get(i);
+			String text = node.getText();
+			if (text == null) {
+				continue;
+			}
+			String result = HtmlTools.getInstance().getReplaceResult(pattern,
+					replacement, text);
+			if (!text.equals(result)) {
+				mmc.setNodeText(node, result);
+				changed++;
+			}
+		}
+		search();
+		mStatus.setText(java.text.MessageFormat.format(
+				mController.getResourceString("search_replaced"),
+				Integer.valueOf(changed)));
 	}
 
 	private void search() {

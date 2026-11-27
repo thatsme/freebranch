@@ -178,6 +178,12 @@ public class SideBar extends JPanel {
 		show(name);
 	}
 
+	/** Shows the Search tab with its replace row. */
+	public void showReplace() {
+		show(SEARCH);
+		mSearch.showReplace(true);
+	}
+
 	/** Shows the side bar with the given tab (never hides it). */
 	public void show(String name) {
 		final Component tab = tabFor(name);

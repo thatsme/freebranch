@@ -417,6 +417,13 @@ public class MenuBar extends JMenuBar {
 		if (tasksKey != null) {
 			tasks.setAccelerator(KeyStroke.getKeyStroke(tasksKey));
 		}
+		JMenuItem replace = menuHolder.addAction(c.findReplace, VIEW_MENU
+				+ "toolbars/findReplace");
+		String replaceKey = c.getFrame().getAdjustableProperty(
+				"keystroke_find_replace");
+		if (replaceKey != null) {
+			replace.setAccelerator(KeyStroke.getKeyStroke(replaceKey));
+		}
 		menuHolder.addSeparator(VIEW_MENU);
 
 		JMenuItem showSelectionAsRectangle = menuHolder.addAction(

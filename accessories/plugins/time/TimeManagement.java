@@ -1,5 +1,5 @@
 /*FreeMind - A Program for creating and viewing Mindmaps
- *Copyright (C) 2000-2005  Joerg Mueller, Daniel Polansky, Christian Foltin and others.
+ *Copyright (C) 2000-2026  Joerg Mueller, Daniel Polansky, Christian Foltin and others.
  *
  *See COPYING for Details
  *
@@ -16,474 +16,415 @@
  *You should have received a copy of the GNU General Public License
  *along with this program; if not, write to the Free Software
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
- *
+ */
+/*
  * Created on 04.02.2005
  */
 
 package accessories.plugins.time;
 
-import java.awt.Container;
-import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.Point;
+import java.awt.Rectangle;
 import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.beans.PropertyChangeEvent;
-import java.beans.PropertyChangeListener;
 import java.text.DateFormat;
-import java.text.MessageFormat;
-import java.util.Calendar;
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.time.format.FormatStyle;
+import java.time.temporal.TemporalAdjusters;
 import java.util.Date;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Properties;
 import java.util.Vector;
 
 import javax.swing.AbstractAction;
-import javax.swing.Action;
+import javax.swing.BorderFactory;
+import javax.swing.BoxLayout;
+import javax.swing.JButton;
+import javax.swing.JComponent;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
-import javax.swing.JMenu;
-import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JPopupMenu;
 import javax.swing.JTextField;
-import javax.swing.WindowConstants;
+import javax.swing.SwingUtilities;
+import javax.swing.UIManager;
 
-import freemind.controller.MapModuleManager.MapModuleChangeObserver;
-import freemind.controller.StructuredMenuHolder;
+import freemind.controller.DatePicker;
 import freemind.main.Tools;
 import freemind.modes.MindMapNode;
-import freemind.modes.Mode;
 import freemind.modes.common.plugins.ReminderHookBase;
 import freemind.modes.mindmapmode.MindMapController;
 import freemind.modes.mindmapmode.hooks.MindMapHookAdapter;
-import freemind.view.MapModule;
-
-//FIXME: Reminder: more than once. (later)
+import freemind.view.mindmapview.NodeView;
 
 /**
- * @author foltin
- * 
+ * Reminder popup (Tools > Reminder, Ctrl+T): a small window next to the
+ * selected node with quick choices (in one hour, tomorrow, next Monday), a
+ * month picker and a time field. It sets or removes the reminder of the
+ * selected nodes, or inserts the chosen date into the node text or as a
+ * new child or sibling node. Reminders are stored as before (the reminder
+ * node hook), so existing maps keep theirs.
  */
-public class TimeManagement extends MindMapHookAdapter implements
-		PropertyChangeListener, ActionListener, MapModuleChangeObserver {
-
-	private interface NodeFactory {
-		MindMapNode getNode(MindMapNode pNode);
-	}
-
-	private class AppendDateAbstractAction extends AbstractAction {
-		private NodeFactory mFactory;
-
-		public AppendDateAbstractAction() {
-
-		}
-
-		public void init(NodeFactory pFactory, String pText) {
-			putValue(Action.NAME, getMindMapController().getText(pText));
-			mFactory = pFactory;
-		}
-
-		public void actionPerformed(ActionEvent actionEvent) {
-			MindMapNode lastElement = null;
-			Vector sel = new Vector();
-			for (Iterator i = getMindMapController().getSelecteds().iterator(); i
-					.hasNext();) {
-				MindMapNode element = mFactory.getNode((MindMapNode) i.next());
-				DateFormat df = DateFormat.getDateInstance(DateFormat.SHORT);
-				String dateAsString = df.format(getCalendarDate());
-				getMindMapController().setNodeText(element,
-						element.getText() + " " + dateAsString);
-				lastElement = element;
-				sel.add(element);
-			}
-			getMindMapController().select(lastElement, sel);
-		}
-
-	}
-
-	private class AppendDateAction extends AppendDateAbstractAction {
-		public AppendDateAction() {
-			init(new NodeFactory() {
-
-				public MindMapNode getNode(MindMapNode pNode) {
-					return pNode;
-				}
-			}, "plugins/TimeManagement.xml_appendButton");
-		}
-
-	}
-
-	private class AppendDateToChildAction extends AppendDateAbstractAction {
-		public AppendDateToChildAction() {
-			init(new NodeFactory() {
-
-				public MindMapNode getNode(MindMapNode pNode) {
-					return getMindMapController().addNewNode(pNode,
-							pNode.getChildCount(), pNode.isLeft());
-				}
-			}, "plugins/TimeManagement.xml_appendAsNewButton");
-		}
-	}
-
-	private class AppendDateToSiblingAction extends AppendDateAbstractAction {
-		public AppendDateToSiblingAction() {
-			init(new NodeFactory() {
-
-				public MindMapNode getNode(MindMapNode pNode) {
-					MindMapNode parent = pNode;
-					if (!pNode.isRoot()) {
-						parent = pNode.getParentNode();
-					}
-					return getMindMapController().addNewNode(parent,
-							parent.getIndex(pNode) + 1, parent.isLeft());
-				}
-			}, "plugins/TimeManagement.xml_appendAsNewSiblingButton");
-		}
-	}
-
-	private class RemindAction extends AbstractAction {
-		public RemindAction() {
-			super(getMindMapController().getText(
-					"plugins/TimeManagement.xml_reminderButton"));
-		}
-
-		public void actionPerformed(ActionEvent pE) {
-			TimeManagement.this.actionPerformed(pE);
-		}
-	}
-
-	private final class RemoveReminders extends AbstractAction {
-		public RemoveReminders() {
-			super(getMindMapController().getText(
-					"plugins/TimeManagement.xml_removeReminderButton"));
-		}
-
-		public void actionPerformed(ActionEvent e) {
-			for (Iterator i = getMindMapController().getSelecteds().iterator(); i
-					.hasNext();) {
-				MindMapNode node = (MindMapNode) i.next();
-
-				ReminderHookBase alreadyPresentHook = TimeManagementOrganizer
-						.getHook(node);
-				if (alreadyPresentHook != null) {
-					addHook(node, 0L); // means remove hook, as it is already
-					// present.
-				}
-			}
-		}
-	}
-
-	private class TodayAction extends AbstractAction {
-		public TodayAction() {
-			super(getMindMapController().getText(
-					"plugins/TimeManagement.xml_todayButton"));
-		}
-
-		public void actionPerformed(ActionEvent arg0) {
-			calendar.setCalendar(Calendar.getInstance());
-		}
-	}
-
-	private class CloseAction extends AbstractAction {
-		public CloseAction() {
-			super(getMindMapController().getText(
-					"plugins/TimeManagement.xml_closeButton"));
-		}
-
-		public void actionPerformed(ActionEvent arg0) {
-			disposeDialog();
-		}
-	}
+public class TimeManagement extends MindMapHookAdapter {
 
 	public final static String REMINDER_HOOK_NAME = "plugins/TimeManagementReminder.xml";
 
-	private static Calendar lastDate = null;
+	/** Date and time of the last reminder set, offered next time. */
+	private static LocalDateTime sLast;
 
-	private JTripleCalendar calendar;
-
-	private JDialog dialog;
-
-	private JPanel timePanel;
-
-	private JTextField hourField;
-
-	private JTextField minuteField;
+	private static JDialog sOpen;
 
 	private MindMapController mController;
-
-	private static TimeManagement sCurrentlyOpenTimeManagement = null;
+	private JDialog mDialog;
+	private DatePicker mPicker;
+	private JTextField mTime;
 
 	public void startupMapHook() {
 		super.startupMapHook();
-		if (sCurrentlyOpenTimeManagement != null) {
-			sCurrentlyOpenTimeManagement.dialog.getContentPane().setVisible(
-					true);
+		mController = super.getMindMapController();
+		if (sOpen != null) {
+			sOpen.dispose();
+			sOpen = null;
+		}
+		List selected = mController.getSelecteds();
+		if (selected.isEmpty()) {
 			return;
 		}
-		sCurrentlyOpenTimeManagement = this;
-		this.mController = super.getMindMapController();
-		getMindMapController().getController().getMapModuleManager()
-				.addListener(this);
-		dialog = new JDialog(getMindMapController().getFrame().getJFrame(),
-				false /*
-					 * not modal
-					 */);
-		dialog.setTitle(getResourceString("plugins/TimeManagement.xml_WindowTitle"));
-		dialog.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
-		dialog.addWindowListener(new WindowAdapter() {
-			public void windowClosing(WindowEvent event) {
-				disposeDialog();
-			}
-		});
-		Action closeAction = new CloseAction();
-		Tools.addEscapeActionToDialog(dialog, closeAction);
-		/** Menu **/
-		StructuredMenuHolder menuHolder = new StructuredMenuHolder();
-		JMenuBar menu = new JMenuBar();
-		JMenu mainItem = new JMenu(getMindMapController().getText(
-				"TimeManagement.Actions"));
-		menuHolder.addMenu(mainItem, "main/actions/.");
-		addAccelerator(menuHolder.addAction(new AppendDateAction(),
-				"main/actions/append"),
-				"keystroke_plugins/TimeManagement_append");
-		addAccelerator(menuHolder.addAction(new AppendDateToChildAction(),
-				"main/actions/appendAsChild"),
-				"keystroke_plugins/TimeManagement_appendAsChild");
-		addAccelerator(menuHolder.addAction(new AppendDateToSiblingAction(),
-				"main/actions/appendAsSibling"),
-				"keystroke_plugins/TimeManagement_appendAsSibling");
-		JMenuItem remindMenuItem = addAccelerator(
-				menuHolder.addAction(new RemindAction(), "main/actions/remind"),
-				"keystroke_plugins/TimeManagementRemind");
-		remindMenuItem
-				.setToolTipText(getResourceString("plugins/TimeManagement.xml_reminderButton_tooltip"));
-		JMenuItem removeRemindersItem = addAccelerator(menuHolder.addAction(
-				new RemoveReminders(), "main/actions/removeReminders"),
-				"keystroke_plugins/TimeManagementRemoveReminders");
-		removeRemindersItem
-				.setToolTipText(getResourceString("plugins/TimeManagement.xml_removeReminderButton_tooltip"));
-
-		addAccelerator(
-				menuHolder.addAction(new TodayAction(), "main/actions/today"),
-				"keystroke_plugins/TimeManagementToday");
-		menuHolder.addAction(new CloseAction(), "main/actions/close");
-		menuHolder.updateMenus(menu, "main/");
-		dialog.setJMenuBar(menu);
-
-		calendar = new JTripleCalendar();
-		Container contentPane = dialog.getContentPane();
-		contentPane.setLayout(new GridBagLayout());
-		GridBagConstraints gb1 = new GridBagConstraints();
-		gb1.gridx = 0;
-		gb1.gridwidth = 4;
-		gb1.fill = GridBagConstraints.BOTH;
-		gb1.gridy = 0;
-		calendar.getDayChooser().addPropertyChangeListener(this);
-		contentPane.add(calendar, gb1);
-		{
-			GridBagConstraints gb2 = new GridBagConstraints();
-			gb2.gridx = 0;
-			gb2.gridy = 1;
-			gb2.gridwidth = 4;
-			gb2.fill = GridBagConstraints.HORIZONTAL;
-			contentPane.add(getTimePanel(), gb2);
+		MindMapNode node = (MindMapNode) selected.get(0);
+		ReminderHookBase existing = TimeManagementOrganizer.getHook(node);
+		LocalDateTime start;
+		if (existing != null) {
+			start = LocalDateTime.ofInstant(new Date(existing.getRemindUserAt())
+					.toInstant(), ZoneId.systemDefault());
+		} else if (sLast != null && sLast.isAfter(LocalDateTime.now())) {
+			start = sLast;
+		} else {
+			// the next full hour
+			start = LocalDateTime.now().withMinute(0).withSecond(0).withNano(0)
+					.plusHours(1);
 		}
-		if (lastDate != null) {
-			logger.info("Setting date to " + lastDate);
-			calendar.setCalendar(lastDate);
-		}
-		dialog.pack();
-		// focus fix after startup.
-		dialog.addWindowFocusListener(new WindowAdapter() {
-
-			public void windowGainedFocus(WindowEvent e) {
-				calendar.getDayChooser().getSelectedDay().requestFocus();
-				dialog.removeWindowFocusListener(this);
-			}
-		});
-		dialog.setVisible(true);
+		buildDialog(node, existing, start);
 	}
 
-	/**
-	 */
-	private JPanel getTimePanel() {
-		if (timePanel == null) {
-			timePanel = new JPanel();
-			timePanel.setLayout(new GridBagLayout());
-			{
-				GridBagConstraints gb2 = new GridBagConstraints();
-				gb2.gridx = 0;
-				gb2.gridy = 0;
-				gb2.fill = GridBagConstraints.HORIZONTAL;
-				timePanel.add(new JLabel(
-						getResourceString("plugins/TimeManagement.xml_hour")),
-						gb2);
+	private String text(String key) {
+		return mController.getText(key);
+	}
+
+	private void buildDialog(MindMapNode node, ReminderHookBase existing,
+			LocalDateTime start) {
+		mDialog = new JDialog(mController.getFrame().getJFrame(), false);
+		mDialog.setUndecorated(true);
+		mDialog.setTitle(text("reminder_title"));
+		sOpen = mDialog;
+		JPanel content = new JPanel();
+		content.setLayout(new BoxLayout(content, BoxLayout.Y_AXIS));
+		Color line = UIManager.getColor("Component.borderColor");
+		content.setBorder(BorderFactory.createCompoundBorder(BorderFactory
+				.createLineBorder(line != null ? line : Color.GRAY),
+				BorderFactory.createEmptyBorder(10, 12, 12, 12)));
+
+		JLabel title = new JLabel(text("reminder_title"));
+		title.setFont(title.getFont().deriveFont(Font.BOLD));
+		int count = mController.getSelecteds().size();
+		JLabel nodeText = new JLabel(shorten(node.getPlainTextContent(), 40)
+				+ (count > 1 ? "  (+" + (count - 1) + ")" : ""));
+		nodeText.setForeground(UIManager.getColor("Label.disabledForeground"));
+		content.add(left(title));
+		content.add(left(nodeText));
+		content.add(gap(8));
+
+		if (existing != null) {
+			JPanel current = new JPanel(new BorderLayout(8, 0));
+			current.setOpaque(false);
+			current.add(new JLabel("🔔 " + format(start)), BorderLayout.CENTER);
+			JButton remove = link(text("reminder_remove"));
+			remove.addActionListener(e -> {
+				removeReminders();
+				close();
+			});
+			current.add(remove, BorderLayout.EAST);
+			content.add(left(current));
+			content.add(gap(8));
+		}
+
+		// quick choices set the reminder right away
+		LocalDate today = LocalDate.now();
+		LocalTime nine = LocalTime.of(9, 0);
+		JPanel quick = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+		quick.setOpaque(false);
+		quick.add(quickButton(text("reminder_in_hour"), LocalDateTime.now()
+				.withSecond(0).withNano(0).plusHours(1)));
+		quick.add(gapH(6));
+		quick.add(quickButton(text("reminder_tomorrow"), today.plusDays(1)
+				.atTime(nine)));
+		quick.add(gapH(6));
+		quick.add(quickButton(text("reminder_next_week"), today.with(
+				TemporalAdjusters.next(DayOfWeek.MONDAY)).atTime(nine)));
+		content.add(left(quick));
+		content.add(gap(10));
+
+		mPicker = new DatePicker(start.toLocalDate());
+		content.add(left(mPicker));
+		content.add(gap(8));
+
+		JPanel timeRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+		timeRow.setOpaque(false);
+		timeRow.add(new JLabel(text("reminder_time") + "  "));
+		mTime = new JTextField(start.toLocalTime().format(
+				DateTimeFormatter.ofPattern("HH:mm")), 5);
+		mTime.setHorizontalAlignment(JTextField.CENTER);
+		mTime.putClientProperty("JTextField.placeholderText", "hh:mm");
+		timeRow.add(mTime);
+		content.add(left(timeRow));
+		content.add(gap(12));
+
+		JPanel buttons = new JPanel(new BorderLayout(8, 0));
+		buttons.setOpaque(false);
+		final JButton insert = new JButton(text("reminder_insert_date") + "  ▾");
+		insert.addActionListener(e -> insertMenu().show(insert, 0,
+				insert.getHeight()));
+		JButton set = new JButton(text("reminder_set"));
+		set.addActionListener(e -> {
+			if (setReminder()) {
+				close();
 			}
-			{
-				GridBagConstraints gb2 = new GridBagConstraints();
-				gb2.gridx = 1;
-				gb2.gridy = 0;
-				gb2.fill = GridBagConstraints.HORIZONTAL;
-				hourField = new JTextField(2);
-				hourField.setText(new Integer(getCalendar().get(
-						Calendar.HOUR_OF_DAY)).toString());
-				timePanel.add(hourField, gb2);
+		});
+		buttons.add(insert, BorderLayout.WEST);
+		buttons.add(set, BorderLayout.EAST);
+		content.add(left(buttons));
+		mDialog.getRootPane().setDefaultButton(set);
+
+		mDialog.setContentPane(content);
+		Tools.addEscapeActionToDialog(mDialog, new AbstractAction() {
+			public void actionPerformed(ActionEvent e) {
+				close();
 			}
-			{
-				GridBagConstraints gb2 = new GridBagConstraints();
-				gb2.gridx = 2;
-				gb2.gridy = 0;
-				gb2.fill = GridBagConstraints.HORIZONTAL;
-				timePanel
-						.add(new JLabel(
-								getResourceString("plugins/TimeManagement.xml_minute")),
-								gb2);
-			}
-			{
-				GridBagConstraints gb2 = new GridBagConstraints();
-				gb2.gridx = 3;
-				gb2.gridy = 0;
-				gb2.fill = GridBagConstraints.HORIZONTAL;
-				minuteField = new JTextField(2);
-				String minuteString = new Integer(getCalendar().get(
-						Calendar.MINUTE)).toString();
-				// padding with "0"
-				if (minuteString.length() < 2) {
-					minuteString = "0" + minuteString;
+		});
+		// close when the user goes elsewhere (not for our own menus)
+		mDialog.addWindowListener(new WindowAdapter() {
+			public void windowDeactivated(WindowEvent e) {
+				if (e.getOppositeWindow() == null
+						|| e.getOppositeWindow().getOwner() != mDialog) {
+					close();
 				}
-				minuteField.setText(minuteString);
-				timePanel.add(minuteField, gb2);
 			}
-
-		}
-		return timePanel;
+		});
+		mDialog.pack();
+		place();
+		mDialog.setVisible(true);
+		SwingUtilities.invokeLater(() -> mPicker.focusGrid());
 	}
 
-	public void propertyChange(PropertyChangeEvent event) {
-		if (event.getPropertyName().equals(JDayChooser.DAY_PROPERTY)) {
+	/** Below the selected node, kept on the screen. */
+	private void place() {
+		Rectangle screen = mController.getFrame().getJFrame()
+				.getGraphicsConfiguration().getBounds();
+		Point p;
+		NodeView view = mController.getSelectedView();
+		if (view != null && view.getMainView().isShowing()) {
+			p = view.getMainView().getLocationOnScreen();
+			p.y += view.getMainView().getHeight() + 6;
+		} else {
+			Rectangle f = mController.getFrame().getJFrame().getBounds();
+			p = new Point(f.x + (f.width - mDialog.getWidth()) / 2, f.y
+					+ (f.height - mDialog.getHeight()) / 2);
 		}
+		Dimension d = mDialog.getSize();
+		p.x = Math.max(screen.x, Math.min(p.x, screen.x + screen.width
+				- d.width));
+		if (p.y + d.height > screen.y + screen.height) {
+			p.y = Math.max(screen.y, screen.y + screen.height - d.height);
+		}
+		mDialog.setLocation(p);
 	}
 
-	public void actionPerformed(ActionEvent arg0) {
-		Date date = getCalendarDate();
-		// add permanent node hook to the nodes and this hook checks
-		// permanently.
-		for (Iterator i = getMindMapController().getSelecteds().iterator(); i
-				.hasNext();) {
-			MindMapNode node = (MindMapNode) i.next();
+	private JPopupMenu insertMenu() {
+		JPopupMenu menu = new JPopupMenu();
+		menu.add(insertItem("reminder_insert_text", 0));
+		menu.add(insertItem("reminder_insert_child", 1));
+		menu.add(insertItem("reminder_insert_sibling", 2));
+		return menu;
+	}
 
-			ReminderHookBase alreadyPresentHook = TimeManagementOrganizer
-					.getHook(node);
-			if (alreadyPresentHook != null) {
-				// already present:
-				Object[] messageArguments = {
-						new Date(alreadyPresentHook.getRemindUserAt()), date };
-				MessageFormat formatter = new MessageFormat(
-						getMindMapController()
-								.getText(
-										"plugins/TimeManagement.xml_reminderNode_onlyOneDate"));
-				String message = formatter.format(messageArguments);
-				logger.info(messageArguments.length + ", " + message);
-				int result = JOptionPane.showConfirmDialog(
-						getMindMapController().getFrame().getJFrame(), message,
-						"FreeMind", JOptionPane.YES_NO_OPTION);
-				if (result == JOptionPane.NO_OPTION)
-					return;
-				// here, the old has to be removed and the new one installed.
-				addHook(node, 0L); // means remove hook, as it is already
-									// present.
+	private JMenuItem insertItem(String key, final int where) {
+		JMenuItem item = new JMenuItem(text(key));
+		item.addActionListener(e -> {
+			insertDate(where);
+			close();
+		});
+		return item;
+	}
 
+	private JButton quickButton(String label, final LocalDateTime when) {
+		JButton b = new JButton(label);
+		b.putClientProperty("JButton.buttonType", "roundRect");
+		b.setFocusable(false);
+		b.setToolTipText(format(when));
+		b.addActionListener(e -> {
+			mPicker.setDate(when.toLocalDate());
+			mTime.setText(when.toLocalTime().format(
+					DateTimeFormatter.ofPattern("HH:mm")));
+			if (setReminder()) {
+				close();
 			}
-			addHook(node, date.getTime());
-			ReminderHookBase rh = TimeManagementOrganizer.getHook(node);
-			if (rh == null) {
-				throw new IllegalArgumentException(
-						"hook not found although it is present!!");
-			}
-			node.invokeHook(rh);
-			getMindMapController().nodeChanged(node);
-		}
-		// disposeDialog();
+		});
+		return b;
 	}
 
-	/**
-	 * @param pRemindAt
-	 *            TODO
-	 */
-	private void addHook(MindMapNode node, long pRemindAt) {
-		// add the hook:
-		Properties properties = new Properties();
-		if (pRemindAt != 0L) {
-			properties.put(ReminderHookBase.REMINDUSERAT,
-					new Long(pRemindAt).toString());
-		}
-		getMindMapController().addHook(node,
-				Tools.getVectorWithSingleElement(node), REMINDER_HOOK_NAME,
-				properties);
+	private static JButton link(String label) {
+		JButton b = new JButton(label);
+		b.putClientProperty("JButton.buttonType", "borderless");
+		b.setFocusable(false);
+		return b;
 	}
 
-	/**
-	 *
-	 */
-	private void disposeDialog() {
-		dialog.setVisible(false);
-		dialog.dispose();
-		lastDate = getCalendar();
-		sCurrentlyOpenTimeManagement = null;
+	private static JComponent left(JComponent c) {
+		c.setAlignmentX(0f);
+		return c;
 	}
 
-	/**
-	 */
-	private Date getCalendarDate() {
-		Calendar cal = getCalendar();
+	private static JComponent gap(int h) {
+		JPanel p = new JPanel();
+		p.setOpaque(false);
+		p.setPreferredSize(new Dimension(1, h));
+		p.setMaximumSize(new Dimension(Integer.MAX_VALUE, h));
+		p.setAlignmentX(0f);
+		return p;
+	}
+
+	private static JComponent gapH(int w) {
+		JPanel p = new JPanel();
+		p.setOpaque(false);
+		p.setPreferredSize(new Dimension(w, 1));
+		return p;
+	}
+
+	private static String shorten(String s, int max) {
+		String t = s == null ? "" : s.replaceAll("\\s+", " ").trim();
+		return t.length() > max ? t.substring(0, max - 1) + "…" : t;
+	}
+
+	private static String format(LocalDateTime when) {
+		return when.format(DateTimeFormatter.ofLocalizedDateTime(
+				FormatStyle.MEDIUM, FormatStyle.SHORT));
+	}
+
+	/** The chosen date and time, or null if the time is not valid. */
+	private LocalDateTime chosen() {
+		String t = mTime.getText().trim();
 		try {
-			int value = 0;
-			value = Integer.parseInt(hourField.getText());
-			cal.set(Calendar.HOUR_OF_DAY, value);
-			value = Integer.parseInt(minuteField.getText());
-			cal.set(Calendar.MINUTE, value);
-			cal.set(Calendar.SECOND, 0);
+			String[] parts = t.split("[:.h ]");
+			int hour = Integer.parseInt(parts[0]);
+			int minute = parts.length > 1 && !parts[1].isEmpty() ? Integer
+					.parseInt(parts[1]) : 0;
+			mTime.putClientProperty("JComponent.outline", null);
+			return mPicker.getDate().atTime(LocalTime.of(hour, minute));
 		} catch (Exception e) {
+			mTime.putClientProperty("JComponent.outline", "error");
+			mTime.requestFocusInWindow();
+			return null;
 		}
-		return cal.getTime();
 	}
 
-	protected Calendar getCalendar() {
-		return calendar.getCalendar();
-	}
-
-	public void afterMapClose(MapModule oldMapModule, Mode oldMode) {
-	}
-
-	public void afterMapModuleChange(MapModule oldMapModule, Mode oldMode,
-			MapModule newMapModule, Mode newMode) {
-	}
-
-	public void beforeMapModuleChange(MapModule oldMapModule, Mode oldMode,
-			MapModule newMapModule, Mode newMode) {
-		getMindMapController().getController().getMapModuleManager()
-				.removeListener(this);
-		disposeDialog();
-	}
-
-	public boolean isMapModuleChangeAllowed(MapModule oldMapModule,
-			Mode oldMode, MapModule newMapModule, Mode newMode) {
+	private boolean setReminder() {
+		LocalDateTime when = chosen();
+		if (when == null) {
+			return false;
+		}
+		sLast = when;
+		long millis = when.atZone(ZoneId.systemDefault()).toInstant()
+				.toEpochMilli();
+		for (Iterator i = mController.getSelecteds().iterator(); i.hasNext();) {
+			MindMapNode node = (MindMapNode) i.next();
+			if (TimeManagementOrganizer.getHook(node) != null) {
+				addHook(node, 0L); // removes the present reminder
+			}
+			addHook(node, millis);
+			ReminderHookBase hook = TimeManagementOrganizer.getHook(node);
+			if (hook != null) {
+				node.invokeHook(hook);
+			}
+			mController.nodeChanged(node);
+		}
 		return true;
 	}
 
-	public void numberOfOpenMapInformation(int number, int pIndex) {
+	private void removeReminders() {
+		for (Iterator i = mController.getSelecteds().iterator(); i.hasNext();) {
+			MindMapNode node = (MindMapNode) i.next();
+			if (TimeManagementOrganizer.getHook(node) != null) {
+				addHook(node, 0L);
+			}
+		}
 	}
 
-	/*
-	 * (non-Javadoc)
-	 * 
-	 * @see
-	 * freemind.modes.mindmapmode.hooks.MindMapHookAdapter#getMindMapController
-	 * ()
-	 */
+	/** 0: append to the node text, 1: new child, 2: new sibling. */
+	private void insertDate(int where) {
+		LocalDateTime when = chosen();
+		if (when == null) {
+			return;
+		}
+		String date = DateFormat.getDateInstance(DateFormat.SHORT).format(
+				Date.from(when.atZone(ZoneId.systemDefault()).toInstant()));
+		MindMapNode last = null;
+		Vector changed = new Vector();
+		for (Iterator i = mController.getSelecteds().iterator(); i.hasNext();) {
+			MindMapNode node = (MindMapNode) i.next();
+			MindMapNode target = node;
+			if (where == 1) {
+				target = mController.addNewNode(node, node.getChildCount(),
+						node.isLeft());
+			} else if (where == 2) {
+				MindMapNode parent = node.isRoot() ? node : node
+						.getParentNode();
+				target = mController.addNewNode(parent, parent.getIndex(node)
+						+ 1, node.isLeft());
+			}
+			String old = target.getText();
+			mController.setNodeText(target, where == 0 && old != null
+					&& !old.isEmpty() ? old + " " + date : date);
+			last = target;
+			changed.add(target);
+		}
+		if (last != null) {
+			mController.select(last, changed);
+		}
+	}
+
+	/** Adds the reminder hook, or removes it when pRemindAt is 0. */
+	private void addHook(MindMapNode node, long pRemindAt) {
+		Properties properties = new Properties();
+		if (pRemindAt != 0L) {
+			properties.put(ReminderHookBase.REMINDUSERAT,
+					Long.toString(pRemindAt));
+		}
+		mController.addHook(node, Tools.getVectorWithSingleElement(node),
+				REMINDER_HOOK_NAME, properties);
+	}
+
+	private void close() {
+		if (mDialog != null && mDialog.isDisplayable()) {
+			mDialog.dispose();
+			if (sOpen == mDialog) {
+				sOpen = null;
+			}
+			mController.getController().obtainFocusForSelected();
+		}
+	}
+
 	public MindMapController getMindMapController() {
 		return mController;
 	}

@@ -33,9 +33,6 @@ import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
 import java.net.URL;
 import java.time.LocalDate;
-import java.time.ZoneId;
-import java.util.Calendar;
-import java.util.Date;
 import java.util.Locale;
 
 import javax.swing.BorderFactory;
@@ -56,7 +53,6 @@ import javax.swing.UIManager;
 import javax.swing.event.TableModelEvent;
 import javax.swing.event.TableModelListener;
 
-import accessories.plugins.time.JCalendar;
 import freemind.modes.MindMap;
 import freemind.modes.MindMapNode;
 import freemind.modes.ModeController;
@@ -470,23 +466,16 @@ public class PropertiesPanel extends JPanel implements SideBar.Tab {
 
 	private void pickDate(final int row, JTextField field, JButton button) {
 		final JPopupMenu popup = new JPopupMenu();
-		LocalDate current = PropertyType.date(field.getText());
-		Date date = Date.from((current != null ? current : LocalDate.now())
-				.atStartOfDay(ZoneId.systemDefault()).toInstant());
-		final JCalendar calendar = new JCalendar(date, Locale.getDefault(),
-				true, true);
-		// a click on a day picks the date (changing month or year does not)
-		calendar.getDayChooser().addPropertyChangeListener("day", evt -> {
-			Calendar cal = calendar.getCalendar();
-			int day = ((Integer) evt.getNewValue()).intValue();
-			LocalDate picked = LocalDate.of(cal.get(Calendar.YEAR),
-					cal.get(Calendar.MONTH) + 1, day);
+		DatePicker picker = new DatePicker(PropertyType.date(field.getText()));
+		picker.setBorder(BorderFactory.createEmptyBorder(6, 8, 8, 8));
+		picker.setListener(date -> {
 			popup.setVisible(false);
-			setValue(row, picked.toString());
+			setValue(row, date.toString());
 		});
-		popup.add(calendar);
+		popup.add(picker);
 		popup.show(button, button.getWidth() - popup.getPreferredSize().width,
 				button.getHeight());
+		picker.focusGrid();
 	}
 
 	private void openLink(String text) {
