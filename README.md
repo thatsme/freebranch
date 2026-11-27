@@ -57,7 +57,7 @@ All build output goes to `bin/`.
 
 | Path | Content |
 |---|---|
-| `freemind/` | Application sources (controller, map model, views, modes) |
+| `freebranch/` | Application sources (controller, map model, views, modes) |
 | `accessories/` | Bundled plugins (`accessories/plugins`) and export/import stylesheets (XSLT) |
 | `plugins/` | Optional plugins: scripting (Groovy), SVG/PDF export, map viewer, help, collaboration |
 | `lib/` | Libraries used by the application |
@@ -65,7 +65,7 @@ All build output goes to `bin/`.
 | `tests/` | JUnit tests |
 | `launchers/` | Start scripts copied into the built program |
 | `tools/` | Bundled Apache Ant and helper scripts |
-| `Resources_*.properties` | Translations |
+| `i18n/Resources_*.properties` | Translations |
 | `freemind.properties` | Default preferences |
 
 ## License

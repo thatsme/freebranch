@@ -111,7 +111,7 @@ public class FreeMindCommon {
 		 */
 		private PropertyResourceBundle getLanguageResources(String lang)
 				throws IOException {
-			URL systemResource = mFreeMindMain.getResource("Resources_" + lang
+			URL systemResource = mFreeMindMain.getResource("i18n/Resources_" + lang
 					+ ".properties");
 			if (systemResource == null) {
 				return null;

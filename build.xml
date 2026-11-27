@@ -544,7 +544,7 @@
 				<include name="version.properties"/>
 				<include name="patterns.xml"/>
 				<include name="patterns_updater.xslt"/>
-				<include name="Resources*"/>
+				<include name="i18n/Resources_*.properties"/>
 				<include name="mindmap_menus.xml"/>
 				<include name="**/freemind_version_updater.xslt"/>
 				<include name="dictionar*"/>
