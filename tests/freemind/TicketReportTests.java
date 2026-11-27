@@ -105,6 +105,49 @@ public class TicketReportTests extends FreeMindTestBase {
 				.getBytes("UTF-8"));
 	}
 
+	private MindMap loadMap() throws Exception {
+		mFreeMindMain.getProperties().setProperty(
+				FreeMind.RESOURCES_CONVERT_TO_CURRENT_VERSION, "true");
+		JPanel parent = new JPanel();
+		parent.setBounds(new Rectangle(0, 0, 400, 600));
+		return new IndependantMapViewCreator().createMapViewForFile(
+				MAP.getPath(), parent, mFreeMindMain).getModel();
+	}
+
+	/** File > Export > Using XSLT gets the same data as the menu exports. */
+	public void testUsingXsltGetsFullData() throws Exception {
+		File out = new File("bin/ticket-using-xslt.html");
+		String error = new accessories.plugins.util.xslt.XmlExporter()
+				.transform(loadMap(), new File("accessories/ticket-report.xsl"),
+						out);
+		assertNull(error, error);
+		String html = new String(Files.readAllBytes(out.toPath()), "UTF-8");
+		// formatted dates (DISPLAY), computed total, embedded pictures
+		assertTrue(html, html.indexOf("2026-11-25") < 0);
+		assertTrue(html, html.indexOf("340") >= 0);
+		assertTrue(html.indexOf("src=\"data:image/png;base64,") >= 0);
+	}
+
+	private String runStylesheet(String body) throws Exception {
+		File xsl = new File("bin/broken.xsl");
+		Files.write(xsl.toPath(), ("<xsl:stylesheet version=\"1.0\" "
+				+ "xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\">\n" + body
+				+ "</xsl:stylesheet>").getBytes("UTF-8"));
+		return new accessories.plugins.util.xslt.XmlExporter().transform(
+				loadMap(), xsl, new File("bin/broken.txt"));
+	}
+
+	public void testUsingXsltReportsStylesheetErrors() throws Exception {
+		// not well-formed: the error names the line
+		String error = runStylesheet("\n<xsl:template match=\"/\"><b></xsl:template>\n");
+		assertNotNull(error);
+		assertTrue(error, error.indexOf("line") >= 0 || error.indexOf("Line") >= 0);
+		// a template calling itself for ever: reported, not a crash
+		error = runStylesheet("<xsl:template match=\"/\"><xsl:call-template name=\"x\"/></xsl:template>"
+				+ "<xsl:template name=\"x\"><xsl:call-template name=\"x\"/></xsl:template>");
+		assertNotNull(error);
+	}
+
 	public void testEmbedImagesKeepsWebAndMissingPictures() {
 		String html = "<img src=\"https://example.org/a.png\"><img src=\"nope.png\">";
 		assertEquals(html, ExportWithXSLT.embedImages(html, new File(".")));

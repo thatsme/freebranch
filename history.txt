@@ -85,6 +85,10 @@ Features
 * Stylesheet exports get the parameters decimal_separator and
   grouping_separator (user's locale) and can embed pictures
   (embed_images).
+* File > Export > Using XSLT gives your own stylesheet the same input as
+  the built-in exports (formatted values, totals, number format), embeds
+  pictures in HTML results and opens them, and shows stylesheet errors
+  with their line instead of failing silently.
 * Fixed: CSV export did not quote text with commas; text export lost
   characters outside Latin-1; LaTeX exports wrote &amp; for &.
 * Retired exports: TaskCoach, XBEL bookmarks, TWiki and two duplicate

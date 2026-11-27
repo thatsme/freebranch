@@ -1,5 +1,5 @@
 /*FreeMind - A Program for creating and viewing Mindmaps
- *Copyright (C) 2000-2006 Joerg Mueller, Daniel Polansky, Christian Foltin, Dimitri Polivaev and others.
+ *Copyright (C) 2000-2026 Joerg Mueller, Daniel Polansky, Christian Foltin, Dimitri Polivaev and others.
  *
  *See COPYING for Details
  *
@@ -26,48 +26,107 @@
 package accessories.plugins.util.xslt;
 
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
+import java.io.StringReader;
+import java.io.StringWriter;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.text.DecimalFormatSymbols;
+import java.util.Locale;
 
-import javax.xml.transform.Result;
-import javax.xml.transform.Source;
 import javax.xml.transform.Transformer;
+import javax.xml.transform.TransformerException;
 import javax.xml.transform.TransformerFactory;
 import javax.xml.transform.stream.StreamResult;
 import javax.xml.transform.stream.StreamSource;
 
+import accessories.plugins.ExportWithXSLT;
+import freemind.modes.MindMap;
+import freemind.modes.attributes.NodeAttributeTableModel;
+
 /**
- * 
- * @author joerg
+ * Runs a user's stylesheet on a map (File > Export > Using XSLT). The
+ * stylesheet gets the same input as FreeMind's own exports: the map XML
+ * with each property's formatted value (DISPLAY) and type (TYPE) and the
+ * totals (&lt;total&gt;), and the parameters decimal_separator and
+ * grouping_separator of the user's locale. Pictures in an HTML result are
+ * embedded.
  */
 public class XmlExporter {
 
-	/** Creates a new instance of XmlExporter */
 	public XmlExporter() {
 	}
 
-	public void transForm(File xmlFile, File xsltFile, File resultFile) throws FileNotFoundException {
-		// System.out.println("set source");
-		Source xmlSource = new StreamSource(xmlFile);
-		// System.out.println("set xsl");
-		Source xsltSource = new StreamSource(xsltFile);
-		// System.out.println("set result");
-		Result result = new StreamResult(new FileOutputStream(resultFile));
+	/**
+	 * Transforms the map with the stylesheet into resultFile.
+	 *
+	 * @return null when it worked, otherwise the error (with the line of
+	 *         the stylesheet when known).
+	 */
+	public String transform(MindMap map, File xsltFile, File resultFile) {
+		// the first problem the processor reports (it names the line)
+		final String[] first = new String[1];
+		javax.xml.transform.ErrorListener listener = new javax.xml.transform.ErrorListener() {
+			public void warning(TransformerException e) {
+			}
 
-		// create an instance of TransformerFactory
+			public void error(TransformerException e)
+					throws TransformerException {
+				remember(e);
+				throw e;
+			}
+
+			public void fatalError(TransformerException e)
+					throws TransformerException {
+				remember(e);
+				throw e;
+			}
+
+			private void remember(TransformerException e) {
+				if (first[0] == null) {
+					first[0] = e.getMessageAndLocation();
+				}
+			}
+		};
 		try {
-			// System.out.println("make transform instance");
-			TransformerFactory transFact = TransformerFactory.newInstance();
-
-			Transformer trans = transFact.newTransformer(xsltSource);
-
-			trans.transform(xmlSource, result);
+			StringWriter xml = new StringWriter();
+			NodeAttributeTableModel.exportXml(map, xml);
+			TransformerFactory factory = TransformerFactory.newInstance();
+			factory.setErrorListener(listener);
+			Transformer trans = factory.newTransformer(new StreamSource(
+					xsltFile));
+			trans.setErrorListener(listener);
+			DecimalFormatSymbols symbols = DecimalFormatSymbols.getInstance();
+			trans.setParameter("decimal_separator", String.valueOf(symbols
+					.getDecimalSeparator()));
+			trans.setParameter("grouping_separator", String.valueOf(symbols
+					.getGroupingSeparator()));
+			try (FileOutputStream out = new FileOutputStream(resultFile)) {
+				trans.transform(new StreamSource(new StringReader(xml
+						.toString())), new StreamResult(out));
+			}
+			if (isHtml(resultFile)) {
+				File mapFile = map.getFile();
+				String html = new String(Files.readAllBytes(resultFile
+						.toPath()), StandardCharsets.UTF_8);
+				Files.write(resultFile.toPath(), ExportWithXSLT.embedImages(
+						html, mapFile != null ? mapFile.getParentFile() : null)
+						.getBytes(StandardCharsets.UTF_8));
+			}
+			return null;
+		} catch (TransformerException e) {
+			return first[0] != null ? first[0] : e.getMessageAndLocation();
+		} catch (StackOverflowError e) {
+			// e.g. a template that calls itself without end
+			return "The stylesheet recursed too deeply (a template that never stops calling itself?).";
 		} catch (Exception e) {
-			// System.err.println("error applying the xslt file "+e);
 			freemind.main.Resources.getInstance().logException(e);
+			return first[0] != null ? first[0] : e.toString();
 		}
-		;
-		return;
 	}
 
+	static boolean isHtml(File file) {
+		String name = file.getName().toLowerCase(Locale.ROOT);
+		return name.endsWith(".html") || name.endsWith(".htm");
+	}
 }

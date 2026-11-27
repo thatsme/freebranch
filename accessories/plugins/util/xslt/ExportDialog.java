@@ -66,12 +66,23 @@ public class ExportDialog extends JFrame {
 			if (!cancel) {
 				// System.out.println("voila, export methode");
 				xe = new XmlExporter();
-				try {
-					xe.transForm(parent.xmlFile,
-							new File(parent.fieldXsltFileName.getText()), new File(
-									parent.fieldTargetFileName.getText()));
-				} catch (FileNotFoundException e1) {
-					freemind.main.Resources.getInstance().logException(e1);
+				File target = new File(parent.fieldTargetFileName.getText());
+				// the map as FreeMind's own exports get it (formatted
+				// values, totals), not just the saved file
+				String error = xe.transform(mController.getMap(), new File(
+						parent.fieldXsltFileName.getText()), target);
+				if (error != null) {
+					JOptionPane.showMessageDialog(parent, error, "FreeMind",
+							JOptionPane.ERROR_MESSAGE);
+					return;
+				}
+				if (XmlExporter.isHtml(target)) {
+					try {
+						mController.getFrame().openDocument(
+								freemind.main.Tools.fileToUrl(target));
+					} catch (Exception e1) {
+						freemind.main.Resources.getInstance().logException(e1);
+					}
 				}
 			}
 			// store values in preferences:
