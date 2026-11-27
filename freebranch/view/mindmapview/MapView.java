@@ -998,6 +998,27 @@ public class MapView extends JPanel implements Printable, Autoscroll {
 	}
 
 	// e.g. for dragging cursor (PN)
+	/** the arrow link under the mouse, highlighted; null for none */
+	private MindMapArrowLink mHoveredArrowLink;
+
+	MindMapArrowLink getHoveredArrowLink() {
+		return mHoveredArrowLink;
+	}
+
+	/**
+	 * Highlights the arrow link under the mouse (null: none) and shows a hand
+	 * over it, so that it is clear that a click there hits the link.
+	 */
+	public void setHoveredArrowLink(MindMapArrowLink pLink) {
+		if (pLink == mHoveredArrowLink) {
+			return;
+		}
+		mHoveredArrowLink = pLink;
+		setCursor(pLink != null ? Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)
+				: null);
+		repaint();
+	}
+
 	public void setMoveCursor(boolean isHand) {
 		int requiredCursor = (isHand && !disableMoveCursor) ? Cursor.MOVE_CURSOR
 				: Cursor.DEFAULT_CURSOR;

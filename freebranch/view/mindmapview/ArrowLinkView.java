@@ -154,6 +154,7 @@ public class ArrowLinkView {
 				&& p1 != null && p2 != null;
 		if (p1 != null && p2 != null) {
 			arrowLinkCurve.setCurve(p1, p3, p4, p2);
+			int labelX, labelY;
 			if (MindMapArrowLink.SHAPE_POLYLINE.equals(shape)) {
 				Path2D path = new Path2D.Double();
 				path.moveTo(p1.x, p1.y);
@@ -161,19 +162,23 @@ public class ArrowLinkView {
 				path.lineTo(p4.x, p4.y);
 				path.lineTo(p2.x, p2.y);
 				arrowLinkShape = path;
-				g.draw(path);
-				paintMiddleLabel(g, (p3.x + p4.x) / 2, (p3.y + p4.y) / 2);
+				labelX = (p3.x + p4.x) / 2;
+				labelY = (p3.y + p4.y) / 2;
 			} else if (line) {
 				arrowLinkShape = new Line2D.Double(p1, p2);
-				g.draw(arrowLinkShape);
-				paintMiddleLabel(g, (p1.x + p2.x) / 2, (p1.y + p2.y) / 2);
+				labelX = (p1.x + p2.x) / 2;
+				labelY = (p1.y + p2.y) / 2;
 			} else {
 				arrowLinkShape = arrowLinkCurve;
-				g.draw(arrowLinkCurve);
 				// the point of the curve at t = 0.5
-				paintMiddleLabel(g, (p1.x + 3 * p3.x + 3 * p4.x + p2.x) / 8,
-						(p1.y + 3 * p3.y + 3 * p4.y + p2.y) / 8);
+				labelX = (p1.x + 3 * p3.x + 3 * p4.x + p2.x) / 8;
+				labelY = (p1.y + 3 * p3.y + 3 * p4.y + p2.y) / 8;
 			}
+			if (getMap().getHoveredArrowLink() == arrowLinkModel) {
+				paintHalo(g);
+			}
+			g.draw(arrowLinkShape);
+			paintMiddleLabel(g, labelX, labelY);
 		}
 		// arrows point along the first and the last segment
 		if (isSourceVisible() && !arrowLinkModel.getStartArrow().equals("None")) {
@@ -195,6 +200,19 @@ public class ArrowLinkView {
 				g.drawLine(p2.x, p2.y, p4.x, p4.y);
 			}
 		}
+	}
+
+	/** A soft, wide blue band under the link under the mouse. */
+	private void paintHalo(Graphics2D g) {
+		Graphics2D halo = (Graphics2D) g.create();
+		// the blue of selections: visible also around light grey links
+		halo.setColor(new Color(37, 99, 235, 90));
+		halo.setStroke(new BasicStroke((float) (getRealWidth() + 6 * getZoom()),
+				BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+		halo.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+				RenderingHints.VALUE_ANTIALIAS_ON);
+		halo.draw(arrowLinkShape);
+		halo.dispose();
 	}
 
 	/**
@@ -305,7 +323,7 @@ public class ArrowLinkView {
 	}
 
 	/** MAXIMAL_RECTANGLE_SIZE_FOR_COLLISION_DETECTION describes itself. */
-	private final int MAXIMAL_RECTANGLE_SIZE_FOR_COLLISION_DETECTION = 16;
+	private final int MAXIMAL_RECTANGLE_SIZE_FOR_COLLISION_DETECTION = 20;
 
 	/**
 	 * Determines, whether or not a given point p is in an epsilon-neighbourhood

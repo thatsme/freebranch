@@ -77,6 +77,10 @@ public class MapMouseMotionListener implements MouseMotionListener,
 	}
 
 	public void mouseMoved(MouseEvent e) {
+		if (c.getView() != null) {
+			c.getView().setHoveredArrowLink(c.getView().detectCollision(
+					e.getPoint()));
+		}
 	}
 
 	public void mouseDragged(MouseEvent e) {
@@ -86,6 +90,17 @@ public class MapMouseMotionListener implements MouseMotionListener,
 	}
 
 	public void mouseClicked(MouseEvent e) {
+		if (e.getClickCount() == 2 && c.getView() != null
+				&& c.getModeController() != null) {
+			Object link = c.getView().detectCollision(e.getPoint());
+			if (link != null) {
+				c.getModeController().doubleClickOnModel(link);
+				return;
+			}
+		}
+		if (c.getModeController() != null) {
+			c.getModeController().mapBackgroundClicked();
+		}
 		// to loose the focus in edit
 		c.getView().selectAsTheOnlyOneSelected(c.getView().getSelected());
 		c.obtainFocusForSelected();
@@ -95,6 +110,9 @@ public class MapMouseMotionListener implements MouseMotionListener,
 	}
 
 	public void mouseExited(MouseEvent e) {
+		if (c.getView() != null) {
+			c.getView().setHoveredArrowLink(null);
+		}
 	}
 
 	public void mousePressed(MouseEvent e) {

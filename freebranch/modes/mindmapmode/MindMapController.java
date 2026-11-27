@@ -157,6 +157,7 @@ import freebranch.modes.mindmapmode.actions.ChangeArrowLinkEndPoints;
 import freebranch.modes.mindmapmode.actions.ArrowLinkLabelAction;
 import freebranch.modes.mindmapmode.actions.ArrowLinkShapeAction;
 import freebranch.modes.mindmapmode.actions.ChangeArrowsInArrowLinkAction;
+import freebranch.modes.mindmapmode.actions.ConnectNodesAction;
 import freebranch.modes.mindmapmode.actions.CloudAction;
 import freebranch.modes.mindmapmode.actions.ColorArrowLinkAction;
 import freebranch.modes.mindmapmode.actions.CompoundActionHandler;
@@ -383,6 +384,7 @@ public class MindMapController extends ControllerAdapter implements
 	public ColorArrowLinkAction colorArrowLinkAction = null;
 	public ArrowLinkLabelAction arrowLinkLabelAction = null;
 	public ArrowLinkShapeAction arrowLinkShapeAction = null;
+	public ConnectNodesAction connectNodes = null;
 	public ChangeArrowsInArrowLinkAction changeArrowsInArrowLinkAction = null;
 	public NodeBackgroundColorAction nodeBackgroundColor = null;
 	public RemoveNodeBackgroundColorAction removeNodeBackgroundColor = null;
@@ -544,6 +546,7 @@ public class MindMapController extends ControllerAdapter implements
 		addArrowLinkAction.setRemoveAction(removeArrowLinkAction);
 		colorArrowLinkAction = new ColorArrowLinkAction(this, null);
 		arrowLinkLabelAction = new ArrowLinkLabelAction(this, null);
+		connectNodes = new ConnectNodesAction(this);
 		arrowLinkShapeAction = new ArrowLinkShapeAction(this, null,
 				MindMapArrowLink.SHAPE_CURVE);
 		changeArrowsInArrowLinkAction = new ChangeArrowsInArrowLinkAction(this,
@@ -1526,6 +1529,26 @@ public class MindMapController extends ControllerAdapter implements
 		removeArrowLinkAction.removeReference(arrowLink);
 	}
 
+	/** A press or release of the mouse button (not a hover or a drag). */
+	private static boolean isMouseClick(MouseEvent e) {
+		return !e.isPopupTrigger()
+				&& (e.getID() == MouseEvent.MOUSE_PRESSED
+						|| e.getID() == MouseEvent.MOUSE_RELEASED || e.getID() == MouseEvent.MOUSE_CLICKED);
+	}
+
+	/** A click on empty map space cancels Connect to... */
+	public void mapBackgroundClicked() {
+		connectNodes.stop();
+	}
+
+	/** A double click on a connector edits its label. */
+	public void doubleClickOnModel(Object obj) {
+		if (obj instanceof MindMapArrowLink) {
+			new ArrowLinkLabelAction(this, (MindMapArrowLink) obj)
+					.actionPerformed(null);
+		}
+	}
+
 	/** The shape of a connector: MindMapArrowLink.SHAPE_*. */
 	public void setArrowLinkShape(MindMapArrowLink arrowLink, String shape) {
 		arrowLinkShapeAction.setShape(arrowLink, shape);
@@ -2114,6 +2137,12 @@ public class MindMapController extends ControllerAdapter implements
 	public boolean extendSelection(MouseEvent e) {
 		NodeView newlySelectedNodeView = ((MainView) e.getComponent())
 				.getNodeView();
+		if (connectNodes.isWaiting() && isMouseClick(e)) {
+			// Connect to...: this is the node to connect to
+			connectNodes.nodeClicked(newlySelectedNodeView.getModel());
+			e.consume();
+			return true;
+		}
 		// MindMapNode newlySelectedNode = newlySelectedNodeView.getModel();
 		boolean extend = e.isControlDown();
 		// Fixes Cannot select multiple single nodes *

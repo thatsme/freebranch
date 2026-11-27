@@ -323,6 +323,17 @@ public interface ModeController extends TextTranslator {
 	/** This returns a context menu for an object placed in the background pane. */
 	JPopupMenu getPopupForModel(java.lang.Object obj);
 
+	/**
+	 * A double click on an object drawn on the map that is not a node (an
+	 * arrow link): nothing by default.
+	 */
+	default void doubleClickOnModel(java.lang.Object obj) {
+	}
+
+	/** A click on empty map space: nothing by default. */
+	default void mapBackgroundClicked() {
+	}
+
 	FreeMindMain getFrame();
 
 	MapView getView();
