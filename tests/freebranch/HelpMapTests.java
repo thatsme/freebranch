@@ -54,6 +54,31 @@ public class HelpMapTests extends FreeMindTestBase {
 		}
 	}
 
+	/** Help > Examples: every map opens and every connector finds its node. */
+	public void testEveryExampleMapOpensWithItsConnectors() throws Exception {
+		File[] maps = new File("doc/examples").listFiles((dir, name) -> name
+				.endsWith(".mm"));
+		assertNotNull(maps);
+		assertTrue("example maps", maps.length >= 4);
+		for (File map : maps) {
+			String raw = new String(Files.readAllBytes(map.toPath()), "UTF-8");
+			int connectors = raw.split("<arrowlink ", -1).length - 1;
+			MapView view = open(map);
+			MindMapNode root = view.getModel().getRootNode();
+			assertTrue(map + " is almost empty", count(root) > 10);
+			assertEquals(map + ": connectors whose node was found", connectors,
+					countLinks(view, root));
+		}
+	}
+
+	private static int countLinks(MapView view, MindMapNode node) {
+		int n = view.getModel().getLinkRegistry().getAllLinksFromMe(node).size();
+		for (ListIterator it = node.childrenUnfolded(); it.hasNext();) {
+			n += countLinks(view, (MindMapNode) it.next());
+		}
+		return n;
+	}
+
 	public void testEncryptionChapterInEnglishAndItalian() throws Exception {
 		assertChapter("doc/freemind.mm", "Encryption and sharing");
 		assertChapter("doc/freemind_it.mm", "Cifratura e condivisione");

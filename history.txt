@@ -68,6 +68,12 @@ User interface
 * New edge style "Elbow" (Format > Edge Styles): horizontal out of the
   parent, vertical, horizontal into the child, with rounded corners.
   Saved as STYLE="horizontal", Freeplane's name for it.
+* Help > Examples has three new maps: Brainstorming (a café for students),
+  Software specification (a room booking app, with requirement
+  properties, totals and tasks) and School study (photosynthesis, with a
+  self-test and a revision plan). They show colours, fonts, bubbles,
+  clouds, icons, labelled connectors and elbow branches, and each has a
+  "Try this" branch with short steps.
 * Connectors are easy to make and to hit: right-click a node > "Connect
   to...", then click the other node (a click on empty space cancels). The
   connector under the mouse is highlighted with a hand cursor, a double
