@@ -184,6 +184,10 @@
 		<copy todir="${dist}/doc/examples">
 			<fileset dir="${src}/doc/examples"/>
 		</copy>
+		<!-- templates of File > New from Template -->
+		<copy todir="${dist}/doc/templates">
+			<fileset dir="${src}/doc/templates"/>
+		</copy>
 		<mkdir dir="${dist}/accessories" />
 		<mkdir dir="${dist}/plugins" />
 		<copy todir="${dist}/accessories" >

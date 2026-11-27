@@ -158,6 +158,8 @@ import freebranch.modes.mindmapmode.actions.ArrowLinkLabelAction;
 import freebranch.modes.mindmapmode.actions.ArrowLinkShapeAction;
 import freebranch.modes.mindmapmode.actions.ChangeArrowsInArrowLinkAction;
 import freebranch.modes.mindmapmode.actions.ConnectNodesAction;
+import freebranch.modes.mindmapmode.actions.NewFromTemplateAction;
+import freebranch.modes.mindmapmode.actions.SaveAsTemplateAction;
 import freebranch.modes.mindmapmode.actions.CloudAction;
 import freebranch.modes.mindmapmode.actions.ColorArrowLinkAction;
 import freebranch.modes.mindmapmode.actions.CompoundActionHandler;
@@ -385,6 +387,8 @@ public class MindMapController extends ControllerAdapter implements
 	public ArrowLinkLabelAction arrowLinkLabelAction = null;
 	public ArrowLinkShapeAction arrowLinkShapeAction = null;
 	public ConnectNodesAction connectNodes = null;
+	public NewFromTemplateAction newFromTemplate = null;
+	public SaveAsTemplateAction saveAsTemplate = null;
 	public ChangeArrowsInArrowLinkAction changeArrowsInArrowLinkAction = null;
 	public NodeBackgroundColorAction nodeBackgroundColor = null;
 	public RemoveNodeBackgroundColorAction removeNodeBackgroundColor = null;
@@ -547,6 +551,8 @@ public class MindMapController extends ControllerAdapter implements
 		colorArrowLinkAction = new ColorArrowLinkAction(this, null);
 		arrowLinkLabelAction = new ArrowLinkLabelAction(this, null);
 		connectNodes = new ConnectNodesAction(this);
+		newFromTemplate = new NewFromTemplateAction(this);
+		saveAsTemplate = new SaveAsTemplateAction(this);
 		arrowLinkShapeAction = new ArrowLinkShapeAction(this, null,
 				MindMapArrowLink.SHAPE_CURVE);
 		changeArrowsInArrowLinkAction = new ChangeArrowsInArrowLinkAction(this,
@@ -1133,6 +1139,7 @@ public class MindMapController extends ControllerAdapter implements
 		logger.fine("setAllActions:" + enabled);
 		super.setAllActions(enabled);
 		// own actions
+		saveAsTemplate.setEnabled(enabled);
 		increaseNodeFont.setEnabled(enabled);
 		decreaseNodeFont.setEnabled(enabled);
 		exportBranch.setEnabled(enabled);

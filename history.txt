@@ -80,6 +80,12 @@ User interface
 * New edge style "Elbow" (Format > Edge Styles): horizontal out of the
   parent, vertical, horizontal into the child, with rounded corners.
   Saved as STYLE="horizontal", Freeplane's name for it.
+* File > New from Template... shows templates as cards with a preview and
+  a description: Blank, Book summary, Brainstorming, Decision, Meeting
+  notes, Project plan, Study notes, SWOT analysis, Weekly planner, each
+  with its own theme. The chosen one becomes a new, untitled map. File >
+  Save as Template... adds the current map to "My templates" (with a
+  preview); own templates can be deleted in the same window.
 * Format > Map Theme: the look of a whole map in one click. Modern (the
   default look), Classic (FreeMind's), Bold (main branches as solid
   coloured bubbles), Notebook (paper background, serif headings),

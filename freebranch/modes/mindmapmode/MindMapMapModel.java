@@ -413,6 +413,17 @@ public class MindMapMapModel extends MapAdapter {
 		}
 	}
 
+	/**
+	 * Makes a loaded map a new, untitled one (a map made from a template):
+	 * no file, no lock on the file it was read from, not saved yet.
+	 */
+	public void becomeUntitled() {
+		lockManager.releaseLock();
+		readOnly = false;
+		setFile(null);
+		setSaved(false);
+	}
+
 	/** When a map is closed, this method is called. */
 	public void destroy() {
 		super.destroy();

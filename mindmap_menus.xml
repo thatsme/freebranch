@@ -4,9 +4,11 @@
 		<menu_category name="file">
 			<menu_category name="open">
 				<menu_action field="newMap" key_ref="keystroke_newMap"/>
+				<menu_action field="newFromTemplate"/>
 				<menu_action field="open" key_ref="keystroke_open"/>
 				<menu_action field="save" key_ref="keystroke_save"/>
 				<menu_action field="saveAs" key_ref="keystroke_saveAs"/>
+				<menu_action field="saveAsTemplate"/>
 				<menu_action field="revertAction"/>
 			</menu_category>
 			<menu_submenu name="export"  name_ref="menu_file_export">

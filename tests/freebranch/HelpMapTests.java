@@ -71,6 +71,29 @@ public class HelpMapTests extends FreeBranchTestBase {
 		}
 	}
 
+	/** File > New from Template: every template opens, with preview and description. */
+	public void testEveryTemplateOpensWithPreviewAndTheme() throws Exception {
+		java.util.List<freebranch.modes.mindmapmode.Templates.Template> templates = freebranch.modes.mindmapmode.Templates
+				.list(new File("doc/templates"), true);
+		assertTrue("templates", templates.size() >= 9);
+		for (freebranch.modes.mindmapmode.Templates.Template t : templates) {
+			assertNotNull(t.title + ": preview", t.preview);
+			assertFalse(t.title + ": description", t.description.isEmpty());
+			MapView view = open(t.map);
+			String theme = freebranch.modes.attributes.MapSettings.get(view
+					.getModel(), freebranch.main.MapTheme.SETTING);
+			assertNotNull(t.title + ": theme " + theme,
+					freebranch.main.MapTheme.byId(theme));
+		}
+	}
+
+	public void testTemplateNamesAreSafeFileNames() {
+		assertEquals("Plan- Q1-Q2", freebranch.modes.mindmapmode.Templates
+				.safeName(" Plan: Q1/Q2 "));
+		assertEquals("Template", freebranch.modes.mindmapmode.Templates
+				.safeName("   "));
+	}
+
 	private static int countLinks(MapView view, MindMapNode node) {
 		int n = view.getModel().getLinkRegistry().getAllLinksFromMe(node).size();
 		for (ListIterator it = node.childrenUnfolded(); it.hasNext();) {
