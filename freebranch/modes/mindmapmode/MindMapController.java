@@ -74,10 +74,9 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.html.HTMLDocument;
 import javax.swing.text.html.HTMLEditorKit;
 
-import org.jibx.runtime.IUnmarshallingContext;
-import org.jibx.runtime.JiBXException;
 
 import freebranch.common.OptionalDontShowMeAgainDialog;
+import freebranch.common.XmlBinding;
 import freebranch.common.XmlBindingTools;
 import freebranch.controller.MenuBar;
 import freebranch.controller.MenuItemEnabledListener;
@@ -937,12 +936,9 @@ public class MindMapController extends ControllerAdapter implements
 	public MenuStructure updateMenusFromXml(InputStream in) {
 		// get from resources:
 		try {
-			IUnmarshallingContext unmarshaller = XmlBindingTools.getInstance()
-					.createUnmarshaller();
-			MenuStructure menus = (MenuStructure) unmarshaller
-					.unmarshalDocument(in, null);
-			return menus;
-		} catch (JiBXException e) {
+			return (MenuStructure) XmlBindingTools.getInstance()
+					.unMarshallStream(in);
+		} catch (XmlBinding.BindingException e) {
 			freebranch.main.Resources.getInstance().logException(e);
 			throw new IllegalArgumentException(
 					"Menu structure could not be read.");

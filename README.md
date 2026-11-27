@@ -91,11 +91,18 @@ a copy downloaded from elsewhere has to be opened once with right-click >
 Open. To only run the program without packaging it, use
 `tools/ant.sh dist` and `bin/dist/freebranch.sh`.
 
-`lib/bindings.jar` holds the classes generated from `freemind_actions.xsd`.
-The JiBX binding compiler that generates them does not run on current
-JDKs, so the jar is kept in the repository. The `clean` target deletes it;
-a full rebuild therefore removes `bin/classes`, `bin/testclasses` and
-`bin/dist` instead.
+`freemind_actions.xsd` describes the XML of undo actions (also exchanged
+in shared maps), patterns, menus, plugin descriptions and stored window
+state. The build generates their classes and `binding.xml` from it into
+`bin/generated` whenever the schema changes (Ant target `gen`, run by
+every build); `freebranch.common.XmlBinding` reads `binding.xml` to write
+and read the XML. A new element in the schema is available after the next
+build. `XmlBindingTests` checks the XML against
+`tests/freebranch/xml_binding_golden.txt`, the output of the JiBX binding
+used up to version 1.0.0, so that stored preferences, pattern files and
+shared maps stay compatible. For a new element the test fails once and
+prints the golden lines of its samples; after checking them, they are
+appended to that file, which fixes the element's XML from then on.
 
 The application icon and splash screen are drawn as SVG in
 `images/branding/`. `java -cp lib/jsvg-2.2.0.jar tools/RenderBranding.java`

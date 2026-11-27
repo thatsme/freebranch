@@ -196,9 +196,6 @@ fi
 # you want to add a new Look&Feel jar (the motif one is so ugly...).
 # 
 CLASSPATH="${ADD_JARS}:${CLASSPATH}:${freedir}/lib/freebranch.jar:\
-${freedir}/lib/jibx/jibx-run.jar:\
-${freedir}/lib/jibx/xpp3.jar:\
-${freedir}/lib/bindings.jar:\
 ${freedir}/lib/commons-lang-2.0.jar:\
 ${freedir}/lib/forms-1.0.5.jar:\
 ${freedir}/lib/jortho.jar:\

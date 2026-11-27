@@ -16,6 +16,13 @@ Platform
   and Noto Sans, DejaVu Sans or Liberation Sans on Linux. Before, every
   platform without Segoe UI logged a warning and stored SansSerif in the
   user's preferences as if chosen there.
+* The XML binding of actions, patterns, menus, plugin descriptions and
+  stored window state no longer uses JiBX, whose binding compiler does not
+  run on current Java: the build generates the classes from
+  freemind_actions.xsd and freebranch.common.XmlBinding writes and reads
+  the same XML as JiBX did (tested against JiBX's output). Changes to the
+  schema, such as new undoable actions, take effect with the next build.
+  lib/bindings.jar and the JiBX and XPP3 libraries are gone.
 * Removed parts of FreeMind 1.0.1 that FreeBranch does not use: the File
   mode (file system shown as a map), the JavaHelp manual from FreeMind
   0.x (the FreeBranch manual opens with Help > Documentation), the

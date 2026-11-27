@@ -27,17 +27,11 @@ import java.awt.Dimension;
 import java.awt.Frame;
 import java.awt.Toolkit;
 import java.io.Reader;
+import java.io.InputStream;
 import java.io.StringReader;
-import java.io.StringWriter;
 
 import javax.swing.JDialog;
 import javax.swing.JOptionPane;
-
-import org.jibx.runtime.BindingDirectory;
-import org.jibx.runtime.IBindingFactory;
-import org.jibx.runtime.IMarshallingContext;
-import org.jibx.runtime.IUnmarshallingContext;
-import org.jibx.runtime.JiBXException;
 
 import freebranch.controller.Controller;
 import freebranch.controller.actions.generated.instance.WindowConfigurationStorage;
@@ -50,40 +44,22 @@ import freebranch.main.Resources;
 public class XmlBindingTools {
 
 	private static XmlBindingTools instance;
-	private static IBindingFactory mBindingFactory;
+	private final XmlBinding mBinding;
 
 	private XmlBindingTools() {
+		try {
+			mBinding = new XmlBinding(XmlAction.class.getClassLoader());
+		} catch (XmlBinding.BindingException e) {
+			// the binding is part of the program: without it nothing works
+			throw new IllegalStateException("XML binding not available", e);
+		}
 	}
 
-	public static XmlBindingTools getInstance() {
+	public static synchronized XmlBindingTools getInstance() {
 		if (instance == null) {
 			instance = new XmlBindingTools();
-			try {
-				mBindingFactory = BindingDirectory.getFactory(XmlAction.class);
-			} catch (JiBXException e) {
-				freebranch.main.Resources.getInstance().logException(e);
-			}
-
 		}
 		return instance;
-	}
-
-	public IMarshallingContext createMarshaller() {
-		try {
-			return mBindingFactory.createMarshallingContext();
-		} catch (JiBXException e) {
-			freebranch.main.Resources.getInstance().logException(e);
-			return null;
-		}
-	}
-
-	public IUnmarshallingContext createUnmarshaller() {
-		try {
-			return mBindingFactory.createUnmarshallingContext();
-		} catch (JiBXException e) {
-			freebranch.main.Resources.getInstance().logException(e);
-			return null;
-		}
 	}
 
 	public void storeDialogPositions(Controller controller, JDialog dialog,
@@ -151,21 +127,14 @@ public class XmlBindingTools {
 		return null;
 	}
 
+	/** The XML of an action, or null (logged) when it cannot be written. */
 	public String marshall(XmlAction action) {
-		// marshall:
-		// marshal to StringBuffer:
-		StringWriter writer = new StringWriter();
-		IMarshallingContext m = XmlBindingTools.getInstance()
-				.createMarshaller();
 		try {
-			m.marshalDocument(action, "UTF-8", null, writer);
-		} catch (JiBXException e) {
+			return mBinding.marshal(action);
+		} catch (XmlBinding.BindingException e) {
 			freebranch.main.Resources.getInstance().logException(e);
 			return null;
 		}
-		String result = writer.toString();
-		return result;
-
 	}
 
 	public XmlAction unMarshall(String inputString) {
@@ -176,15 +145,20 @@ public class XmlBindingTools {
      */
 	public XmlAction unMarshall(Reader reader) {
 		try {
-			// unmarshall:
-			IUnmarshallingContext u = XmlBindingTools.getInstance()
-					.createUnmarshaller();
-			XmlAction doAction = (XmlAction) u.unmarshalDocument(reader, null);
-			return doAction;
-		} catch (JiBXException e) {
+			return (XmlAction) mBinding.unmarshal(reader);
+		} catch (XmlBinding.BindingException e) {
 			freebranch.main.Resources.getInstance().logException(e);
 			return null;
 		}
+	}
+
+	/**
+	 * Reads an XML document from a stream (encoding from its declaration),
+	 * for program files whose errors the caller reports.
+	 */
+	public Object unMarshallStream(InputStream in)
+			throws XmlBinding.BindingException {
+		return mBinding.unmarshal(in);
 	}
 
 }

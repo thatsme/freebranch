@@ -30,7 +30,6 @@ import java.net.URL;
 import java.util.Iterator;
 import java.util.Properties;
 
-import org.jibx.runtime.IUnmarshallingContext;
 
 import accessories.plugins.ExportToOoWriter;
 import accessories.plugins.ExportWithXSLT;
@@ -71,15 +70,13 @@ public class TransformTest extends FreeMindTestBase {
 	private Properties getProperties(String xmlPluginFile, String pluginLabel)
 			throws Exception {
 		Properties properties = new Properties();
-		IUnmarshallingContext unmarshaller = XmlBindingTools.getInstance()
-				.createUnmarshaller();
-
 		URL pluginURL = ClassLoader.getSystemResource(xmlPluginFile);
 		assertNotNull("file " + xmlPluginFile + " found", pluginURL);
 		// unmarshal xml:
 		Plugin plugin = null;
-		InputStream in = pluginURL.openStream();
-		plugin = (Plugin) unmarshaller.unmarshalDocument(in, null);
+		try (InputStream in = pluginURL.openStream()) {
+			plugin = (Plugin) XmlBindingTools.getInstance().unMarshallStream(in);
+		}
 		for (Iterator iter = plugin.getListChoiceList().iterator(); iter
 				.hasNext();) {
 

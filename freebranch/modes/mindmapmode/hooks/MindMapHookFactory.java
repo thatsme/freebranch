@@ -33,7 +33,6 @@ import javax.swing.JCheckBoxMenuItem;
 import javax.swing.JMenuItem;
 import javax.swing.KeyStroke;
 
-import org.jibx.runtime.IUnmarshallingContext;
 
 import freebranch.common.XmlBindingTools;
 import freebranch.controller.actions.generated.instance.Plugin;
@@ -153,9 +152,6 @@ public class MindMapHookFactory extends HookFactoryAdapter {
 			pluginInfo = new HashMap();
 			allPlugins = new Vector();
 			allRegistrations = new HashSet();
-			// the unmarshaller:
-			IUnmarshallingContext unmarshaller = XmlBindingTools.getInstance()
-					.createUnmarshaller();
 			// the loop
 			for (Iterator i = importWizard.CLASS_LIST.iterator(); i.hasNext();) {
 				String xmlPluginFile = (String) i.next();
@@ -174,9 +170,10 @@ public class MindMapHookFactory extends HookFactoryAdapter {
 					try {
 						logger.finest("Reading: " + xmlPluginFile + " from "
 								+ pluginURL);
-						InputStream in = pluginURL.openStream();
-						plugin = (Plugin) unmarshaller.unmarshalDocument(in,
-								null);
+						try (InputStream in = pluginURL.openStream()) {
+							plugin = (Plugin) XmlBindingTools.getInstance()
+									.unMarshallStream(in);
+						}
 					} catch (Exception e) {
 						// error case
 						freebranch.main.Resources.getInstance().logException(e);

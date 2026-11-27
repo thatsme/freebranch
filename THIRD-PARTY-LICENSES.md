@@ -15,19 +15,12 @@ of the distribution as well.
 | GNU Regexp (Wes Biggs) | 1.1.4 | `SimplyHTML/gnu-regexp-1.1.4.jar` | GNU LGPL |
 | JOrtho (i-net software) | – | `jortho.jar` | GNU GPL, version 2 or later |
 | JGoodies Forms (Karsten Lentzsch) | 1.0.5 | `forms-1.0.5.jar` | BSD License |
-| JiBX runtime (Dennis M. Sosnoski) | 1.2.4 | `jibx/jibx-run.jar` | BSD License |
-| XPP3 / MXP1 (Indiana University Extreme! Lab) | – | `jibx/xpp3.jar` | Indiana University Extreme! Lab Software License 1.1.1 |
 | Apache Xalan-J, serializer | 2.7.1 | `xalan.jar`, `serializer.jar` | Apache License 2.0 |
 | Apache Xerces2 | 2.9.0 | `xercesImpl.jar` | Apache License 2.0 |
 | Apache XML Commons External | 1.3.04 | `xml-apis.jar` | Apache License 2.0; W3C Software License (DOM); SAX is in the public domain |
 
-`lib/bindings.jar` contains classes generated from FreeBranch's own
-`freemind_actions.xsd` and is part of FreeBranch.
-
-XPP3 attribution, as required by its license:
-
-> This product includes software developed by the Indiana University
-> Extreme! Lab (http://www.extreme.indiana.edu/).
+The classes generated at build time from FreeBranch's own
+`freemind_actions.xsd` are part of FreeBranch.
 
 ## Plugins (`plugins/`)
 
@@ -61,4 +54,3 @@ map.
 |---|---|---|
 | Apache Ant | `tools/ant/` | Apache License 2.0 |
 | JUnit 3.8 | `lib/junit.jar` | Common Public License 1.0 |
-| JiBX binding compiler, Apache BCEL | `lib/jibx/jibx-bind.jar`, `jibx-extras.jar`, `bcel.jar` | BSD License; Apache License 2.0 |
