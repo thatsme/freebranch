@@ -92,6 +92,7 @@ import javax.crypto.spec.PBEParameterSpec;
 import javax.swing.AbstractAction;
 import javax.swing.AbstractButton;
 import javax.swing.Action;
+import javax.swing.ImageIcon;
 import javax.swing.InputMap;
 import javax.swing.JComponent;
 import javax.swing.JDialog;
@@ -261,6 +262,25 @@ public class Tools {
 			file = System.getProperty("user.home") + file.substring(1);
 		}
 		return file;
+	}
+
+	/** Sizes of the application icon shipped as images/FreeBranchIcon-&lt;size&gt;.png. */
+	private static final int[] APPLICATION_ICON_SIZES = { 16, 24, 32, 48, 64, 128, 256 };
+
+	/**
+	 * Returns the application icon in every shipped size, so that the window
+	 * system can pick the best one (title bar, task bar, task switcher).
+	 */
+	public static List<java.awt.Image> getApplicationIconImages() {
+		List<java.awt.Image> images = new LinkedList<>();
+		for (int size : APPLICATION_ICON_SIZES) {
+			URL url = Tools.class.getClassLoader().getResource(
+					"images/FreeBranchIcon-" + size + ".png");
+			if (url != null) {
+				images.add(new ImageIcon(url).getImage());
+			}
+		}
+		return images;
 	}
 
 	public static Set getAvailableFontFamilyNames() {

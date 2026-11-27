@@ -27,7 +27,6 @@
 	<property name="dist_macos_app" location="${dist_macos}/${dist_macos_app_name}"/>
 	<property name="dist_macos_contents" location="${dist_macos_app}/Contents"/>
 	<property name="dist_macos_info" location="${dist_macos_contents}/Info.plist"/>
-	<property name="icns_extension" value="Modern"/>
 	<property name="FM.jar" location="${dist.lib}/freemind.jar"/>
 	<property name="test.reports" location="bin/reports/" />
 	<property name="post" location="post" />
@@ -317,7 +316,7 @@
 			<arg value="--input" /><arg file="${package}/input" />
 			<arg value="--main-jar" /><arg value="lib/freemind.jar" />
 			<arg value="--main-class" /><arg value="freebranch.main.FreeMindStarter" />
-			<arg value="--icon" /><arg file="${src}/images/FreeMind.ico" />
+			<arg value="--icon" /><arg file="${src}/images/FreeBranch.ico" />
 			<arg value="--java-options" /><arg value="-Djava.security.manager=allow" />
 			<arg value="--java-options" /><arg value="-Xmx1024m" />
 			<arg value="--java-options" /><arg value="-Xss8M" />
@@ -354,7 +353,7 @@
 		            displayname="FreeMind"
 					shortversion="${ver} (build: ${build.number})"
 					copyright="FreeMind ${ver} (build: ${build.number}) application (c) ${freemind.installer_year}"
-                    icon="${src}/images/FreeMindWindowIcon${icns_extension}.icns"
+                    icon="${src}/images/FreeBranch.icns"
 		            identifier="freebranch.main.FreeMind"
 		            mainclassname="freebranch.main.FreeMindStarter"
 			>
@@ -374,7 +373,7 @@
 		</bundleapp>
 		<copy todir="${dist_macos_contents}/Resources">
 			<fileset dir="${src}/images">
-				<include name="FreeMindWindowIconModern-MM.icns"/>
+				<include name="FreeBranch.icns"/>
 			</fileset>
 		</copy>
 		<copy todir="${dist_macos_contents}/Resources/Java">

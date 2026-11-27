@@ -331,7 +331,7 @@ public class FreeMind extends JFrame implements FreeMindMain {
 		updateLookAndFeel();
 		feedback.increase("FreeMind.progress.createController", null);
 
-		setIconImage(mWindowIcon.getImage());
+		setIconImages(Tools.getApplicationIconImages());
 		// Layout everything
 		getContentPane().setLayout(new BorderLayout());
 
@@ -952,7 +952,7 @@ public class FreeMind extends JFrame implements FreeMindMain {
 				}
 			};
 			frame.mWindowIcon = new ImageIcon(
-					frame.getResource("images/FreeMindWindowIcon.png"));
+					frame.getResource("images/FreeBranchIcon-32.png"));
 		}
 		feedBack.setMaximumValue(10 + frame.getMaximumNumberOfMapsToLoad(args));
 		frame.init(feedBack);

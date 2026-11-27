@@ -19,7 +19,7 @@
 						<string>MM</string>
 					</array>
 					<key>CFBundleTypeIconFile</key>
-					<string>FreeMindWindowIconModern-MM.icns</string>
+					<string>FreeBranch.icns</string>
 					<key>CFBundleTypeName</key>
 					<string>Mindmap</string>
 					<key>CFBundleTypeExtensions</key>

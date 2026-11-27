@@ -124,18 +124,16 @@ public class FreeMindSplashModern extends JFrame implements IFreeMindSplash {
 
 		this.feedBack = new FeedBackImpl();
 
-		// http://www.kde-look.org/content/show.php?content=76812
-		// License GPLV2+
 		mIcon = new ImageIcon(
-				frame.getResource("images/76812-freemind_v0.4.png"));
-		setIconImage(mIcon.getImage()); // Set the icon
+				frame.getResource("images/FreeBranchIcon-32.png"));
+		setIconImages(Tools.getApplicationIconImages());
 		setDefaultLookAndFeelDecorated(false);
 		setUndecorated(true);
 		getRootPane().setWindowDecorationStyle(JRootPane.NONE); // Set no border
 		// lamentablemente since 1.5: setAlwaysOnTop(true);
 
 		ImageIcon splashImage = new ImageIcon(
-				frame.getResource("images/Freemind_Splash_Butterfly_Modern.png"));
+				frame.getResource("images/FreeBranchSplash.png"));
 		JLabel splashImageLabel = new JLabel(splashImage) {
 			private Integer mWidth = null;
 			private final Font progressFont = new Font("SansSerif", Font.PLAIN,
@@ -165,7 +163,7 @@ public class FreeMindSplashModern extends JFrame implements IFreeMindSplash {
 				int yCoordinate = 58;
 				int xCoordinate = (int) (getSize().getWidth() / 2 - mWidth
 						.intValue() / 2);
-				g2.setColor(new Color(0x4d, 0x63, 0xb4));
+				g2.setColor(new Color(0x0c, 0x72, 0x77));
 				g2.drawString(freemindVersion, xCoordinate, yCoordinate);
 				// Draw progress bar
 				String progressString = (String) getClientProperty("progressString");
@@ -180,7 +178,7 @@ public class FreeMindSplashModern extends JFrame implements IFreeMindSplash {
 					// g2.setColor(new Color(0x80,0x80,0x80));
 					g2.setColor(new Color(0xff, 0xff, 0xff));
 					g2.drawString(progressString, xBase + 1, yBase - 4);
-					g2.setColor(new Color(0xc8, 0xdf, 0x8b));
+					g2.setColor(new Color(0x9f, 0xdc, 0xca));
 					g2.draw(new Rectangle(xBase + 2, yBase, width, 3));
 					// g2.setColor(new Color(0xd0,0xd0,0xd0));
 					// g2.draw(new Rectangle(xBase+1, yBase+1, width, 2));
