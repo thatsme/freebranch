@@ -143,31 +143,63 @@ public class HtmlConversionTests extends FreeMindTestBase {
 	 * Then, setting and getting this text to the panel must give the same.
 	 */
 	public void testSpaceHandlingInShtmlIdempotency() throws Exception {
-		String input = getInputStringWithManySpaces(" ");
-		SHTMLPanel panel = SHTMLPanel.createSHTMLPanel();
-		panel.setCurrentDocumentContent(input);
-		// set the value of the panel itself again.
-		input = panel.getDocumentText();
-		panel.setCurrentDocumentContent(input);
+		final String input = getInputStringWithManySpaces(" ");
+		String[] result = onEdt(() -> {
+			SHTMLPanel panel = SHTMLPanel.createSHTMLPanel();
+			panel.setCurrentDocumentContent(input);
+			// set the value of the panel itself again.
+			String once = panel.getDocumentText();
+			panel.setCurrentDocumentContent(once);
+			String twice = panel.getDocumentText();
+			panel.setVisible(false);
+			return new String[] { once, twice };
+		});
 		assertEquals(
 				"Setting the input to its output should cause the same output.",
-				input, panel.getDocumentText());
-		panel.setVisible(false);
+				result[0], result[1]);
 	}
 
 	public void testSpaceRemovalInShtml() throws Exception {
-		String input = getInputStringWithManySpaces(HtmlTools.SP);
-		SHTMLPanel panel = SHTMLPanel.createSHTMLPanel();
-		panel.setCurrentDocumentContent(input);
-		// set the value of the panel itself again (twice)
-		input = panel.getDocumentText();
-		panel.setCurrentDocumentContent(input);
-		input = panel.getDocumentText();
-		panel.setCurrentDocumentContent(input);
+		final String input = getInputStringWithManySpaces(HtmlTools.SP);
+		String[] result = onEdt(() -> {
+			SHTMLPanel panel = SHTMLPanel.createSHTMLPanel();
+			panel.setCurrentDocumentContent(input);
+			// set the value of the panel itself again (twice)
+			String text = panel.getDocumentText();
+			panel.setCurrentDocumentContent(text);
+			text = panel.getDocumentText();
+			panel.setCurrentDocumentContent(text);
+			String again = panel.getDocumentText();
+			panel.setVisible(false);
+			return new String[] { text, again };
+		});
 		assertEquals(
 				"Setting the input to its output should cause the same output.",
-				input, panel.getDocumentText());
-		panel.setVisible(false);
+				result[0], result[1]);
+	}
+
+	/**
+	 * Runs editor code on the Swing thread (the editor updates itself there;
+	 * changing it from the test thread at the same time made it fail and
+	 * show error dialogs), then lets its pending updates finish.
+	 */
+	private static String[] onEdt(java.util.concurrent.Callable<String[]> work)
+			throws Exception {
+		final String[][] result = new String[1][];
+		final Exception[] error = new Exception[1];
+		javax.swing.SwingUtilities.invokeAndWait(() -> {
+			try {
+				result[0] = work.call();
+			} catch (Exception e) {
+				error[0] = e;
+			}
+		});
+		javax.swing.SwingUtilities.invokeAndWait(() -> {
+		});
+		if (error[0] != null) {
+			throw error[0];
+		}
+		return result[0];
 	}
 
 	private String getInputStringWithManySpaces(String pSpaceString) {

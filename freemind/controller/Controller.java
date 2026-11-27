@@ -1764,8 +1764,9 @@ public class Controller implements MapModuleChangeObserver {
 
 	/**
      */
+	/** The current map, or null when no map is open. */
 	public MindMap getMap() {
-		return getMapModule().getModel();
+		return getModel();
 	}
 
 	public static void addPropertyChangeListener(
