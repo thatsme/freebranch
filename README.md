@@ -63,6 +63,7 @@ Requirements: JDK 21 or later. Apache Ant is included (`tools/`).
 | `tools/ant.cmd msi` | `bin/package/FreeBranch-<version>-windows-x64.msi`, a Windows Installer package of the application (requires the WiX Toolset 5 command line `wix` with the `WixToolset.UI.wixext` extension) |
 | `tools/ant.cmd test` | JUnit tests; reports in `bin/reports` |
 | `tools/build-macos.sh` (macOS only) | `bin/package/FreeBranch.app` with bundled Java runtime, and `bin/package/FreeBranch-<version>-macos-<arch>.dmg` |
+| `tools/smoke-macos.sh` (macOS only) | Smoke test of the built disk image (see below) |
 
 All build output goes to `bin/`.
 
@@ -72,7 +73,16 @@ All build output goes to `bin/`.
 2. Run `tools/build-macos.sh`. It picks a JDK 21 or later with
    `/usr/libexec/java_home` (or uses `JAVA_HOME` if set) and runs the Ant
    target `package_macos`.
-3. Open `bin/package/FreeBranch.app`, or the `.dmg` and drag FreeBranch to
+3. Run `tools/smoke-macos.sh` to test the result. It mounts the newest
+   disk image in `bin/package` (or the one given as argument), copies
+   FreeBranch.app out of it and starts it with a temporary home folder,
+   so the preferences in `~/.freemind` are not touched. It checks that
+   the bundle is complete and its signature verifies, that the main
+   window appears, that maps opened at launch and while running are
+   loaded, that Quit ends the program and that the log has no `SEVERE`
+   entries. It needs a logged-in desktop session and runs in about ten
+   seconds; `SMOKE_KEEP=1` keeps the temporary folder with the log.
+4. Open `bin/package/FreeBranch.app`, or the `.dmg` and drag FreeBranch to
    Applications.
 
 The app is built for the Mac it is built on: Apple silicon gives an

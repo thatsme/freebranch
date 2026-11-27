@@ -22,6 +22,16 @@
 /*$Id: MacChanges.java.not_here,v 1.1.4.6.2.9 2009/05/19 18:28:12 christianfoltin Exp $*/
 package accessories.plugins;
 
+import java.awt.Desktop;
+import java.awt.desktop.AboutEvent;
+import java.awt.desktop.AboutHandler;
+import java.awt.desktop.OpenFilesEvent;
+import java.awt.desktop.OpenFilesHandler;
+import java.awt.desktop.PreferencesEvent;
+import java.awt.desktop.PreferencesHandler;
+import java.awt.desktop.QuitEvent;
+import java.awt.desktop.QuitHandler;
+import java.awt.desktop.QuitResponse;
 import java.io.File;
 import java.io.UnsupportedEncodingException;
 import java.net.MalformedURLException;
@@ -30,10 +40,6 @@ import java.util.logging.Logger;
 
 import javax.swing.SwingUtilities;
 
-import com.apple.eawt.Application;
-import com.apple.eawt.ApplicationAdapter;
-import com.apple.eawt.ApplicationEvent;
-
 import freebranch.controller.Controller;
 import freebranch.controller.Controller.LocalLinkConverter;
 import freebranch.main.FreeMindCommon;
@@ -41,15 +47,18 @@ import freebranch.main.FreeMindMain;
 import freebranch.main.Tools;
 
 /**
- * This plugin changes some things for mac users.
- * 
+ * This plugin changes some things for mac users: the application menu
+ * (About, Preferences, Quit) and files opened from the Finder go to
+ * FreeBranch. Uses java.awt.Desktop, the replacement of com.apple.eawt.
+ *
  * @author foltin
  */
-public class MacChanges extends ApplicationAdapter {
+public class MacChanges implements AboutHandler, PreferencesHandler,
+		QuitHandler, OpenFilesHandler {
 
 	private Logger logger;
 
-	private static Application fmMacApplication;
+	private static boolean handlersInstalled = false;
 
 	private final FreeMindMain mFrame;
 
@@ -77,58 +86,72 @@ public class MacChanges extends ApplicationAdapter {
 				}
 			}
 		};
-		if (fmMacApplication == null) {
-			// if a handleOpen comes here, directly, we know that FM is
-			// currently starting.
+		if (!handlersInstalled && Desktop.isDesktopSupported()) {
+			// files opened before FreeBranch is started are delivered while
+			// the handler is set: they are loaded later with the other maps.
 			mIsStartupPhase = true;
-			logger.info("Adding application listener.");
-			fmMacApplication = Application.getApplication();
-			fmMacApplication.addApplicationListener(this);
-			fmMacApplication.addPreferencesMenuItem();
-			fmMacApplication.addAboutMenuItem();
-			fmMacApplication.setEnabledPreferencesMenu(true);
-			// fmMacApplication.removePreferencesMenuItem();
+			logger.info("Adding application handlers.");
+			Desktop desktop = Desktop.getDesktop();
+			setHandler(desktop, Desktop.Action.APP_ABOUT,
+					() -> desktop.setAboutHandler(this));
+			setHandler(desktop, Desktop.Action.APP_PREFERENCES,
+					() -> desktop.setPreferencesHandler(this));
+			setHandler(desktop, Desktop.Action.APP_QUIT_HANDLER,
+					() -> desktop.setQuitHandler(this));
+			setHandler(desktop, Desktop.Action.APP_OPEN_FILE,
+					() -> desktop.setOpenFileHandler(this));
+			handlersInstalled = true;
 			mIsStartupPhase = false;
 		}
 		logger.info("Performed Mac Changes.");
 	}
 
-	public void handleQuit(ApplicationEvent event) {
+	private void setHandler(Desktop pDesktop, Desktop.Action pAction,
+			Runnable pSetter) {
+		if (pDesktop.isSupported(pAction)) {
+			pSetter.run();
+		}
+	}
+
+	public void handleQuitRequestWith(QuitEvent pEvent, QuitResponse pResponse) {
+		// FreeBranch asks about unsaved maps and exits itself when the user
+		// confirms, so the system quit is cancelled here.
+		pResponse.cancelQuit();
 		SwingUtilities.invokeLater(new Runnable() {
 			public void run() {
 				mFrame.getController().quit.actionPerformed(null);
 			}
 		});
-		event.setHandled(true);
-		// this is intentionally done:
-		throw new IllegalStateException("Stop Pending User Confirmation");
 	}
 
-	public void handleAbout(ApplicationEvent event) {
+	public void handleAbout(AboutEvent pEvent) {
 		mFrame.getController().about.actionPerformed(null);
-		event.setHandled(true);
 	}
 
-	public void handleOpenFile(final ApplicationEvent event) {
+	public void openFiles(OpenFilesEvent pEvent) {
+		for (File file : pEvent.getFiles()) {
+			openFile(file);
+		}
+	}
+
+	private void openFile(File pFile) {
 		try {
 			if (mIsStartupPhase) {
-				logger.info("Later loading " + event.getFilename());
+				logger.info("Later loading " + pFile);
 				mFrame.setProperty(FreeMindCommon.LOAD_EVENT_DURING_STARTUP
-						+ loadEventsDuringStartup, event.getFilename());
+						+ loadEventsDuringStartup, pFile.getPath());
 				++loadEventsDuringStartup;
 			} else {
-				logger.info("Direct loading " + event.getFilename());
+				logger.info("Direct loading " + pFile);
 				mFrame.getController().getModeController()
-						.load(Tools.fileToUrl(new File(event.getFilename())));
+						.load(Tools.fileToUrl(pFile));
 			}
-			event.setHandled(true);
 		} catch (Exception e) {
 			freebranch.main.Resources.getInstance().logException(e);
 		}
 	}
 
-	public void handlePreferences(ApplicationEvent event) {
+	public void handlePreferences(PreferencesEvent pEvent) {
 		mFrame.getController().propertyAction.actionPerformed(null);
-		event.setHandled(true);
 	}
 }

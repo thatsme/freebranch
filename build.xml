@@ -406,6 +406,7 @@
 			<arg value="--icon" /><arg file="${src}/images/FreeBranch.icns" />
 			<arg value="--mac-package-identifier" /><arg value="freebranch.main.FreeBranch" />
 			<arg value="--mac-package-name" /><arg value="FreeBranch" />
+			<arg value="--file-associations" /><arg file="${src}/packaging/macos/mm-file-association.properties" />
 			<arg value="--java-options" /><arg value="-Djava.security.manager=allow" />
 			<arg value="--java-options" /><arg value="-Xmx1024m" />
 			<arg value="--java-options" /><arg value="-Xss8M" />
