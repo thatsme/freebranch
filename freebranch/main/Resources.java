@@ -53,7 +53,10 @@ public class Resources implements TextTranslator {
 	}
 
 	static public void createInstance(FreeMindMain frame) {
-		if (resourcesInstance == null) {
+		// the program window replaces a stand-in made by an early
+		// getInstance(), so that its settings are the ones used
+		if (resourcesInstance == null
+				|| (resourcesInstance.main instanceof FreeMindMainMock && !(frame instanceof FreeMindMainMock))) {
 			resourcesInstance = new Resources(frame);
 		}
 	}

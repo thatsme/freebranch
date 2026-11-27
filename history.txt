@@ -68,6 +68,10 @@ User interface
 * New edge style "Elbow" (Format > Edge Styles): horizontal out of the
   parent, vertical, horizontal into the child, with rounded corners.
   Saved as STYLE="horizontal", Freeplane's name for it.
+* macOS: the shortcuts use Cmd instead of Ctrl (Cmd+Z, Cmd+C,
+  Cmd+Shift+P...), redo is Cmd+Shift+Z. Combinations macOS uses itself
+  stay with Ctrl (Cmd+Q, Cmd+H, Cmd+Space, Cmd+Option+M, Cmd+F-keys).
+  Shortcuts changed in the preferences are kept.
 * Help > Examples has three new maps: Brainstorming (a café for students),
   Software specification (a room booking app, with requirement
   properties, totals and tasks) and School study (photosynthesis, with a

@@ -47,6 +47,7 @@ public class AllTests {
 		suite.addTest(new TestSuite(LastStorageManagementTests.class));
 		suite.addTest(new TestSuite(NodeLinkTests.class));
 		suite.addTest(new TestSuite(XmlBindingTests.class));
+		suite.addTest(new TestSuite(MacKeystrokesTests.class));
 		suite.addTest(new TestSuite(ToolsTests.class));
 		suite.addTest(new TestSuite(ExportTests.class));
 		suite.addTest(new TestSuite(LayoutTests.class));

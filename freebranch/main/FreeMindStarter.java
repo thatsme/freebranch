@@ -55,6 +55,12 @@ public class FreeMindStarter {
 		// First check version of Java
 		starter.checkJavaVersion();
 		Properties defaultPreferences = starter.readDefaultPreferences();
+		// not Tools.isMacOsX(): loading Tools this early would create
+		// Resources before the program window exists
+		if (System.getProperty("os.name", "").startsWith("Mac OS")) {
+			// Cmd instead of Ctrl in the default shortcuts
+			MacKeystrokes.apply(defaultPreferences);
+		}
 		starter.createUserDirectory(defaultPreferences);
 		Properties userPreferences =
 				starter.readUsersPreferences(defaultPreferences);
