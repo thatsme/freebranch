@@ -182,6 +182,25 @@
 				<style:text-properties style:font-name="StarSymbol" />
 			</text:list-level-style-bullet>
 		</text:list-style>
+		<!-- node properties -->
+		<style:style style:name="PropTable" style:family="table">
+			<style:table-properties style:width="12cm" table:align="left" fo:margin-top="0.1cm" fo:margin-bottom="0.2cm"/>
+		</style:style>
+		<style:style style:name="PropName" style:family="table-column">
+			<style:table-column-properties style:column-width="4cm"/>
+		</style:style>
+		<style:style style:name="PropValue" style:family="table-column">
+			<style:table-column-properties style:column-width="8cm"/>
+		</style:style>
+		<style:style style:name="PropCell" style:family="table-cell">
+			<style:table-cell-properties fo:padding="0.05cm" fo:border="0.5pt solid #c0c0c0"/>
+		</style:style>
+		<style:style style:name="PropNameText" style:family="paragraph" style:parent-style-name="Standard">
+			<style:text-properties fo:color="#666666"/>
+		</style:style>
+		<style:style style:name="PropTotalText" style:family="paragraph" style:parent-style-name="Standard">
+			<style:text-properties fo:color="#666666" fo:font-style="italic"/>
+		</style:style>
 	</office:automatic-styles>
 	<office:body>
 		<office:text>
@@ -214,6 +233,7 @@
 					<xsl:with-param name="style">Title</xsl:with-param>
 				</xsl:call-template>
 				<xsl:apply-templates select="hook|@LINK"/>
+				<xsl:call-template name="output-properties"/>
 				<xsl:call-template name="output-notecontent" />
 				<xsl:apply-templates select="node[@POSITION='left']"/>
 				<xsl:apply-templates select="node[@POSITION='right']"/>
@@ -229,6 +249,7 @@
 									<xsl:with-param name="style">Standard</xsl:with-param>
 								</xsl:call-template>
 								<xsl:apply-templates select="hook|@LINK"/>
+								<xsl:call-template name="output-properties"/>
 								<xsl:call-template name="output-notecontent" />
 								<xsl:apply-templates select="node[@POSITION='left']"/>
 								<xsl:apply-templates select="node[@POSITION='right']"/>
@@ -251,6 +272,7 @@
 							</xsl:call-template>
 						</xsl:element>
 						<xsl:apply-templates select="hook|@LINK"/>
+						<xsl:call-template name="output-properties"/>
 						<xsl:call-template name="output-notecontent" />
 						<xsl:apply-templates select="node[@POSITION='left']"/>
 						<xsl:apply-templates select="node[@POSITION='right']"/>
@@ -305,6 +327,34 @@
 	</xsl:template>
 
 		
+	<!-- Node properties: a two-column table (formatted value and totals
+	     when exported by FreeMind, otherwise the stored value). -->
+	<xsl:template name="output-properties">
+		<xsl:if test="attribute|total">
+			<table:table table:style-name="PropTable">
+				<xsl:attribute name="table:name">Properties_<xsl:value-of select="generate-id()"/></xsl:attribute>
+				<table:table-column table:style-name="PropName"/>
+				<table:table-column table:style-name="PropValue"/>
+				<xsl:for-each select="attribute|total">
+					<table:table-row>
+						<table:table-cell table:style-name="PropCell" office:value-type="string">
+							<text:p text:style-name="PropNameText"><xsl:value-of select="@NAME"/></text:p>
+						</table:table-cell>
+						<table:table-cell table:style-name="PropCell" office:value-type="string">
+							<text:p>
+								<xsl:attribute name="text:style-name"><xsl:choose><xsl:when test="self::total">PropTotalText</xsl:when><xsl:otherwise>Standard</xsl:otherwise></xsl:choose></xsl:attribute>
+								<xsl:choose>
+									<xsl:when test="@DISPLAY"><xsl:value-of select="@DISPLAY"/></xsl:when>
+									<xsl:otherwise><xsl:value-of select="@VALUE"/></xsl:otherwise>
+								</xsl:choose>
+							</text:p>
+						</table:table-cell>
+					</table:table-row>
+				</xsl:for-each>
+			</table:table>
+		</xsl:if>
+	</xsl:template>
+
 	<!-- Give links out. -->
 	<xsl:template match="@LINK">
 		<text:p text:style-name="Standard">

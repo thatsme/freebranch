@@ -156,6 +156,47 @@ public class NodeAttributeTableModel extends AbstractTableModel implements
 		return o;
 	}
 
+	/** Set while map XML is written for an export (see exportXml). */
+	private static java.util.Locale sExportLocale;
+
+	/**
+	 * Writes the map's XML for exports: like the filtered XML, but each
+	 * property also carries DISPLAY (the text shown to people: local dates,
+	 * grouped numbers) and TYPE, and every node gets &lt;total NAME VALUE
+	 * DISPLAY&gt; elements for the totals of number properties below it.
+	 * Stylesheets can use these; saved map files never contain them.
+	 */
+	public static void exportXml(freemind.modes.MindMap map,
+			java.io.Writer writer) throws java.io.IOException {
+		sExportLocale = java.util.Locale.getDefault();
+		try {
+			map.getFilteredXml(writer);
+		} finally {
+			sExportLocale = null;
+		}
+	}
+
+	/** True while exportXml is writing. */
+	public static boolean isExporting() {
+		return sExportLocale != null;
+	}
+
+	/** Properties and totals of a node, for exportXml. */
+	public static void saveForExport(MindMapNode mapNode, XMLElement node) {
+		java.util.List rows = PropertyRows.of(mapNode, sExportLocale);
+		for (int i = 0; i < rows.size(); i++) {
+			PropertyRows.Row row = (PropertyRows.Row) rows.get(i);
+			XMLElement element = new XMLElement();
+			element.setName(row.total ? "total"
+					: XMLElementAdapter.XML_NODE_ATTRIBUTE);
+			element.setAttribute("NAME", row.name);
+			element.setAttribute("VALUE", row.stored);
+			element.setAttribute("DISPLAY", row.value);
+			element.setAttribute("TYPE", row.type.getId());
+			node.addChild(element);
+		}
+	}
+
 	public void save(XMLElement node) {
 		saveLayout(node);
 		if (attributes != null) {

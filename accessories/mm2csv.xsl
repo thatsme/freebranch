@@ -1,36 +1,111 @@
 <?xml version="1.0"?>
+<!--
+	Map as CSV (UTF-8): one row per node, the node text in the column of its
+	level, then one column per property with its stored value. The header
+	row (only when there are properties) names the property columns. Values
+	containing commas, quotes or line breaks are quoted.
+-->
 <xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
- <xsl:output method="text" encoding="UTF-8"/>
- <xsl:template match="/">
- <xsl:apply-templates/>
- </xsl:template>
-  <xsl:template name="linebreak">
-   <xsl:text> 
-</xsl:text>
-  </xsl:template>
-  <xsl:template match="map">
-   <xsl:apply-templates select="child::node"/>
-  </xsl:template>
-  <xsl:template match="node">
-   <xsl:param name="commaCount">0</xsl:param>
-    <xsl:if test="$commaCount > 0">
-      <xsl:call-template name="writeCommas">
-       <xsl:with-param name="commaCount" select="$commaCount"/>
-      </xsl:call-template>
-    </xsl:if>
-    <xsl:value-of select="@TEXT"/>
-     <xsl:call-template name="linebreak"/>
-      <xsl:apply-templates select="child::node">
-        <xsl:with-param name="commaCount" select="$commaCount + 1"/>
-      </xsl:apply-templates>
-     </xsl:template>
-     <xsl:template name="writeCommas">
-      <xsl:param name="commaCount">0</xsl:param>
-       <xsl:if test="$commaCount > 0">,<xsl:call-template name="writeCommas">
-         <xsl:with-param name="commaCount" select="$commaCount - 1"/>
-     </xsl:call-template>
-    </xsl:if>
- </xsl:template>
-</xsl:stylesheet>
+	<xsl:output method="text" encoding="UTF-8"/>
 
- 	  	 
+	<xsl:key name="property" match="attribute" use="@NAME"/>
+
+	<!-- property names in order of first use -->
+	<xsl:variable name="names"
+		select="//attribute[generate-id() = generate-id(key('property', @NAME)[1])]/@NAME"/>
+
+	<!-- number of level columns -->
+	<xsl:variable name="levels">
+		<xsl:for-each select="//node">
+			<xsl:sort select="count(ancestor::node)" data-type="number" order="descending"/>
+			<xsl:if test="position() = 1">
+				<xsl:value-of select="count(ancestor::node) + 1"/>
+			</xsl:if>
+		</xsl:for-each>
+	</xsl:variable>
+
+	<xsl:template match="/">
+		<xsl:if test="$names">
+			<xsl:call-template name="commas">
+				<xsl:with-param name="n" select="$levels - 1"/>
+			</xsl:call-template>
+			<xsl:for-each select="$names">
+				<xsl:text>,</xsl:text>
+				<xsl:call-template name="quote">
+					<xsl:with-param name="s" select="string(.)"/>
+				</xsl:call-template>
+			</xsl:for-each>
+			<xsl:text>&#xA;</xsl:text>
+		</xsl:if>
+		<xsl:apply-templates select="map/node"/>
+	</xsl:template>
+
+	<xsl:template match="node">
+		<xsl:variable name="depth" select="count(ancestor::node)"/>
+		<xsl:variable name="node" select="."/>
+		<xsl:call-template name="commas">
+			<xsl:with-param name="n" select="$depth"/>
+		</xsl:call-template>
+		<xsl:call-template name="quote">
+			<xsl:with-param name="s" select="string(@TEXT)"/>
+		</xsl:call-template>
+		<xsl:if test="$names">
+			<xsl:call-template name="commas">
+				<xsl:with-param name="n" select="$levels - 1 - $depth"/>
+			</xsl:call-template>
+			<xsl:for-each select="$names">
+				<xsl:variable name="name" select="string(.)"/>
+				<xsl:text>,</xsl:text>
+				<xsl:call-template name="quote">
+					<xsl:with-param name="s"
+						select="string($node/attribute[@NAME = $name]/@VALUE)"/>
+				</xsl:call-template>
+			</xsl:for-each>
+		</xsl:if>
+		<xsl:text>&#xA;</xsl:text>
+		<xsl:apply-templates select="node"/>
+	</xsl:template>
+
+	<xsl:template name="commas">
+		<xsl:param name="n"/>
+		<xsl:if test="$n > 0">
+			<xsl:text>,</xsl:text>
+			<xsl:call-template name="commas">
+				<xsl:with-param name="n" select="$n - 1"/>
+			</xsl:call-template>
+		</xsl:if>
+	</xsl:template>
+
+	<!-- a CSV field: quoted when needed, quotes doubled -->
+	<xsl:template name="quote">
+		<xsl:param name="s"/>
+		<xsl:choose>
+			<xsl:when test="contains($s, ',') or contains($s, '&quot;') or contains($s, '&#xA;') or contains($s, '&#xD;')">
+				<xsl:text>"</xsl:text>
+				<xsl:call-template name="double-quotes">
+					<xsl:with-param name="s" select="$s"/>
+				</xsl:call-template>
+				<xsl:text>"</xsl:text>
+			</xsl:when>
+			<xsl:otherwise>
+				<xsl:value-of select="$s"/>
+			</xsl:otherwise>
+		</xsl:choose>
+	</xsl:template>
+
+	<xsl:template name="double-quotes">
+		<xsl:param name="s"/>
+		<xsl:choose>
+			<xsl:when test="contains($s, '&quot;')">
+				<xsl:value-of select="substring-before($s, '&quot;')"/>
+				<xsl:text>""</xsl:text>
+				<xsl:call-template name="double-quotes">
+					<xsl:with-param name="s" select="substring-after($s, '&quot;')"/>
+				</xsl:call-template>
+			</xsl:when>
+			<xsl:otherwise>
+				<xsl:value-of select="$s"/>
+			</xsl:otherwise>
+		</xsl:choose>
+	</xsl:template>
+</xsl:stylesheet>

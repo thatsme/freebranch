@@ -77,7 +77,7 @@ public class PropertyExportTests extends FreeMindTestBase {
 		for (String xsl : XSLT) {
 			String out;
 			try {
-				out = transform(xsl);
+				out = transform(xsl, exportXml());
 			} catch (Exception e) {
 				out = "";
 				xsl = xsl + " (error)";
@@ -134,12 +134,67 @@ public class PropertyExportTests extends FreeMindTestBase {
 		return w.toString();
 	}
 
-	static String transform(String xsl) throws Exception {
+	/** The XML FreeMind gives export stylesheets (formatted values, totals). */
+	String exportXml() throws Exception {
+		StringWriter w = new StringWriter();
+		freemind.modes.attributes.NodeAttributeTableModel.exportXml(load()
+				.getMap(), w);
+		return w.toString();
+	}
+
+	static String transform(String xsl, String mapXml) throws Exception {
 		Transformer t = TransformerFactory.newInstance().newTransformer(
 				new StreamSource(new File("accessories", xsl)));
 		ByteArrayOutputStream out = new ByteArrayOutputStream();
-		t.transform(new StreamSource(MAP), new StreamResult(out));
+		t.transform(new StreamSource(new java.io.StringReader(mapXml)),
+				new StreamResult(out));
 		return out.toString("UTF-8");
+	}
+
+	public void testExportXmlHasFormattedValuesAndTotals() throws Exception {
+		String xml = exportXml();
+		assertTrue(xml, xml.indexOf("DISPLAY=\"") >= 0);
+		assertTrue(xml, java.util.regex.Pattern.compile(
+				"<total [^>]*NAME=\"Budget\"").matcher(xml).find());
+		// saving the map is unchanged
+		StringWriter saved = new StringWriter();
+		load().getMap().getFilteredXml(saved);
+		assertTrue(saved.toString().indexOf("DISPLAY=") < 0);
+		assertTrue(saved.toString().indexOf("<total") < 0);
+	}
+
+	public void testCsvHasOneColumnPerProperty() throws Exception {
+		String csv = transform("mm2csv.xsl", exportXml()).replace("\r", "");
+		String[] lines = csv.split("\n");
+		// two level columns, then the properties
+		assertEquals(csv, ",,Owner,Status,Approved,Spec,Due,Budget", lines[0]);
+		assertEquals(csv,
+				"Website relaunch,,Anna,in progress,true,https://example.org/spec,,",
+				lines[1]);
+		assertEquals(csv, ",Development,,,,,2026-12-10,6500", lines[3]);
+	}
+
+	public void testCsvQuotesWhenNeeded() throws Exception {
+		String csv = transform("mm2csv.xsl",
+				"<map><node TEXT=\"a, b\"><node TEXT='say \"hi\"'/></node></map>");
+		assertEquals("\"a, b\"\n,\"say \"\"hi\"\"\"\n", csv.replace("\r", ""));
+	}
+
+	public void testTextListsProperties() throws Exception {
+		String text = transform("mm2text.xsl", exportXml()).replace("\r", "");
+		assertAll("Text", text);
+		assertTrue(text, text.indexOf("\n    Owner: Anna\n") >= 0);
+		assertTrue(text, text.indexOf("\n1.2 Development\n") >= 0);
+	}
+
+	public void testWriterDocumentHasPropertyTables() throws Exception {
+		String odt = transform("mm2oowriter.xsl", exportXml());
+		assertAll("Writer", odt);
+		assertTrue(odt, odt.indexOf("<table:table ") >= 0);
+		assertTrue(odt, has(odt, "Σ 10,500|Σ 10.500"));
+		javax.xml.parsers.DocumentBuilderFactory.newInstance()
+				.newDocumentBuilder().parse(
+						new java.io.ByteArrayInputStream(odt.getBytes("UTF-8")));
 	}
 
 	MindMapNode load() throws Exception {

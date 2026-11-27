@@ -1275,7 +1275,12 @@ public abstract class NodeAdapter implements MindMapNode {
 			node.addChild(hookElement);
 		}
 
-		attributes.save(node);
+		if (NodeAttributeTableModel.isExporting()) {
+			// formatted values and totals for export stylesheets
+			NodeAttributeTableModel.saveForExport(this, node);
+		} else {
+			attributes.save(node);
+		}
 		if (saveChildren && childrenUnfolded().hasNext()) {
 			node.writeWithoutClosingTag(writer);
 			// recursive

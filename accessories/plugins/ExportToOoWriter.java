@@ -95,7 +95,9 @@ public class ExportToOoWriter extends ExportHook {
 		// get output:
 		StringWriter writer = new StringWriter();
 		// get XML
-		getController().getMap().getFilteredXml(writer);
+		// properties with formatted values and totals
+		freemind.modes.attributes.NodeAttributeTableModel.exportXml(
+				getController().getMap(), writer);
 		String xslts = getResourceString("files");
 		return exportToOoWriter(chosenFile, writer, xslts);
 	}

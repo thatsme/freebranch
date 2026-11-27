@@ -312,7 +312,9 @@ public class ExportWithXSLT extends ExportHook {
 		// get output:
 		StringWriter writer = new StringWriter();
 		// get XML
-		getController().getMap().getFilteredXml(writer);
+		// properties with formatted values and totals
+		freemind.modes.attributes.NodeAttributeTableModel.exportXml(
+				getController().getMap(), writer);
 		return writer;
 	}
 
