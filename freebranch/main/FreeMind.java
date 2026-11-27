@@ -1233,17 +1233,23 @@ public class FreeMind extends JFrame implements FreeMindMain {
 
 	private ModeController createModeController(final String[] args) {
 		ModeController ctrl = controller.getModeController();
-		// try to load mac module:
-		try {
-			Class macClass = Class.forName("accessories.plugins.MacChanges");
-			// lazy programming. the mac class has exactly one
-			// constructor
-			// with a modeController.
-			macClass.getConstructors()[0].newInstance(new Object[] { this });
-		} catch (Exception e1) {
-			// freebranch.main.Resources.getInstance().logExecption(e1);
+		if (Tools.isMacOsX()) {
+			installMacChanges();
 		}
 		return ctrl;
+	}
+
+	/**
+	 * macOS: application menu (About, Preferences, Quit) and maps opened from
+	 * the Finder. Loaded by name, as it is part of the built-in plugins.
+	 */
+	private void installMacChanges() {
+		try {
+			Class.forName("accessories.plugins.MacChanges")
+					.getConstructor(FreeMindMain.class).newInstance(this);
+		} catch (Exception e) {
+			freebranch.main.Resources.getInstance().logException(e);
+		}
 	}
 
 	private int getMaximumNumberOfMapsToLoad(String[] args) {

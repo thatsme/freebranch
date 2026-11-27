@@ -97,7 +97,7 @@ JDKs, so the jar is kept in the repository. The `clean` target deletes it;
 a full rebuild therefore removes `bin/classes`, `bin/testclasses` and
 `bin/dist` instead.
 
-The application icon, splash screen and help logo are drawn as SVG in
+The application icon and splash screen are drawn as SVG in
 `images/branding/`. `java -cp lib/jsvg-2.2.0.jar tools/RenderBranding.java`
 renders them into the PNG, ICO and ICNS files used by the program.
 

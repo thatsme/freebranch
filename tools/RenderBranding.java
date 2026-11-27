@@ -4,8 +4,7 @@
 //   java -cp lib/jsvg-2.2.0.jar tools/RenderBranding.java
 //
 // Writes images/FreeBranchIcon-<size>.png, images/FreeBranch.ico,
-// images/FreeBranch.icns, images/FreeBranchSplash.png and
-// plugins/help/doc/freebranch-logo.png.
+// images/FreeBranch.icns and images/FreeBranchSplash.png.
 
 import com.github.weisj.jsvg.SVGDocument;
 import com.github.weisj.jsvg.parser.SVGLoader;
@@ -44,9 +43,6 @@ public class RenderBranding {
 
 		SVGDocument splash = load("images/branding/freebranch-splash.svg");
 		write(new File(out, "FreeBranchSplash.png"), png(render(splash, 300, 200)));
-
-		SVGDocument logo = load("images/branding/freebranch-logo.svg");
-		write(new File("plugins/help/doc/freebranch-logo.png"), png(render(logo, 132, 70)));
 		System.out.println("Branding images written to " + out.getAbsolutePath());
 	}
 

@@ -12,6 +12,13 @@ Platform
   Finder) uses java.awt.Desktop instead of the removed com.apple.eawt.
   FreeBranch.app is registered for .mm files, so maps open with a
   double-click. tools/smoke-macos.sh tests the built disk image.
+* Removed parts of FreeMind 1.0.1 that FreeBranch does not use: the File
+  mode (file system shown as a map), the JavaHelp manual from FreeMind
+  0.x (the FreeBranch manual opens with Help > Documentation), the
+  LaTeX plugin (HotEqn, not built), the unused Scheme mode, Form
+  editor and Format new nodes plugins, and the old release targets of
+  build.xml (AppBundler/JarBundler app, mkdmg.sh, Inno Setup
+  installers). jpackage builds the application on all platforms.
 Security
 * Encrypted nodes and maps use AES-256-GCM with PBKDF2-HMAC-SHA256
   (600,000 iterations) instead of password-based DES. Content encrypted

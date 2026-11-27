@@ -19,7 +19,7 @@
  *
  * Created on 25.08.2004
  */
-/*$Id: MacChanges.java.not_here,v 1.1.4.6.2.9 2009/05/19 18:28:12 christianfoltin Exp $*/
+/*$Id: MacChanges.java,v 1.1.4.6.2.9 2009/05/19 18:28:12 christianfoltin Exp $*/
 package accessories.plugins;
 
 import java.awt.Desktop;

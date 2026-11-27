@@ -40,10 +40,6 @@ XPP3 attribution, as required by its license:
 | Apache Xerces2 | 2.5.0 | `svg/xerces_2_5_0.jar` | Apache License 2.0 |
 | Apache XML Commons External | 1.3.04 | `svg/xml-apis.jar`, `svg/xml-apis-ext.jar` | Apache License 2.0; W3C Software License (DOM, SAC) |
 | JMapViewer (OpenStreetMap / JOSM project) | 2013 | `map/JMapViewer.jar` | GNU GPL, version 2 or later |
-| JavaHelp (Sun Microsystems) | 2.0_01 | `help/jhall.jar` | See note below |
-
-JavaHelp was released as open source by Sun Microsystems under the GNU GPL,
-version 2, with the Classpath Exception.
 
 ## Images, data and stylesheets
 
@@ -66,6 +62,3 @@ map.
 | Apache Ant | `tools/ant/` | Apache License 2.0 |
 | JUnit 3.8 | `lib/junit.jar` | Common Public License 1.0 |
 | JiBX binding compiler, Apache BCEL | `lib/jibx/jibx-bind.jar`, `jibx-extras.jar`, `bcel.jar` | BSD License; Apache License 2.0 |
-| JarBundler | `lib/jarbundler-2.0.0.jar` | Apache License 2.0 |
-| AppBundler (Oracle) | `lib/appbundler-1.0.jar` | GNU GPL, version 2, with the Classpath Exception |
-| HotEqn (LaTeX plugin, not built by default) | `plugins/latex/HotEqn.jar` | GNU GPL, version 3 |
