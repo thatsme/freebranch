@@ -273,10 +273,10 @@ public class FreeMindCommon {
 	public String getFreemindBaseDirOld() {
 		if (baseDir == null) {
 			final String classPath = System.getProperty("java.class.path");
-			final String mainJarFile = "freemind.jar";
+			final String mainJarFile = "freebranch.jar";
 			int lastpos = classPath.indexOf(mainJarFile);
 			int firstpos = 0;
-			// if freemind.jar is not found in the class path use user.dir as
+			// if freebranch.jar is not found in the class path use user.dir as
 			// Basedir
 			if (lastpos == -1) {
 				baseDir = System.getProperty("user.dir");
@@ -284,7 +284,7 @@ public class FreeMindCommon {
 				return baseDir;
 			}
 			/*
-			 * fc: Now, if freemind.jar is the first, firstpos == -1. This
+			 * fc: Now, if freebranch.jar is the first, firstpos == -1. This
 			 * results in bad results in the substring method, or not??
 			 */
 			firstpos = classPath.lastIndexOf(File.pathSeparator, lastpos) + 1;
@@ -299,8 +299,8 @@ public class FreeMindCommon {
 			baseDir = basePath.getAbsolutePath();
 			logger.info("First basedir is: " + baseDir);
 			/*
-			 * I suppose, that here, the freemind.jar is removed together with
-			 * the last path. Example: /home/foltin/freemindapp/lib/freemind.jar
+			 * I suppose, that here, the freebranch.jar is removed together with
+			 * the last path. Example: /home/foltin/freemindapp/lib/freebranch.jar
 			 * gives /home/foltin/freemindapp
 			 */
 			lastpos = baseDir.lastIndexOf(File.separator);
@@ -314,7 +314,7 @@ public class FreeMindCommon {
 	/*
 	 * We define the base dir of FreeMind as the directory where accessories,
 	 * plugins and other things are to be found. We expect it to be either the
-	 * directory where the main jar file is (freemind.jar), or the root of the
+	 * directory where the main jar file is (freebranch.jar), or the root of the
 	 * class hierarchy (if no jar file is used), after any 'lib' directory is
 	 * removed. One can overwrite this definition by setting the
 	 * freemind.base.dir property.
@@ -352,7 +352,7 @@ public class FreeMindCommon {
 						file = file.getParentFile();
 					/*
 					 * Now, we remove the lib directory: Example:
-					 * /home/foltin/freemindapp/lib/freemind.jar gives
+					 * /home/foltin/freemindapp/lib/freebranch.jar gives
 					 * /home/foltin/freemindapp
 					 */
 					if (file.getName().equals("lib"))

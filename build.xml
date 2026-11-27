@@ -27,7 +27,7 @@
 	<property name="dist_macos_app" location="${dist_macos}/${dist_macos_app_name}"/>
 	<property name="dist_macos_contents" location="${dist_macos_app}/Contents"/>
 	<property name="dist_macos_info" location="${dist_macos_contents}/Info.plist"/>
-	<property name="FM.jar" location="${dist.lib}/freemind.jar"/>
+	<property name="FM.jar" location="${dist.lib}/freebranch.jar"/>
 	<property name="test.reports" location="bin/reports/" />
 	<property name="post" location="post" />
 	<property name="debug" value="on" />
@@ -62,7 +62,7 @@
 	<path id="jars.path">
 	  <fileset dir="${src}">
 	    <include name="**/*.jar" />
-	    <!-- not build output (an older freemind.jar would shadow the classes under test) -->
+	    <!-- not build output (an older freebranch.jar would shadow the classes under test) -->
 	    <exclude name="bin/**" />
 	    <exclude name="tools/**" />
 	  </fileset>
@@ -214,20 +214,18 @@
 		<!-- launchers for the built program (they need lib/ next to them) -->
 		<copy todir="${dist}">
 			<fileset dir="${src}/launchers">
-				  <include name="freemind.bat"/>
-				  <include name="freemindw.bat"/>
-				  <include name="freemind.sh"/>
+				  <include name="freebranch.bat"/>
+				  <include name="freebranchw.bat"/>
+				  <include name="freebranch.sh"/>
 			</fileset>
 		</copy>
 		<copy todir="${dist}">
 			<fileset dir="${src}">
 				  <include name="license"/>
 				  <include name="patterns.xml"/>
-				  <include name="dictionaries.properties"/>
-				  <include name="dictionary_??.ortho"/>
 			</fileset>
 		</copy>
-		<chmod file="${dist}/freemind.sh" perm="u+rx"/>
+		<chmod file="${dist}/freebranch.sh" perm="u+rx"/>
 		<mkdir dir="${dist}/doc" />
 		<copy todir="${dist}/doc">
 			<fileset dir="${src}/doc/">
@@ -314,7 +312,7 @@
 			<arg value="--vendor" /><arg value="FreeBranch" />
 			<arg value="--description" /><arg value="FreeBranch - free mind mapping software" />
 			<arg value="--input" /><arg file="${package}/input" />
-			<arg value="--main-jar" /><arg value="lib/freemind.jar" />
+			<arg value="--main-jar" /><arg value="lib/freebranch.jar" />
 			<arg value="--main-class" /><arg value="freebranch.main.FreeMindStarter" />
 			<arg value="--icon" /><arg file="${src}/images/FreeBranch.ico" />
 			<arg value="--java-options" /><arg value="-Djava.security.manager=allow" />
@@ -378,8 +376,7 @@
 		</copy>
 		<copy todir="${dist_macos_contents}/Resources/Java">
 			<fileset dir="${dist}">
-				<include name="doc/*" />
-				<include name="dictionar*" />
+				<include name="doc/*" />
 			</fileset>
 		</copy>
 		<!-- change freemind.properties -->
@@ -391,7 +388,7 @@
 		<replaceregexp byline="true" file="${dist_macos}/freemind.properties" match="^#freemind.base.dir.*$" replace="freemind.base.dir=${dist_macos_app_name}" flags="gim">
 		</replaceregexp>
 		<!-- update jar -->
-		<jar file="${dist_macos_contents}/Java/freemind.jar" update="true">
+		<jar file="${dist_macos_contents}/Java/freebranch.jar" update="true">
 			<fileset dir="${dist_macos}">
 				<include name="freemind.properties"/>
 			</fileset>
@@ -525,7 +522,7 @@
 			<attribute name="Built-Number" value="${build.number}" />
 			<attribute name="Created-By" value="Joerg Mueller, Daniel Polansky, Christian Foltin, Dimitry Polivaev, and others." />
 			<attribute name="Main-Class" value="freebranch.main.FreeMindStarter" />
-			<attribute name="Class-Path" value="freemind.jar .. flatlaf-3.8.jar flatlaf-extras-3.8.jar jsvg-2.2.0.jar commons-lang-2.0.jar forms-1.0.5.jar jibx/jibx-run.jar jibx/xpp3.jar jibx-run.jar xpp3.jar bindings.jar jortho.jar xalan.jar serializer.jar xml-apis.jar xercesImpl.jar SimplyHTML/gnu-regexp-1.1.4.jar gnu-regexp-1.1.4.jar SimplyHTML/SimplyHTML.jar SimplyHTML.jar"/>
+			<attribute name="Class-Path" value="freebranch.jar .. flatlaf-3.8.jar flatlaf-extras-3.8.jar jsvg-2.2.0.jar commons-lang-2.0.jar forms-1.0.5.jar jibx/jibx-run.jar jibx/xpp3.jar jibx-run.jar xpp3.jar bindings.jar jortho.jar xalan.jar serializer.jar xml-apis.jar xercesImpl.jar SimplyHTML/gnu-regexp-1.1.4.jar gnu-regexp-1.1.4.jar SimplyHTML/SimplyHTML.jar SimplyHTML.jar"/>
 		</manifest>
 		<jar jarfile="${FM.jar}"
 		     manifest="${temp.manifest.file}"
@@ -546,7 +543,7 @@
 				<include name="i18n/Resources_*.properties"/>
 				<include name="mindmap_menus.xml"/>
 				<include name="**/freemind_version_updater.xslt"/>
-				<include name="dictionar*"/>
+				<include name="i18n/spelling/*"/>
 			</fileset>
 		</jar>
 		<delete file="${temp.manifest.file}" failonerror="false"/>

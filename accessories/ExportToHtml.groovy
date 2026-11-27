@@ -22,7 +22,7 @@
 
 /** 
  * To use this script, call 
- * java -Dstartup_groovy_script=accessories\ExportToHtml.groovy -jar lib\freemind.jar
+ * java -Dstartup_groovy_script=accessories\ExportToHtml.groovy -jar lib\freebranch.jar
  */
 
 // show map (otherwise it can't be exported)

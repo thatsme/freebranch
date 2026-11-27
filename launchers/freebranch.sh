@@ -16,7 +16,7 @@
 # 2008-05-20 (fc): -Xmx256M -Djava.security.manager=allow added
 # 2008-08-08 (ewl) accept OpenJDK as valid VM to run FreeMind.
 
-# we only want to test the script, not FreeMind itself
+# we only want to test the script, not FreeBranch itself
 if ( echo "${DEBUG}" | grep -qe "script" )
 then
 	set -x
@@ -83,10 +83,10 @@ findjava() {
 		then
 			_error "Your Java VM is not a complete implementation," \
 			       "=======================================" \
-			       "FREEMIND WILL MOST PROBABLY *NOT* WORK," \
+			       "FREEBRANCH WILL MOST PROBABLY *NOT* WORK," \
 			       "=======================================" \
 			       "define JAVACMD, JAVA_BINDIR, JAVA_HOME or PATH in order" \
-			       "to point to such a VM. See the manpage of freemind(1) for details."
+			       "to point to such a VM. See the manpage of freebranch(1) for details."
 			JAVA_TYPE=other
 		else
 			JAVA_TYPE=sun
@@ -112,7 +112,7 @@ output_debug_info() {
 	then
 		return 0
 	fi
-	_debug "Freemind parameters are '${@}'."
+	_debug "FreeBranch parameters are '${@}'."
 	_debug "$(uname -a)"
 	if [ -x "$(which lsb_release 2>/dev/null)" ]
 	then
@@ -123,11 +123,11 @@ output_debug_info() {
 	if [ -x "$(which dpkg 2>/dev/null)" ]
 	then
 		_debug "The following DEB packages are installed:"
-		COLUMNS=132 dpkg -l | grep -i -e freemind >&2
+		COLUMNS=132 dpkg -l | grep -i -e freebranch >&2
 	elif [ -x "$(which rpm 2>/dev/null)" ]
 	then
 		_debug "The following RPM packages are installed:"
-		rpm -qa | grep -i -e freemind >&2
+		rpm -qa | grep -i -e freebranch >&2
 	else
 		_debug "Neither dpkg nor rpm is installed."
 	fi
@@ -137,7 +137,7 @@ output_debug_info() {
 
 #--------- Put the environment together --------------------------------
 
-_source /etc/freemind/freemindrc
+_source /etc/freebranch/freebranchrc
 _source ~/.freemind/freemindrc
 
 findjava
@@ -158,28 +158,28 @@ else
 	freefile="$0"
 fi
 freepath=$(dirname "${freefile}")
-freepath="${freepath%/bin}" # nothing happens if freemind is not installed
+freepath="${freepath%/bin}" # nothing happens if freebranch is not installed
                             # under something/bin
 
-# we try different possibilities to find freemind.jar
+# we try different possibilities to find freebranch.jar
 for jar in "${FREEMIND_BASE_DIR}" \
-	"${freepath}" "${freepath}/share/freemind" "${freepath}/freemind"
+	"${freepath}" "${freepath}/share/freebranch" "${freepath}/freebranch"
 do
-	if [ -f "${jar}/lib/freemind.jar" ]
+	if [ -f "${jar}/lib/freebranch.jar" ]
 	then
 		freedir="${jar}"
-		_debug "Freemind Directory is '${jar}'."
+		_debug "FreeBranch Directory is '${jar}'."
 		break
 	fi
 done
 
 if [ -z "${freedir}" ]
 then
-	_error "Couldn't find freemind under '${freepath}'."
+	_error "Couldn't find freebranch under '${freepath}'."
 	exit 1
 fi
 
-if [ ! -f ~/.freemind/patterns.xml ] && [ -f /etc/freemind/patterns.xml ]
+if [ ! -f ~/.freemind/patterns.xml ] && [ -f /etc/freebranch/patterns.xml ]
 then
 	if [ ! -d ~/.freemind ]
 	then
@@ -187,15 +187,15 @@ then
 		mkdir -p ~/.freemind
 	fi
 	_debug "Copying patterns.xml to ~/.freemind."
-	cp /etc/freemind/patterns.xml ~/.freemind/patterns.xml
+	cp /etc/freebranch/patterns.xml ~/.freemind/patterns.xml
 fi
 
-#--------- Call (at last) FreeMind -------------------------------------
+#--------- Call (at last) FreeBranch -------------------------------------
 
 # The CLASSPATH also lets one specify additional jars, which is good, if
 # you want to add a new Look&Feel jar (the motif one is so ugly...).
 # 
-CLASSPATH="${ADD_JARS}:${CLASSPATH}:${freedir}/lib/freemind.jar:\
+CLASSPATH="${ADD_JARS}:${CLASSPATH}:${freedir}/lib/freebranch.jar:\
 ${freedir}/lib/jibx/jibx-run.jar:\
 ${freedir}/lib/jibx/xpp3.jar:\
 ${freedir}/lib/bindings.jar:\
@@ -213,10 +213,10 @@ ${freedir}"
 if [ "${JAVA_TYPE}" = "sun" ]
 then
 	_debug "Calling: '${JAVACMD} -Dfreemind.base.dir=${freedir} -cp ${CLASSPATH} freebranch.main.FreeMindStarter  $@'."
-	( echo "${DEBUG}" | grep -qe "exit" ) && exit 0 # do not start FreeMind
+	( echo "${DEBUG}" | grep -qe "exit" ) && exit 0 # do not start FreeBranch
 	"${JAVACMD}" -Xmx256M -Djava.security.manager=allow -Dfreemind.base.dir="${freedir}" -cp "${CLASSPATH}" freebranch.main.FreeMindStarter "$@"
 else # non-Sun environments don't work currently.
 	_debug "Calling: '${JAVACMD} -Dgnu.java.awt.peer.gtk.Graphics=Graphics2D -Dfreemind.base.dir=${freedir} -cp ${CLASSPATH} freebranch.main.FreeMindStarter  $@'."
-	( echo "${DEBUG}" | grep -qe "exit" ) && exit 0 # do not start FreeMind
+	( echo "${DEBUG}" | grep -qe "exit" ) && exit 0 # do not start FreeBranch
 	"${JAVACMD}" -Xmx256M -Djava.security.manager=allow -Dgnu.java.awt.peer.gtk.Graphics=Graphics2D -Dfreemind.base.dir="${freedir}" -cp "${CLASSPATH}" freebranch.main.FreeMindStarter "$@"
 fi

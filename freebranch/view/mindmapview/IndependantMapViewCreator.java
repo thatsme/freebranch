@@ -53,7 +53,7 @@ public class IndependantMapViewCreator {
 		System.setProperty("java.awt.headless", "true");
 		if (args.length != 2) {
 			System.out
-					.println("Export map to png.\nUsage:\n java -jar lib/freemind.jar freebranch.view.mindmapview.IndependantMapViewCreator <map_path>.mm <picture_path>.png");
+					.println("Export map to png.\nUsage:\n java -jar lib/freebranch.jar freebranch.view.mindmapview.IndependantMapViewCreator <map_path>.mm <picture_path>.png");
 			System.exit(0);
 		}
 		FreeMindMainMock freeMindMain = new FreeMindMainMock();

@@ -260,6 +260,9 @@ public class FreeMind extends JFrame implements FreeMindMain {
 
 	private ImageIcon mWindowIcon;
 
+	/** Class path folder of the spell checker dictionaries. */
+	private static final String SPELLING_DICTIONARIES = "i18n/spelling/";
+
 	private boolean mStartupDone = false;
 
 	private List mStartupDoneListeners = new Vector();
@@ -996,22 +999,19 @@ public class FreeMind extends JFrame implements FreeMindMain {
 			Tools.safeEquals("true", props.getProperty(FreeMindCommon.CHECK_SPELLING));
 		if (checkSpelling) {
 			try {
-				// TODO filter languages in dictionaries.properties like this:
-//				String[] languages = "en,de,es,fr,it,nl,pl,ru,ar".split(",");
-//				for (int i = 0; i < languages.length; i++) {
-//					System.out.println(new File("dictionary_" + languages[i] + ".ortho").exists());
-//				}
-				String decodedPath = Tools.getFreeMindBasePath();
-				URL url = null;
-				if (new File (decodedPath).exists()) {
-					url = new URL("file", null, decodedPath);
+				// dictionaries.properties and dictionary_<lang>.ortho are
+				// shipped in the application jar under i18n/spelling/.
+				URL index = getResource(SPELLING_DICTIONARIES
+						+ "dictionaries.properties");
+				if (index == null) {
+					logger.warning("Spelling dictionaries not found in "
+							+ SPELLING_DICTIONARIES);
+					return;
 				}
-				SpellChecker.registerDictionaries(url, Locale.getDefault().getLanguage());
+				SpellChecker.registerDictionaries(new URL(index, "./"),
+						Locale.getDefault().getLanguage());
 			} catch (MalformedURLException e) {
 				freebranch.main.Resources.getInstance().logException(e);
-			} catch (UnsupportedEncodingException e) {
-				freebranch.main.Resources.getInstance().logException(e);
-				
 			}
 		}
 	}

@@ -1,9 +1,15 @@
-# FreeMind
+<p align="center">
+  <img src="images/FreeBranchIcon-128.png" alt="FreeBranch hummingbird" width="128" height="128">
+</p>
 
-FreeMind is a mind mapping application written in Java. This repository
-continues FreeMind 1.0.1 on current Java (21) with a modernized user
-interface, current libraries and additional features. The map file format
-(`.mm`) stays compatible with FreeMind 1.0.
+<h1 align="center">FreeBranch</h1>
+
+<p align="center">Mind mapping in Java, based on FreeMind</p>
+
+FreeBranch is a mind mapping application written in Java. It continues
+FreeMind 1.0.1 on current Java (21) with a modernized user interface,
+current libraries and additional features. The map file format (`.mm`)
+stays compatible with FreeMind 1.0.
 
 ## Features
 
@@ -23,7 +29,9 @@ formats), and in addition:
   pasting of Markdown headings and lists as branches.
 - **Images** – pasted images are stored as PNG in a folder next to the map;
   large images are shown scaled down.
-- **Crash recovery** – after FreeMind was not closed normally, unsaved
+- **Shared maps** – a map can be shared on the local network and edited
+  together; pictures travel with the map.
+- **Crash recovery** – after FreeBranch was not closed normally, unsaved
   changes from automatic saves can be restored.
 - **Security** – encrypted nodes use AES-256-GCM (maps encrypted with
   earlier versions still open). Scripts in maps are shown before they run;
@@ -34,12 +42,15 @@ The detailed list of changes is in [history.txt](history.txt).
 ## Running
 
 The `package` build (see below) produces a self-contained Windows
-application: `FreeMind.exe` with its own Java runtime, no separate Java
+application: `FreeBranch.exe` with its own Java runtime, no separate Java
 installation needed.
 
 Alternatively, with Java 21 or later installed, the built program in
-`bin/dist` is started with `freemind.bat` (Windows) or `freemind.sh`
-(Linux, macOS).
+`bin/dist` is started with `freebranch.bat` (Windows; `freebranchw.bat`
+without a console window) or `freebranch.sh` (Linux, macOS).
+
+Preferences, automatic saves and logs are kept in the `.freemind` folder
+in the user's home directory, the same folder FreeMind uses.
 
 ## Building
 
@@ -48,10 +59,20 @@ Requirements: JDK 21 or later. Apache Ant is included (`tools/`).
 | Command | Result |
 |---|---|
 | `tools/ant.cmd dist` (Windows) or `tools/ant.sh dist` | Program in `bin/dist` |
-| `tools/ant.cmd package` | `bin/package/FreeMind/FreeMind.exe` with bundled Java runtime, and `bin/package/FreeMind-<version>-windows.zip` |
+| `tools/ant.cmd package` | `bin/package/FreeBranch/FreeBranch.exe` with bundled Java runtime, and `bin/package/FreeBranch-<version>-windows.zip` |
 | `tools/ant.cmd test` | JUnit tests; reports in `bin/reports` |
 
 All build output goes to `bin/`.
+
+`lib/bindings.jar` holds the classes generated from `freemind_actions.xsd`.
+The JiBX binding compiler that generates them does not run on current
+JDKs, so the jar is kept in the repository. The `clean` target deletes it;
+a full rebuild therefore removes `bin/classes`, `bin/testclasses` and
+`bin/dist` instead.
+
+The application icon, splash screen and help logo are drawn as SVG in
+`images/branding/`. `java -cp lib/jsvg-2.2.0.jar tools/RenderBranding.java`
+renders them into the PNG, ICO and ICNS files used by the program.
 
 ## Project layout
 
@@ -61,20 +82,23 @@ All build output goes to `bin/`.
 | `accessories/` | Bundled plugins (`accessories/plugins`) and export/import stylesheets (XSLT) |
 | `plugins/` | Optional plugins: scripting (Groovy), SVG/PDF export, map viewer, help, collaboration |
 | `lib/` | Libraries used by the application |
-| `images/` | Icons and images (`images/svg`: SVG icons) |
+| `images/` | Icons and images (`images/svg`: SVG icons, `images/branding`: icon and splash sources) |
+| `i18n/` | Translations (`Resources_<language>.properties`) and spell checker dictionaries (`i18n/spelling`) |
 | `tests/` | JUnit tests |
 | `launchers/` | Start scripts copied into the built program |
 | `tools/` | Bundled Apache Ant and helper scripts |
-| `i18n/Resources_*.properties` | Translations |
 | `freemind.properties` | Default preferences |
 
 ## License
 
-FreeMind is free software under the GNU General Public License, version 2
-or (at your option) any later version; see [license](license).
+FreeBranch is free software under the GNU General Public License, version
+2 or (at your option) any later version; see [license](license).
+
+FreeBranch is based on FreeMind, Copyright © 2000-2013 Joerg Mueller,
+Daniel Polansky, Christian Foltin, Dimitry Polivaev and others.
 
 Bundled third-party components keep their own licenses, among them:
 FlatLaf (Apache License 2.0), JSVG (MIT), Lucide icons (ISC,
 `images/svg/LICENSE-lucide.txt`), Apache Groovy (Apache License 2.0),
 Apache Batik and FOP (Apache License 2.0), Apache Xalan and Xerces (Apache
-License 2.0).
+License 2.0), JOrtho (GPL).

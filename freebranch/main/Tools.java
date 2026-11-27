@@ -122,14 +122,14 @@ public class Tools {
 	/**
 	 * 
 	 */
-	public static final String FREEMIND_LIB_FREEMIND_JAR = "lib/freemind.jar";
+	public static final String FREEMIND_LIB_FREEMIND_JAR = "lib/freebranch.jar";
 
 	private static java.util.logging.Logger logger = null;
 	static {
 		logger = freebranch.main.Resources.getInstance().getLogger("Tools");
 	}
 
-	public static final String CONTENTS_JAVA_FREEMIND_JAR = "Contents/Java/freemind.jar";
+	public static final String CONTENTS_JAVA_FREEMIND_JAR = "Contents/Java/freebranch.jar";
 
 	public static final String FREE_MIND_APP_CONTENTS_RESOURCES_JAVA = "Contents/Resources/Java/";
 
