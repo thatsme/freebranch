@@ -335,10 +335,48 @@ public class Controller implements MapModuleChangeObserver {
 		mapModuleManager = new MapModuleManager(this);
 		mapModuleManager.addListener(this);
 		if (!Tools.isAvailableFontFamily(getProperty("defaultfont"))) {
-			logger.warning("Warning: the font you have set as standard - "
-					+ getProperty("defaultfont") + " - is not available.");
-			frame.setProperty("defaultfont", "SansSerif");
+			useAvailableDefaultFont();
 		}
+	}
+
+	/** Preferred node fonts per platform, the first available one is used. */
+	private static final String[] MAC_FONTS = { "Helvetica Neue", "Helvetica" };
+	private static final String[] WINDOWS_FONTS = { "Segoe UI", "Tahoma", "Arial" };
+	private static final String[] OTHER_FONTS = { "Noto Sans", "DejaVu Sans",
+			"Liberation Sans" };
+
+	/**
+	 * The default node font of freemind.properties (Segoe UI) exists on
+	 * Windows only. When it is missing, the platform's font becomes the
+	 * default as well, so it is not stored in the user's preferences as if
+	 * chosen there. A missing font the user chose is replaced the same way,
+	 * with a warning.
+	 */
+	private void useAvailableDefaultFont() {
+		String configured = getProperty("defaultfont");
+		String font = getPlatformFont();
+		if (configured != null
+				&& configured.equals(frame.getDefaultProperty("defaultfont"))) {
+			logger.info("Default font " + configured + " is not available, using "
+					+ font + ".");
+			frame.setDefaultProperty("defaultfont", font);
+		} else {
+			logger.warning("The font you have set as standard - " + configured
+					+ " - is not available, using " + font + ".");
+		}
+		frame.setProperty("defaultfont", font);
+	}
+
+	private static String getPlatformFont() {
+		String[] fonts = Tools.isMacOsX() ? MAC_FONTS
+				: Tools.isWindows() ? WINDOWS_FONTS : OTHER_FONTS;
+		for (String font : fonts) {
+			if (Tools.isAvailableFontFamily(font)) {
+				return font;
+			}
+		}
+		// logical font, always available
+		return "SansSerif";
 	}
 
 	//

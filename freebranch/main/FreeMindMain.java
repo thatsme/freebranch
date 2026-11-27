@@ -264,6 +264,9 @@ public interface FreeMindMain {
 	 */
 	public String getAdjustableProperty(String label);
 
+	/** The value from freemind.properties, without the user's changes. */
+	public String getDefaultProperty(String key);
+
 	public void setDefaultProperty(String key, String value);
 
 	public abstract JComponent getContentComponent();

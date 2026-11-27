@@ -194,6 +194,10 @@ public class FreeMindMainMock implements FreeMindMain {
 		return null;
 	}
 
+	public String getDefaultProperty(String pKey) {
+		return getProperty(pKey);
+	}
+
 	public void setDefaultProperty(String pKey, String pValue) {
 		// TODO Auto-generated method stub
 

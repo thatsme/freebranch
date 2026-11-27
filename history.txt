@@ -12,6 +12,10 @@ Platform
   Finder) uses java.awt.Desktop instead of the removed com.apple.eawt.
   FreeBranch.app is registered for .mm files, so maps open with a
   double-click. tools/smoke-macos.sh tests the built disk image.
+* The default node font is Segoe UI on Windows, Helvetica Neue on macOS
+  and Noto Sans, DejaVu Sans or Liberation Sans on Linux. Before, every
+  platform without Segoe UI logged a warning and stored SansSerif in the
+  user's preferences as if chosen there.
 * Removed parts of FreeMind 1.0.1 that FreeBranch does not use: the File
   mode (file system shown as a map), the JavaHelp manual from FreeMind
   0.x (the FreeBranch manual opens with Help > Documentation), the
