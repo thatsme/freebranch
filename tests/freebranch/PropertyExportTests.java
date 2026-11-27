@@ -61,8 +61,27 @@ public class PropertyExportTests extends FreeMindTestBase {
 	static final String[][] CHECKS = { { "name", "Owner" },
 			{ "text", "Anna" }, { "choice", "in progress" },
 			{ "number", "6500|6,500|6.500" },
-			{ "date", "2026-12-10|Dec 10, 2026|10.12.2026|12/10/26" },
+			{ "date", "2026-12-10|Dec 10, 2026|10.12.2026|12/10/26|"
+					+ localDates() },
 			{ "link", "https://example.org/spec" } };
+
+	/**
+	 * The test date as this computer's locale writes it (e.g. "10 Dec 2026"
+	 * in en-GB), so the check passes in any region setting.
+	 */
+	static String localDates() {
+		java.util.Date d = new java.util.GregorianCalendar(2026,
+				java.util.Calendar.DECEMBER, 10).getTime();
+		StringBuilder b = new StringBuilder();
+		for (int style : new int[] { java.text.DateFormat.SHORT,
+				java.text.DateFormat.MEDIUM, java.text.DateFormat.LONG }) {
+			if (b.length() > 0) {
+				b.append('|');
+			}
+			b.append(java.text.DateFormat.getDateInstance(style).format(d));
+		}
+		return b.toString();
+	}
 
 	public void testReport() throws Exception {
 		List<String> lines = new ArrayList<>();

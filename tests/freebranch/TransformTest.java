@@ -48,9 +48,15 @@ public class TransformTest extends FreeMindTestBase {
 	public TransformTest() throws IOException {
 	}
 
+	/** A file in the system temp folder (there is no /tmp on Windows). */
+	private static String tempFile(String name) {
+		return new java.io.File(System.getProperty("java.io.tmpdir"), name)
+				.getPath();
+	}
+
 	public void testExportHtmlWithImage() throws Exception {
 		String mapFileToBeExported = TESTMAP_MM;
-		String destinationFileName = "/tmp/test2.html";
+		String destinationFileName = tempFile("test2.html");
 		Properties properties = getProperties(EXPORT_WITH_XSLT_XML,
 				"accessories/plugins/ExportWithXSLT_HTML3.properties");
 		doExportWithExportPlugin(mapFileToBeExported, destinationFileName,
@@ -59,7 +65,7 @@ public class TransformTest extends FreeMindTestBase {
 
 	public void testExportOoo() throws Exception {
 		String mapFileToBeExported = TESTMAP_MM;
-		String destinationFileName = "/tmp/test_ooo.odt";
+		String destinationFileName = tempFile("test_ooo.odt");
 		Properties properties = getProperties(EXPORT_TO_OOO,
 				"accessories/plugins/ExportToOoWriter.properties");
 

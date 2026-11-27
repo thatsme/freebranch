@@ -419,6 +419,20 @@ public class Tools {
 	 * couldn't find it. You can create a new absolute url with
 	 * "new URL(URL context, URL relative)".
 	 */
+	/**
+	 * @return the drive part ("/c:") of a file URL path like "/c:/Users/x",
+	 *         or null when the path has no Windows drive letter.
+	 */
+	private static String windowsDrive(String urlPath) {
+		if (urlPath != null && urlPath.length() >= 3
+				&& urlPath.charAt(0) == '/'
+				&& Character.isLetter(urlPath.charAt(1))
+				&& urlPath.charAt(2) == ':') {
+			return urlPath.substring(0, 3);
+		}
+		return null;
+	}
+
 	public static String toRelativeURL(URL base, URL target) {
 		// Precondition: If URL is a path to folder, then it must end with '/'
 		// character.
@@ -428,6 +442,19 @@ public class Tools {
 		}
 		String baseString = base.getFile();
 		String targetString = target.getFile();
+		// Windows: files on different drives have no relative path between
+		// them, so the link stays absolute. Same drive with different letter
+		// case (c: and C:) is the same drive.
+		String baseDrive = windowsDrive(baseString);
+		String targetDrive = windowsDrive(targetString);
+		if (baseDrive != null || targetDrive != null) {
+			if (baseDrive == null || targetDrive == null
+					|| !baseDrive.equalsIgnoreCase(targetDrive)) {
+				return target.toString();
+			}
+			targetString = baseDrive
+					+ targetString.substring(targetDrive.length());
+		}
 		String result = "";
 		// remove filename from URL
 		targetString = targetString.substring(0,

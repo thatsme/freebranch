@@ -129,9 +129,13 @@ public class ToolsTests extends FreeMindTestBase {
 		if (Tools.isWindows()) {
 			String pathname = WINDOWS_PATH_WITH_SPECIAL_CHAR;
 			File input = new File(pathname);
-			String expected = pathname;
+			// different drives: no relative path, the link stays absolute
+			String expected = Tools.fileToUrl(input).toString();
 			File mapFile = new File(WINDOWS_PATH_C_USERS_TMP_IM_MM);
 			testCorrectRelativism(input, expected, mapFile);
+			// same drive, different letter case: still relative
+			assertEquals("../downloads/a.pdf", Tools.fileToRelativeUrlString(
+					new File("C:\\Users\\foltin\\downloads\\a.pdf"), mapFile));
 		}
 	}
 
