@@ -1,0 +1,103 @@
+/*FreeMind - A Program for creating and viewing Mindmaps
+ *Copyright (C) 2000-2026  Joerg Mueller, Daniel Polansky, Christian Foltin and others.
+ *
+ *See COPYING for Details
+ *
+ *This program is free software; you can redistribute it and/or
+ *modify it under the terms of the GNU General Public License
+ *as published by the Free Software Foundation; either version 2
+ *of the License, or (at your option) any later version.
+ *
+ *This program is distributed in the hope that it will be useful,
+ *but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *GNU General Public License for more details.
+ *
+ *You should have received a copy of the GNU General Public License
+ *along with this program; if not, write to the Free Software
+ *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+package accessories.plugins;
+
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.net.URL;
+
+import javax.swing.JFileChooser;
+import javax.swing.JOptionPane;
+import javax.xml.transform.Transformer;
+import javax.xml.transform.TransformerFactory;
+import javax.xml.transform.stream.StreamResult;
+import javax.xml.transform.stream.StreamSource;
+
+import freemind.controller.Controller;
+import freemind.extensions.ExportHook;
+import freemind.extensions.ModeControllerHookAdapter;
+import freemind.main.FreeMindCommon;
+import freemind.modes.FreeMindFileDialog;
+import freemind.modes.MindMap;
+import freemind.modes.ModeController;
+import freemind.modes.mindmapmode.MindMapMapModel;
+
+/**
+ * File > Import > OPML: opens an outline (from XMind, OmniOutliner,
+ * Workflowy and other outliners) as a new, unsaved map. Notes (_note) and
+ * other outline attributes (as properties) are kept.
+ */
+public class ImportOpml extends ModeControllerHookAdapter {
+
+	public void startupMapHook() {
+		super.startupMapHook();
+		ModeController controller = getController();
+		FreeMindFileDialog chooser = controller
+				.getFileChooser(new ExportHook.ImageFilter("opml",
+						getResourceString("file_description")));
+		if (chooser.showOpenDialog(controller.getFrame().getContentPane()) != JFileChooser.APPROVE_OPTION) {
+			return;
+		}
+		File opml = chooser.getSelectedFile();
+		try {
+			URL xsl = getResource("accessories/opml2mm.xsl");
+			byte[] map = toMap(opml, xsl);
+			File temp = File.createTempFile("import-", "."
+					+ FreeMindCommon.FREEMIND_FILE_EXTENSION_WITHOUT_DOT,
+					new File(controller.getFrame().getFreemindDirectory()));
+			try {
+				try (FileOutputStream out = new FileOutputStream(temp)) {
+					out.write(map);
+				}
+				ModeController loaded = controller.load(temp);
+				MindMap loadedMap = loaded.getMap();
+				String tempEntry = loadedMap.getRestorable();
+				if (loadedMap instanceof MindMapMapModel) {
+					// not the temporary file: Save asks where to put the map
+					((MindMapMapModel) loadedMap).restoreFromBackup(null);
+				}
+				Controller main = controller.getFrame().getController();
+				main.getMapModuleManager().updateMapModuleName();
+				main.getLastOpenedList().remove(tempEntry);
+			} finally {
+				temp.delete();
+			}
+		} catch (Exception e) {
+			freemind.main.Resources.getInstance().logException(e);
+			JOptionPane.showMessageDialog(controller.getFrame()
+					.getContentPane(), e.getLocalizedMessage(), "FreeMind",
+					JOptionPane.ERROR_MESSAGE);
+		}
+	}
+
+	/** The OPML file as FreeMind map XML. */
+	public static byte[] toMap(File opml, URL opml2mm) throws Exception {
+		try (InputStream xsl = opml2mm.openStream()) {
+			Transformer t = TransformerFactory.newInstance().newTransformer(
+					new StreamSource(xsl));
+			ByteArrayOutputStream out = new ByteArrayOutputStream();
+			t.transform(new StreamSource(opml), new StreamResult(out));
+			return out.toByteArray();
+		}
+	}
+}

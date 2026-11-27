@@ -214,6 +214,21 @@ public class PropertyExportTests extends FreeMindTestBase {
 		assertTrue(back, hasAttribute(back, "Budget", "6500"));
 	}
 
+	/** File > Import > OPML: an outline from another program. */
+	public void testOpmlImport() throws Exception {
+		File opml = new File("bin/import-test.opml");
+		Files.write(opml.toPath(), ("<?xml version=\"1.0\"?><opml version=\"2.0\">"
+				+ "<head><title>Plan</title></head><body>"
+				+ "<outline text=\"Plan\"><outline text=\"Task\" Due=\"2026-12-10\""
+				+ " _note=\"Call the customer\"/></outline></body></opml>")
+				.getBytes("UTF-8"));
+		String map = new String(accessories.plugins.ImportOpml.toMap(opml,
+				new File("accessories/opml2mm.xsl").toURI().toURL()), "UTF-8");
+		assertTrue(map, map.indexOf("TEXT=\"Task\"") >= 0);
+		assertTrue(map, hasAttribute(map, "Due", "2026-12-10"));
+		assertTrue(map, map.indexOf("Call the customer") >= 0);
+	}
+
 	public void testLatexHasEscapedPropertyTables() throws Exception {
 		for (String xsl : new String[] { "mm2latex.xsl", "mm2latexartcl.xsl",
 				"mm2latexbook.xsl" }) {
