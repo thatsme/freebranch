@@ -39,6 +39,12 @@ Security
   such classes or calls (and reflection, class loading, compile-time
   code) are refused before running.
 User interface
+* Edit > Copy Link to Node puts a link to the selected node on the
+  clipboard. Entered with Insert > Hyperlink (Text Field), it is stored
+  as "#ID" in the same map and relative to the map otherwise (for
+  example "../budget.mm#ID_123"); following it opens the map and
+  selects the node. The map is marked as changed when the node's ID is
+  not yet in the saved file.
 * FlatLaf look and feel (Light by default; Dark, IntelliJ and Darcula
   selectable).
 * Modern map style: a color per main branch, tapered edges, filled root

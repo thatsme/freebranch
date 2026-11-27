@@ -28,11 +28,16 @@
 package freebranch.modes.mindmapmode.actions;
 
 import java.awt.event.ActionEvent;
+import java.io.File;
+import java.io.IOException;
+import java.net.URISyntaxException;
+import java.net.URL;
 
 import javax.swing.JOptionPane;
 
 import freebranch.controller.actions.generated.instance.AddLinkXmlAction;
 import freebranch.controller.actions.generated.instance.XmlAction;
+import freebranch.main.Tools;
 import freebranch.modes.MindMapNode;
 import freebranch.modes.NodeAdapter;
 import freebranch.modes.mindmapmode.MindMapController;
@@ -56,9 +61,44 @@ public class SetLinkByTextFieldAction extends FreemindAction implements
 		if (inputValue != null) {
 			if (inputValue.equals("")) {
 				inputValue = null; // In case of no entry unset link
+			} else if ("relative".equals(controller.getFrame().getProperty(
+					"links"))) {
+				inputValue = relativeToMap(inputValue.trim(), controller
+						.getMap().getFile());
 			}
 			setLink(controller.getSelected(), inputValue);
 		}
+	}
+
+	/**
+	 * A pasted "file:" link (e.g. from Edit > Copy Link to Node) relative to
+	 * the map: "#ID" when it points into the map itself, "other.mm#ID" or
+	 * "../dir/other.mm" otherwise. Other links, and all links of a map that
+	 * is not saved yet, are returned unchanged.
+	 */
+	public static String relativeToMap(String pLink, File pMapFile) {
+		if (pMapFile == null || !pLink.startsWith("file:")) {
+			return pLink;
+		}
+		try {
+			URL target = new URL(pLink);
+			String ref = target.getRef();
+			URL file = Tools.getURLWithoutReference(target);
+			if (ref != null && sameFile(file, pMapFile)) {
+				return "#" + ref;
+			}
+			String relative = Tools.toRelativeURL(Tools.fileToUrl(pMapFile),
+					file);
+			return ref == null ? relative : relative + "#" + ref;
+		} catch (IOException | URISyntaxException ex) {
+			return pLink;
+		}
+	}
+
+	private static boolean sameFile(URL pUrl, File pFile) throws IOException,
+			URISyntaxException {
+		return Tools.urlToFile(pUrl).getCanonicalFile()
+				.equals(pFile.getCanonicalFile());
 	}
 
 	public void setLink(MindMapNode node, String link) {
