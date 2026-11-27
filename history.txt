@@ -85,6 +85,11 @@ Features
 * Stylesheet exports get the parameters decimal_separator and
   grouping_separator (user's locale) and can embed pictures
   (embed_images).
+* New "Export using a stylesheet" dialog (File > Export > Using XSLT):
+  your stylesheets from the stylesheets folder in FreeMind's user folder
+  (Open my stylesheets folder) and the built-in ones in one list, "Copy to
+  edit" to customize a built-in one, the file name suggested from the map
+  with the right extension. The map no longer has to be saved first.
 * File > Export > Using XSLT gives your own stylesheet the same input as
   the built-in exports (formatted values, totals, number format), embeds
   pictures in HTML results and opens them, and shows stylesheet errors

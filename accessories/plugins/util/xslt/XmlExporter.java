@@ -64,6 +64,15 @@ public class XmlExporter {
 	 *         the stylesheet when known).
 	 */
 	public String transform(MindMap map, File xsltFile, File resultFile) {
+		try {
+			return transform(map, xsltFile.toURI().toURL(), resultFile);
+		} catch (java.net.MalformedURLException e) {
+			return e.toString();
+		}
+	}
+
+	/** Like transform(map, file, result) for a stylesheet at an URL. */
+	public String transform(MindMap map, java.net.URL xslt, File resultFile) {
 		// the first problem the processor reports (it names the line)
 		final String[] first = new String[1];
 		javax.xml.transform.ErrorListener listener = new javax.xml.transform.ErrorListener() {
@@ -93,8 +102,9 @@ public class XmlExporter {
 			NodeAttributeTableModel.exportXml(map, xml);
 			TransformerFactory factory = TransformerFactory.newInstance();
 			factory.setErrorListener(listener);
-			Transformer trans = factory.newTransformer(new StreamSource(
-					xsltFile));
+			// the URL as system id: xsl:include/import resolve next to it
+			Transformer trans = factory.newTransformer(new StreamSource(xslt
+					.toString()));
 			trans.setErrorListener(listener);
 			DecimalFormatSymbols symbols = DecimalFormatSymbols.getInstance();
 			trans.setParameter("decimal_separator", String.valueOf(symbols

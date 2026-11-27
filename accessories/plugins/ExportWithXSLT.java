@@ -50,7 +50,6 @@ import javax.xml.transform.stream.StreamResult;
 import javax.xml.transform.stream.StreamSource;
 
 import accessories.plugins.util.html.ClickableImageCreator;
-import accessories.plugins.util.xslt.ExportDialog;
 import freemind.extensions.ExportHook;
 import freemind.main.Resources;
 import freemind.main.Tools;
@@ -102,14 +101,9 @@ public class ExportWithXSLT extends ExportHook {
 		if (Tools.safeEquals(getResourceString("file_type"), "user")) {
 			if (model == null)
 				return; // there may be no map open
-			if ((model.getFile() == null) || model.isReadOnly()) {
-				if (mc.save()) {
-					export(model.getFile());
-					return;
-				} else
-					return;
-			} else
-				export(model.getFile());
+			// the open map is exported as it is: no need to save first
+			new accessories.plugins.util.xslt.StylesheetExportDialog(mc)
+					.setVisible(true);
 		} else {
 			File saveFile = chooseFile();
 			if (saveFile == null) {
@@ -344,10 +338,6 @@ public class ExportWithXSLT extends ExportHook {
 		return areaCode;
 	}
 
-	private void export(File file) {
-		ExportDialog exp = new ExportDialog(file, getController());
-		exp.setVisible(true);
-	}
 
 	public boolean transform(Source xmlSource, InputStream xsltStream,
 			File resultFile, String areaCode) throws FileNotFoundException {
