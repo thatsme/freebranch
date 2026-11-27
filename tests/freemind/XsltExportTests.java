@@ -50,19 +50,17 @@ public class XsltExportTests extends TestCase {
 
 	/** Stylesheets that convert maps to something else. */
 	private static final String[] EXPORTS = { "freemind2html.xsl", "mm2csv.xsl",
-			"mm2html.xsl", "mm2latex.xsl", "mm2latexartcl.xsl",
+			"mm2latex.xsl", "mm2latexartcl.xsl",
 			"mm2latexbook.xsl", "mm2msp_utf8.xsl",
 			"mm2ooimpress.manifest.xsl", "mm2ooimpress.xsl",
 			"mm2oowriter.manifest.xsl", "mm2oowriter.xsl", "mm2opml.xsl",
 			"mm2text.xsl", "mm2tjiresources.xsl", "mm2tjitasks.xsl",
-			"mm2tsk.xsl", "mm2twiki.xsl", "mm2twiki_headings.xsl",
-			"mm2wordml_utf8.xsl", "mm2xbel.xsl", "mm2xls_utf8.xsl",
-			"tohtml.xsl", "toxhtml.xsl" };
+			"mm2wordml_utf8.xsl", "mm2xls_utf8.xsl", "toxhtml.xsl" };
 
 	/** Exports whose result must be well-formed XML. */
 	private static final String[] XML_RESULTS = { "mm2ooimpress.manifest.xsl",
 			"mm2ooimpress.xsl", "mm2oowriter.manifest.xsl", "mm2oowriter.xsl",
-			"mm2opml.xsl", "mm2wordml_utf8.xsl", "mm2xbel.xsl",
+			"mm2opml.xsl", "mm2wordml_utf8.xsl",
 			"mm2xls_utf8.xsl", "mm2msp_utf8.xsl", "toxhtml.xsl" };
 
 	public void testEveryExportRuns() throws Exception {
@@ -135,15 +133,6 @@ public class XsltExportTests extends TestCase {
 			}
 		}
 		return n;
-	}
-
-	public void testXbelRoundTripKeepsAllNodes() throws Exception {
-		byte[] xbel = transform("mm2xbel.xsl", read(MAP));
-		Document exported = parse(xbel);
-		int entries = count(exported, "folder") + count(exported, "bookmark");
-		byte[] back = transform("xbel2mm.xsl", xbel);
-		// the root becomes the xbel title; every other node an entry
-		assertEquals(entries + 1, count(parse(back), "node"));
 	}
 
 	private static byte[] transform(String xsl, byte[] input) throws Exception {

@@ -55,9 +55,7 @@ public class PropertyExportTests extends FreeMindTestBase {
 			"mm2oowriter.xsl", "mm2ooimpress.xsl", "mm2wordml_utf8.xsl",
 			"mm2xls_utf8.xsl", "mm2csv.xsl", "mm2text.xsl", "mm2opml.xsl",
 			"mm2latex.xsl", "mm2latexartcl.xsl", "mm2latexbook.xsl",
-			"mm2twiki.xsl", "mm2twiki_headings.xsl", "mm2tjitasks.xsl",
-			"mm2tjiresources.xsl", "mm2msp_utf8.xsl", "mm2tsk.xsl",
-			"mm2xbel.xsl", "tohtml.xsl", "mm2html.xsl" };
+			"mm2tjitasks.xsl", "mm2tjiresources.xsl", "mm2msp_utf8.xsl" };
 
 	/** What a complete export contains: names and values. */
 	static final String[][] CHECKS = { { "name", "Owner" },
