@@ -136,11 +136,11 @@ public final class ScriptTrust {
 				frame.getResourceString("script_trust_title"), true);
 		JPanel content = new JPanel(new BorderLayout(0, 10));
 		content.setBorder(BorderFactory.createEmptyBorder(14, 16, 12, 16));
-		content.add(new JLabel("<html>"
+		content.add(new JLabel("<html><body style='width:420px'>"
 				+ escape(frame.getResourceString("script_trust_message")
 						.replace("{0}", mapName == null ? "" : mapName)
 						.replace("{1}", String.valueOf(scripts.size())))
-				+ "</html>"), BorderLayout.NORTH);
+				+ "</body></html>"), BorderLayout.NORTH);
 
 		StringBuilder text = new StringBuilder();
 		for (int i = 0; i < scripts.size(); i++) {
@@ -183,6 +183,8 @@ public final class ScriptTrust {
 		dialog.setContentPane(content);
 		// safe default: Enter cancels
 		dialog.getRootPane().setDefaultButton(cancel);
+		// Escape cancels too (the result stays CANCEL)
+		freebranch.main.Tools.addEscapeActionToDialog(dialog);
 		dialog.pack();
 		dialog.setLocationRelativeTo(frame.getJFrame());
 		dialog.setVisible(true);

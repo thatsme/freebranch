@@ -1252,51 +1252,54 @@ public class Controller implements MapModuleChangeObserver {
 			userZoom.setEditable(!fitToPage.isSelected());
 			final JButton okButton = new JButton();
 			Tools.setLabelAndMnemonic(okButton, getResourceString("ok"));
+			final JButton cancelButton = new JButton();
+			Tools.setLabelAndMnemonic(cancelButton, getResourceString("cancel"));
 			final Tools.IntHolder eventSource = new Tools.IntHolder();
-			JPanel panel = new JPanel();
-
-			GridBagLayout gridbag = new GridBagLayout();
-			GridBagConstraints c = new GridBagConstraints();
-
 			eventSource.setValue(0);
-			okButton.addActionListener(new ActionListener() {
-				public void actionPerformed(ActionEvent e) {
-					eventSource.setValue(1);
-					dialog.dispose();
-				}
+			okButton.addActionListener(ev -> {
+				eventSource.setValue(1);
+				dialog.dispose();
 			});
+			cancelButton.addActionListener(ev -> dialog.dispose());
 			fitToPage.addItemListener(new ItemListener() {
 				public void itemStateChanged(ItemEvent e) {
 					userZoom.setEditable(e.getStateChange() == ItemEvent.DESELECTED);
 				}
 			});
 
-			// c.weightx = 0.5;
+			// a padded form, Cancel and OK on the right
+			JPanel form = new JPanel(new GridBagLayout());
+			form.setBorder(javax.swing.BorderFactory.createEmptyBorder(14, 14, 6, 14));
+			GridBagConstraints c = new GridBagConstraints();
+			c.anchor = GridBagConstraints.WEST;
 			c.gridx = 0;
 			c.gridy = 0;
 			c.gridwidth = 2;
-			gridbag.setConstraints(fitToPage, c);
-			panel.add(fitToPage);
+			c.insets = new Insets(4, 0, 4, 0);
+			form.add(fitToPage, c);
 			c.gridy = 1;
 			c.gridwidth = 1;
-			gridbag.setConstraints(userZoomL, c);
-			panel.add(userZoomL);
+			c.insets = new Insets(4, 0, 4, 10);
+			form.add(userZoomL, c);
 			c.gridx = 1;
-			c.gridwidth = 1;
-			gridbag.setConstraints(userZoom, c);
-			panel.add(userZoom);
-			c.gridy = 2;
-			c.gridx = 0;
-			c.gridwidth = 3;
-			c.insets = new Insets(10, 0, 0, 0);
-			gridbag.setConstraints(okButton, c);
-			panel.add(okButton);
-			panel.setLayout(gridbag);
+			c.weightx = 1;
+			c.fill = GridBagConstraints.HORIZONTAL;
+			c.insets = new Insets(4, 0, 4, 0);
+			form.add(userZoom, c);
+			JPanel buttons = new JPanel(new java.awt.FlowLayout(
+					java.awt.FlowLayout.RIGHT, 8, 0));
+			buttons.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 14, 14, 14));
+			buttons.add(cancelButton);
+			buttons.add(okButton);
+			JPanel panel = new JPanel(new java.awt.BorderLayout());
+			panel.add(form, java.awt.BorderLayout.CENTER);
+			panel.add(buttons, java.awt.BorderLayout.SOUTH);
 			dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
 			dialog.setContentPane(panel);
-			dialog.setLocationRelativeTo((JFrame) getFrame());
 			dialog.getRootPane().setDefaultButton(okButton);
-			dialog.pack(); // calculate the size
+			Tools.addEscapeActionToDialog(dialog);
+			dialog.pack(); // calculate the size, then centre it
+			dialog.setLocationRelativeTo((JFrame) getFrame());
 			dialog.setVisible(true);
 
 			if (eventSource.getValue() == 1) {
@@ -1589,8 +1592,15 @@ public class Controller implements MapModuleChangeObserver {
 		}
 
 		public void actionPerformed(ActionEvent e) {
+			// the long text in a scrollable, wrapped area
+			javax.swing.JTextArea text = new javax.swing.JTextArea(
+					controller.getResourceString("license_text"), 18, 60);
+			text.setEditable(false);
+			text.setLineWrap(true);
+			text.setWrapStyleWord(true);
+			text.setCaretPosition(0);
 			JOptionPane.showMessageDialog(getView(),
-					controller.getResourceString("license_text"),
+					new javax.swing.JScrollPane(text),
 					controller.getResourceString("license"),
 					JOptionPane.INFORMATION_MESSAGE);
 		}
@@ -1988,17 +1998,18 @@ public class Controller implements MapModuleChangeObserver {
 							}
 
 							if (propertiesChanged) {
-								JOptionPane
-										.showMessageDialog(
-												null,
-												getResourceString("option_changes_may_require_restart"));
+								JOptionPane.showMessageDialog(getFrame()
+										.getJFrame(), getResourceString(
+										"option_changes_may_require_restart"),
+										getResourceString("preferences"),
+										JOptionPane.INFORMATION_MESSAGE);
 								controller.getFrame().saveProperties(false);
 							}
 						}
 					});
 			options.buildPanel();
 			options.setProperties();
-			dialog.setTitle("FreeBranch Properties");
+			dialog.setTitle(getResourceString("preferences"));
 			dialog.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 			dialog.addWindowListener(new WindowAdapter() {
 				public void windowClosing(WindowEvent event) {

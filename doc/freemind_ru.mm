@@ -1,5 +1,5 @@
 <map version="0.9.0">
-<!-- To view this file, download free mind mapping software FreeMind from http://freemind.sourceforge.net -->
+<!-- FreeBranch help map -->
 <node COLOR="#913c12" CREATED="1124560950701" ID="Freemind_Link_167514278" MODIFIED="1180900290500">
 <richcontent TYPE="NODE"><html>
   <head>
@@ -12,7 +12,7 @@
   </body>
 </html></richcontent>
 <font BOLD="true" NAME="Dialog" SIZE="18"/>
-<node CREATED="1124560950701" ID="Freemind_Link_424853785" LINK="http://freemind.sourceforge.net" MODIFIED="1180730094175" POSITION="left" TEXT="&#x414;&#x43e;&#x43c;&#x430;&#x448;&#x43d;&#x44f;&#x44f; &#x441;&#x442;&#x440;&#x430;&#x43d;&#x438;&#x446;&#x430; &#x43f;&#x440;&#x43e;&#x433;&#x440;&#x430;&#x43c;&#x43c;&#x44b; FreeMind">
+<node CREATED="1124560950701" ID="Freemind_Link_424853785" MODIFIED="1180730094175" POSITION="left" TEXT="&#x414;&#x43e;&#x43c;&#x430;&#x448;&#x43d;&#x44f;&#x44f; &#x441;&#x442;&#x440;&#x430;&#x43d;&#x438;&#x446;&#x430; &#x43f;&#x440;&#x43e;&#x433;&#x440;&#x430;&#x43c;&#x43c;&#x44b; FreeMind (tbd)">
 <font NAME="SansSerif" SIZE="12"/>
 </node>
 <node COLOR="#006699" CREATED="1124560950701" FOLDED="true" ID="_Freemind_Link_1091417446" MODIFIED="1212949556218" POSITION="left" TEXT="&#x413;&#x43e;&#x440;&#x44f;&#x447;&#x438;&#x435; &#x43a;&#x43b;&#x430;&#x432;&#x438;&#x448;&#x438;">
@@ -23,11 +23,11 @@
 <node COLOR="#006633" CREATED="1124560950701" FOLDED="true" ID="_Freemind_Link_904501221" MODIFIED="1212949559062" POSITION="left" TEXT="&#x423;&#x441;&#x442;&#x430;&#x43d;&#x43e;&#x432;&#x43a;&#x430;">
 <arrowlink DESTINATION="_Freemind_Link_904501221" ENDARROW="Default" ENDINCLINATION="0;0;" ID="Freemind_Arrow_Link_1587239794" STARTARROW="None" STARTINCLINATION="0;0;"/>
 <node COLOR="#006699" CREATED="1124560950701" ID="_Freemind_Link_1911559485" MODIFIED="1180730792956" TEXT="&#x421;&#x441;&#x44b;&#x43b;&#x43a;&#x438;">
-<node CREATED="1124560950701" ID="Freemind_Link_1790577385" LINK="http://java.sun.com/j2se" MODIFIED="1180730888769" TEXT="&#x417;&#x430;&#x433;&#x440;&#x443;&#x437;&#x438;&#x442;&#x44c; &#x432;&#x438;&#x440;&#x442;&#x443;&#x430;&#x43b;&#x44c;&#x43d;&#x443;&#x44e; Java-&#x43c;&#x430;&#x448;&#x438;&#x43d;&#x443; (Java Runtime Environment) &#x432;&#x435;&#x440;&#x441;&#x438;&#x438; &#x43d;&#x435; &#x43d;&#x438;&#x436;&#x435; J2RE1.4">
+<node CREATED="1124560950701" ID="Freemind_Link_1790577385" MODIFIED="1180730888769" TEXT="&#x417;&#x430;&#x433;&#x440;&#x443;&#x437;&#x438;&#x442;&#x44c; &#x432;&#x438;&#x440;&#x442;&#x443;&#x430;&#x43b;&#x44c;&#x43d;&#x443;&#x44e; Java-&#x43c;&#x430;&#x448;&#x438;&#x43d;&#x443; (Java Runtime Environment) &#x432;&#x435;&#x440;&#x441;&#x438;&#x438; &#x43d;&#x435; &#x43d;&#x438;&#x436;&#x435; J2RE1.4 (tbd)">
 <edge WIDTH="thin"/>
 <font NAME="SansSerif" SIZE="12"/>
 </node>
-<node CREATED="1124560950701" ID="_Freemind_Link_1612101865" LINK="http://sourceforge.net/project/showfiles.php?project_id=7118" MODIFIED="1180732540316" TEXT="&#x417;&#x430;&#x433;&#x440;&#x443;&#x437;&#x438;&#x442;&#x44c; &#x434;&#x438;&#x441;&#x442;&#x440;&#x438;&#x431;&#x443;&#x442;&#x438;&#x432; FreeMind">
+<node CREATED="1124560950701" ID="_Freemind_Link_1612101865" MODIFIED="1180732540316" TEXT="&#x417;&#x430;&#x433;&#x440;&#x443;&#x437;&#x438;&#x442;&#x44c; &#x434;&#x438;&#x441;&#x442;&#x440;&#x438;&#x431;&#x443;&#x442;&#x438;&#x432; FreeMind (tbd)">
 <edge WIDTH="thin"/>
 <font NAME="SansSerif" SIZE="12"/>
 </node>
@@ -61,7 +61,7 @@
 <node COLOR="#000000" CREATED="1124560950701" ID="Freemind_Link_37820706" MODIFIED="1180811374484" TEXT="&#x412;&#x44b; &#x43c;&#x43e;&#x436;&#x435;&#x442;&#x435; &#x443;&#x441;&#x442;&#x430;&#x43d;&#x43e;&#x432;&#x438;&#x44c; &#x430;&#x43f;&#x43f;&#x43b;&#x435;&#x442; &#x43d;&#x430; &#x441;&#x432;&#x43e;&#x435;&#x43c; &#x441;&#x430;&#x439;&#x442;&#x435;, &#x43f;&#x43e;&#x441;&#x43b;&#x435; &#x447;&#x435;&#x433;&#x43e; &#x43f;&#x43e;&#x441;&#x435;&#x442;&#x438;&#x442;&#x435;&#x43b;&#x438; &#x441;&#x43c;&#x43e;&#x433;&#x443;&#x442; &#x43f;&#x440;&#x43e;&#x441;&#x43c;&#x430;&#x442;&#x440;&#x438;&#x432;&#x430;&#x442;&#x44c; &#x432;&#x430;&#x448;&#x438; &#x438;&#x43d;&#x442;&#x435;&#x43b;&#x43b;&#x435;&#x43a;&#x442;-&#x43a;&#x430;&#x440;&#x442;&#x44b;.">
 <font NAME="Dialog" SIZE="12"/>
 </node>
-<node CREATED="1124560950701" ID="Freemind_Link_36796026" LINK="http://sourceforge.net/project/showfiles.php?group_id=7118" MODIFIED="1180811280312" TEXT="&#x417;&#x430;&#x433;&#x440;&#x443;&#x437;&#x438;&#x442;&#x435; &#x430;&#x43f;&#x43f;&#x43b;&#x435;&#x442; - &#x43f;&#x440;&#x43e;&#x441;&#x43c;&#x43e;&#x442;&#x43e;&#x440;&#x449;&#x438;&#x43a; FreeMind-&#x444;&#x430;&#x439;&#x43b;&#x43e;&#x432;."/>
+<node CREATED="1124560950701" ID="Freemind_Link_36796026" MODIFIED="1180811280312" TEXT="&#x417;&#x430;&#x433;&#x440;&#x443;&#x437;&#x438;&#x442;&#x435; &#x430;&#x43f;&#x43f;&#x43b;&#x435;&#x442; - &#x43f;&#x440;&#x43e;&#x441;&#x43c;&#x43e;&#x442;&#x43e;&#x440;&#x449;&#x438;&#x43a; FreeMind-&#x444;&#x430;&#x439;&#x43b;&#x43e;&#x432;. (tbd)"/>
 <node CREATED="1124560950701" ID="Freemind_Link_901093487" MODIFIED="1180811820140" TEXT="&#x417;&#x430;&#x433;&#x440;&#x443;&#x436;&#x435;&#x43d;&#x43d;&#x44b;&#x439; &#x430;&#x440;&#x445;&#x438;&#x432; &#x441;&#x43e;&#x434;&#x435;&#x440;&#x436;&#x438;&#x442; &#x444;&#x430;&#x439;&#x43b;&#x44b; freemindbrowser.jar and freemindbrowser.html. &#x421;&#x43e;&#x437;&#x434;&#x430;&#x439;&#x442;&#x435; &#x43d;&#x430; &#x441;&#x432;&#x43e;&#x435;&#x439; &#x441;&#x442;&#x440;&#x430;&#x43d;&#x438;&#x446;&#x435; &#x441;&#x441;&#x44b;&#x43b;&#x43a;&#x443; &#x43d;&#x430; &#x444;&#x430;&#x439;&#x43b; freemindbrowser.html. &#x412; &#x44d;&#x442;&#x43e;&#x43c; &#x444;&#x430;&#x439;&#x43b;&#x435; &#x438;&#x437;&#x43c;&#x435;&#x43d;&#x438;&#x442;&#x435; &#x43f;&#x443;&#x442;&#x44c; &#x442;&#x430;&#x43a;, &#x447;&#x442;&#x43e;&#x431; &#x43e;&#x43d; &#x443;&#x43a;&#x430;&#x437;&#x44b;&#x432;&#x430;&#x43b; &#x43d;&#x430; &#x432;&#x430;&#x448;&#x443; &#x438;&#x43d;&#x442;&#x435;&#x43b;&#x43b;&#x435;&#x43a;&#x442;-&#x43a;&#x430;&#x440;&#x442;&#x443;."/>
 <node CREATED="1124560950701" ID="Freemind_Link_1674117148" MODIFIED="1180811662531" TEXT="&#x418;&#x437; &#x437;&#x430; &#x43e;&#x433;&#x440;&#x430;&#x43d;&#x438;&#x447;&#x435;&#x43d;&#x438;&#x439;, &#x43d;&#x430;&#x43b;&#x430;&#x433;&#x430;&#x435;&#x43c;&#x44b;&#x445; &#x43d;&#x430; Java-&#x430;&#x43f;&#x43f;&#x43b;&#x435;&#x442;&#x44b; &#x441; &#x446;&#x435;&#x43b;&#x44c;&#x44e; &#x43e;&#x431;&#x435;&#x441;&#x43f;&#x435;&#x447;&#x435;&#x43d;&#x438;&#x44f; &#x431;&#x435;&#x437;&#x43e;&#x43f;&#x430;&#x441;&#x43d;&#x43e;&#x441;&#x442;&#x438;, jar-&#x444;&#x430;&#x439;&#x43b;, &#x441;&#x43e;&#x434;&#x435;&#x440;&#x436;&#x430;&#x449;&#x438;&#x439; &#x430;&#x43f;&#x43f;&#x43b;&#x435;&#x442;, &#x434;&#x43e;&#x43b;&#x436;&#x435;&#x43d; &#x440;&#x430;&#x441;&#x43f;&#x43e;&#x43b;&#x430;&#x433;&#x430;&#x442;&#x44c;&#x441;&#x44f; &#x43d;&#x430; &#x442;&#x43e;&#x43c;-&#x436;&#x435; &#x441;&#x430;&#x43c;&#x43e;&#x43c; &#x441;&#x435;&#x440;&#x432;&#x435;&#x440;&#x435;, &#x447;&#x442;&#x43e; &#x438; &#x441;&#x430;&#x43c;&#x430; &#x438;&#x43d;&#x442;&#x435;&#x43b;&#x43b;&#x435;&#x43a;&#x442; &#x43a;&#x430;&#x440;&#x442;&#x430;. &#x422;&#x430;&#x43a; &#x447;&#x442;&#x43e; &#x432;&#x430;&#x43c; &#x43d;&#x435;&#x43e;&#x431;&#x445;&#x43e;&#x434;&#x438;&#x43c;&#x43e; &#x437;&#x430;&#x433;&#x440;&#x443;&#x437;&#x438;&#x442;&#x44c; &#x43d;&#x430; &#x432;&#x430;&#x448; &#x441;&#x435;&#x440;&#x432;&#x435;&#x440; &#x43a;&#x430;&#x43a; jar-&#x444;&#x430;&#x439;&#x43b; &#x441; &#x430;&#x43f;&#x43f;&#x43b;&#x435;&#x442;&#x43e;&#x43c; FreeMind, &#x442;&#x430;&#x43a; &#x438;  &#x438;&#x43d;&#x442;&#x435;&#x43b;&#x43b;&#x435;&#x43a;&#x442;-&#x43a;&#x430;&#x440;&#x442;&#x44b;."/>
 </node>

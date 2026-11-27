@@ -253,31 +253,15 @@ public class EncryptNode extends MindMapNodeHookAdapter {
 
 	/**
      */
-	private void doPasswordCheckAndDecryptNode(EncryptedMindMapNode encNode) {
-		while (true) {
-			// get password:
-			final EnterPasswordDialog pwdDialog = new EnterPasswordDialog(
-					(JFrame) getMindMapController().getFrame(),
-					getMindMapController(), false);
-			pwdDialog.setModal(true);
-			pwdDialog.setVisible(true);
-			if (pwdDialog.getResult() == EnterPasswordDialog.CANCEL) {
-				return;
-			}
-			if (!encNode.decrypt(pwdDialog.getPassword())) {
-				// box:
-				JOptionPane
-						.showMessageDialog(
-								getMindMapController().getFrame()
-										.getContentPane(),
-								getMindMapController()
-										.getText(
-												"accessories/plugins/EncryptNode.properties_wrong_password"),
-								"FreeBranch", JOptionPane.ERROR_MESSAGE);
-			} else {
-				return; // correct password.
-			}
-		}
+	private void doPasswordCheckAndDecryptNode(
+			final EncryptedMindMapNode encNode) {
+		final EnterPasswordDialog pwdDialog = new EnterPasswordDialog(
+				(JFrame) getMindMapController().getFrame(),
+				getMindMapController(), false);
+		// a wrong password is reported inside the dialog, which stays open
+		pwdDialog.setPasswordCheck(encNode::decrypt, getMindMapController()
+				.getText("accessories/plugins/EncryptNode.properties_wrong_password"));
+		pwdDialog.setVisible(true);
 	}
 
 }

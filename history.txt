@@ -108,7 +108,7 @@ Features
   File > Export then shows "Report: name" for that map only. The Using
   XSLT dialog sets it ("Use as this map's report"). The fixed Service
   ticket report menu entry is gone; the example map names its report.
-* Shared maps on the local network (Tools > Collaboration): "Share this
+* Shared maps on the local network (Tools menu): "Share this
   map on the network" (name and password) and "Join a shared map" (shares
   found on the network, or an invitation code, e.g. over a VPN). Edits
   appear live on every copy; the host puts them in one order and copies
@@ -126,6 +126,27 @@ Features
   was replaced from the host over and over.
 * Each running FreeMind has its own unique id (a random UUID made at
   start), used to tell participants apart.
+* Help (Help > Documentation): new chapter "Encryption and sharing" in
+  English and Italian (Italian now has its own help map,
+  doc/freemind_it.mm), replacing the page on FreeMind 1.0's network
+  collaboration. Installation describes FreeBranch; the applet chapters are
+  gone; FreeMind's own release notes are kept under "FreeMind history".
+  No help map links to FreeMind's web sites any more; FreeBranch's own
+  pages are marked "tbd" until they exist. The share dialog now names the
+  right menu (Tools > Join a shared map).
+* Password dialog rewritten: sized to its content and centred, labels
+  beside the fields with a button to show the password, a hint instead of
+  a tooltip, at least 8 characters for new passwords, and a wrong
+  password is reported inside the dialog instead of in a second window.
+* Dialogs opened for the first time are centred on the main window
+  instead of the top-left screen corner. Preferences: translated title,
+  selected section in the theme's accent colour. Page Setup, "Don't ask
+  again" confirmations, License, Print Preview and the script trust prompt
+  have padding, buttons on the right and Escape. Manage Patterns: a
+  duplicate pattern name no longer replaces the old one, and an error
+  message had title and text swapped.
+* macOS build: tools/build-macos.sh (Ant target package_macos) makes
+  FreeBranch.app with its own Java runtime and a .dmg.
 * Unsaved maps keep their name (they were renumbered on every update).
 * Fixed: CSV export did not quote text with commas; text export lost
   characters outside Latin-1; LaTeX exports wrote &amp; for &.

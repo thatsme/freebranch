@@ -1,5 +1,5 @@
 <map version="1.0.1">
-<!-- To view this file, download free mind mapping software FreeMind from http://freemind.sourceforge.net -->
+<!-- FreeBranch help map -->
 <node COLOR="#993300" CREATED="1124560950701" ID="Freemind_Link_1694418332" MODIFIED="1381605745737">
 <richcontent TYPE="NODE"><html>
   <head>
@@ -12,7 +12,7 @@
   </body>
 </html></richcontent>
 <font BOLD="true" NAME="Dialog" SIZE="18"/>
-<node CREATED="1124560950701" ID="Freemind_Link_296874513" LINK="http://freemind.sourceforge.net" MODIFIED="1131994301515" POSITION="left" TEXT="Zur Homepage von FreeMind">
+<node CREATED="1124560950701" ID="Freemind_Link_296874513" MODIFIED="1131994301515" POSITION="left" TEXT="Zur Homepage von FreeMind (tbd)">
 <font NAME="SansSerif" SIZE="12"/>
 </node>
 <node COLOR="#006699" CREATED="1124560950701" FOLDED="true" ID="_Freemind_Link_1091417446" MODIFIED="1131983900430" POSITION="left" TEXT="Tabelle der Tastaturk&#xfc;rzel">
@@ -22,11 +22,11 @@
 </node>
 <node COLOR="#006633" CREATED="1124560950701" FOLDED="true" ID="_Freemind_Link_904501221" MODIFIED="1124560950701" POSITION="left" TEXT="Installation">
 <node COLOR="#006699" CREATED="1124560950701" ID="_Freemind_Link_1911559485" MODIFIED="1134673204361" TEXT="Links (Verweise)">
-<node CREATED="1124560950701" ID="Freemind_Link_1001926961" LINK="http://java.sun.com/j2se" MODIFIED="1131994815853" TEXT="Laden Sie die Java Laufzeitumgebung herunter (mindestens J2RE1.4).">
+<node CREATED="1124560950701" ID="Freemind_Link_1001926961" MODIFIED="1131994815853" TEXT="Laden Sie die Java Laufzeitumgebung herunter (mindestens J2RE1.4). (tbd)">
 <edge WIDTH="thin"/>
 <font NAME="SansSerif" SIZE="12"/>
 </node>
-<node CREATED="1124560950701" ID="_Freemind_Link_1612101865" LINK="http://sourceforge.net/project/showfiles.php?group_id=7118" MODIFIED="1134673114322" TEXT="Laden Sie die Anwendung herunter.">
+<node CREATED="1124560950701" ID="_Freemind_Link_1612101865" MODIFIED="1134673114322" TEXT="Laden Sie die Anwendung herunter. (tbd)">
 <edge WIDTH="thin"/>
 <font NAME="SansSerif" SIZE="12"/>
 </node>
@@ -60,7 +60,7 @@
 <node COLOR="#000000" CREATED="1124560950701" ID="Freemind_Link_413216341" MODIFIED="1132078361716" TEXT="Sie k&#xf6;nnen die Anwendung auf Ihrer Website (Internetseite) installieren, damit Besucher Ihre MindMaps durchst&#xf6;bern k&#xf6;nnen.">
 <font NAME="Dialog" SIZE="12"/>
 </node>
-<node CREATED="1124560950701" ID="Freemind_Link_70391546" LINK="http://sourceforge.net/project/showfiles.php?group_id=7118" MODIFIED="1132077633356" TEXT="Laden Sie die FreeMind-Browser Anwendung herunter."/>
+<node CREATED="1124560950701" ID="Freemind_Link_70391546" MODIFIED="1132077633356" TEXT="Laden Sie die FreeMind-Browser Anwendung herunter. (tbd)"/>
 <node CREATED="1124560950701" ID="Freemind_Link_1182574839" MODIFIED="1132077943209" TEXT="Das heruntergeladene Archiv enthaelt die Dateien &apos;freemindbrowser.jar&apos; und &apos;freemindbrowser.html&apos;. Erzeugen Sie einen Link (Verweis) von Ihrer Seite zur Datei &apos;freemindbrowser.html&apos;. &#xc4;ndern Sie in der Datei &apos;freemindbrowser.html&apos; die verweisende Pfadangabe, so da&#xdf; sie auf Ihre MindMap zeigt."/>
 <node CREATED="1124560950701" ID="Freemind_Link_1992245682" MODIFIED="1134674470963" TEXT="Aus Java(1)-Sicherheitsgr&#xfc;nden mu&#xdf; sich die &apos;.jar&apos;-Datei der Anwendung auf dem selben Server wie die MindMap selbst befinden. Sie m&#xfc;ssen die Freemind-Anwendung und Ihre MindMap-Datei auf Ihre Website hochladen.&#xa;--------&#xa;anm.d.&#xdc;.&#xa;(1) Java ist eine Laufzeitumgebung, die das Ausf&#xfc;hren von daf&#xfc;r geschriebenen Programmen unabh&#xe4;ngig von der benutzten Computer-Hardware erm&#xf6;glicht."/>
 </node>
@@ -1418,13 +1418,13 @@
       These methods are summarized and partially documented in the class "MindMapActions":
     </p>
     <p>
-      <a href="http://freemind.cvs.sourceforge.net/freemind/freemind/freemind/modes/mindmapmode/actions/MindMapActions.java?view=log&amp;pathrev=fm_060405_integration">http://freemind.cvs.sourceforge.net/freemind/freemind/freemind/modes/mindmapmode/actions/MindMapActions.java?view=log&amp;pathrev=fm_060405_integration</a>
+      freebranch/modes/mindmapmode/actions/MindMapActions.java
     </p>
     <p>
       The listeners mentioned below (ie. NodeSelectionListener and NodeLifetimeListener) can be registered and found in the class "ModeController" (also c):
     </p>
     <p>
-      <a href="http://freemind.cvs.sourceforge.net/freemind/freemind/freemind/modes/ModeController.java?view=log&amp;pathrev=fm_060405_integration">http://freemind.cvs.sourceforge.net/freemind/freemind/freemind/modes/ModeController.java?view=log&amp;pathrev=fm_060405_integration</a>
+      freebranch/modes/ModeController.java
     </p>
     <p>
       Here we present some snippets of useful Groovy code that can be used as parts of your scripts. More scripts can be found on our web sites.
@@ -1716,52 +1716,13 @@ c.registerNodeSelectionListener(newListener);</pre>
 </node>
 </node>
 </node>
-<node COLOR="#407000" CREATED="1354041409110" FOLDED="true" ID="ID_1185769793" LINK="http://freemind.sourceforge.net/wiki/index.php/FreeMind_1.0.0:_The_New_Features" MODIFIED="1381952429948" POSITION="right" STYLE="fork" TEXT="Neue Funktionen in 1.0.0">
+<node COLOR="#407000" CREATED="1354041409110" FOLDED="true" ID="ID_1185769793" MODIFIED="1381952429948" POSITION="right" STYLE="fork" TEXT="Neue Funktionen in 1.0.0">
 <edge COLOR="#808080" STYLE="bezier" WIDTH="thin"/>
 <node COLOR="#407000" CREATED="1354041534617" ID="ID_485992024" MODIFIED="1381608262912" STYLE="fork" TEXT="Unterst&#xfc;tzung von Klons">
 <edge COLOR="#808080" STYLE="bezier" WIDTH="thin"/>
 </node>
-<node COLOR="#407000" CREATED="1354041542053" FOLDED="true" ID="ID_76396394" MODIFIED="1381952429017" STYLE="fork">
-<richcontent TYPE="NODE"><html>
-  <head>
-    
-  </head>
-  <body>
-    <p>
-      Mindmaps k&#246;nnen freigegeben, und
-    </p>
-    <p>
-      gleichzeitig von mehreren Personen ver&#228;ndert werden
-    </p>
-  </body>
-</html></richcontent>
-<edge COLOR="#808080" STYLE="bezier" WIDTH="thin"/>
-<node COLOR="#407000" CREATED="1354049334525" FOLDED="true" ID="ID_1490791817" MODIFIED="1381952428371" STYLE="fork" TEXT="Die &#xc4;nderungen werden gegeneinander &quot;gelockt&quot;">
-<edge COLOR="#808080" STYLE="bezier" WIDTH="thin"/>
-<node COLOR="#407000" CREATED="1381952369034" ID="ID_88681727" MODIFIED="1381952426965" STYLE="fork" TEXT="L&#xe4;ngere Aktionen blockieren. Andere Clients k&#xf6;nnen derweil die Map nicht ver&#xe4;ndern.">
-<edge COLOR="#808080" STYLE="bezier" WIDTH="thin"/>
-</node>
-<node COLOR="#407000" CREATED="1381952402251" ID="ID_484592566" MODIFIED="1381952426551" STYLE="fork" TEXT="Allerdings wird das Ver&#xe4;ndern von Knoten nicht geblockt!">
-<edge COLOR="#808080" STYLE="bezier" WIDTH="thin"/>
-<icon BUILTIN="messagebox_warning"/>
-</node>
-</node>
-<node COLOR="#407000" CREATED="1354049334525" ID="ID_787700684" MODIFIED="1381608393906" STYLE="fork" TEXT="Die &#xc4;nderungen werden &#xfc;ber den &quot;Master&quot; (der, der die Map freigibt) an die anderen Beteiligten weitergegeben">
-<edge COLOR="#808080" STYLE="bezier" WIDTH="thin"/>
-</node>
-<node COLOR="#407000" CREATED="1354049334525" ID="ID_338941685" MODIFIED="1381608433481" STYLE="fork" TEXT="Es gibt minimale Sicherheit: bevor man die Map sehen darf, mu&#xdf; man das richtige Passwort kennen. Allerdings gehen alle Nachrichten offen &#xfc;ber das Netzwerk!">
-<edge COLOR="#808080" STYLE="bezier" WIDTH="thin"/>
-</node>
-<node COLOR="#407000" CREATED="1354049334527" ID="ID_239293753" MODIFIED="1381608455694" STYLE="fork" TEXT="Kompression: zur Verbesserung der Effektivit&#xe4;t sind alle Nachrichten komprimiert">
-<edge COLOR="#808080" STYLE="bezier" WIDTH="thin"/>
-</node>
-<node COLOR="#407000" CREATED="1354049334528" ID="ID_1574037231" MODIFIED="1381608484862" STYLE="fork" TEXT="Die Verbindungseinstellungen werden in der Titelzeile angezeigt. Damit k&#xf6;nnen schnell neue Teilnehmer hinzugef&#xfc;gt werden.">
-<edge COLOR="#808080" STYLE="bezier" WIDTH="thin"/>
-</node>
-<node COLOR="#407000" CREATED="1354049334530" ID="ID_747999418" MODIFIED="1381608527940" STYLE="fork" TEXT="Auch die Teilnehmer selbst werden (mit 5 Sekunden Verz&#xf6;gerung) in der Titelzeile angezeigt.">
-<edge COLOR="#808080" STYLE="bezier" WIDTH="thin"/>
-</node>
-</node>
+<node COLOR="#407000" CREATED="1354041542053" ID="ID_76396394" MODIFIED="1795790000000" STYLE="fork" TEXT="Zusammenarbeit &#xfc;ber das Netzwerk (FreeMind 1.0): in FreeBranch durch verschl&#xfc;sselte geteilte Karten ersetzt. Siehe das Kapitel &#x201e;Encryption and sharing&#x201c; in der englischen Hilfe."/>
+
 <node COLOR="#407000" CREATED="1354041568484" ID="ID_1396819699" MODIFIED="1381608544068" STYLE="fork" TEXT="Knoten k&#xf6;nnen einen geographischen Ort haben!">
 <edge COLOR="#808080" STYLE="bezier" WIDTH="thin"/>
 </node>
@@ -1800,7 +1761,7 @@ c.registerNodeSelectionListener(newListener);</pre>
 <node COLOR="#407000" CREATED="1354049063363" ID="ID_455905559" MODIFIED="1381608793574" STYLE="fork" TEXT="Sofern gew&#xfc;nscht werden alle Mindmaps in einer einzigen Instanz von FreeMind ge&#xf6;ffnet (per Doppelklick auf die Datei).">
 <edge COLOR="#808080" STYLE="bezier" WIDTH="thin"/>
 </node>
-<node COLOR="#407000" CREATED="1354049078229" ID="ID_482054062" LINK="https://sourceforge.net/projects/freemind/forums/forum/320014/topic/4777695" MODIFIED="1381608810564" STYLE="fork" TEXT="Die Notiz-Tooltips k&#xf6;nnen abgeschaltet werden">
+<node COLOR="#407000" CREATED="1354049078229" ID="ID_482054062" MODIFIED="1381608810564" STYLE="fork" TEXT="Die Notiz-Tooltips k&#xf6;nnen abgeschaltet werden">
 <edge COLOR="#808080" STYLE="bezier" WIDTH="thin"/>
 </node>
 <node COLOR="#407000" CREATED="1354049083460" ID="ID_1907102486" MODIFIED="1381608829074" STYLE="fork" TEXT="Es gibt die M&#xf6;glichkeit, die Zwischenablage unformatiert einzuf&#xfc;gen.">
@@ -1809,7 +1770,7 @@ c.registerNodeSelectionListener(newListener);</pre>
 <node COLOR="#407000" CREATED="1354049098227" ID="ID_858423743" MODIFIED="1381608845347" STYLE="fork" TEXT="Der Hauptknoten kann zu einem anderen Knoten gewechselt werden">
 <edge COLOR="#808080" STYLE="bezier" WIDTH="thin"/>
 </node>
-<node COLOR="#407000" CREATED="1354049134360" ID="ID_81088554" LINK="https://sourceforge.net/tracker/?func=detail&amp;atid=307118&amp;aid=3442896&amp;group_id=7118" MODIFIED="1381608862174" STYLE="fork" TEXT="Es gibt einen neuen Filter f&#xfc;r Knoten, die kein Icon enthalten">
+<node COLOR="#407000" CREATED="1354049134360" ID="ID_81088554" MODIFIED="1381608862174" STYLE="fork" TEXT="Es gibt einen neuen Filter f&#xfc;r Knoten, die kein Icon enthalten">
 <edge COLOR="#808080" STYLE="bezier" WIDTH="thin"/>
 </node>
 <node COLOR="#407000" CREATED="1354049311677" ID="ID_1888591328" MODIFIED="1381608915509" STYLE="fork" TEXT="Http-Proxies k&#xf6;nnen in den Einstellungen eingegeben werden (f&#xfc;r die Landkarten)">

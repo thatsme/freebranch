@@ -1,5 +1,5 @@
 <map version="0.9.0">
-<!-- To view this file, download free mind mapping software FreeMind from http://freemind.sourceforge.net -->
+<!-- FreeBranch help map -->
 <node COLOR="#ff0000" CREATED="1124560950701" ID="ID_911274459" MODIFIED="1228309505186">
 <richcontent TYPE="NODE"><html>
   <head>
@@ -18,7 +18,7 @@
   </body>
 </html></richcontent>
 <font BOLD="true" NAME="Dialog" SIZE="18"/>
-<node CREATED="1124560950701" ID="ID_1120116737" LINK="http://freemind.sourceforge.net" MODIFIED="1224486501603" POSITION="left" TEXT="FreeMind&apos;s Hjemmeside">
+<node CREATED="1124560950701" ID="ID_1120116737" MODIFIED="1224486501603" POSITION="left" TEXT="FreeMind&apos;s Hjemmeside (tbd)">
 <font NAME="SansSerif" SIZE="12"/>
 </node>
 <node COLOR="#006699" CREATED="1124560950701" FOLDED="true" ID="_Freemind_Link_1091417446" MODIFIED="1227780198462" POSITION="left" TEXT="Key mappings tabel">
@@ -38,11 +38,11 @@
 </node>
 <node COLOR="#006633" CREATED="1124560950701" FOLDED="true" ID="_Freemind_Link_904501221" MODIFIED="1227780203521" POSITION="left" TEXT="Installation">
 <node COLOR="#006699" CREATED="1124560950701" ID="_Freemind_Link_1911559485" MODIFIED="1124560950701" TEXT="Links">
-<node CREATED="1124560950701" ID="ID_1620747952" LINK="http://java.sun.com/javase/downloads/index.jsp" MODIFIED="1225872396859" TEXT="Download Java Runtime Environment (mindst J2RE1.4)">
+<node CREATED="1124560950701" ID="ID_1620747952" MODIFIED="1225872396859" TEXT="Download Java Runtime Environment (mindst J2RE1.4) (tbd)">
 <edge WIDTH="thin"/>
 <font NAME="SansSerif" SIZE="12"/>
 </node>
-<node CREATED="1124560950701" ID="_Freemind_Link_1612101865" LINK="http://freemind.sourceforge.net/wiki/index.php/Download#Download" MODIFIED="1225872422718" TEXT="Download Applikationen(Freemind)">
+<node CREATED="1124560950701" ID="_Freemind_Link_1612101865" MODIFIED="1225872422718" TEXT="Download Applikationen(Freemind) (tbd)">
 <edge WIDTH="thin"/>
 <font NAME="SansSerif" SIZE="12"/>
 </node>
@@ -59,7 +59,7 @@
   </body>
 </html></richcontent>
 </node>
-<node CREATED="1124560950701" ID="_Freemind_Link_1380352758" LINK="http://freemind.sourceforge.net/wiki/index.php/FreeMind_on_Linux" MODIFIED="1226051125792">
+<node CREATED="1124560950701" ID="_Freemind_Link_1380352758" MODIFIED="1226051125792">
 <richcontent TYPE="NODE"><html>
   <head>
     
@@ -172,7 +172,7 @@
       <font size="3">FreeMind 0.8.0 doesn't work properly with Java 6. </font>
     </p>
     <p>
-      <font size="3">0.9.0.betaX is not yet packaged, check therefore <a href="http://freemind.sourceforge.net/wiki/index.php/FreeMind_on_Linux#On_any_UN.2AX_kind_of_system_.28also_Linux.29" title="">the UN*X installation method</a> </font>
+      <font size="3">0.9.0.betaX is not yet packaged, check therefore the UN*X installation method (tbd) </font>
     </p>
   </body>
 </html></richcontent>
@@ -322,7 +322,7 @@
 <node COLOR="#000000" CREATED="1124560950701" ID="ID_227263393" MODIFIED="1227781399025" TEXT="Du kan installere appletten p&#xe5; din hjemmeside s&#xe5; andre brugere kan browse dine mind maps.">
 <font NAME="Dialog" SIZE="12"/>
 </node>
-<node CREATED="1124560950701" ID="ID_190456880" LINK="http://sourceforge.net/project/showfiles.php?group_id=7118" MODIFIED="1227781438033">
+<node CREATED="1124560950701" ID="ID_190456880" MODIFIED="1227781438033">
 <richcontent TYPE="NODE"><html>
   <head>
     
@@ -445,7 +445,7 @@
 </node>
 </node>
 </node>
-<node COLOR="#006699" CREATED="1124560950701" ID="Freemind_Link_360501151" LINK="http://freemind.sourceforge.net/wiki/index.php/Translation" MODIFIED="1225973199857" TEXT="Overs&#xe6;ttelser">
+<node COLOR="#006699" CREATED="1124560950701" ID="Freemind_Link_360501151" MODIFIED="1225973199857" TEXT="Overs&#xe6;ttelser (tbd)">
 <node COLOR="#996600" CREATED="1124560950701" ID="Freemind_Link_807977431" MODIFIED="1124560950701" TEXT="Bob Alexander">
 <edge WIDTH="thin"/>
 <font NAME="SansSerif" SIZE="12"/>

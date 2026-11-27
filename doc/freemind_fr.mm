@@ -1,5 +1,5 @@
 <map version="0.9.0_Beta_8">
-<!-- To view this file, download free mind mapping software FreeMind from http://freemind.sourceforge.net -->
+<!-- FreeBranch help map -->
 <node COLOR="#993300" CREATED="1124560950701" ID="Freemind_Link_1801386192" MODIFIED="1124560950701">
 <richcontent TYPE="NODE"><html>
   <head>
@@ -13,7 +13,7 @@
 </html>
 </richcontent>
 <font BOLD="true" NAME="Dialog" SIZE="18"/>
-<node CREATED="1124560950701" ID="Freemind_Link_590828800" LINK="http://freemind.sourceforge.net" MODIFIED="1192809229093" POSITION="left" TEXT="Page d&apos;accueil de FreeMind">
+<node CREATED="1124560950701" ID="Freemind_Link_590828800" MODIFIED="1192809229093" POSITION="left" TEXT="Page d&apos;accueil de FreeMind (tbd)">
 <font NAME="SansSerif" SIZE="12"/>
 </node>
 <node COLOR="#006699" CREATED="1124560950701" FOLDED="true" ID="_Freemind_Link_1091417446" MODIFIED="1192809246046" POSITION="left" TEXT="Tableau des raccourcis clavier">
@@ -39,11 +39,11 @@
 </node>
 <node COLOR="#006633" CREATED="1124560950701" FOLDED="true" ID="_Freemind_Link_904501221" MODIFIED="1124560950701" POSITION="left" TEXT="Installation">
 <node COLOR="#006699" CREATED="1124560950701" FOLDED="true" ID="_Freemind_Link_1911559485" MODIFIED="1124560950701" TEXT="Links">
-<node CREATED="1124560950701" ID="Freemind_Link_1598436338" LINK="http://java.sun.com/j2se" MODIFIED="1192809397781" TEXT="T&#xe9;l&#xe9;charger le Java Runtime Environment (au moins J2RE1.4)">
+<node CREATED="1124560950701" ID="Freemind_Link_1598436338" MODIFIED="1192809397781" TEXT="T&#xe9;l&#xe9;charger le Java Runtime Environment (au moins J2RE1.4) (tbd)">
 <edge WIDTH="thin"/>
 <font NAME="SansSerif" SIZE="12"/>
 </node>
-<node CREATED="1124560950701" ID="_Freemind_Link_1612101865" LINK="http://sourceforge.net/project/showfiles.php?project_id=7118" MODIFIED="1192809410203" TEXT="T&#xe9;l&#xe9;charger l&apos;application">
+<node CREATED="1124560950701" ID="_Freemind_Link_1612101865" MODIFIED="1192809410203" TEXT="T&#xe9;l&#xe9;charger l&apos;application (tbd)">
 <edge WIDTH="thin"/>
 <font NAME="SansSerif" SIZE="12"/>
 </node>
@@ -279,7 +279,7 @@
 </richcontent>
 <font NAME="Dialog" SIZE="12"/>
 </node>
-<node CREATED="1124560950701" ID="Freemind_Link_1029066685" LINK="http://sourceforge.net/project/showfiles.php?group_id=7118" MODIFIED="1194974557281" TEXT="T&#xe9;l&#xe9;charger l&apos;applet, c&apos;est-&#xe0;-dire le navigateur FreeMind"/>
+<node CREATED="1124560950701" ID="Freemind_Link_1029066685" MODIFIED="1194974557281" TEXT="T&#xe9;l&#xe9;charger l&apos;applet, c&apos;est-&#xe0;-dire le navigateur FreeMind (tbd)"/>
 <node CREATED="1124560950701" ID="Freemind_Link_1948548375" MODIFIED="1194974743765">
 <richcontent TYPE="NODE"><html>
   <head>

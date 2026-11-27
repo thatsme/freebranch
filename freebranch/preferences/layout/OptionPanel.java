@@ -91,7 +91,12 @@ public class OptionPanel implements TextTranslator {
 
 	private static final String TOOLTIP_EXT = ".tooltip";
 
-	private static final Color MARKED_BUTTON_COLOR = Color.BLUE;
+	/** The selected section: the theme's accent colour, readable in dark themes too. */
+	private static Color markedButtonColor() {
+		Color accent = javax.swing.UIManager.getColor("Component.accentColor");
+		return accent != null ? accent : javax.swing.UIManager
+				.getColor("Hyperlink.foreground");
+	}
 
 	private Vector controls;
 
@@ -301,8 +306,11 @@ public class OptionPanel implements TextTranslator {
 			for (Iterator i = c.iterator(); i.hasNext();) {
 				JButton button = (JButton) i.next();
 				button.setForeground(null);
+				button.setFont(button.getFont().deriveFont(java.awt.Font.PLAIN));
 			}
-			getTabButton(tabName).setForeground(MARKED_BUTTON_COLOR);
+			JButton marked = getTabButton(tabName);
+			marked.setForeground(markedButtonColor());
+			marked.setFont(marked.getFont().deriveFont(java.awt.Font.BOLD));
 			selectedPanel = tabName;
 		}
 	}

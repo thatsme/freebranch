@@ -62,8 +62,24 @@ Requirements: JDK 21 or later. Apache Ant is included (`tools/`).
 | `tools/ant.cmd package` | `bin/package/FreeBranch/FreeBranch.exe` with bundled Java runtime, and `bin/package/FreeBranch-<version>-windows.zip` |
 | `tools/ant.cmd msi` | `bin/package/FreeBranch-<version>-windows-x64.msi`, a Windows Installer package of the application (requires the WiX Toolset 5 command line `wix` with the `WixToolset.UI.wixext` extension) |
 | `tools/ant.cmd test` | JUnit tests; reports in `bin/reports` |
+| `tools/build-macos.sh` (macOS only) | `bin/package/FreeBranch.app` with bundled Java runtime, and `bin/package/FreeBranch-<version>-macos-<arch>.dmg` |
 
 All build output goes to `bin/`.
+
+### Building on macOS
+
+1. Install JDK 21 or later, for example `brew install --cask temurin@21`.
+2. Run `tools/build-macos.sh`. It picks a JDK 21 or later with
+   `/usr/libexec/java_home` (or uses `JAVA_HOME` if set) and runs the Ant
+   target `package_macos`.
+3. Open `bin/package/FreeBranch.app`, or the `.dmg` and drag FreeBranch to
+   Applications.
+
+The app is built for the Mac it is built on: Apple silicon gives an
+`arm64` app, an Intel Mac an `x64` one. It is not signed or notarized, so
+a copy downloaded from elsewhere has to be opened once with right-click >
+Open. To only run the program without packaging it, use
+`tools/ant.sh dist` and `bin/dist/freebranch.sh`.
 
 `lib/bindings.jar` holds the classes generated from `freemind_actions.xsd`.
 The JiBX binding compiler that generates them does not run on current

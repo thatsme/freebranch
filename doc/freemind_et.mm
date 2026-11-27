@@ -1,5 +1,5 @@
 <map version="0.9.0">
-<!-- To view this file, download free mind mapping software FreeMind from http://freemind.sourceforge.net -->
+<!-- FreeBranch help map -->
 <node COLOR="#993300" CREATED="1124560950701" ID="ID_251547339" MODIFIED="1216187545281">
 <richcontent TYPE="NODE"><html>
   <head>
@@ -12,7 +12,7 @@
   </body>
 </html></richcontent>
 <font BOLD="true" NAME="Dialog" SIZE="18"/>
-<node CREATED="1124560950701" ID="ID_228039332" LINK="http://freemind.sourceforge.net/" MODIFIED="1216250158741" POSITION="left" TEXT="FreeMind-i koduleht">
+<node CREATED="1124560950701" ID="ID_228039332" MODIFIED="1216250158741" POSITION="left" TEXT="FreeMind-i koduleht (tbd)">
 <font NAME="SansSerif" SIZE="12"/>
 </node>
 <node COLOR="#006699" CREATED="1124560950701" FOLDED="true" ID="_Freemind_Link_1091417446" MODIFIED="1231887626533" POSITION="left" TEXT="Kiirklahvikombinatsioonid">
@@ -267,11 +267,11 @@
 <font NAME="SansSerif" SIZE="12"/>
 <node COLOR="#006699" CREATED="1124560950701" ID="_Freemind_Link_1911559485" MODIFIED="1231887087175" TEXT="Viited">
 <font NAME="SansSerif" SIZE="12"/>
-<node CREATED="1124560950701" ID="ID_568439776" LINK="http://java.sun.com/javase/downloads/index.jsp" MODIFIED="1216187545266" TEXT="Laadi alla Java Runtime Environment (v&#xe4;hemalt JRE1.4 v&#xf5;i uuem)">
+<node CREATED="1124560950701" ID="ID_568439776" MODIFIED="1216187545266" TEXT="Laadi alla Java Runtime Environment (v&#xe4;hemalt JRE1.4 v&#xf5;i uuem) (tbd)">
 <edge WIDTH="thin"/>
 <font NAME="SansSerif" SIZE="12"/>
 </node>
-<node CREATED="1124560950701" ID="_Freemind_Link_1612101865" LINK="http://freemind.sourceforge.net/wiki/index.php/Download#Download" MODIFIED="1216187545266" TEXT="Laadi alla programm FreeMind">
+<node CREATED="1124560950701" ID="_Freemind_Link_1612101865" MODIFIED="1216187545266" TEXT="Laadi alla programm FreeMind (tbd)">
 <edge WIDTH="thin"/>
 <font NAME="SansSerif" SIZE="12"/>
 </node>
@@ -426,7 +426,7 @@
 <node COLOR="#000000" CREATED="1124560950701" ID="ID_833832653" MODIFIED="1216187545263" TEXT="Sa v&#xf5;id paigaldada appleti oma veebilehele nii, et teised kasutajad saavad lehitseda Sinu m&#xf5;ttekaarte.">
 <font NAME="Dialog" SIZE="12"/>
 </node>
-<node COLOR="#338800" CREATED="1124560950701" ID="ID_506676757" LINK="http://sourceforge.net/project/showfiles.php?group_id=7118" MODIFIED="1216187545263" TEXT="Laadi applet alla - selle nimi on freemind-browser.">
+<node COLOR="#338800" CREATED="1124560950701" ID="ID_506676757" MODIFIED="1216187545263" TEXT="Laadi applet alla - selle nimi on freemind-browser. (tbd)">
 <font NAME="SansSerif" SIZE="12"/>
 </node>
 <node CREATED="1124560950701" ID="ID_19242684" MODIFIED="1216187545263">
@@ -569,7 +569,7 @@
 </node>
 </node>
 </node>
-<node COLOR="#006699" CREATED="1124560950701" FOLDED="true" ID="Freemind_Link_360501151" LINK="http://freemind.sourceforge.net/wiki/index.php/Translation" MODIFIED="1231892656995" TEXT="T&#xf5;lkijad">
+<node COLOR="#006699" CREATED="1124560950701" FOLDED="true" ID="Freemind_Link_360501151" MODIFIED="1231892656995" TEXT="T&#xf5;lkijad (tbd)">
 <font NAME="SansSerif" SIZE="12"/>
 <node COLOR="#996600" CREATED="1124561374999" ID="ID_180090574" MODIFIED="1216272357942" TEXT="Edmund Laugasson">
 <font NAME="SansSerif" SIZE="12"/>

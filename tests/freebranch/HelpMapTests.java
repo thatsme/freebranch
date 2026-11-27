@@ -1,0 +1,90 @@
+/*FreeMind - A Program for creating and viewing Mindmaps
+ *Copyright (C) 2000-2026  Joerg Mueller, Daniel Polansky, Christian Foltin and others.
+ *
+ *See COPYING for Details
+ *
+ *This program is free software; you can redistribute it and/or
+ *modify it under the terms of the GNU General Public License
+ *as published by the Free Software Foundation; either version 2
+ *of the License, or (at your option) any later version.
+ *
+ *This program is distributed in the hope that it will be useful,
+ *but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *GNU General Public License for more details.
+ *
+ *You should have received a copy of the GNU General Public License
+ *along with this program; if not, write to the Free Software
+ *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+package tests.freebranch;
+
+import java.awt.Rectangle;
+import java.io.File;
+import java.nio.file.Files;
+import java.util.ListIterator;
+
+import javax.swing.JPanel;
+
+import freebranch.main.FreeMind;
+import freebranch.modes.MindMapNode;
+import freebranch.view.mindmapview.IndependantMapViewCreator;
+import freebranch.view.mindmapview.MapView;
+
+/** The help maps (Help > Documentation) open, and no longer point to FreeMind's web sites. */
+public class HelpMapTests extends FreeMindTestBase {
+
+	private static final String[] FORMER_SITES = { "freemind.sourceforge.net",
+			"sourceforge.net/project", "cvs.sourceforge.net", "sourceforge.jp",
+			"java.sun.com" };
+
+	public void testEveryHelpMapOpensWithoutFormerWebLinks() throws Exception {
+		File[] maps = new File("doc").listFiles((dir, name) -> name
+				.matches("freemind(_\\w+)?\\.mm"));
+		assertNotNull(maps);
+		assertTrue(maps.length >= 10);
+		for (File map : maps) {
+			String raw = new String(Files.readAllBytes(map.toPath()), "ISO-8859-1");
+			for (String site : FORMER_SITES) {
+				assertTrue(map + " still links to " + site, raw.indexOf(site) < 0);
+			}
+			MapView view = open(map);
+			assertTrue(map + " is empty", count(view.getModel().getRootNode()) > 100);
+		}
+	}
+
+	public void testEncryptionChapterInEnglishAndItalian() throws Exception {
+		assertChapter("doc/freemind.mm", "Encryption and sharing");
+		assertChapter("doc/freemind_it.mm", "Cifratura e condivisione");
+	}
+
+	private void assertChapter(String file, String title) throws Exception {
+		MindMapNode root = open(new File(file)).getModel().getRootNode();
+		for (ListIterator it = root.childrenUnfolded(); it.hasNext();) {
+			MindMapNode chapter = (MindMapNode) it.next();
+			if (title.equals(chapter.getText())) {
+				assertTrue(count(chapter) > 40);
+				return;
+			}
+		}
+		fail(file + " lacks the chapter " + title);
+	}
+
+	private static int count(MindMapNode node) {
+		int n = 1;
+		for (ListIterator it = node.childrenUnfolded(); it.hasNext();) {
+			n += count((MindMapNode) it.next());
+		}
+		return n;
+	}
+
+	private MapView open(File file) throws Exception {
+		mFreeMindMain.getProperties().setProperty(
+				FreeMind.RESOURCES_CONVERT_TO_CURRENT_VERSION, "true");
+		JPanel parent = new JPanel();
+		parent.setBounds(new Rectangle(0, 0, 400, 600));
+		return new IndependantMapViewCreator().createMapViewForFile(
+				file.getPath(), parent, mFreeMindMain);
+	}
+}

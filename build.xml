@@ -364,7 +364,75 @@
 	<target name="dist_icon">
 	</target>
 
-	<target name="dist_macos" if="isMacOs">
+	<!-- =================================
+          target: package_macos
+         macOS only: FreeBranch.app with its own Java runtime, built with
+         jpackage from the JDK running Ant (build on Apple silicon for an
+         arm64 app, on an Intel Mac for x64), and a disk image (.dmg) of it.
+         tools/build-macos.sh runs this target with JDK 21 or later.
+         Output: ${package}/FreeBranch.app and
+                 ${package}/FreeBranch-<version>-macos-<arch>.dmg
+         ================================= -->
+	<target name="macos.check">
+		<condition property="isMacOs">
+			<os family="mac"/>
+		</condition>
+		<fail unless="isMacOs" message="package_macos builds on macOS only. On Windows use package or msi." />
+		<!-- jpackage makes the .app: the old appbundler step of dist is skipped -->
+		<property name="macos.no.appbundler" value="true" />
+		<condition property="macos.arch" value="arm64" else="x64">
+			<os arch="aarch64"/>
+		</condition>
+	</target>
+
+	<target name="package_macos" depends="macos.check, dist.clean, dist" description="--> macOS: FreeBranch.app with bundled Java runtime and a .dmg (build on a Mac)">
+		<delete dir="${package}" />
+		<copy todir="${package}/input">
+			<fileset dir="${dist}">
+				<exclude name="*.exe" />
+				<exclude name="*.bat" />
+				<exclude name="*.sh" />
+			</fileset>
+		</copy>
+		<exec executable="${java.home}/bin/jpackage" failonerror="true">
+			<arg value="--type" /><arg value="app-image" />
+			<arg value="--name" /><arg value="FreeBranch" />
+			<arg value="--app-version" /><arg value="${ver}" />
+			<arg value="--vendor" /><arg value="FreeBranch" />
+			<arg value="--description" /><arg value="FreeBranch - free mind mapping software" />
+			<arg value="--input" /><arg file="${package}/input" />
+			<arg value="--main-jar" /><arg value="lib/freebranch.jar" />
+			<arg value="--main-class" /><arg value="freebranch.main.FreeMindStarter" />
+			<arg value="--icon" /><arg file="${src}/images/FreeBranch.icns" />
+			<arg value="--mac-package-identifier" /><arg value="freebranch.main.FreeBranch" />
+			<arg value="--mac-package-name" /><arg value="FreeBranch" />
+			<arg value="--java-options" /><arg value="-Djava.security.manager=allow" />
+			<arg value="--java-options" /><arg value="-Xmx1024m" />
+			<arg value="--java-options" /><arg value="-Xss8M" />
+			<arg value="--java-options" /><arg value="-Dfreemind.base.dir=$APPDIR" />
+			<arg value="--add-modules" /><arg value="${package.modules}" />
+			<arg value="--jlink-options" /><arg value="--strip-debug --no-man-pages --no-header-files --compress=zip-6" />
+			<arg value="--dest" /><arg file="${package}" />
+		</exec>
+		<delete dir="${package}/input" />
+		<!-- as on Windows: only lib/ on the class path (plugins/ load with
+		     their own class loaders, browser/ is not part of the application) -->
+		<replaceregexp file="${package}/FreeBranch.app/Contents/app/FreeBranch.cfg" flags="g"
+			match="app\.classpath=\$APPDIR/(plugins|browser)/[^\r\n]*\r?\n" replace="" />
+		<exec executable="${java.home}/bin/jpackage" failonerror="true">
+			<arg value="--type" /><arg value="dmg" />
+			<arg value="--name" /><arg value="FreeBranch" />
+			<arg value="--app-version" /><arg value="${ver}" />
+			<arg value="--app-image" /><arg file="${package}/FreeBranch.app" />
+			<arg value="--dest" /><arg file="${package}" />
+		</exec>
+		<move file="${package}/FreeBranch-${ver}.dmg"
+			tofile="${package}/FreeBranch-${ver}-macos-${macos.arch}.dmg" />
+		<echo message="Application: ${package}/FreeBranch.app" />
+		<echo message="Disk image:  ${package}/FreeBranch-${ver}-macos-${macos.arch}.dmg" />
+	</target>
+
+	<target name="dist_macos" if="isMacOs" unless="macos.no.appbundler">
 		<delete dir="${dist_macos}" followsymlinks="false"/>
 		<mkdir dir="${dist_macos}"/>
 		<taskdef name="bundleapp"
@@ -401,7 +469,7 @@
 		</copy>
 		<copy todir="${dist_macos_contents}/Resources/Java">
 			<fileset dir="${dist}">
-				<include name="doc/*" />
+				<include name="doc/*" />
 			</fileset>
 		</copy>
 		<!-- change freemind.properties -->

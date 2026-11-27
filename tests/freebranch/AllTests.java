@@ -57,6 +57,7 @@ public class AllTests {
 		suite.addTest(new TestSuite(MarkdownTests.class));
 		suite.addTest(new TestSuite(MapEncryptionTests.class));
 		suite.addTest(new TestSuite(EncryptedMapTests.class));
+		suite.addTest(new TestSuite(HelpMapTests.class));
 		suite.addTest(new TestSuite(ScriptGuardTests.class));
 		suite.addTest(new TestSuite(PropertyTypeTests.class));
 		suite.addTest(new TestSuite(PropertyExportTests.class));

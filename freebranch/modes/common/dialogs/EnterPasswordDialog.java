@@ -1,5 +1,6 @@
 /*FreeMind - A Program for creating and viewing Mindmaps
- *Copyright (C) 2000-2001  Joerg Mueller <joergmueller@bigfoot.com>
+ *Copyright (C) 2000-2026  Joerg Mueller, Daniel Polansky, Christian Foltin and others.
+ *
  *See COPYING for Details
  *
  *This program is free software; you can redistribute it and/or
@@ -17,283 +18,220 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-
 package freebranch.modes.common.dialogs;
 
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
+import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+import java.util.Arrays;
+import java.util.function.Predicate;
 
 import javax.swing.AbstractAction;
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
+import javax.swing.JComponent;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
-import javax.swing.JOptionPane;
+import javax.swing.JPanel;
 import javax.swing.JPasswordField;
+import javax.swing.UIManager;
 
 import freebranch.common.TextTranslator;
 import freebranch.main.Tools;
 
-/** */
+/**
+ * Asks for a password: a new one (typed twice, at least
+ * {@link #MINIMUM_NEW_LENGTH} characters) or an existing one. Problems are
+ * shown inside the dialog, which stays open until the password is accepted
+ * or the dialog is cancelled. A caller can check an existing password
+ * before the dialog closes ({@link #setPasswordCheck}).
+ */
 public class EnterPasswordDialog extends JDialog {
 
 	public static final int CANCEL = -1;
 
 	public static final int OK = 1;
 
+	/** Minimum length of a new password. */
+	public static final int MINIMUM_NEW_LENGTH = 8;
+
+	private static final String KEY = "accessories/plugins/EncryptNode.properties_";
+
 	private int result = CANCEL;
-
-	private javax.swing.JPanel jContentPane = null;
-
-	private JLabel jLabel = null;
-
-	private JLabel jLabel1 = null;
-
-	private JPasswordField jPasswordField = null;
-
-	private JPasswordField jPasswordField1 = null;
-
-	private JLabel jLabel2 = null;
-
-	private JButton jOKButton = null;
-
-	private JButton jCancelButton = null;
 
 	private StringBuffer password = null;
 
-	private boolean enterTwoPasswords = true;
+	private final boolean enterTwoPasswords;
 
-	private TextTranslator mTranslator;
+	private final TextTranslator mTranslator;
+
+	private final JPasswordField mPassword = new JPasswordField(22);
+
+	private final JPasswordField mRepeat = new JPasswordField(22);
+
+	private final JLabel mError = new JLabel(" ");
+
+	private Predicate<StringBuffer> mCheck;
+
+	private String mCheckError;
 
 	/**
-	 * @deprecated do not use. This is for visual editor only.
-	 */
-	public EnterPasswordDialog() {
-
-	}
-
-	/**
-	 * This is the default constructor
+	 * @param enterTwoPasswords
+	 *            true: choose a new password (typed twice); false: enter an
+	 *            existing one.
 	 */
 	public EnterPasswordDialog(JFrame caller, TextTranslator pTranslator,
 			boolean enterTwoPasswords) {
 		super(caller, "", true /* =modal */);
 		this.mTranslator = pTranslator;
 		this.enterTwoPasswords = enterTwoPasswords;
-		initialize();
-	}
-
-	/**
-	 * This method initializes this
-	 * 
-	 * @return void
-	 */
-	private void initialize() {
-		this.setTitle(mTranslator
-				.getText("accessories/plugins/EncryptNode.properties_0")); //$NON-NLS-1$
-		this.setSize(300, 200);
-		this.setContentPane(getJContentPane());
+		setTitle(text(enterTwoPasswords ? "title_new" : "title_enter"));
+		setContentPane(content());
 		setDefaultCloseOperation(JDialog.DO_NOTHING_ON_CLOSE);
 		addWindowListener(new WindowAdapter() {
 			public void windowClosing(WindowEvent we) {
 				cancelPressed();
 			}
-
 		});
 		Tools.addEscapeActionToDialog(this, new AbstractAction() {
 			public void actionPerformed(ActionEvent pE) {
 				cancelPressed();
 			}
 		});
-
-	}
-
-	private void close() {
-		this.dispose();
-
-	}
-
-	private void okPressed() {
-		// check if equal:
-		if (!checkEqualAndMinimumSize()) {
-			JOptionPane.showMessageDialog(this, mTranslator
-					.getText("accessories/plugins/EncryptNode.properties_1")); //$NON-NLS-1$
-			return;
-		}
-		password = new StringBuffer();
-		password.append(jPasswordField.getPassword());
-		result = OK;
-		close();
+		setResizable(false);
+		pack();
+		setLocationRelativeTo(caller);
 	}
 
 	/**
-     */
-	private boolean checkEqualAndMinimumSize() {
+	 * Checks an entered password before the dialog closes (for example by
+	 * unlocking with it). A refused password shows the error text and the
+	 * dialog stays open.
+	 */
+	public void setPasswordCheck(Predicate<StringBuffer> check, String errorText) {
+		mCheck = check;
+		mCheckError = errorText;
+	}
 
-		char[] a1 = jPasswordField.getPassword();
+	private String text(String key) {
+		return mTranslator.getText(KEY + key);
+	}
 
-		if (a1.length < 2) {
-			return false;
-		}
-
+	private JPanel content() {
+		JPanel form = new JPanel(new GridBagLayout());
+		form.setBorder(BorderFactory.createEmptyBorder(14, 14, 6, 14));
+		int y = 0;
+		row(form, y++, text("label_password"), mPassword);
 		if (enterTwoPasswords) {
-			char[] a2 = jPasswordField1.getPassword();
-			if (a1.length != a2.length) {
-				return false;
-			}
-			for (int i = 0; i < a1.length; i++) {
-				if (a1[i] != a2[i]) {
-					return false;
-				}
-
-			}
+			row(form, y++, text("label_repeat"), mRepeat);
+			JLabel hint = new JLabel("<html><body style='width:300px'>"
+					+ text("hint_new") + "</body></html>");
+			hint.setForeground(UIManager.getColor("Label.disabledForeground"));
+			row(form, y++, null, hint);
 		}
-		return true;
+		Color error = UIManager.getColor("Component.error.focusedBorderColor");
+		mError.setForeground(error != null ? error : Color.RED);
+		row(form, y++, null, mError);
+		for (JPasswordField f : new JPasswordField[] { mPassword, mRepeat }) {
+			// FlatLaf: an eye button shows what was typed
+			f.putClientProperty("JPasswordField.showRevealButton", Boolean.TRUE);
+		}
+
+		JButton ok = new JButton(text("6"));
+		ok.addActionListener(e -> okPressed());
+		JButton cancel = new JButton(text("7"));
+		cancel.addActionListener(e -> cancelPressed());
+		JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
+		buttons.setBorder(BorderFactory.createEmptyBorder(8, 14, 14, 14));
+		buttons.add(cancel);
+		buttons.add(ok);
+		getRootPane().setDefaultButton(ok);
+
+		JPanel content = new JPanel(new BorderLayout());
+		content.add(form, BorderLayout.CENTER);
+		content.add(buttons, BorderLayout.SOUTH);
+		return content;
+	}
+
+	private static void row(JPanel form, int y, String label, JComponent field) {
+		GridBagConstraints c = new GridBagConstraints();
+		c.gridy = y;
+		c.anchor = GridBagConstraints.WEST;
+		c.insets = new Insets(4, 0, 4, 10);
+		if (label != null) {
+			form.add(new JLabel(label), c);
+			c.gridx = 1;
+		} else {
+			c.gridx = 0;
+			c.gridwidth = 2;
+		}
+		c.weightx = 1;
+		c.fill = GridBagConstraints.HORIZONTAL;
+		c.insets = new Insets(4, 0, 4, 0);
+		form.add(field, c);
+	}
+
+	private void okPressed() {
+		char[] first = mPassword.getPassword();
+		char[] second = mRepeat.getPassword();
+		try {
+			if (enterTwoPasswords && first.length < MINIMUM_NEW_LENGTH) {
+				showError(text("error_short"));
+				return;
+			}
+			if (enterTwoPasswords && !Arrays.equals(first, second)) {
+				showError(text("error_different"));
+				mRepeat.setText("");
+				mRepeat.requestFocusInWindow();
+				return;
+			}
+			if (first.length == 0) {
+				mPassword.requestFocusInWindow();
+				return;
+			}
+			StringBuffer entered = new StringBuffer(first.length).append(first);
+			if (mCheck != null) {
+				setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+				boolean accepted;
+				try {
+					accepted = mCheck.test(entered);
+				} finally {
+					setCursor(Cursor.getDefaultCursor());
+				}
+				if (!accepted) {
+					showError(mCheckError);
+					mPassword.setText("");
+					return;
+				}
+			}
+			password = entered;
+			result = OK;
+			dispose();
+		} finally {
+			Arrays.fill(first, '\u0000');
+			Arrays.fill(second, '\u0000');
+		}
+	}
+
+	private void showError(String message) {
+		mError.setText(message);
+		mPassword.putClientProperty("JComponent.outline", "error");
+		mPassword.requestFocusInWindow();
+		pack();
 	}
 
 	private void cancelPressed() {
 		password = null;
 		result = CANCEL;
-		close();
-	}
-
-	/**
-	 * This method initializes jContentPane
-	 * 
-	 * @return javax.swing.JPanel
-	 */
-	private javax.swing.JPanel getJContentPane() {
-		if (jContentPane == null) {
-			jLabel2 = new JLabel();
-			jLabel1 = new JLabel();
-			jLabel = new JLabel();
-			GridBagConstraints gridBagConstraints1 = new GridBagConstraints();
-			GridBagConstraints gridBagConstraints2 = new GridBagConstraints();
-			GridBagConstraints gridBagConstraints3 = new GridBagConstraints();
-			GridBagConstraints gridBagConstraints4 = new GridBagConstraints();
-			GridBagConstraints gridBagConstraints5 = new GridBagConstraints();
-			GridBagConstraints gridBagConstraints6 = new GridBagConstraints();
-			GridBagConstraints gridBagConstraints7 = new GridBagConstraints();
-			jContentPane = new javax.swing.JPanel();
-			jContentPane.setLayout(new GridBagLayout());
-			gridBagConstraints1.gridx = 0;
-			gridBagConstraints1.gridy = 1;
-			gridBagConstraints1.fill = java.awt.GridBagConstraints.HORIZONTAL;
-			gridBagConstraints1.insets = new java.awt.Insets(0, 5, 0, 0);
-			jLabel.setText(mTranslator
-					.getText("accessories/plugins/EncryptNode.properties_2")); //$NON-NLS-1$
-			gridBagConstraints2.gridx = 0;
-			gridBagConstraints2.gridy = 2;
-			gridBagConstraints2.insets = new java.awt.Insets(0, 5, 0, 0);
-			gridBagConstraints2.fill = java.awt.GridBagConstraints.HORIZONTAL;
-			jLabel1.setText(mTranslator
-					.getText("accessories/plugins/EncryptNode.properties_3")); //$NON-NLS-1$
-			gridBagConstraints3.gridx = 1;
-			gridBagConstraints3.gridy = 1;
-			gridBagConstraints3.weightx = 1.0;
-			gridBagConstraints3.fill = java.awt.GridBagConstraints.HORIZONTAL;
-			gridBagConstraints4.gridx = 1;
-			gridBagConstraints4.gridy = 2;
-			gridBagConstraints4.weightx = 1.0;
-			gridBagConstraints4.fill = java.awt.GridBagConstraints.HORIZONTAL;
-			gridBagConstraints5.gridx = 0;
-			gridBagConstraints5.gridy = 0;
-			gridBagConstraints5.gridwidth = 2;
-			gridBagConstraints5.fill = java.awt.GridBagConstraints.HORIZONTAL;
-			gridBagConstraints5.anchor = java.awt.GridBagConstraints.CENTER;
-			gridBagConstraints5.insets = new java.awt.Insets(0, 5, 20, 0);
-			jLabel2.setText(mTranslator
-					.getText("accessories/plugins/EncryptNode.properties_4")); //$NON-NLS-1$
-			jLabel2.setToolTipText(mTranslator
-					.getText("accessories/plugins/EncryptNode.properties_5")); //$NON-NLS-1$
-			gridBagConstraints6.gridx = 0;
-			gridBagConstraints6.gridy = 3;
-			gridBagConstraints6.insets = new java.awt.Insets(20, 0, 0, 0);
-			gridBagConstraints7.gridx = 1;
-			gridBagConstraints7.gridy = 3;
-			gridBagConstraints7.insets = new java.awt.Insets(20, 0, 0, 0);
-			jContentPane.add(jLabel, gridBagConstraints1);
-			jContentPane.add(getJPasswordField(), gridBagConstraints3);
-			jContentPane.add(jLabel2, gridBagConstraints5);
-			if (enterTwoPasswords) {
-				jContentPane.add(getJPasswordField1(), gridBagConstraints4);
-				jContentPane.add(jLabel1, gridBagConstraints2);
-			}
-			jContentPane.add(getJOKButton(), gridBagConstraints6);
-			jContentPane.add(getJCancelButton(), gridBagConstraints7);
-			getRootPane().setDefaultButton(getJOKButton());
-		}
-		return jContentPane;
-	}
-
-	/**
-	 * This method initializes jPasswordField
-	 * 
-	 * @return javax.swing.JPasswordField
-	 */
-	private JPasswordField getJPasswordField() {
-		if (jPasswordField == null) {
-			jPasswordField = new JPasswordField();
-		}
-		return jPasswordField;
-	}
-
-	/**
-	 * This method initializes jPasswordField1
-	 * 
-	 * @return javax.swing.JPasswordField
-	 */
-	private JPasswordField getJPasswordField1() {
-		if (jPasswordField1 == null) {
-			jPasswordField1 = new JPasswordField();
-		}
-		return jPasswordField1;
-	}
-
-	/**
-	 * This method initializes jButton
-	 * 
-	 * @return javax.swing.JButton
-	 */
-	private JButton getJOKButton() {
-		if (jOKButton == null) {
-			jOKButton = new JButton();
-
-			jOKButton.setAction(new AbstractAction() {
-
-				public void actionPerformed(ActionEvent e) {
-					okPressed();
-				}
-
-			});
-
-			jOKButton.setText(mTranslator
-					.getText("accessories/plugins/EncryptNode.properties_6")); //$NON-NLS-1$
-		}
-		return jOKButton;
-	}
-
-	/**
-	 * This method initializes jButton1
-	 * 
-	 * @return javax.swing.JButton
-	 */
-	private JButton getJCancelButton() {
-		if (jCancelButton == null) {
-			jCancelButton = new JButton();
-			jCancelButton.setAction(new AbstractAction() {
-
-				public void actionPerformed(ActionEvent e) {
-					cancelPressed();
-				}
-			});
-			jCancelButton.setText(mTranslator
-					.getText("accessories/plugins/EncryptNode.properties_7")); //$NON-NLS-1$
-		}
-		return jCancelButton;
+		dispose();
 	}
 
 	/**

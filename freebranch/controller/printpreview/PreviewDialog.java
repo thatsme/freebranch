@@ -68,9 +68,11 @@ public class PreviewDialog extends JDialog implements ActionListener {
 		toolbar.add(getButton("ZoomOut24.gif", new ZoomAction(preview,
 				-DEFAULT_ZOOM_FACTOR_STEP)));
 		toolbar.add(new JToolBar.Separator());
-		JPanel dialog = new JPanel();
-		dialog.setLayout(new FlowLayout(FlowLayout.RIGHT));
-		JButton ok = new JButton("OK");
+		JPanel dialog = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
+		dialog.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 14, 12, 14));
+		JButton ok = new JButton();
+		Tools.setLabelAndMnemonic(ok, freebranch.main.Resources.getInstance()
+				.getResourceString("close"));
 		ok.addActionListener(this);
 		dialog.add(ok);
 		getContentPane().add(dialog, "South");

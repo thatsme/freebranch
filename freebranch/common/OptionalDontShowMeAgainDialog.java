@@ -158,20 +158,24 @@ public class OptionalDontShowMeAgainDialog {
 				close(JOptionPane.CANCEL_OPTION);
 			}
 		});
-		mDialog.getContentPane().setLayout(new GridBagLayout());
-		mDialog.getContentPane().add(
-				new JLabel(mTextTranslator.getText(mMessageId)),
-				new GridBagConstraints(1, 0, 1, 1, 10.0, 4.0,
-						GridBagConstraints.WEST, GridBagConstraints.BOTH,
-						new Insets(5, 5, 0, 0), 0, 10));
-		// TODO: Replace by usual java question mark.
-		ImageIcon questionMark = new ImageIcon(Resources.getInstance()
-				.getResource("images/icons/help.png"));
-		mDialog.getContentPane().add(
-				new JLabel(questionMark),
-				new GridBagConstraints(0, 0, 1, 2, 1.0, 2.0,
-						GridBagConstraints.WEST, GridBagConstraints.BOTH,
-						new Insets(5, 5, 0, 0), 0, 0));
+		// question icon and message, the check box, then No and Yes on the right
+		javax.swing.JPanel body = new javax.swing.JPanel(new java.awt.BorderLayout(14, 10));
+		body.setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 16, 6, 16));
+		javax.swing.Icon question = javax.swing.UIManager
+				.getIcon("OptionPane.questionIcon");
+		if (question == null) {
+			question = new ImageIcon(Resources.getInstance().getResource(
+					"images/icons/help.png"));
+		}
+		JLabel icon = new JLabel(question);
+		icon.setVerticalAlignment(JLabel.TOP);
+		body.add(icon, java.awt.BorderLayout.WEST);
+		String message = mTextTranslator.getText(mMessageId);
+		body.add(new JLabel(message.startsWith("<html>") ? message
+				: "<html><body style='width:340px'>"
+						+ message.replace("&", "&amp;").replace("<", "&lt;")
+								.replace("\n", "<br>")
+						+ "</body></html>"), java.awt.BorderLayout.CENTER);
 		String boxString;
 		if (mMessageType == ONLY_OK_SELECTION_IS_STORED) {
 			boxString = "OptionalDontShowMeAgainDialog.dontShowAgain";
@@ -180,33 +184,32 @@ public class OptionalDontShowMeAgainDialog {
 		}
 		mDontShowAgainBox = new JCheckBox(mTextTranslator.getText(boxString));
 		Tools.setLabelAndMnemonic(mDontShowAgainBox, null);
-		mDialog.getContentPane().add(
-				mDontShowAgainBox,
-				new GridBagConstraints(0, 2, 3, 1, 1.0, 1.0,
-						GridBagConstraints.WEST, GridBagConstraints.BOTH,
-						new Insets(5, 5, 0, 0), 0, 0));
+		body.add(mDontShowAgainBox, java.awt.BorderLayout.SOUTH);
+
 		JButton okButton = new JButton(
 				mTextTranslator.getText("OptionalDontShowMeAgainDialog.ok"));
 		Tools.setLabelAndMnemonic(okButton, null);
 		okButton.addActionListener(okAction);
-		mDialog.getContentPane().add(
-				okButton,
-				new GridBagConstraints(2, 3, 1, 1, 1.0, 1.0,
-						GridBagConstraints.WEST, GridBagConstraints.BOTH,
-						new Insets(5, 5, 0, 0), 0, 0));
 		JButton cancelButton = new JButton(
 				mTextTranslator.getText("OptionalDontShowMeAgainDialog.cancel"));
 		Tools.setLabelAndMnemonic(cancelButton, null);
 		cancelButton.addActionListener(cancelAction);
-		mDialog.getContentPane().add(
-				cancelButton,
-				new GridBagConstraints(3, 3, 1, 1, 1.0, 1.0,
-						GridBagConstraints.WEST, GridBagConstraints.BOTH,
-						new Insets(5, 5, 0, 0), 0, 0));
+		javax.swing.JPanel buttons = new javax.swing.JPanel(new java.awt.FlowLayout(
+				java.awt.FlowLayout.RIGHT, 8, 0));
+		buttons.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 16, 14, 16));
+		buttons.add(cancelButton);
+		buttons.add(okButton);
+
+		javax.swing.JPanel content = new javax.swing.JPanel(new java.awt.BorderLayout());
+		content.add(body, java.awt.BorderLayout.CENTER);
+		content.add(buttons, java.awt.BorderLayout.SOUTH);
+		mDialog.setContentPane(content);
 		mDialog.getRootPane().setDefaultButton(okButton);
 		mDialog.pack();
-		if(mComponent != null) {
+		if (mComponent != null) {
 			Tools.setDialogLocationRelativeTo(mDialog, mComponent);
+		} else {
+			mDialog.setLocationRelativeTo(mDialog.getOwner());
 		}
 		mDialog.setVisible(true);
 		return this;

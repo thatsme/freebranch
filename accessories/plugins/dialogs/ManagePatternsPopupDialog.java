@@ -248,9 +248,9 @@ public class ManagePatternsPopupDialog extends JDialog implements
 					.getPatternReader());
 		} catch (Exception e) {
 			freebranch.main.Resources.getInstance().logException(e);
-			JOptionPane.showMessageDialog(this, getDialogTitle(), controller
+			JOptionPane.showMessageDialog(this, controller
 					.getText("accessories/plugins/ManagePatterns.not_found"),
-					JOptionPane.ERROR_MESSAGE);
+					getDialogTitle(), JOptionPane.ERROR_MESSAGE);
 		}
 		initialize(patternList);
 	}
@@ -630,6 +630,7 @@ public class ManagePatternsPopupDialog extends JDialog implements
 			// check for name change:
 			String oldPatternName = pattern.getName();
 			String newPatternName = resultPatternCopy.getName();
+			boolean duplicate = false;
 			if (!(oldPatternName.equals(newPatternName))) {
 				// now, let's check, whether or not it is still unique:
 				for (Iterator iter = mPatternListModel.getPatternList()
@@ -640,12 +641,13 @@ public class ManagePatternsPopupDialog extends JDialog implements
 						continue;
 					}
 					if (otherPattern.getName().equals(newPatternName)) {
-						// duplicate found. What now?
-						JOptionPane
-								.showMessageDialog(
-										this,
-										mController
-												.getText("ManagePatternsPopupDialog.DuplicateNameMessage"));
+						// a duplicate: the other changes are kept, the name is not
+						JOptionPane.showMessageDialog(this, mController
+								.getText("ManagePatternsPopupDialog.DuplicateNameMessage"),
+								getDialogTitle(), JOptionPane.WARNING_MESSAGE);
+						duplicate = true;
+						newPatternName = oldPatternName;
+						break;
 					}
 				}
 			}
@@ -661,6 +663,9 @@ public class ManagePatternsPopupDialog extends JDialog implements
 				}
 			}
 			mStylePatternFrame.getResultPattern(pattern);
+			if (duplicate) {
+				pattern.setName(oldPatternName);
+			}
 			// Special case that a pattern that points to itself is renamed:
 			if (pattern.getPatternChild() != null
 					&& oldPatternName.equals(pattern.getPatternChild()

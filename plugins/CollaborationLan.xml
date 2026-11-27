@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<!-- Shared maps on the local network (Tools > Collaboration). -->
+<!-- Shared maps on the local network (Tools menu). -->
 <plugin label="/collaboration/lan/lan">
 	<plugin_classpath jar="collaboration/lan/lan_plugin.jar"/>
 	<plugin_registration class_name="plugins.collaboration.lan.LanRegistration" isPluginBase="true">

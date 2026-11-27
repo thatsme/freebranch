@@ -1,5 +1,5 @@
 <map version="0.9.0">
-<!-- To view this file, download free mind mapping software FreeMind from http://freemind.sourceforge.net -->
+<!-- FreeBranch help map -->
 <attribute_registry>
 <attribute_name NAME="CHECKPOINT_LIST" RESTRICTED="true">
 <attribute_value VALUE="[174156662,0,/home/foltin/java/freemind/0_9_0/freemind/doc/.CHECKPOINT/CHECKPOINT_freemind3888192519106551893.mm]"/>
@@ -35,7 +35,7 @@
 </html>
 </richcontent>
 <font NAME="SansSerif" SIZE="18"/>
-<node CREATED="1124560950701" FOLDED="true" ID="ID_323315382" LINK="http://freemind.sourceforge.net" MODIFIED="1286966621562" POSITION="left">
+<node CREATED="1124560950701" FOLDED="true" ID="ID_323315382" MODIFIED="1286966621562" POSITION="left">
 <richcontent TYPE="NODE"><html>
   <head>
     
@@ -50,7 +50,7 @@
   </body>
 </html></richcontent>
 <font NAME="SansSerif" SIZE="12"/>
-<node CREATED="1277707684718" ID="ID_10604959" LINK="http://sourceforge.jp/projects/freemind/" MODIFIED="1277708826140" TEXT="FreeMind&#x65e5;&#x672c;&#x8a9e;&#x30da;&#x30fc;&#x30b8;"/>
+<node CREATED="1277707684718" ID="ID_10604959" MODIFIED="1277708826140" TEXT="FreeMind&#x65e5;&#x672c;&#x8a9e;&#x30da;&#x30fc;&#x30b8; (tbd)"/>
 <node CREATED="1277707787609" ID="ID_443098759" LINK="http://code.google.com/p/freemind-ja-localization/" MODIFIED="1277708804078" TEXT="FreeMind&#x65e5;&#x672c;&#x8a9e;&#x5316;"/>
 <node CREATED="1282618153578" ID="ID_1012072234" LINK="http://freemind.asia/" MODIFIED="1282618200484" TEXT="FreeMind&#x4f7f;&#x304a;&#x3046;&#x4f1a;"/>
 </node>
@@ -635,11 +635,11 @@
 </richcontent>
 <font NAME="SansSerif" SIZE="12"/>
 <node COLOR="#006699" CREATED="1124560950701" FOLDED="true" ID="ID_1808568056" MODIFIED="1286966621578" TEXT="Links">
-<node CREATED="1124560950701" LINK="http://java.sun.com/javase/downloads/index.jsp" MODIFIED="1225953435738" TEXT="Download the Java Runtime Environment (at least J2RE1.4)">
+<node CREATED="1124560950701" MODIFIED="1225953435738" TEXT="Download the Java Runtime Environment (at least J2RE1.4) (tbd)">
 <edge WIDTH="thin"/>
 <font NAME="SansSerif" SIZE="12"/>
 </node>
-<node CREATED="1124560950701" LINK="http://freemind.sourceforge.net/wiki/index.php/Download#Download" MODIFIED="1216753620941" TEXT="Download the Application">
+<node CREATED="1124560950701" MODIFIED="1216753620941" TEXT="Download the Application (tbd)">
 <edge WIDTH="thin"/>
 <font NAME="SansSerif" SIZE="12"/>
 </node>
@@ -719,7 +719,7 @@
 <node CREATED="1225908574048" MODIFIED="1225908589017" TEXT="The applet is opened in the browser directly after the export."/>
 </node>
 <node CREATED="1225908533396" FOLDED="true" ID="ID_1711297395" MODIFIED="1286966621578" TEXT="Installation by hand">
-<node CREATED="1124560950701" LINK="http://sourceforge.net/project/showfiles.php?group_id=7118" MODIFIED="1124560950701" TEXT="Download the applet, that is freemind-browser."/>
+<node CREATED="1124560950701" MODIFIED="1124560950701" TEXT="Download the applet, that is freemind-browser. (tbd)"/>
 <node CREATED="1124560950701" MODIFIED="1124560950701" TEXT="The downloaded archive contains freemindbrowser.jar and freemindbrowser.html. Create a link from your page to freemindbrowser.html. In freemindbrowser.html change the path inside so that it points to your mind map."/>
 <node CREATED="1124560950701" MODIFIED="1124560950701" TEXT="Applet&apos;s jar file must be located at the same server as the map itself, for java security reasons. You have to upload the FreeMind applet jar file and your mind map file to your web site."/>
 </node>
@@ -873,7 +873,7 @@
 </node>
 </node>
 </node>
-<node COLOR="#006699" CREATED="1124560950701" FOLDED="true" ID="ID_1722555166" LINK="http://freemind.sourceforge.net/wiki/index.php/Translation" MODIFIED="1286966621609" TEXT="&#x7ffb;&#x8a33;&#x8005;">
+<node COLOR="#006699" CREATED="1124560950701" FOLDED="true" ID="ID_1722555166" MODIFIED="1286966621609" TEXT="&#x7ffb;&#x8a33;&#x8005; (tbd)">
 <richcontent TYPE="NOTE"><html>
   <head>
     
@@ -3173,13 +3173,13 @@
       These methods are summarized and partially documented in the class &quot;MindMapActions&quot;:
     </p>
     <p>
-      <a href="http://freemind.cvs.sourceforge.net/freemind/freemind/freemind/modes/mindmapmode/actions/MindMapActions.java?view=log&amp;pathrev=fm_060405_integration">http://freemind.cvs.sourceforge.net/freemind/freemind/freemind/modes/mindmapmode/actions/MindMapActions.java?view=log&amp;pathrev=fm_060405_integration</a>
+      freebranch/modes/mindmapmode/actions/MindMapActions.java
     </p>
     <p>
       The listeners mentioned below (ie. NodeSelectionListener and NodeLifetimeListener) can be registered and found in the class &quot;ModeController&quot; (also c):
     </p>
     <p>
-      <a href="http://freemind.cvs.sourceforge.net/freemind/freemind/freemind/modes/ModeController.java?view=log&amp;pathrev=fm_060405_integration">http://freemind.cvs.sourceforge.net/freemind/freemind/freemind/modes/ModeController.java?view=log&amp;pathrev=fm_060405_integration</a>
+      freebranch/modes/ModeController.java
     </p>
     <p>
       Here we present some snippets of useful Groovy code that can be used as parts of your scripts. More scripts can be found on our web sites.

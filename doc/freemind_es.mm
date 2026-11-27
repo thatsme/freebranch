@@ -1,8 +1,8 @@
 <map version="0.8.0">
-<!-- To view this file, download free mind mapping software FreeMind from http://freemind.sourceforge.net -->
+<!-- FreeBranch help map -->
 <node COLOR="#993300" CREATED="1124560950701" ID="Freemind_Link_37609021" MODIFIED="1170661549281" TEXT="&lt;html&gt;&#xa;  &lt;head&gt;&#xa;    &#xa;  &lt;/head&gt;&#xa;  &lt;body width=&quot;&quot;&gt;&#xa;    &lt;p align=&quot;center&quot;&gt;&#xa;      FreeMind&lt;br&gt;&lt;small&gt;- Aplicaci&#xf3;n libre para la creaci&#xf3;n de mapas mentales -&lt;/small&gt;&#xa0;&#xa;    &lt;/p&gt;&#xa;  &lt;/body&gt;&#xa;&lt;/html&gt;&#xa;">
 <font BOLD="true" NAME="Dialog" SIZE="18"/>
-<node CREATED="1124560950701" ID="Freemind_Link_367746551" LINK="http://freemind.sourceforge.net" MODIFIED="1170318639020" POSITION="left" TEXT="P&#xe1;gina web de Freemind">
+<node CREATED="1124560950701" ID="Freemind_Link_367746551" MODIFIED="1170318639020" POSITION="left" TEXT="P&#xe1;gina web de Freemind (tbd)">
 <font NAME="SansSerif" SIZE="12"/>
 </node>
 <node COLOR="#006699" CREATED="1124560950701" FOLDED="true" ID="_Freemind_Link_1091417446" MODIFIED="1170318817613" POSITION="left" TEXT="Tabla de teclas r&#xe1;pidas">
@@ -13,11 +13,11 @@
 <node COLOR="#006633" CREATED="1124560950701" FOLDED="true" ID="_Freemind_Link_904501221" MODIFIED="1170319517218" POSITION="left" TEXT="Instalaci&#xf3;n">
 <arrowlink DESTINATION="_Freemind_Link_904501221" ENDARROW="Default" ENDINCLINATION="0;0;" ID="Freemind_Arrow_Link_823790149" STARTARROW="None" STARTINCLINATION="0;0;"/>
 <node COLOR="#006699" CREATED="1124560950701" FOLDED="true" ID="_Freemind_Link_1911559485" MODIFIED="1170319539983" TEXT="Enlaces">
-<node CREATED="1124560950701" ID="Freemind_Link_355384845" LINK="http://java.sun.com/j2se" MODIFIED="1170319548608" TEXT="Descargar el entorno de ejecuci&#xf3;n de Java (J2RE 1.4 &#xf3; superior)">
+<node CREATED="1124560950701" ID="Freemind_Link_355384845" MODIFIED="1170319548608" TEXT="Descargar el entorno de ejecuci&#xf3;n de Java (J2RE 1.4 &#xf3; superior) (tbd)">
 <edge WIDTH="thin"/>
 <font NAME="SansSerif" SIZE="12"/>
 </node>
-<node CREATED="1124560950701" ID="_Freemind_Link_1612101865" LINK="http://sourceforge.net/project/showfiles.php?project_id=7118" MODIFIED="1170319561858" TEXT="Descargar la aplicaci&#xf3;n">
+<node CREATED="1124560950701" ID="_Freemind_Link_1612101865" MODIFIED="1170319561858" TEXT="Descargar la aplicaci&#xf3;n (tbd)">
 <edge WIDTH="thin"/>
 <font NAME="SansSerif" SIZE="12"/>
 </node>
@@ -45,7 +45,7 @@
 </node>
 <node COLOR="#407000" CREATED="1124560950701" FOLDED="true" ID="_Freemind_Link_1525986009" MODIFIED="1170327302117" POSITION="left" TEXT="Instalar el applet de FreeMind en su sitio web">
 <node CREATED="1170327314148" ID="Freemind_Link_728262703" MODIFIED="1170662179237" TEXT="Usted puede instalar el applet en su sitio web para que otros usuarios puedan ver su mapas mentales."/>
-<node CREATED="1124560950701" ID="Freemind_Link_1253169862" LINK="http://sourceforge.net/project/showfiles.php?group_id=7118" MODIFIED="1170327467943" TEXT="Descargue el applet, que se llama freemind-browser." VSHIFT="-6"/>
+<node CREATED="1124560950701" ID="Freemind_Link_1253169862" MODIFIED="1170327467943" TEXT="Descargue el applet, que se llama freemind-browser. (tbd)" VSHIFT="-6"/>
 <node CREATED="1170327314148" ID="Freemind_Link_748768856" MODIFIED="1170662189253" TEXT="El fichero descargado contiene los ficheros freemindbrowser.jar y freemindbrowser.html. Cree un enlace desde su p&#xe1;gina al freemindbrowser.html. En el fichero freemindbrowser.html cambie la ruta para que apunte a su mapa mental."/>
 <node CREATED="1170327314164" ID="Freemind_Link_1041757100" MODIFIED="1170662204284" TEXT="El fichero de extensi&#xf3;n .jar del applet debe estar alojado en el mismo servidor que el mapa, por razones de seguridad de Java. Tiene que subir por tanto, el fichero .jar del applet de FreeMind y su mapa mental a su sitio web."/>
 </node>

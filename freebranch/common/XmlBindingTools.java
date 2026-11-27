@@ -146,6 +146,8 @@ public class XmlBindingTools {
 		prefSize.width = prefSize.width * 3 / 4;
 		prefSize.height = prefSize.height * 3 / 4;
 		dialog.setSize(prefSize);
+		// first time: centred on the main window, not at the screen corner
+		dialog.setLocationRelativeTo(rootFrame);
 		return null;
 	}
 
