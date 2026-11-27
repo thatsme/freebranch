@@ -60,6 +60,12 @@ public final class MarkdownConverter {
 	private static final Pattern BLOCK_END = Pattern.compile(
 			"<(br|/p|/tr|/td|/th|/li|/div|/h[1-6])\\b[^>]*>",
 			Pattern.CASE_INSENSITIVE);
+	/** A table row: | a | b | */
+	private static final Pattern TABLE_ROW = Pattern
+			.compile("^\\s*\\|(.*)\\|\\s*$");
+	/** A property line of a list item: **Name:** value */
+	private static final Pattern PROPERTY_LINE = Pattern
+			.compile("^\\s*\\*\\*(.+?):\\*\\*\\s*(.*)$");
 	private static final Pattern IMG_SRC = Pattern.compile(
 			"<img[^>]*\\ssrc\\s*=\\s*[\"']([^\"']+)[\"']",
 			Pattern.CASE_INSENSITIVE);
@@ -86,12 +92,29 @@ public final class MarkdownConverter {
 				out.append('#');
 			}
 			out.append(' ').append(text).append("\n\n");
+			List props = properties(node);
+			if (!props.isEmpty()) {
+				// properties as a small table under the heading
+				out.append("| Property | Value |\n| --- | --- |\n");
+				for (int i = 0; i < props.size(); i++) {
+					String[] p = (String[]) props.get(i);
+					out.append("| ").append(cell(p[0])).append(" | ")
+							.append(cell(p[1])).append(" |\n");
+				}
+				out.append('\n');
+			}
 			if (note.length() > 0) {
 				out.append(note).append("\n\n");
 			}
 		} else {
 			String indent = indent(level - HEADING_LEVELS);
 			out.append(indent).append("- ").append(text).append('\n');
+			List props = properties(node);
+			for (int i = 0; i < props.size(); i++) {
+				String[] p = (String[]) props.get(i);
+				out.append(indent).append("  **").append(escape(p[0]))
+						.append(":** ").append(escape(p[1])).append('\n');
+			}
 			if (note.length() > 0) {
 				String[] lines = note.split("\n");
 				for (int i = 0; i < lines.length; i++) {
@@ -106,6 +129,30 @@ public final class MarkdownConverter {
 		if (level == HEADING_LEVELS - 1 && node.hasChildren()) {
 			out.append('\n');
 		}
+	}
+
+	/** The node's properties as {name, stored value}, non-empty only. */
+	private static List properties(MindMapNode node) {
+		List result = new ArrayList();
+		freemind.modes.attributes.NodeAttributeTableModel attributes = node
+				.getAttributes();
+		if (attributes == null) {
+			return result;
+		}
+		for (int i = 0; i < attributes.getRowCount(); i++) {
+			Object v = attributes.getValue(i);
+			String value = v == null ? "" : oneLine(v.toString());
+			if (value.length() > 0) {
+				result.add(new String[] {
+						oneLine(String.valueOf(attributes.getName(i))), value });
+			}
+		}
+		return result;
+	}
+
+	/** Text for a table cell ("|" escaped). */
+	private static String cell(String s) {
+		return s.replace("|", "\\|");
 	}
 
 	/** Node text as one line of Markdown (with link or picture). */
@@ -182,6 +229,8 @@ public final class MarkdownConverter {
 		final String text;
 		String link;
 		String image;
+		/** Properties as {name, value}. */
+		final List properties = new ArrayList();
 		final StringBuilder note = new StringBuilder();
 		final List children = new ArrayList();
 
@@ -251,6 +300,7 @@ public final class MarkdownConverter {
 		List indents = new ArrayList(); // indentation of open list levels
 		Item last = null;
 		boolean inFence = false;
+		int tableRow = -1; // row of a property table under last, or -1
 		for (int i = 0; i < lines.length; i++) {
 			String line = lines[i].replace("\t", "    ");
 			if (FENCE.matcher(line).matches()) {
@@ -265,6 +315,29 @@ public final class MarkdownConverter {
 			}
 			Matcher h = HEADING.matcher(line);
 			Matcher b = BULLET.matcher(line);
+			Matcher row = TABLE_ROW.matcher(line);
+			Matcher property = PROPERTY_LINE.matcher(line);
+			if (row.matches() && last != null
+					&& (tableRow >= 0 || last.note.length() == 0)) {
+				// a two-column table right under an item holds its
+				// properties (first row: header, second: separator)
+				tableRow++;
+				String[] cells = cells(row.group(1));
+				if (tableRow >= 2 && cells.length == 2
+						&& cells[0].length() > 0) {
+					last.properties.add(cells);
+				} else if (tableRow >= 2 || cells.length != 2) {
+					appendNote(last, line.trim(), true);
+				}
+				continue;
+			}
+			tableRow = -1;
+			if (property.matches() && !b.matches() && last != null
+					&& last.note.length() == 0) {
+				last.properties.add(new String[] { plain(property.group(1)),
+						plain(property.group(2)) });
+				continue;
+			}
 			if (h.matches()) {
 				headingDepth = h.group(1).length() - minHeading;
 				indents.clear();
@@ -326,6 +399,15 @@ public final class MarkdownConverter {
 		return it;
 	}
 
+	/** The cells of a table row ("\|" is a pipe inside a cell). */
+	private static String[] cells(String inner) {
+		String[] parts = inner.split("(?<!\\\\)\\|", -1);
+		for (int i = 0; i < parts.length; i++) {
+			parts[i] = parts[i].trim().replace("\\|", "|");
+		}
+		return parts;
+	}
+
 	/** Markdown inline text to plain text. */
 	static String plain(String markdown) {
 		String s = INLINE_LINK.matcher(markdown).replaceAll("$1");
@@ -379,6 +461,11 @@ public final class MarkdownConverter {
 			xml.append(" LINK=\"").append(attr(item.link)).append('"');
 		}
 		xml.append('>');
+		for (int i = 0; i < item.properties.size(); i++) {
+			String[] p = (String[]) item.properties.get(i);
+			xml.append("<attribute NAME=\"").append(attr(p[0]))
+					.append("\" VALUE=\"").append(attr(p[1])).append("\"/>");
+		}
 		String note = item.note.toString().trim();
 		if (note.length() > 0) {
 			xml.append("<richcontent TYPE=\"NOTE\"><html><head/><body>");

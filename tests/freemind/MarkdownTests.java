@@ -111,6 +111,52 @@ public class MarkdownTests extends FreeMindTestBase {
 		assertTrue(md, md.indexOf("### and another subnode") >= 0);
 	}
 
+	public void testPropertiesAreExportedAndImported() throws Exception {
+		MindMapNode root = load("<map version=\"1.0.1\"><node TEXT=\"Plan\">"
+				+ "<attribute NAME=\"Owner\" VALUE=\"Anna\"/>"
+				+ "<attribute NAME=\"Note\" VALUE=\"a|b\"/>"
+				+ "<node TEXT=\"A\"><node TEXT=\"B\"><node TEXT=\"Task\">"
+				+ "<attribute NAME=\"Due\" VALUE=\"2026-12-10\"/>"
+				+ "<attribute NAME=\"Budget\" VALUE=\"6500\"/>"
+				+ "</node></node></node></node></map>");
+		String md = MarkdownConverter.toMarkdown(root);
+		// heading: table; list item: **Name:** value lines
+		assertTrue(md, md.indexOf("| Owner | Anna |") >= 0);
+		assertTrue(md, md.indexOf("| Note | a\\|b |") >= 0);
+		assertTrue(md, md.indexOf("- Task\n  **Due:** 2026-12-10\n"
+				+ "  **Budget:** 6500\n") >= 0);
+		Document back = parse(MarkdownConverter.toMapXml(md, "x"));
+		Element plan = firstNode(back.getDocumentElement());
+		assertEquals("Anna", property(plan, "Owner"));
+		assertEquals("a|b", property(plan, "Note"));
+		assertEquals("", noteOf(plan));
+		Element task = child(child(child(plan, 0), 0), 0);
+		assertEquals("Task", task.getAttribute("TEXT"));
+		assertEquals("2026-12-10", property(task, "Due"));
+		assertEquals("6500", property(task, "Budget"));
+	}
+
+	public void testOrdinaryTableAfterTextStaysInTheNote() throws Exception {
+		Document map = parse(MarkdownConverter.toMapXml(
+				"# T\n\nSome text\n\n| a | b |\n| - | - |\n| 1 | 2 |\n", "x"));
+		Element t = firstNode(map.getDocumentElement());
+		assertEquals(0, t.getElementsByTagName("attribute").getLength());
+		assertTrue(noteOf(t).indexOf("| 1 | 2 |") >= 0);
+	}
+
+	private static String property(Element node, String name) {
+		NodeList list = node.getChildNodes();
+		for (int i = 0; i < list.getLength(); i++) {
+			if (list.item(i) instanceof Element
+					&& "attribute".equals(list.item(i).getNodeName())
+					&& name.equals(((Element) list.item(i))
+							.getAttribute("NAME"))) {
+				return ((Element) list.item(i)).getAttribute("VALUE");
+			}
+		}
+		return null;
+	}
+
 	public void testRoundTripKeepsStructure() throws Exception {
 		MindMapNode root = load(MarkdownConverter.toMapXml(SAMPLE, "x"));
 		String md = MarkdownConverter.toMarkdown(root);
