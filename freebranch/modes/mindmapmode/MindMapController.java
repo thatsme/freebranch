@@ -913,6 +913,8 @@ public class MindMapController extends ControllerAdapter implements
 
 		// editMenu.add(getIconMenu());
 		addIconsToMenu(holder, MenuBar.INSERT_MENU + "icons");
+		holder.addMenuItem(new LinkToMapMenu(this), MenuBar.INSERT_MENU
+				+ "links/linkToMap");
 
 	}
 

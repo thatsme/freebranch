@@ -50,6 +50,8 @@ public class MindMapPopupMenu extends FreeMindPopupMenu {
 		this.removeAll();
 		c.createPatternSubMenu(holder, MINDMAPMODE_POPUP);
 		c.addIconsToMenu(holder, MINDMAPMODE_POPUP + "icons/");
+		holder.addMenuItem(new LinkToMapMenu(c), MINDMAPMODE_POPUP
+				+ "new_nodes/linkToMap");
 		holder.updateMenus(this, MINDMAPMODE_POPUP);
 
 	}

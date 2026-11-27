@@ -72,6 +72,9 @@ User interface
 * The handle at the start of a node shows an open hand cursor (a closed
   one while the node is moved); a press and release with the mouse moved
   in between no longer counts as a click that edits or folds the node.
+* Insert > Link to Map (also in the node context menu) lists the other
+  open maps: choosing one links the selected nodes to it, relative to the
+  map, undoable. Clicking the link opens the map.
 * Insert > Hyperlink (Text Field) stores a pasted file link to a map
   relative to the map, as the file chooser does ("#ID" inside the same
   map).
