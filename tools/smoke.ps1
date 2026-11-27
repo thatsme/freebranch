@@ -16,7 +16,10 @@ param(
   # Extra JVM arguments, e.g. '-Dstartup_groovy_script=D:\x.groovy'
   [string[]]$JvmArgs = @(),
   # Extra preferences for the test's auto.properties ("key=value")
-  [string[]]$Prefs = @()
+  [string[]]$Prefs = @(),
+  # Title pattern of another window of the test process to capture
+  # instead of the main window (e.g. 'Property table*')
+  [string]$Capture = ''
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -55,6 +58,17 @@ public static class W {
   [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
   [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
   [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h, IntPtr hdc, uint flags);
+  public delegate bool EnumProc(IntPtr h, IntPtr l);
+  [DllImport("user32.dll")] public static extern bool EnumWindows(EnumProc f, IntPtr l);
+  [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
+  [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern int GetWindowText(IntPtr h, System.Text.StringBuilder s, int n);
+  public static System.Collections.Generic.List<IntPtr> Visible(uint pid) {
+    var found = new System.Collections.Generic.List<IntPtr>();
+    EnumWindows((h, l) => { uint p; GetWindowThreadProcessId(h, out p);
+      if (p == pid && IsWindowVisible(h)) found.Add(h); return true; }, IntPtr.Zero);
+    return found;
+  }
+  public static string Title(IntPtr h) { var b = new System.Text.StringBuilder(512); GetWindowText(h, b, 512); return b.ToString(); }
 }
 '@
 # Only ever touch the JVMs started here: they are the ones whose command
@@ -98,14 +112,25 @@ if ($Keys.Count -gt 0) {
     Start-Sleep -Milliseconds 600
   }
 }
+$hwnd = $win.MainWindowHandle
+if ($Capture) {
+  Start-Sleep -Milliseconds 800
+  $hwnd = [IntPtr]::Zero
+  foreach ($id in @(Get-OwnJavaIds)) {
+    foreach ($h in [W]::Visible([uint32]$id)) {
+      if ([W]::Title($h) -like $Capture) { $hwnd = $h }
+    }
+  }
+  if ($hwnd -eq [IntPtr]::Zero) { Stop-OwnJava; throw "No window like '$Capture'" }
+}
 $r = New-Object W+R
-[W]::GetWindowRect($win.MainWindowHandle, [ref]$r) | Out-Null
+[W]::GetWindowRect($hwnd, [ref]$r) | Out-Null
 $w = $r.Rt - $r.L; $h = $r.B - $r.T
 $bmp = New-Object System.Drawing.Bitmap $w, $h
 $g = [System.Drawing.Graphics]::FromImage($bmp)
 # the window draws itself (works even when other windows cover it)
 $hdc = $g.GetHdc()
-[W]::PrintWindow($win.MainWindowHandle, $hdc, 2) | Out-Null
+[W]::PrintWindow($hwnd, $hdc, 2) | Out-Null
 $g.ReleaseHdc($hdc)
 $png = Join-Path $root "bin\$Out.png"
 $bmp.Save($png); $g.Dispose(); $bmp.Dispose()

@@ -403,6 +403,13 @@ public class MenuBar extends JMenuBar {
 		if (propertiesKey != null) {
 			properties.setAccelerator(KeyStroke.getKeyStroke(propertiesKey));
 		}
+		JMenuItem table = menuHolder.addAction(c.propertyTable, VIEW_MENU
+				+ "toolbars/propertyTable");
+		String tableKey = c.getFrame().getAdjustableProperty(
+				"keystroke_property_table");
+		if (tableKey != null) {
+			table.setAccelerator(KeyStroke.getKeyStroke(tableKey));
+		}
 		menuHolder.addSeparator(VIEW_MENU);
 
 		JMenuItem showSelectionAsRectangle = menuHolder.addAction(

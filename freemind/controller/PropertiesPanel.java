@@ -250,36 +250,51 @@ public class PropertiesPanel extends JPanel implements SideBar.Tab {
 				+ type.getId()));
 		b.setHorizontalAlignment(JButton.LEFT);
 		b.setFocusable(false);
-		b.addActionListener(e -> {
-			JPopupMenu menu = new JPopupMenu();
-			ButtonGroup group = new ButtonGroup();
-			JRadioButtonMenuItem auto = new JRadioButtonMenuItem(mController
-					.getResourceString("properties_type_auto"),
-					element == null || element.getExplicitType() == null);
-			auto.addActionListener(ev -> setType(element, null));
-			group.add(auto);
-			menu.add(auto);
-			menu.addSeparator();
-			for (final PropertyType t : PropertyType.values()) {
-				JRadioButtonMenuItem item = new JRadioButtonMenuItem(
-						mController.getResourceString("properties_type_"
-								+ t.getId()), element != null
-								&& element.getExplicitType() == t);
-				item.addActionListener(ev -> setType(element, t));
-				group.add(item);
-				menu.add(item);
-			}
-			menu.show(b, 0, b.getHeight());
-		});
+		b.addActionListener(e -> typeMenu(mController, element,
+				t -> setType(element, t)).show(b, 0, b.getHeight()));
 		return b;
 	}
 
-	private void setType(AttributeRegistryElement element, PropertyType type) {
-		if (element == null) {
-			return;
+	/** Receives the type picked in {@link #typeMenu} (null: automatic). */
+	interface TypeChoice {
+		void picked(PropertyType type);
+	}
+
+	/** Menu to choose the type of a property: automatic or a fixed type. */
+	static JPopupMenu typeMenu(Controller controller,
+			AttributeRegistryElement element, final TypeChoice choice) {
+		JPopupMenu menu = new JPopupMenu();
+		ButtonGroup group = new ButtonGroup();
+		JRadioButtonMenuItem auto = new JRadioButtonMenuItem(
+				controller.getResourceString("properties_type_auto"),
+				element == null || element.getExplicitType() == null);
+		auto.addActionListener(ev -> choice.picked(null));
+		group.add(auto);
+		menu.add(auto);
+		menu.addSeparator();
+		for (final PropertyType t : PropertyType.values()) {
+			JRadioButtonMenuItem item = new JRadioButtonMenuItem(
+					controller.getResourceString("properties_type_"
+							+ t.getId()), element != null
+							&& element.getExplicitType() == t);
+			item.addActionListener(ev -> choice.picked(t));
+			group.add(item);
+			menu.add(item);
 		}
-		element.setExplicitType(type);
-		mNode.getMap().setSaved(false);
+		return menu;
+	}
+
+	/** Sets the type of a property for the whole map. */
+	static void applyType(MindMap map, AttributeRegistryElement element,
+			PropertyType type) {
+		if (element != null) {
+			element.setExplicitType(type);
+			map.setSaved(false);
+		}
+	}
+
+	private void setType(AttributeRegistryElement element, PropertyType type) {
+		applyType(mNode.getMap(), element, type);
 		rebuild();
 	}
 

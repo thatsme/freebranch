@@ -183,7 +183,9 @@ public class Controller implements MapModuleChangeObserver {
 	public Action searchPanel;
 	public Action outlinePanel;
 	public Action propertiesPanel;
+	public Action propertyTable;
 	private SideBar sideBar;
+	private PropertyTable propertyTableWindow;
 	public Action webDocu;
 	public Action documentation;
 	public Action license;
@@ -259,6 +261,7 @@ public class Controller implements MapModuleChangeObserver {
 				"outline_panel");
 		propertiesPanel = new SideBar.ToggleAction(this,
 				SideBar.PROPERTIES, "properties_panel");
+		propertyTable = new PropertyTable.ToggleAction(this);
 		webDocu = new OpenURLAction(this, getResourceString("webDocu"),
 				getProperty("webDocuLocation"));
 		documentation = new DocumentationAction(this);
@@ -394,6 +397,14 @@ public class Controller implements MapModuleChangeObserver {
 			sideBar = new SideBar(this);
 		}
 		return sideBar;
+	}
+
+	/** The window with the properties of all nodes, created on first use. */
+	public PropertyTable getPropertyTable() {
+		if (propertyTableWindow == null) {
+			propertyTableWindow = new PropertyTable(this);
+		}
+		return propertyTableWindow;
 	}
 
 	public ModeController getModeController() {

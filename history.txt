@@ -42,6 +42,13 @@ Features
 * With the modern map style, properties are shown as compact labels
   below the node text instead of a table; clicking them opens the
   Properties tab.
+* Property table (View > Property table, Ctrl+Shift+T): all nodes with
+  properties in one window, one column per property. Columns sort by
+  type (numbers and dates by value), Ctrl+F filters the rows, cells are
+  edited in place (typing replaces the value, Space flips yes/no, invalid
+  numbers and dates are refused), and changes can be undone. Selecting a
+  row shows the node on the map and the other way round. Right click on a
+  column header sets the property type.
 * Offers to restore unsaved changes from automatic saves after FreeMind
   was not closed normally.
 * Markdown export (map or branch), import, and pasting of Markdown
