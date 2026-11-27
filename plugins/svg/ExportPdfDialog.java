@@ -1,262 +1,208 @@
-/**
- * 
+/*FreeMind - A Program for creating and viewing Mindmaps
+ *Copyright (C) 2000-2026  Joerg Mueller, Daniel Polansky, Christian Foltin and others.
+ *
+ *See COPYING for Details
+ *
+ *This program is free software; you can redistribute it and/or
+ *modify it under the terms of the GNU General Public License
+ *as published by the Free Software Foundation; either version 2
+ *of the License, or (at your option) any later version.
+ *
+ *This program is distributed in the hope that it will be useful,
+ *but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *GNU General Public License for more details.
+ *
+ *You should have received a copy of the GNU General Public License
+ *along with this program; if not, write to the Free Software
+ *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package plugins.svg;
 
-import java.awt.Dimension;
+import java.awt.BorderLayout;
+import java.awt.Component;
+import java.awt.FlowLayout;
 import java.awt.Frame;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
-import java.awt.event.ActionEvent;
-import java.awt.event.KeyEvent;
+import java.awt.Insets;
 import java.awt.print.PageFormat;
+import java.util.Arrays;
 
-import javax.swing.AbstractAction;
 import javax.swing.BorderFactory;
 import javax.swing.ButtonGroup;
+import javax.swing.DefaultListCellRenderer;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
+import javax.swing.JList;
 import javax.swing.JPanel;
-import javax.swing.JRadioButton;
+import javax.swing.JToggleButton;
+import javax.swing.UIManager;
 
 import freemind.controller.Controller;
 import freemind.main.Tools;
 
 /**
- * @author Andy
- * 
- *         Class is responsible for a dialog to input all pdf export parameters
- *         like page orientation or format
+ * Settings for File > Export > As PDF: the paper (or one page the size of
+ * the map) and the orientation. Shown before the file is chosen; the last
+ * choice is remembered.
  */
 public class ExportPdfDialog extends JDialog {
 
+	/** "Paper" meaning one page with the size of the map. */
+	public static final String FIT = "fit";
+
 	private static final String PORTRAIT = "portrait";
-
 	private static final String LANDSCAPE = "landscape";
-
 	private static final String PROP_PDF_PAGE_FORMAT = "pdf_page_format";
-
 	private static final String PROP_PDF_PAGE_ORIENTATION = "pdf_page_orientation";
 
-	/**
-	 * Chosen format
-	 */
-	private String format;
+	private final Controller mController;
+	private final JComboBox<String> mPaper;
+	private final JToggleButton mPortrait;
+	private final JToggleButton mLandscape;
+	private final JLabel mHint = new JLabel(" ");
+	private String mFormat;
+	private int mOrientation = PageFormat.LANDSCAPE;
+	private boolean mResult;
 
-	/**
-	 * list of available formats
-	 */
-	private String[] formatsCollection;
+	public ExportPdfDialog(Frame owner, String[] formats, Controller controller) {
+		super(owner, true);
+		mController = controller;
+		setTitle(text("ExportPdfDialog.PDF_Export_Settings"));
 
-	/**
-	 * reference to the freemind controller
-	 */
-	private Controller controller;
+		String[] sorted = formats.clone();
+		Arrays.sort(sorted);
+		String[] items = new String[sorted.length + 1];
+		items[0] = FIT;
+		System.arraycopy(sorted, 0, items, 1, sorted.length);
+		mPaper = new JComboBox<>(items);
+		mPaper.setRenderer(new DefaultListCellRenderer() {
+			public Component getListCellRendererComponent(JList list,
+					Object value, int index, boolean isSelected,
+					boolean cellHasFocus) {
+				Object shown = FIT.equals(value) ? text("ExportPdfDialog.Fit")
+						: value;
+				return super.getListCellRendererComponent(list, shown, index,
+						isSelected, cellHasFocus);
+			}
+		});
+		mPaper.addActionListener(e -> update());
 
-	/**
-	 * chosen orientation
-	 */
-	private int orientation;
+		mPortrait = new JToggleButton(text("ExportPdfDialog.Portrait"));
+		mLandscape = new JToggleButton(text("ExportPdfDialog.Landscape"));
+		mPortrait.putClientProperty("JButton.buttonType", "roundRect");
+		mLandscape.putClientProperty("JButton.buttonType", "roundRect");
+		ButtonGroup group = new ButtonGroup();
+		group.add(mPortrait);
+		group.add(mLandscape);
 
-	private JComboBox listBox;
+		JPanel form = new JPanel(new GridBagLayout());
+		form.setBorder(BorderFactory.createEmptyBorder(14, 14, 4, 14));
+		GridBagConstraints c = new GridBagConstraints();
+		c.anchor = GridBagConstraints.WEST;
+		c.insets = new Insets(4, 0, 4, 10);
+		c.gridx = 0;
+		c.gridy = 0;
+		form.add(new JLabel(text("ExportPdfDialog.Paper")), c);
+		c.gridx = 1;
+		c.fill = GridBagConstraints.HORIZONTAL;
+		c.weightx = 1;
+		c.insets = new Insets(4, 0, 4, 0);
+		form.add(mPaper, c);
+		c.gridx = 0;
+		c.gridy = 1;
+		c.fill = GridBagConstraints.NONE;
+		c.weightx = 0;
+		c.insets = new Insets(4, 0, 4, 10);
+		form.add(new JLabel(text("ExportPdfDialog.Orientation")), c);
+		JPanel orientation = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+		orientation.add(mPortrait);
+		orientation.add(javax.swing.Box.createHorizontalStrut(6));
+		orientation.add(mLandscape);
+		c.gridx = 1;
+		c.insets = new Insets(4, 0, 4, 0);
+		form.add(orientation, c);
+		mHint.setForeground(UIManager.getColor("Label.disabledForeground"));
+		mHint.setFont(mHint.getFont().deriveFont(mHint.getFont().getSize2D() - 1f));
+		c.gridx = 0;
+		c.gridy = 2;
+		c.gridwidth = 2;
+		c.insets = new Insets(8, 0, 0, 0);
+		form.add(mHint, c);
 
-	private JRadioButton birdButtonLandscape;
+		JButton export = new JButton(text("ExportPdfDialog.Export"));
+		export.addActionListener(e -> ok());
+		JButton cancel = new JButton(text("ExportPdfDialog.Cancel"));
+		cancel.addActionListener(e -> dispose());
+		JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
+		buttons.setBorder(BorderFactory.createEmptyBorder(10, 14, 14, 14));
+		buttons.add(cancel);
+		buttons.add(export);
+		getRootPane().setDefaultButton(export);
+		Tools.addEscapeActionToDialog(this);
 
-	private JRadioButton birdButtonPortrait;
+		getContentPane().add(form, BorderLayout.CENTER);
+		getContentPane().add(buttons, BorderLayout.SOUTH);
 
-	private ButtonGroup group;
-
-	private boolean mResult = true;
-
-	/**
-	 * 
-	 * @return the format of the page format as text "A3","A4" defined in
-	 *         ExportPdfPapers
-	 */
-	public String getFormat() {
-		return format;
+		initDefaults();
+		update();
+		pack();
+		setResizable(false);
+		setLocationRelativeTo(owner);
 	}
 
-	/**
-	 * 
-	 * @return the pageformat PageFormat.LANDSCAPE or PageFormat.PORTRAIT
-	 */
+	private String text(String key) {
+		return mController.getResourceString(key);
+	}
+
+	private void initDefaults() {
+		String storedFormat = mController.getProperty(PROP_PDF_PAGE_FORMAT);
+		mPaper.setSelectedItem(storedFormat != null ? storedFormat : FIT);
+		String storedOrientation = mController
+				.getProperty(PROP_PDF_PAGE_ORIENTATION);
+		(Tools.safeEquals(storedOrientation, PORTRAIT) ? mPortrait : mLandscape)
+				.setSelected(true);
+	}
+
+	private void update() {
+		boolean fit = FIT.equals(mPaper.getSelectedItem());
+		mPortrait.setEnabled(!fit);
+		mLandscape.setEnabled(!fit);
+		mHint.setText(text(fit ? "ExportPdfDialog.Fit_hint"
+				: "ExportPdfDialog.Paper_hint"));
+	}
+
+	private void ok() {
+		mFormat = (String) mPaper.getSelectedItem();
+		mOrientation = mPortrait.isSelected() ? PageFormat.PORTRAIT
+				: PageFormat.LANDSCAPE;
+		mController.setProperty(PROP_PDF_PAGE_FORMAT, mFormat);
+		mController.setProperty(PROP_PDF_PAGE_ORIENTATION,
+				mOrientation == PageFormat.PORTRAIT ? PORTRAIT : LANDSCAPE);
+		mResult = true;
+		setVisible(false);
+	}
+
+	/** The chosen paper ("A4"...) or {@link #FIT}. */
+	public String getFormat() {
+		return mFormat;
+	}
+
+	/** PageFormat.LANDSCAPE or PageFormat.PORTRAIT. */
 	public int getOrientation() {
-		return orientation;
+		return mOrientation;
 	}
 
 	public void setOrientation(int orientation) {
-		this.orientation = orientation;
+		mOrientation = orientation;
 	}
 
-	/**
-	 * Constructor
-	 * 
-	 * @param owner
-	 * @param formats
-	 * @param controller
-	 */
-	public ExportPdfDialog(Frame owner, String[] formats, Controller controller) {
-		super(owner);
-		this.formatsCollection = formats;
-		this.controller = controller;
-		initialize();
-	}
-
-	/**
-	 * Initialize the dialog elements
-	 */
-	private void initialize() {
-		this.setModal(true);
-		this.setTitle(controller.getResourceString("ExportPdfDialog.PDF_Export_Settings"));
-
-		this.setPreferredSize(new Dimension(400, 150));
-		// Page size
-		JLabel labelPaper = new JLabel(controller.getResourceString("ExportPdfDialog.Size_"));
-		java.util.Arrays.sort(formatsCollection);
-		listBox = new JComboBox(formatsCollection);
-		listBox.setEditable(false);
-		listBox.setPreferredSize(new Dimension(100, 25));
-
-		// Page orientation
-		birdButtonLandscape = new JRadioButton(controller.getResourceString("ExportPdfDialog.Landscape"));
-		birdButtonLandscape.setMnemonic(KeyEvent.VK_L);
-		birdButtonLandscape.setSelected(true);
-
-		birdButtonPortrait = new JRadioButton(controller.getResourceString("ExportPdfDialog.Portrait"));
-		birdButtonPortrait.setMnemonic(KeyEvent.VK_P);
-
-		group = new ButtonGroup();
-		group.add(birdButtonLandscape);
-		group.add(birdButtonPortrait);
-
-		// ok button
-		JButton jOKButton = new JButton();
-		jOKButton.setPreferredSize(new Dimension(100, 20));
-		jOKButton.setAction(new AbstractAction() {
-			public void actionPerformed(ActionEvent e) {
-				okPressed();
-			}
-
-		});
-		jOKButton.setText(controller.getResourceString("ExportPdfDialog.OK"));
-
-		// panels and layout
-		JPanel panel1 = new JPanel();
-		panel1.setBorder(BorderFactory.createTitledBorder(controller.getResourceString("ExportPdfDialog.Paper")));
-		GridBagLayout gridbag1 = new GridBagLayout();
-		panel1.setLayout(gridbag1);
-
-		JPanel panel2 = new JPanel();
-		panel2.setBorder(BorderFactory.createTitledBorder(controller.getResourceString("ExportPdfDialog.Orientation")));
-
-		GridBagLayout gridbag = new GridBagLayout();
-		GridBagConstraints c = new GridBagConstraints();
-
-		c.fill = GridBagConstraints.HORIZONTAL;
-		c.gridx = 0;
-		c.gridy = 0;
-		panel1.add(labelPaper, c);
-		c.gridx = 1;
-		panel1.add(listBox, c);
-		panel2.add(birdButtonLandscape);
-		panel2.add(birdButtonPortrait);
-
-		JPanel panel = new JPanel();
-		panel.setLayout(gridbag);
-		c.fill = GridBagConstraints.HORIZONTAL;
-		c.gridx = 0;
-		c.gridy = 0;
-		panel.add(panel1, c);
-		c.gridx = 1;
-		c.gridy = 0;
-		panel.add(panel2, c);
-		c.fill = GridBagConstraints.CENTER;
-		c.anchor = GridBagConstraints.PAGE_END;
-		c.gridwidth = 2;
-		c.gridx = 0;
-		c.gridy = 1;
-		panel.add(jOKButton, c);
-
-		// set default user values
-		initDefaults();
-
-		// add escape action
-		freemind.main.Tools.addEscapeActionToDialog(this);
-
-		// finish dialog
-		this.setLocationRelativeTo(this.getParent());
-		this.setContentPane(panel);
-		this.getRootPane().setDefaultButton(jOKButton);
-
-		this.pack();
-
-	}
-
-	/**
-	 * Initialize the dialog elements with default values from the user settings
-	 */
-	private void initDefaults() {
-		// page orientation
-		String storedOrientation = controller
-				.getProperty(PROP_PDF_PAGE_ORIENTATION);
-		if (storedOrientation != null) // property found
-		{
-			if (Tools.safeEquals(storedOrientation, LANDSCAPE)) {
-				birdButtonLandscape.setSelected(true);
-			} else {
-				birdButtonPortrait.setSelected(true);
-			}
-		}
-
-		// page format
-		String storedFormat = controller.getProperty(PROP_PDF_PAGE_FORMAT);
-		if (storedFormat != null) // property found
-		{
-			listBox.setSelectedItem(storedFormat);
-		}
-
-	}
-
-	/**
-	 * stores the inputs as defaults in user settings
-	 */
-	private void storeDefaults() {
-		// page orientation
-		if (orientation == PageFormat.LANDSCAPE)
-			controller.setProperty(PROP_PDF_PAGE_ORIENTATION, LANDSCAPE);
-		else if (orientation == PageFormat.PORTRAIT)
-			controller.setProperty(PROP_PDF_PAGE_ORIENTATION, PORTRAIT);
-
-		// page format
-		controller.setProperty(PROP_PDF_PAGE_FORMAT, format);
-	}
-
-	/**
-	 * button ok pressed, will close the dialog and store the values
-	 */
-	private void okPressed() {
-		format = (String) listBox.getSelectedItem();
-
-		if (birdButtonLandscape.isSelected()) {
-			orientation = PageFormat.LANDSCAPE;
-		} else {
-			orientation = PageFormat.PORTRAIT;
-		}
-
-		storeDefaults();
-		this.setVisible(false);
-	}
-
-	public void dispose() {
-		mResult = false;
-		super.dispose();
-	}
-
+	/** False when the dialog was cancelled. */
 	public boolean getResult() {
 		return mResult;
 	}
-
 }

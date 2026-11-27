@@ -59,7 +59,11 @@ public class ExportPdf extends ExportVectorGraphic {
 		super.startupMapHook();
 		boolean nodeExport = Tools.safeEquals("node",
 				getResourceString("export_type"));
-		HashMap transcodingHints = null;
+		// paper first, then where to save (once for all branches)
+		HashMap transcodingHints = choosePaper();
+		if (transcodingHints == null) {
+			return;
+		}
 		List selecteds = getController().getSelecteds();
 		Vector documentsToOpen = new Vector();
 		while (!selecteds.isEmpty()) {
@@ -72,12 +76,6 @@ public class ExportPdf extends ExportVectorGraphic {
 			File chosenFile = chooseFile("pdf",
 					getResourceString("export_pdf_text"), nameExtension);
 			if (chosenFile == null) {
-				return;
-			}
-			if (transcodingHints == null) {
-				transcodingHints = choosePaper();
-			}
-			if (transcodingHints == null) {
 				return;
 			}
 			getController().getFrame().setWaitingCursor(true);
@@ -122,6 +120,10 @@ public class ExportPdf extends ExportVectorGraphic {
 		// canceled?
 		if (!dialog.getResult()) {
 			return null;
+		}
+		if (ExportPdfDialog.FIT.equals(dialog.getFormat())) {
+			// one page with the size of the map
+			return retValue;
 		}
 
 		// get user input for format

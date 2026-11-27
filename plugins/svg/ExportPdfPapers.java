@@ -66,6 +66,10 @@ class ExportPdfPapers {
 		addPaper(MediaSizeName.ISO_B4, "B4");
 		addPaper(MediaSizeName.ISO_B5, "B5");
 
+		// North American papers
+		addPaper(MediaSizeName.NA_LETTER, "Letter");
+		addPaper(MediaSizeName.NA_LEGAL, "Legal");
+
 	}
 
 	/**
