@@ -77,6 +77,14 @@ Features
 * New: File > Export > As Word document (.docx) and As Excel workbook
   (.xlsx), with real numbers, dates and yes/no cells in Excel. They
   replace the Word 2003 and Excel 2003 XML stylesheets.
+* Example map doc/examples/service-ticket.mm (a boiler repair: notes,
+  pictures, bill of materials) and File > Export > Service ticket report
+  (HTML): a printable, self-contained page (pictures embedded) with the
+  amounts (Qty x Unit price), labour (Hours x Hourly rate), subtotal,
+  VAT and total computed by the stylesheet in the user's number format.
+* Stylesheet exports get the parameters decimal_separator and
+  grouping_separator (user's locale) and can embed pictures
+  (embed_images).
 * Fixed: CSV export did not quote text with commas; text export lost
   characters outside Latin-1; LaTeX exports wrote &amp; for &.
 * Retired exports: TaskCoach, XBEL bookmarks, TWiki and two duplicate

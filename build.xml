@@ -237,6 +237,10 @@
 				<include name="FM_Key_Mappings_Quick_Guide*.odt"/>
 			</fileset>
 		</copy>
+		<!-- example maps -->
+		<copy todir="${dist}/doc/examples">
+			<fileset dir="${src}/doc/examples"/>
+		</copy>
 		<mkdir dir="${dist}/accessories" />
 		<mkdir dir="${dist}/plugins" />
 		<copy todir="${dist}/accessories" >

@@ -153,6 +153,17 @@ public class ExportWithXSLT extends ExportHook {
 		// XSLT Transformation
 		String xsltFileName = getResourceString("xslt_file");
 		boolean success = transformMapWithXslt(xsltFileName, saveFile, areaCode);
+		if (success
+				&& Tools.safeEquals(getResourceString("embed_images"), "true")) {
+			// pictures of the map inside the HTML: one file to send
+			File map = getController().getMap().getFile();
+			java.nio.file.Path path = saveFile.toPath();
+			String html = new String(java.nio.file.Files.readAllBytes(path),
+					java.nio.charset.StandardCharsets.UTF_8);
+			java.nio.file.Files.write(path, embedImages(html,
+					map != null ? map.getParentFile() : null).getBytes(
+					java.nio.charset.StandardCharsets.UTF_8));
+		}
 		if (!success) {
 			// JOptionPane.showMessageDialog(null,
 			// getResourceString("error_applying_template"),
@@ -342,12 +353,9 @@ public class ExportWithXSLT extends ExportHook {
 			File resultFile, String areaCode) throws FileNotFoundException {
 		// System.out.println("set xsl");
 		Source xsltSource = new StreamSource(xsltStream);
-		// System.out.println("set result");
-		Result result = new StreamResult(new FileOutputStream(resultFile));
-
-		// create an instance of TransformerFactory
-		try {
-			// System.out.println("make transform instance");
+		// closed afterwards (an open file stays locked on Windows)
+		try (FileOutputStream out = new FileOutputStream(resultFile)) {
+			Result result = new StreamResult(out);
 			TransformerFactory transFact = TransformerFactory.newInstance();
 
 			Transformer trans = transFact.newTransformer(xsltSource);
@@ -358,6 +366,13 @@ public class ExportWithXSLT extends ExportHook {
 			trans.setParameter("area_code", areaCode);
 			trans.setParameter("folding_type", getController().getFrame()
 					.getProperty("html_export_folding"));
+			// number format of the user's locale, for computed values
+			java.text.DecimalFormatSymbols symbols = java.text.DecimalFormatSymbols
+					.getInstance();
+			trans.setParameter("decimal_separator", String.valueOf(symbols
+					.getDecimalSeparator()));
+			trans.setParameter("grouping_separator", String.valueOf(symbols
+					.getGroupingSeparator()));
 			trans.transform(xmlSource, result);
 		} catch (Exception e) {
 			// System.err.println("error applying the xslt file "+e);
@@ -366,6 +381,65 @@ public class ExportWithXSLT extends ExportHook {
 		}
 		;
 		return true;
+	}
+
+	private static final java.util.regex.Pattern IMG_SRC = java.util.regex.Pattern
+			.compile("(<img\\b[^>]*?\\bsrc\\s*=\\s*\")([^\"]+)(\")",
+					java.util.regex.Pattern.CASE_INSENSITIVE);
+
+	/**
+	 * The HTML with each local picture (relative to baseDir, or a file: URL)
+	 * replaced by a data: URL, so the page needs no other files. Pictures
+	 * that cannot be read, and web addresses, stay as they are.
+	 */
+	public static String embedImages(String html, File baseDir) {
+		java.util.regex.Matcher m = IMG_SRC.matcher(html);
+		StringBuffer out = new StringBuffer();
+		while (m.find()) {
+			String src = m.group(2);
+			String embedded = null;
+			try {
+				File file = null;
+				String lower = src.toLowerCase(java.util.Locale.ROOT);
+				if (lower.startsWith("file:")) {
+					file = new File(new java.net.URI(src));
+				} else if (!lower.matches("^[a-z][a-z0-9+.-]*:.*")) {
+					String path = java.net.URLDecoder.decode(src.replace("+",
+							"%2B"), "UTF-8");
+					file = baseDir != null ? new File(baseDir, path)
+							: new File(path);
+				}
+				if (file != null && file.isFile()) {
+					embedded = "data:" + mimeType(file.getName()) + ";base64,"
+							+ java.util.Base64.getEncoder().encodeToString(
+									java.nio.file.Files.readAllBytes(file
+											.toPath()));
+				}
+			} catch (Exception e) {
+				// keep the original reference
+			}
+			m.appendReplacement(out, java.util.regex.Matcher.quoteReplacement(m
+					.group(1) + (embedded != null ? embedded : src) + m.group(3)));
+		}
+		m.appendTail(out);
+		return out.toString();
+	}
+
+	private static String mimeType(String name) {
+		String n = name.toLowerCase(java.util.Locale.ROOT);
+		if (n.endsWith(".jpg") || n.endsWith(".jpeg")) {
+			return "image/jpeg";
+		}
+		if (n.endsWith(".gif")) {
+			return "image/gif";
+		}
+		if (n.endsWith(".svg")) {
+			return "image/svg+xml";
+		}
+		if (n.endsWith(".webp")) {
+			return "image/webp";
+		}
+		return "image/png";
 	}
 
 	public boolean isTransformResultWithoutError() {
