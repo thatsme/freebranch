@@ -27,9 +27,9 @@ import javax.swing.JOptionPane;
 
 import accessories.plugins.dialogs.ChooseFormatPopupDialog;
 import accessories.plugins.dialogs.ManagePatternsPopupDialog;
-import freemind.main.FreeMind;
-import freemind.modes.StylePatternFactory;
-import freemind.modes.mindmapmode.hooks.MindMapHookAdapter;
+import freebranch.main.FreeMind;
+import freebranch.modes.StylePatternFactory;
+import freebranch.modes.mindmapmode.hooks.MindMapHookAdapter;
 
 /** */
 public class ManagePatterns extends MindMapHookAdapter {

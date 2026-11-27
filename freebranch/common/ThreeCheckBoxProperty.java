@@ -21,7 +21,7 @@
  * Created on 25.02.2006
  */
 
-package freemind.common;
+package freebranch.common;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -33,8 +33,8 @@ import javax.swing.JLabel;
 
 import com.jgoodies.forms.builder.DefaultFormBuilder;
 
-import freemind.controller.BlindIcon;
-import freemind.main.Resources;
+import freebranch.controller.BlindIcon;
+import freebranch.main.Resources;
 
 public class ThreeCheckBoxProperty extends PropertyBean implements
 		PropertyControl {

@@ -28,22 +28,22 @@ import java.util.Vector;
 import javax.swing.Action;
 import javax.swing.JMenuItem;
 
-import freemind.controller.MenuItemEnabledListener;
-import freemind.controller.actions.generated.instance.ChangeRootNodeAction;
-import freemind.controller.actions.generated.instance.XmlAction;
-import freemind.extensions.HookRegistration;
-import freemind.main.Tools;
-import freemind.modes.MindMap;
-import freemind.modes.MindMapNode;
-import freemind.modes.ModeController;
-import freemind.modes.NodeAdapter;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.actions.xml.ActionPair;
-import freemind.modes.mindmapmode.actions.xml.ActorXml;
-import freemind.modes.mindmapmode.hooks.MindMapNodeHookAdapter;
-import freemind.view.mindmapview.MapView;
-import freemind.view.mindmapview.NodeMotionListenerView;
-import freemind.view.mindmapview.NodeView;
+import freebranch.controller.MenuItemEnabledListener;
+import freebranch.controller.actions.generated.instance.ChangeRootNodeAction;
+import freebranch.controller.actions.generated.instance.XmlAction;
+import freebranch.extensions.HookRegistration;
+import freebranch.main.Tools;
+import freebranch.modes.MindMap;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.ModeController;
+import freebranch.modes.NodeAdapter;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.actions.xml.ActionPair;
+import freebranch.modes.mindmapmode.actions.xml.ActorXml;
+import freebranch.modes.mindmapmode.hooks.MindMapNodeHookAdapter;
+import freebranch.view.mindmapview.MapView;
+import freebranch.view.mindmapview.NodeMotionListenerView;
+import freebranch.view.mindmapview.NodeView;
 
 /**
  * Changes the root node to another one What happens with clouds? This is ok, as
@@ -96,7 +96,7 @@ public class ChangeRootNode extends MindMapNodeHookAdapter {
 		 * (non-Javadoc)
 		 * 
 		 * @see
-		 * freemind.controller.MenuItemEnabledListener#isEnabled(javax.swing
+		 * freebranch.controller.MenuItemEnabledListener#isEnabled(javax.swing
 		 * .JMenuItem, javax.swing.Action)
 		 */
 		public boolean isEnabled(JMenuItem pItem, Action pAction) {
@@ -106,7 +106,7 @@ public class ChangeRootNode extends MindMapNodeHookAdapter {
 		/*
 		 * (non-Javadoc)
 		 * 
-		 * @see freemind.extensions.HookRegistration#register()
+		 * @see freebranch.extensions.HookRegistration#register()
 		 */
 		public void register() {
 			controller.getActionFactory().registerActor(this,
@@ -116,7 +116,7 @@ public class ChangeRootNode extends MindMapNodeHookAdapter {
 		/*
 		 * (non-Javadoc)
 		 * 
-		 * @see freemind.extensions.HookRegistration#deRegister()
+		 * @see freebranch.extensions.HookRegistration#deRegister()
 		 */
 		public void deRegister() {
 			controller.getActionFactory().deregisterActor(getDoActionClass());
@@ -126,7 +126,7 @@ public class ChangeRootNode extends MindMapNodeHookAdapter {
 		 * (non-Javadoc)
 		 * 
 		 * @see
-		 * freemind.modes.mindmapmode.actions.xml.ActorXml#act(freemind.controller
+		 * freebranch.modes.mindmapmode.actions.xml.ActorXml#act(freebranch.controller
 		 * .actions.generated.instance.XmlAction)
 		 */
 		public void act(XmlAction pAction) {
@@ -187,7 +187,7 @@ public class ChangeRootNode extends MindMapNodeHookAdapter {
 		 * (non-Javadoc)
 		 * 
 		 * @see
-		 * freemind.modes.mindmapmode.actions.xml.ActorXml#getDoActionClass()
+		 * freebranch.modes.mindmapmode.actions.xml.ActorXml#getDoActionClass()
 		 */
 		public Class getDoActionClass() {
 			return ChangeRootNodeAction.class;

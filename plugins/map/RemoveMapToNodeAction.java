@@ -24,9 +24,9 @@ import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
 
-import freemind.modes.MindMapNode;
-import freemind.modes.common.plugins.MapNodePositionHolderBase;
-import freemind.modes.mindmapmode.hooks.MindMapNodeHookAdapter;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.common.plugins.MapNodePositionHolderBase;
+import freebranch.modes.mindmapmode.hooks.MindMapNodeHookAdapter;
 
 /**
  * @author foltin
@@ -37,7 +37,7 @@ public class RemoveMapToNodeAction extends MindMapNodeHookAdapter {
 	static final String NODE_CONTEXT_PLUGIN_NAME = "plugins/map/MapDialog_RemoveMapToNode.properties";
 
 	/* (non-Javadoc)
-	 * @see freemind.extensions.NodeHookAdapter#invoke(freemind.modes.MindMapNode)
+	 * @see freebranch.extensions.NodeHookAdapter#invoke(freebranch.modes.MindMapNode)
 	 */
 	public void invoke(MindMapNode pNode) {
 		super.invoke(pNode);

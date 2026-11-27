@@ -18,10 +18,10 @@
  */
 
 
-package freemind.modes.mindmapmode.hooks;
+package freebranch.modes.mindmapmode.hooks;
 
-import freemind.extensions.NodeHookAdapter;
-import freemind.modes.mindmapmode.MindMapController;
+import freebranch.extensions.NodeHookAdapter;
+import freebranch.modes.mindmapmode.MindMapController;
 
 /** */
 public class MindMapNodeHookAdapter extends NodeHookAdapter {

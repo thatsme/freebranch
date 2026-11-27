@@ -21,15 +21,15 @@
  */
 
 
-package freemind.modes.mindmapmode.actions;
+package freebranch.modes.mindmapmode.actions;
 
 import java.awt.event.ActionEvent;
 
 import javax.swing.AbstractAction;
 
-import freemind.modes.MindMapNode;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.view.mindmapview.MapView;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.view.mindmapview.MapView;
 
 public class ToggleChildrenFoldedAction extends AbstractAction {
 	private final MindMapController modeController;

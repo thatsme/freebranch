@@ -21,7 +21,7 @@
  * Created on 17.09.2005
  * Copyright (C) 2005 Dimitri Polivaev
  */
-package freemind.view.mindmapview.attributeview;
+package freebranch.view.mindmapview.attributeview;
 
 import java.awt.Dimension;
 

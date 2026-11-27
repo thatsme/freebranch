@@ -23,12 +23,12 @@
  * To change the template for this generated file go to
  * Window&gt;Preferences&gt;Java&gt;Code Generation&gt;Code and Comments
  */
-package freemind.modes.mindmapmode.actions;
+package freebranch.modes.mindmapmode.actions;
 
-import freemind.modes.MindMap;
-import freemind.modes.MindMapNode;
-import freemind.modes.mindmapmode.actions.xml.ActionPair;
-import freemind.modes.mindmapmode.actions.xml.ActorXml;
+import freebranch.modes.MindMap;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.mindmapmode.actions.xml.ActionPair;
+import freebranch.modes.mindmapmode.actions.xml.ActorXml;
 
 /**
  * @author foltin

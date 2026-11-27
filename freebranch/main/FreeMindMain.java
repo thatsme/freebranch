@@ -18,7 +18,7 @@
  */
 /*$Id: FreeMindMain.java,v 1.12.14.5.2.12 2008/07/17 19:16:33 christianfoltin Exp $*/
 
-package freemind.main;
+package freebranch.main;
 
 import java.awt.Container;
 import java.io.File;
@@ -35,9 +35,9 @@ import javax.swing.JLayeredPane;
 import javax.swing.JScrollPane;
 import javax.swing.JSplitPane;
 
-import freemind.controller.Controller;
-import freemind.controller.MenuBar;
-import freemind.view.mindmapview.MapView;
+import freebranch.controller.Controller;
+import freebranch.controller.MenuBar;
+import freebranch.view.mindmapview.MapView;
 
 public interface FreeMindMain {
 	public interface StartupDoneListener {

@@ -21,12 +21,12 @@
  * Created on 18.06.2005
  * Copyright (C) 2005 Dimitri Polivaev
  */
-package freemind.modes.attributes;
+package freebranch.modes.attributes;
 
 import javax.swing.table.AbstractTableModel;
 
-import freemind.controller.filter.util.SortedListModel;
-import freemind.main.Resources;
+import freebranch.controller.filter.util.SortedListModel;
+import freebranch.main.Resources;
 
 /**
  * @author Dimitri Polivaev 18.06.2005

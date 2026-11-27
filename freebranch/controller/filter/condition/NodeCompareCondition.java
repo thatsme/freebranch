@@ -21,13 +21,13 @@
  * Created on 17.05.2005
  *
  */
-package freemind.controller.filter.condition;
+package freebranch.controller.filter.condition;
 
-import freemind.controller.Controller;
-import freemind.main.Resources;
-import freemind.main.Tools;
-import freemind.main.XMLElement;
-import freemind.modes.MindMapNode;
+import freebranch.controller.Controller;
+import freebranch.main.Resources;
+import freebranch.main.Tools;
+import freebranch.main.XMLElement;
+import freebranch.modes.MindMapNode;
 
 class NodeCompareCondition extends CompareConditionAdapter {
 

@@ -18,7 +18,7 @@
  */
 
 
-package freemind.modes.browsemode;
+package freebranch.modes.browsemode;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -27,8 +27,8 @@ import java.net.URL;
 import javax.swing.JLabel;
 import javax.swing.JToolBar;
 
-import freemind.modes.ControllerAdapter;
-import freemind.modes.common.dialogs.PersistentEditableComboBox;
+import freebranch.modes.ControllerAdapter;
+import freebranch.modes.common.dialogs.PersistentEditableComboBox;
 
 public class BrowseToolBar extends JToolBar {
 
@@ -54,7 +54,7 @@ public class BrowseToolBar extends JToolBar {
 				try {
 					c.load(new URL(urlText));
 				} catch (Exception e1) {
-					freemind.main.Resources.getInstance().logException(e1);
+					freebranch.main.Resources.getInstance().logException(e1);
 					// FIXME: Give a good error message.
 					c.getController().errorMessage(e1);
 				}

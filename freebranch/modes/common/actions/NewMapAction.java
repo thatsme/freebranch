@@ -23,14 +23,14 @@
  * To change the template for this generated file go to
  * Window&gt;Preferences&gt;Java&gt;Code Generation&gt;Code and Comments
  */
-package freemind.modes.common.actions;
+package freebranch.modes.common.actions;
 
 import java.awt.event.ActionEvent;
 
 import javax.swing.AbstractAction;
 import javax.swing.ImageIcon;
 
-import freemind.modes.ModeController;
+import freebranch.modes.ModeController;
 
 // //////////
 // Actions

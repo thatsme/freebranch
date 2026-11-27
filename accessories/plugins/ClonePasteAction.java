@@ -34,37 +34,37 @@ import javax.swing.ImageIcon;
 import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
 
-import freemind.common.OptionalDontShowMeAgainDialog;
-import freemind.controller.MenuItemEnabledListener;
-import freemind.controller.MindMapNodesSelection;
-import freemind.controller.actions.generated.instance.CompoundAction;
-import freemind.controller.actions.generated.instance.CutNodeAction;
-import freemind.controller.actions.generated.instance.DeleteNodeAction;
-import freemind.controller.actions.generated.instance.HookNodeAction;
-import freemind.controller.actions.generated.instance.MoveNodeXmlAction;
-import freemind.controller.actions.generated.instance.MoveNodesAction;
-import freemind.controller.actions.generated.instance.NewNodeAction;
-import freemind.controller.actions.generated.instance.NodeAction;
-import freemind.controller.actions.generated.instance.NodeListMember;
-import freemind.controller.actions.generated.instance.PasteNodeAction;
-import freemind.controller.actions.generated.instance.UndoPasteNodeAction;
-import freemind.controller.actions.generated.instance.XmlAction;
-import freemind.extensions.HookRegistration;
-import freemind.main.FreeMind;
-import freemind.main.Resources;
-import freemind.main.Tools;
-import freemind.main.Tools.MindMapNodePair;
-import freemind.modes.MindMap;
-import freemind.modes.MindMapNode;
-import freemind.modes.ModeController;
-import freemind.modes.ModeController.NodeSelectionListener;
-import freemind.modes.NodeAdapter;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.actions.NodeHookAction;
-import freemind.modes.mindmapmode.actions.xml.ActionFilter;
-import freemind.modes.mindmapmode.actions.xml.ActionPair;
-import freemind.modes.mindmapmode.hooks.MindMapNodeHookAdapter;
-import freemind.view.mindmapview.NodeView;
+import freebranch.common.OptionalDontShowMeAgainDialog;
+import freebranch.controller.MenuItemEnabledListener;
+import freebranch.controller.MindMapNodesSelection;
+import freebranch.controller.actions.generated.instance.CompoundAction;
+import freebranch.controller.actions.generated.instance.CutNodeAction;
+import freebranch.controller.actions.generated.instance.DeleteNodeAction;
+import freebranch.controller.actions.generated.instance.HookNodeAction;
+import freebranch.controller.actions.generated.instance.MoveNodeXmlAction;
+import freebranch.controller.actions.generated.instance.MoveNodesAction;
+import freebranch.controller.actions.generated.instance.NewNodeAction;
+import freebranch.controller.actions.generated.instance.NodeAction;
+import freebranch.controller.actions.generated.instance.NodeListMember;
+import freebranch.controller.actions.generated.instance.PasteNodeAction;
+import freebranch.controller.actions.generated.instance.UndoPasteNodeAction;
+import freebranch.controller.actions.generated.instance.XmlAction;
+import freebranch.extensions.HookRegistration;
+import freebranch.main.FreeMind;
+import freebranch.main.Resources;
+import freebranch.main.Tools;
+import freebranch.main.Tools.MindMapNodePair;
+import freebranch.modes.MindMap;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.ModeController;
+import freebranch.modes.ModeController.NodeSelectionListener;
+import freebranch.modes.NodeAdapter;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.actions.NodeHookAction;
+import freebranch.modes.mindmapmode.actions.xml.ActionFilter;
+import freebranch.modes.mindmapmode.actions.xml.ActionPair;
+import freebranch.modes.mindmapmode.hooks.MindMapNodeHookAdapter;
+import freebranch.view.mindmapview.NodeView;
 
 /**
  * This is the "paste node as clone" action from the menu.
@@ -163,7 +163,7 @@ public class ClonePasteAction extends MindMapNodeHookAdapter {
 		 */
 		public CloneProperties() {
 			if (logger == null) {
-				logger = freemind.main.Resources.getInstance().getLogger(
+				logger = freebranch.main.Resources.getInstance().getLogger(
 						this.getClass().getName());
 			}
 		}
@@ -289,7 +289,7 @@ public class ClonePasteAction extends MindMapNodeHookAdapter {
 					}
 				} catch (Exception e) {
 					// e.printStackTrace();
-					// freemind.main.Resources.getInstance().logException(e);
+					// freebranch.main.Resources.getInstance().logException(e);
 				}
 			}
 			return mindMapNodes;
@@ -753,7 +753,7 @@ public class ClonePasteAction extends MindMapNodeHookAdapter {
 							shadowNode.getCloneNode());
 				}
 			} catch (IllegalArgumentException e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			}
 		}
 
@@ -787,8 +787,8 @@ public class ClonePasteAction extends MindMapNodeHookAdapter {
 		 * (non-Javadoc)
 		 * 
 		 * @see
-		 * freemind.modes.ModeController.NodeSelectionListener#onSelectionChange
-		 * (freemind.modes.MindMapNode, boolean)
+		 * freebranch.modes.ModeController.NodeSelectionListener#onSelectionChange
+		 * (freebranch.modes.MindMapNode, boolean)
 		 */
 		public void onSelectionChange(NodeView pNode, boolean pIsSelected) {
 		}

@@ -18,7 +18,7 @@
  */
 /*$Id: AttributeView.java,v 1.1.6.10 2008/06/21 13:56:44 dpolivaev Exp $*/
 
-package freemind.view.mindmapview.attributeview;
+package freebranch.view.mindmapview.attributeview;
 
 import java.awt.Color;
 import java.awt.EventQueue;
@@ -32,16 +32,16 @@ import javax.swing.event.TableModelEvent;
 import javax.swing.event.TableModelListener;
 import javax.swing.table.JTableHeader;
 
-import freemind.modes.MindMapNode;
-import freemind.main.MapStyle;
-import freemind.modes.ModeController;
-import freemind.modes.attributes.AttributeRegistry;
-import freemind.modes.attributes.AttributeTableLayoutModel;
-import freemind.modes.attributes.AttributeTableModel;
-import freemind.modes.attributes.NodeAttributeTableModel;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.view.mindmapview.MapView;
-import freemind.view.mindmapview.NodeView;
+import freebranch.modes.MindMapNode;
+import freebranch.main.MapStyle;
+import freebranch.modes.ModeController;
+import freebranch.modes.attributes.AttributeRegistry;
+import freebranch.modes.attributes.AttributeTableLayoutModel;
+import freebranch.modes.attributes.AttributeTableModel;
+import freebranch.modes.attributes.NodeAttributeTableModel;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.view.mindmapview.MapView;
+import freebranch.view.mindmapview.NodeView;
 
 /**
  * This class represents a single Node of a MindMap (in analogy to
@@ -294,7 +294,7 @@ public class AttributeView implements ChangeListener, TableModelListener {
 		if (MapStyle.isModern()) {
 			// properties are edited in the side bar
 			getNode().getMap().getModeController().getController()
-					.getSideBar().show(freemind.controller.SideBar.PROPERTIES);
+					.getSideBar().show(freebranch.controller.SideBar.PROPERTIES);
 			return;
 		}
 		provideAttributeTable();

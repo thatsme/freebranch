@@ -21,11 +21,11 @@
  * Created on 18.06.2005
  * Copyright (C) 2005 Dimitri Polivaev
  */
-package freemind.modes.attributes;
+package freebranch.modes.attributes;
 
-import freemind.controller.filter.util.SortedComboBoxModel;
-import freemind.main.XMLElement;
-import freemind.modes.XMLElementAdapter;
+import freebranch.controller.filter.util.SortedComboBoxModel;
+import freebranch.main.XMLElement;
+import freebranch.modes.XMLElementAdapter;
 
 /**
  * @author Dimitri Polivaev 18.06.2005

@@ -18,11 +18,11 @@
  */
 /*$Id: MindMapCloud.java,v 1.1.16.2 2004/10/28 05:24:53 christianfoltin Exp $*/
 
-package freemind.modes;
+package freebranch.modes;
 
 import java.awt.Color;
 
-import freemind.main.XMLElement;
+import freebranch.main.XMLElement;
 
 public interface MindMapCloud extends MindMapLine {
 

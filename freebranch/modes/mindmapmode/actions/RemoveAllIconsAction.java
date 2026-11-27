@@ -21,7 +21,7 @@
  */
 
 
-package freemind.modes.mindmapmode.actions;
+package freebranch.modes.mindmapmode.actions;
 
 import java.util.Iterator;
 
@@ -29,16 +29,16 @@ import javax.swing.Action;
 import javax.swing.ImageIcon;
 import javax.swing.KeyStroke;
 
-import freemind.controller.actions.generated.instance.CompoundAction;
-import freemind.controller.actions.generated.instance.RemoveAllIconsXmlAction;
-import freemind.controller.actions.generated.instance.XmlAction;
-import freemind.main.Tools;
-import freemind.modes.IconInformation;
-import freemind.modes.MindIcon;
-import freemind.modes.MindMap;
-import freemind.modes.MindMapNode;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.actions.xml.ActionPair;
+import freebranch.controller.actions.generated.instance.CompoundAction;
+import freebranch.controller.actions.generated.instance.RemoveAllIconsXmlAction;
+import freebranch.controller.actions.generated.instance.XmlAction;
+import freebranch.main.Tools;
+import freebranch.modes.IconInformation;
+import freebranch.modes.MindIcon;
+import freebranch.modes.MindMap;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.actions.xml.ActionPair;
 
 /**
  * @author foltin

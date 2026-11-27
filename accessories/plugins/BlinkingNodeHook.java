@@ -27,16 +27,16 @@ import java.util.Vector;
 
 import javax.swing.SwingUtilities;
 
-import freemind.modes.MindMapNode;
-import freemind.modes.mindmapmode.hooks.PermanentMindMapNodeHookAdapter;
-import freemind.view.mindmapview.NodeView;
-import freemind.view.mindmapview.NodeViewVisitor;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.mindmapmode.hooks.PermanentMindMapNodeHookAdapter;
+import freebranch.view.mindmapview.NodeView;
+import freebranch.view.mindmapview.NodeViewVisitor;
 
 /**
  * @author christianfoltin
  * 
  * @file BlinkingNodeHook.java
- * @package freemind.modes.mindmapmode
+ * @package freebranch.modes.mindmapmode
  * */
 public class BlinkingNodeHook extends PermanentMindMapNodeHookAdapter {
 
@@ -51,7 +51,7 @@ public class BlinkingNodeHook extends PermanentMindMapNodeHookAdapter {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.modes.NodeHook#startupMapHook(java.lang.String)
+	 * @see freebranch.modes.NodeHook#startupMapHook(java.lang.String)
 	 */
 	public void invoke(MindMapNode node) {
 		super.invoke(node);
@@ -110,7 +110,7 @@ public class BlinkingNodeHook extends PermanentMindMapNodeHookAdapter {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.extensions.MindMapHook#shutdownMapHook()
+	 * @see freebranch.extensions.MindMapHook#shutdownMapHook()
 	 */
 	public void shutdownMapHook() {
 		timer.cancel();

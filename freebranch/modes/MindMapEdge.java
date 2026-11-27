@@ -18,9 +18,9 @@
  */
 /*$Id: MindMapEdge.java,v 1.9.18.1.16.2 2007/06/20 21:52:42 dpolivaev Exp $*/
 
-package freemind.modes;
+package freebranch.modes;
 
-import freemind.main.XMLElement;
+import freebranch.main.XMLElement;
 
 public interface MindMapEdge extends MindMapLine {
 

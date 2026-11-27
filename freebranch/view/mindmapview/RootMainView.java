@@ -17,7 +17,7 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.view.mindmapview;
+package freebranch.view.mindmapview;
 
 import java.awt.BasicStroke;
 import java.awt.Color;
@@ -28,17 +28,17 @@ import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.RenderingHints;
 
-import freemind.main.FreeMind;
-import freemind.main.MapStyle;
-import freemind.main.Resources;
-import freemind.main.Tools;
+import freebranch.main.FreeMind;
+import freebranch.main.MapStyle;
+import freebranch.main.Resources;
+import freebranch.main.Tools;
 
 class RootMainView extends MainView {
 
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.view.mindmapview.NodeView.MainView#getPreferredSize()
+	 * @see freebranch.view.mindmapview.NodeView.MainView#getPreferredSize()
 	 */
 	public Dimension getPreferredSize() {
 		Dimension prefSize = super.getPreferredSize();
@@ -147,7 +147,7 @@ class RootMainView extends MainView {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.view.mindmapview.NodeView#getStyle()
+	 * @see freebranch.view.mindmapview.NodeView#getStyle()
 	 */
 	String getStyle() {
 		return Resources.getInstance().getProperty(
@@ -168,7 +168,7 @@ class RootMainView extends MainView {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.view.mindmapview.NodeView#getTextX()
+	 * @see freebranch.view.mindmapview.NodeView#getTextX()
 	 */
 	public int getTextX() {
 		return getIconWidth() + getWidth() / 20;

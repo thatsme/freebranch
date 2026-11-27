@@ -17,7 +17,7 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.modes.mindmapmode.listeners;
+package freebranch.modes.mindmapmode.listeners;
 
 import java.awt.datatransfer.DataFlavor;
 import java.awt.datatransfer.Transferable;
@@ -31,13 +31,13 @@ import java.util.ListIterator;
 
 import javax.swing.JOptionPane;
 
-import freemind.controller.MindMapNodesSelection;
-import freemind.modes.MindMapNode;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.MindMapMapModel;
-import freemind.modes.mindmapmode.MindMapNodeModel;
-import freemind.view.mindmapview.MainView;
-import freemind.view.mindmapview.NodeView;
+import freebranch.controller.MindMapNodesSelection;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.MindMapMapModel;
+import freebranch.modes.mindmapmode.MindMapNodeModel;
+import freebranch.view.mindmapview.MainView;
+import freebranch.view.mindmapview.NodeView;
 
 // import ublic class MindMapNodesSelection implements Transferable,
 // ClipboardOwner {
@@ -230,7 +230,7 @@ public class MindMapNodeDropListener implements DropTargetListener {
 			}
 		} catch (Exception e) {
 			System.err.println("Drop exception:" + e);
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 			dtde.dropComplete(false);
 			return;
 		}

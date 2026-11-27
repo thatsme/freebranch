@@ -43,7 +43,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 
-import freemind.main.FreeMindMain;
+import freebranch.main.FreeMindMain;
 
 /**
  * Decides whether scripts may run, like macros in office programs: scripts

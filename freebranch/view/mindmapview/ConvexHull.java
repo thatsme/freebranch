@@ -20,7 +20,7 @@
 // 
 // Adapted from Sedgewick, Algorithms
 //
-package freemind.view.mindmapview;
+package freebranch.view.mindmapview;
 
 import java.awt.Point;
 import java.util.Collections;

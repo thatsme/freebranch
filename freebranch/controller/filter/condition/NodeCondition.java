@@ -21,11 +21,11 @@
  * Created on 15.05.2005
  *
  */
-package freemind.controller.filter.condition;
+package freebranch.controller.filter.condition;
 
 import javax.swing.JComponent;
 
-import freemind.main.XMLElement;
+import freebranch.main.XMLElement;
 
 /**
  * @author dimitri 15.05.2005

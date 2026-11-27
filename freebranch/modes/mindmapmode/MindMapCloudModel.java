@@ -18,11 +18,11 @@
  */
 /*$Id: MindMapCloudModel.java,v 1.1.18.1 2004/10/28 05:24:54 christianfoltin Exp $*/
 
-package freemind.modes.mindmapmode;
+package freebranch.modes.mindmapmode;
 
-import freemind.main.FreeMindMain;
-import freemind.modes.CloudAdapter;
-import freemind.modes.MindMapNode;
+import freebranch.main.FreeMindMain;
+import freebranch.modes.CloudAdapter;
+import freebranch.modes.MindMapNode;
 
 public class MindMapCloudModel extends CloudAdapter {
 

@@ -20,7 +20,7 @@
  * Created on 09.05.2004
  */
 
-package freemind.modes.mindmapmode.actions;
+package freebranch.modes.mindmapmode.actions;
 
 import java.awt.datatransfer.DataFlavor;
 import java.awt.datatransfer.Transferable;
@@ -44,28 +44,28 @@ import javax.swing.AbstractAction;
 import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 
-import freemind.controller.MindMapNodesSelection;
-import freemind.controller.actions.generated.instance.PasteNodeAction;
-import freemind.controller.actions.generated.instance.TransferableContent;
-import freemind.controller.actions.generated.instance.TransferableFile;
-import freemind.controller.actions.generated.instance.TransferableImage;
-import freemind.controller.actions.generated.instance.UndoPasteNodeAction;
-import freemind.controller.actions.generated.instance.XmlAction;
-import freemind.main.FreeMind;
-import freemind.main.HtmlTools;
-import freemind.main.Resources;
-import freemind.main.Tools;
-import freemind.main.XMLParseException;
-import freemind.modes.ControllerAdapter;
-import freemind.modes.MindMapNode;
-import freemind.modes.ModeController;
-import freemind.modes.NodeAdapter;
-import freemind.modes.mindmapmode.MarkdownConverter;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.MindMapMapModel;
-import freemind.modes.mindmapmode.MindMapNodeModel;
-import freemind.modes.mindmapmode.actions.xml.ActionPair;
-import freemind.modes.mindmapmode.actions.xml.ActorXml;
+import freebranch.controller.MindMapNodesSelection;
+import freebranch.controller.actions.generated.instance.PasteNodeAction;
+import freebranch.controller.actions.generated.instance.TransferableContent;
+import freebranch.controller.actions.generated.instance.TransferableFile;
+import freebranch.controller.actions.generated.instance.TransferableImage;
+import freebranch.controller.actions.generated.instance.UndoPasteNodeAction;
+import freebranch.controller.actions.generated.instance.XmlAction;
+import freebranch.main.FreeMind;
+import freebranch.main.HtmlTools;
+import freebranch.main.Resources;
+import freebranch.main.Tools;
+import freebranch.main.XMLParseException;
+import freebranch.modes.ControllerAdapter;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.ModeController;
+import freebranch.modes.NodeAdapter;
+import freebranch.modes.mindmapmode.MarkdownConverter;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.MindMapMapModel;
+import freebranch.modes.mindmapmode.MindMapNodeModel;
+import freebranch.modes.mindmapmode.actions.xml.ActionPair;
+import freebranch.modes.mindmapmode.actions.xml.ActorXml;
 
 public class PasteAction extends AbstractAction implements ActorXml {
 
@@ -104,7 +104,7 @@ public class PasteAction extends AbstractAction implements ActorXml {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.controller.actions.ActorXml#act(freemind.controller.actions.
+	 * freebranch.controller.actions.ActorXml#act(freebranch.controller.actions.
 	 * generated.instance.XmlAction)
 	 */
 	public void act(XmlAction action) {
@@ -117,7 +117,7 @@ public class PasteAction extends AbstractAction implements ActorXml {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.controller.actions.ActorXml#getDoActionClass()
+	 * @see freebranch.controller.actions.ActorXml#getDoActionClass()
 	 */
 	public Class getDoActionClass() {
 		return PasteNodeAction.class;
@@ -311,7 +311,7 @@ public class PasteAction extends AbstractAction implements ActorXml {
 						mMindMapController.processUnfinishedLinksInHooks(importNode);
 					}
 				} catch (Exception e) {
-					freemind.main.Resources.getInstance().logException(e);
+					freebranch.main.Resources.getInstance().logException(e);
 				}
 			}
 		}
@@ -586,7 +586,7 @@ public class PasteAction extends AbstractAction implements ActorXml {
 			mMindMapController.processUnfinishedLinksInHooks(node);
 			return node;
 		} catch (IOException ee) {
-			freemind.main.Resources.getInstance().logException(ee);
+			freebranch.main.Resources.getInstance().logException(ee);
 			return null;
 		}
 	}
@@ -657,7 +657,7 @@ public class PasteAction extends AbstractAction implements ActorXml {
 				pasted = (MindMapNode) children.get(0);
 			}
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		}
 		return pasted;
 	}
@@ -860,7 +860,7 @@ public class PasteAction extends AbstractAction implements ActorXml {
 						childCount = determineAmountOfNewNodes(t);
 						pUndoAction.setNodeAmount(childCount);
 					} catch (Exception e) {
-						freemind.main.Resources.getInstance().logException(e);
+						freebranch.main.Resources.getInstance().logException(e);
 						// ok, something went wrong, but this breaks undo, only.
 						pUndoAction.setNodeAmount(1);
 					}
@@ -922,17 +922,17 @@ public class PasteAction extends AbstractAction implements ActorXml {
 					}
 				} // getData throws this.
 				catch (UnsupportedFlavorException ufe) {
-					freemind.main.Resources.getInstance().logException(ufe);
+					freebranch.main.Resources.getInstance().logException(ufe);
 				} catch (IOException ioe) {
-					freemind.main.Resources.getInstance().logException(ioe);
+					freebranch.main.Resources.getInstance().logException(ioe);
 				}
 
 			}
 			return trans;
 		} catch (UnsupportedFlavorException e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		} catch (IOException e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		}
 		return null;
 	}

@@ -18,7 +18,7 @@
  */
 /*$Id: MapMouseMotionListener.java,v 1.7.16.5.2.1 2008/01/04 22:52:30 christianfoltin Exp $*/
 
-package freemind.controller;
+package freebranch.controller;
 
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;

@@ -23,8 +23,8 @@ package plugins.map;
 import java.util.Iterator;
 import java.util.List;
 
-import freemind.modes.MindMapNode;
-import freemind.modes.mindmapmode.hooks.MindMapNodeHookAdapter;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.mindmapmode.hooks.MindMapNodeHookAdapter;
 
 /**
  * @author foltin
@@ -35,7 +35,7 @@ public class AddMapImageToNodeAction extends MindMapNodeHookAdapter {
 	static final String NODE_CONTEXT_PLUGIN_NAME = "plugins/map/MapDialog_AddMapImageToNodeAction.properties";
 
 	/* (non-Javadoc)
-	 * @see freemind.extensions.NodeHookAdapter#invoke(freemind.modes.MindMapNode)
+	 * @see freebranch.extensions.NodeHookAdapter#invoke(freebranch.modes.MindMapNode)
 	 */
 	public void invoke(MindMapNode pNode) {
 		super.invoke(pNode);

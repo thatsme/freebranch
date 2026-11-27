@@ -18,12 +18,12 @@
  */
 /*$Id: MindMapArrowLink.java,v 1.2.18.2.16.2 2007/04/21 15:11:21 dpolivaev Exp $*/
 
-package freemind.modes;
+package freebranch.modes;
 
 import java.awt.Point;
 
-import freemind.main.XMLElement;
-import freemind.view.mindmapview.MapView;
+import freebranch.main.XMLElement;
+import freebranch.view.mindmapview.MapView;
 
 public interface MindMapArrowLink extends MindMapLink {
 

@@ -17,7 +17,7 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.view.mindmapview;
+package freebranch.view.mindmapview;
 
 import java.awt.Component;
 import java.awt.Container;
@@ -26,8 +26,8 @@ import java.awt.LayoutManager;
 
 import javax.swing.JComponent;
 
-import freemind.modes.EdgeAdapter;
-import freemind.modes.MindMapNode;
+import freebranch.modes.EdgeAdapter;
+import freebranch.modes.MindMapNode;
 
 class NodeViewFactory {
 

@@ -17,10 +17,10 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 /*$Id: NodeHookAdapter.java,v 1.1.4.4.2.2 2007/04/21 15:11:20 dpolivaev Exp $*/
-package freemind.extensions;
+package freebranch.extensions;
 
-import freemind.modes.MindMap;
-import freemind.modes.MindMapNode;
+import freebranch.modes.MindMap;
+import freebranch.modes.MindMapNode;
 
 /**
  * @author christianfoltin
@@ -44,7 +44,7 @@ public abstract class NodeHookAdapter extends HookAdapter implements NodeHook {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.modes.NodeHook#invoke()
+	 * @see freebranch.modes.NodeHook#invoke()
 	 */
 	public void invoke(MindMapNode node) {
 		logger.finest("invoke(node) called.");

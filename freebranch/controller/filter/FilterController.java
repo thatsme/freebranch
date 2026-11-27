@@ -21,7 +21,7 @@
  * Created on 05.05.2005
  * Copyright (C) 2005 Dimitri Polivaev
  */
-package freemind.controller.filter;
+package freebranch.controller.filter;
 
 import java.io.FileReader;
 import java.io.FileWriter;
@@ -33,19 +33,19 @@ import java.util.Vector;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.ImageIcon;
 
-import freemind.controller.Controller;
-import freemind.controller.MapModuleManager.MapModuleChangeObserver;
-import freemind.controller.filter.condition.Condition;
-import freemind.controller.filter.condition.ConditionFactory;
-import freemind.controller.filter.condition.ConditionRenderer;
-import freemind.controller.filter.condition.NoFilteringCondition;
-import freemind.main.Resources;
-import freemind.main.XMLElement;
-import freemind.modes.MindIcon;
-import freemind.modes.MindMap;
-import freemind.modes.Mode;
-import freemind.modes.common.plugins.NodeNoteBase;
-import freemind.view.MapModule;
+import freebranch.controller.Controller;
+import freebranch.controller.MapModuleManager.MapModuleChangeObserver;
+import freebranch.controller.filter.condition.Condition;
+import freebranch.controller.filter.condition.ConditionFactory;
+import freebranch.controller.filter.condition.ConditionRenderer;
+import freebranch.controller.filter.condition.NoFilteringCondition;
+import freebranch.main.Resources;
+import freebranch.main.XMLElement;
+import freebranch.modes.MindIcon;
+import freebranch.modes.MindMap;
+import freebranch.modes.Mode;
+import freebranch.modes.common.plugins.NodeNoteBase;
+import freebranch.view.MapModule;
 
 /**
  * @author dimitri

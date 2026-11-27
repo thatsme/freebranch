@@ -20,7 +20,7 @@
  * Created on 10.05.2005
  */
 
-package freemind.preferences;
+package freebranch.preferences;
 
 /**
  * Is issued by the OptionPanel when the user accepted a change of its

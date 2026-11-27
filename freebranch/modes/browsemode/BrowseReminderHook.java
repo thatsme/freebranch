@@ -20,10 +20,10 @@
  * Created on 11.01.2006
  */
 
-package freemind.modes.browsemode;
+package freebranch.modes.browsemode;
 
-import freemind.modes.MindMapNode;
-import freemind.modes.common.plugins.ReminderHookBase;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.common.plugins.ReminderHookBase;
 
 /**
  * @author foltin
@@ -42,7 +42,7 @@ public class BrowseReminderHook extends ReminderHookBase {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.modes.common.plugins.ReminderHookBase#nodeRefresh(freemind.modes
+	 * freebranch.modes.common.plugins.ReminderHookBase#nodeRefresh(freebranch.modes
 	 * .MindMapNode)
 	 */
 	protected void nodeRefresh(MindMapNode node) {
@@ -53,7 +53,7 @@ public class BrowseReminderHook extends ReminderHookBase {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.modes.common.plugins.ReminderHookBase#setToolTip(freemind.modes
+	 * freebranch.modes.common.plugins.ReminderHookBase#setToolTip(freebranch.modes
 	 * .MindMapNode, java.lang.String, java.lang.String)
 	 */
 	protected void setToolTip(MindMapNode node, String key, String value) {

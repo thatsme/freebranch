@@ -18,7 +18,7 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.modes.mindmapmode.actions;
+package freebranch.modes.mindmapmode.actions;
 
 import java.awt.datatransfer.DataFlavor;
 import java.awt.datatransfer.Transferable;
@@ -29,9 +29,9 @@ import java.util.logging.Logger;
 
 import javax.swing.AbstractAction;
 
-import freemind.main.HtmlTools;
-import freemind.modes.MindMapNode;
-import freemind.modes.mindmapmode.MindMapController;
+import freebranch.main.HtmlTools;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.mindmapmode.MindMapController;
 
 /**
  * @author foltin
@@ -76,10 +76,10 @@ public class PasteAsPlainTextAction extends AbstractAction {
 						selected.getChildCount(), selected.isLeft());
 				mMindMapController.setNodeText(newNode, plainText);
 			} catch (UnsupportedFlavorException e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 
 			} catch (IOException e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 
 			}
 		} else {

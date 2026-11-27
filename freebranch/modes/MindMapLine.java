@@ -18,7 +18,7 @@
  */
 /*$Id: MindMapLine.java,v 1.2.34.2 2007/08/21 19:54:08 christianfoltin Exp $*/
 
-package freemind.modes;
+package freebranch.modes;
 
 import java.awt.Color;
 

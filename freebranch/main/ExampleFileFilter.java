@@ -56,7 +56,7 @@
  * @(#)ExampleFileFilter.java	1.14 03/01/23
  */
 
-package freemind.main;
+package freebranch.main;
 
 import java.io.File;
 import java.util.Enumeration;
@@ -82,7 +82,7 @@ import javax.swing.filechooser.FileFilter;
  * @author Jeff Dinkins
  */
 public class ExampleFileFilter extends FileFilter implements
-		freemind.modes.FileExtensionFilter {
+		freebranch.modes.FileExtensionFilter {
 
 	/** The accepted extensions (for native file dialogs). */
 	public String[] getExtensions() {

@@ -20,24 +20,24 @@
  * Created on 09.11.2005
  */
 
-package freemind.modes.viewmodes;
+package freebranch.modes.viewmodes;
 
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
 
-import freemind.main.XMLElement;
-import freemind.modes.ControllerAdapter;
-import freemind.modes.MindMapNode;
-import freemind.modes.Mode;
-import freemind.modes.common.CommonNodeKeyListener;
-import freemind.modes.common.CommonNodeKeyListener.EditHandler;
-import freemind.modes.common.CommonToggleFoldedAction;
-import freemind.modes.common.actions.FindAction;
-import freemind.modes.common.actions.FindAction.FindNextAction;
-import freemind.modes.common.listeners.CommonMouseMotionManager;
-import freemind.modes.common.listeners.CommonNodeMouseMotionListener;
-import freemind.view.mindmapview.MainView;
-import freemind.view.mindmapview.NodeView;
+import freebranch.main.XMLElement;
+import freebranch.modes.ControllerAdapter;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.Mode;
+import freebranch.modes.common.CommonNodeKeyListener;
+import freebranch.modes.common.CommonNodeKeyListener.EditHandler;
+import freebranch.modes.common.CommonToggleFoldedAction;
+import freebranch.modes.common.actions.FindAction;
+import freebranch.modes.common.actions.FindAction.FindNextAction;
+import freebranch.modes.common.listeners.CommonMouseMotionManager;
+import freebranch.modes.common.listeners.CommonNodeMouseMotionListener;
+import freebranch.view.mindmapview.MainView;
+import freebranch.view.mindmapview.NodeView;
 
 /**
  * @author foltin

@@ -21,7 +21,7 @@
  * Created on 28.03.2004
  *
  */
-package freemind.controller;
+package freebranch.controller;
 
 import java.awt.Insets;
 
@@ -29,7 +29,7 @@ import javax.swing.Action;
 import javax.swing.JButton;
 import javax.swing.JToolBar;
 
-import freemind.main.Tools;
+import freebranch.main.Tools;
 
 /**
  * @author Stefan Zechmeister

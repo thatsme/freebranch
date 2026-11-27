@@ -31,8 +31,8 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import javax.swing.SwingUtilities;
 import javax.swing.Timer;
 
-import freemind.controller.Controller;
-import freemind.modes.mindmapmode.MindMapController;
+import freebranch.controller.Controller;
+import freebranch.modes.mindmapmode.MindMapController;
 
 /**
  * The host of a shared map: accepts guests (who must know the password),
@@ -61,7 +61,7 @@ public final class LanHost extends LanSession {
 	/** Starts sharing the controller's map (EDT). */
 	public LanHost(MindMapController controller, String myName,
 			char[] password, String title) throws Exception {
-		super(controller.getController(), freemind.main.InstanceId.get(),
+		super(controller.getController(), freebranch.main.InstanceId.get(),
 				myName);
 		mTitle = title;
 		mCrypto = new LanCrypto(password, mSalt);
@@ -123,7 +123,7 @@ public final class LanHost extends LanSession {
 						socket));
 			} catch (IOException e) {
 				if (!mStopped) {
-					freemind.main.Resources.getInstance().logException(e);
+					freebranch.main.Resources.getInstance().logException(e);
 				}
 				return;
 			}
@@ -247,7 +247,7 @@ public final class LanHost extends LanSession {
 				c.send(attach(new LanMessage(LanMessage.SNAPSHOT).put("seq",
 						mSeq).put("map", map), files));
 			} catch (Exception e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			}
 			break;
 		case LanMessage.BYE:

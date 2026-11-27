@@ -30,15 +30,15 @@ import java.util.Vector;
 
 import javax.swing.Action;
 
-import freemind.main.FreeMind;
-import freemind.main.Tools;
-import freemind.modes.MindIcon;
-import freemind.modes.MindMapNode;
-import freemind.modes.common.dialogs.IconSelectionPopupDialog;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.hooks.MindMapNodeHookAdapter;
-import freemind.view.mindmapview.MapView;
-import freemind.view.mindmapview.NodeView;
+import freebranch.main.FreeMind;
+import freebranch.main.Tools;
+import freebranch.modes.MindIcon;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.common.dialogs.IconSelectionPopupDialog;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.hooks.MindMapNodeHookAdapter;
+import freebranch.view.mindmapview.MapView;
+import freebranch.view.mindmapview.NodeView;
 
 /**
  * @author adapted to the plugin mechanism by ganzer
@@ -84,7 +84,7 @@ public class IconSelectionPlugin extends MindMapNodeHookAdapter {
 	}
 
 	// /* (non-Javadoc)
-	// * @see freemind.extensions.NodeHook#invoke()
+	// * @see freebranch.extensions.NodeHook#invoke()
 	// */
 	// public void invoke(MindMapNode node) {
 	// setNode(node);

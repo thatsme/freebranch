@@ -18,7 +18,7 @@
  * Created on 05.05.2004
  */
 
-package freemind.modes.mindmapmode.actions;
+package freebranch.modes.mindmapmode.actions;
 
 import java.awt.Color;
 import java.awt.Point;
@@ -28,19 +28,19 @@ import java.awt.event.MouseWheelEvent;
 import java.util.List;
 import java.util.Properties;
 
-import freemind.controller.actions.generated.instance.Pattern;
-import freemind.controller.actions.generated.instance.XmlAction;
-import freemind.extensions.ModeControllerHook;
-import freemind.extensions.NodeHook;
-import freemind.modes.MindIcon;
-import freemind.modes.MindMap;
-import freemind.modes.MindMapArrowLink;
-import freemind.modes.MindMapLink;
-import freemind.modes.MindMapNode;
-import freemind.modes.NodeAdapter;
-import freemind.modes.attributes.Attribute;
-import freemind.modes.mindmapmode.MindMapArrowLinkModel;
-import freemind.modes.mindmapmode.actions.xml.ActionFactory;
+import freebranch.controller.actions.generated.instance.Pattern;
+import freebranch.controller.actions.generated.instance.XmlAction;
+import freebranch.extensions.ModeControllerHook;
+import freebranch.extensions.NodeHook;
+import freebranch.modes.MindIcon;
+import freebranch.modes.MindMap;
+import freebranch.modes.MindMapArrowLink;
+import freebranch.modes.MindMapLink;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.NodeAdapter;
+import freebranch.modes.attributes.Attribute;
+import freebranch.modes.mindmapmode.MindMapArrowLinkModel;
+import freebranch.modes.mindmapmode.actions.xml.ActionFactory;
 
 /**
  * This is the central method interface of actions that can be undertaken on
@@ -144,7 +144,7 @@ public interface MindMapActions {
 
 	/**
 	 * This method is nice, but how to get a MindIcon ? see
-	 * freemind.modes.MindIcon.factory(String)
+	 * freebranch.modes.MindIcon.factory(String)
 	 */
 	public void addIcon(MindMapNode node, MindIcon icon);
 

@@ -25,19 +25,19 @@
  * christianfoltin Exp $
  */
 
-package freemind.modes.mindmapmode.actions;
+package freebranch.modes.mindmapmode.actions;
 
 import java.awt.event.ActionEvent;
 
 import javax.swing.JOptionPane;
 
-import freemind.controller.actions.generated.instance.AddLinkXmlAction;
-import freemind.controller.actions.generated.instance.XmlAction;
-import freemind.modes.MindMapNode;
-import freemind.modes.NodeAdapter;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.actions.xml.ActionPair;
-import freemind.modes.mindmapmode.actions.xml.ActorXml;
+import freebranch.controller.actions.generated.instance.AddLinkXmlAction;
+import freebranch.controller.actions.generated.instance.XmlAction;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.NodeAdapter;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.actions.xml.ActionPair;
+import freebranch.modes.mindmapmode.actions.xml.ActorXml;
 
 public class SetLinkByTextFieldAction extends FreemindAction implements
 		ActorXml {

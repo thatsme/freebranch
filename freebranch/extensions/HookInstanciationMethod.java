@@ -20,7 +20,7 @@
  * Created on 22.07.2004
  */
 /*$Id: HookInstanciationMethod.java,v 1.1.4.1.16.3 2007/06/05 20:53:30 dpolivaev Exp $*/
-package freemind.extensions;
+package freebranch.extensions;
 
 import java.util.Collection;
 import java.util.HashMap;
@@ -28,8 +28,8 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Vector;
 
-import freemind.modes.MindMapNode;
-import freemind.modes.ModeController;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.ModeController;
 
 public class HookInstanciationMethod {
 	private static interface DestinationNodesGetter {

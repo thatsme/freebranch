@@ -18,14 +18,14 @@
  */
 /*$Id: SchemeNodeModel.java,v 1.8.32.2 2008/05/26 19:25:09 christianfoltin Exp $*/
 
-package freemind.modes.schememode;
+package freebranch.modes.schememode;
 
 import java.util.LinkedList;
 import java.util.ListIterator;
 
-import freemind.main.FreeMindMain;
-import freemind.modes.MindMap;
-import freemind.modes.NodeAdapter;
+import freebranch.main.FreeMindMain;
+import freebranch.modes.MindMap;
+import freebranch.modes.NodeAdapter;
 
 /**
  * This class represents a single Node of a Tree. It contains direct handles to

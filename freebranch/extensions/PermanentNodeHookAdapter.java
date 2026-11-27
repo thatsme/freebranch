@@ -23,7 +23,7 @@
  * To change the template for this generated file go to
  * Window&gt;Preferences&gt;Java&gt;Code Generation&gt;Code and Comments
  */
-package freemind.extensions;
+package freebranch.extensions;
 
 import java.io.IOException;
 import java.io.Writer;
@@ -31,10 +31,10 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.HashMap;
 import java.util.Iterator;
 
-import freemind.main.XMLElement;
-import freemind.modes.MindMapNode;
-import freemind.modes.mindmapmode.actions.xml.ActionPair;
-import freemind.view.mindmapview.NodeView;
+import freebranch.main.XMLElement;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.mindmapmode.actions.xml.ActionPair;
+import freebranch.view.mindmapview.NodeView;
 
 /**
  * @author foltin
@@ -60,7 +60,7 @@ public class PermanentNodeHookAdapter extends NodeHookAdapter implements
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.modes.NodeHook#shutdownMapHook()
+	 * @see freebranch.modes.NodeHook#shutdownMapHook()
 	 */
 	public void shutdownMapHook() {
 		logger.finest("shutdownMapHook");
@@ -72,7 +72,7 @@ public class PermanentNodeHookAdapter extends NodeHookAdapter implements
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.modes.NodeHook#onUpdateNodeHook()
+	 * @see freebranch.modes.NodeHook#onUpdateNodeHook()
 	 */
 	public void onUpdateNodeHook() {
 		logger.finest("onUpdateNodeHook");
@@ -81,7 +81,7 @@ public class PermanentNodeHookAdapter extends NodeHookAdapter implements
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.modes.NodeHook#onUpdateChildrenHook()
+	 * @see freebranch.modes.NodeHook#onUpdateChildrenHook()
 	 */
 	public void onUpdateChildrenHook(MindMapNode updatedNode) {
 		logger.finest("onUpdateChildrenHook");
@@ -90,7 +90,7 @@ public class PermanentNodeHookAdapter extends NodeHookAdapter implements
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.modes.NodeHook#onAddChild(freemind.modes.MindMapNode)
+	 * @see freebranch.modes.NodeHook#onAddChild(freebranch.modes.MindMapNode)
 	 */
 	public void onAddChild(MindMapNode newChildNode) {
 		logger.finest("onAddChild");
@@ -103,7 +103,7 @@ public class PermanentNodeHookAdapter extends NodeHookAdapter implements
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.extensions.PermanentNodeHook#onRemoveChild(freemind.modes.
+	 * @see freebranch.extensions.PermanentNodeHook#onRemoveChild(freebranch.modes.
 	 * MindMapNode)
 	 */
 	public void onRemoveChild(MindMapNode oldChildNode) {
@@ -113,7 +113,7 @@ public class PermanentNodeHookAdapter extends NodeHookAdapter implements
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.extensions.PermanentNodeHook#save(freemind.main.XMLElement)
+	 * @see freebranch.extensions.PermanentNodeHook#save(freebranch.main.XMLElement)
 	 */
 	public void save(XMLElement xml) {
 		String saveName = getName();
@@ -125,7 +125,7 @@ public class PermanentNodeHookAdapter extends NodeHookAdapter implements
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.extensions.PermanentNodeHook#loadFrom(freemind.main.XMLElement)
+	 * freebranch.extensions.PermanentNodeHook#loadFrom(freebranch.main.XMLElement)
 	 */
 	public void loadFrom(XMLElement child) {
 	}
@@ -133,7 +133,7 @@ public class PermanentNodeHookAdapter extends NodeHookAdapter implements
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.modes.NodeHook#onSelectHook()
+	 * @see freebranch.modes.NodeHook#onSelectHook()
 	 */
 	public void onFocusNode(NodeView nodeView) {
 		logger.finest("onSelectHook");
@@ -143,7 +143,7 @@ public class PermanentNodeHookAdapter extends NodeHookAdapter implements
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.extensions.PermanentNodeHook#onDeselectHook()
+	 * @see freebranch.extensions.PermanentNodeHook#onDeselectHook()
 	 */
 	public void onLostFocusNode(NodeView nodeView) {
 		logger.finest("onDeselectHook");
@@ -152,7 +152,7 @@ public class PermanentNodeHookAdapter extends NodeHookAdapter implements
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.extensions.PermanentNodeHook#onAddChildren(freemind.modes.
+	 * @see freebranch.extensions.PermanentNodeHook#onAddChildren(freebranch.modes.
 	 * MindMapNode)
 	 */
 	public void onAddChildren(MindMapNode addedChild) {
@@ -213,26 +213,26 @@ public class PermanentNodeHookAdapter extends NodeHookAdapter implements
 	}
 
 	/* (non-Javadoc)
-	 * @see freemind.extensions.PermanentNodeHook#executeTransaction(freemind.modes.mindmapmode.actions.xml.ActionPair)
+	 * @see freebranch.extensions.PermanentNodeHook#executeTransaction(freebranch.modes.mindmapmode.actions.xml.ActionPair)
 	 */
 	protected void executeTransaction(final ActionPair pair)
 			throws InterruptedException, InvocationTargetException {
 	}
 
 	/* (non-Javadoc)
-	 * @see freemind.extensions.PermanentNodeHook#registerFilter()
+	 * @see freebranch.extensions.PermanentNodeHook#registerFilter()
 	 */
 	public void registerFilter() {
 	}
 
 	/* (non-Javadoc)
-	 * @see freemind.extensions.PermanentNodeHook#deregisterFilter()
+	 * @see freebranch.extensions.PermanentNodeHook#deregisterFilter()
 	 */
 	public void deregisterFilter() {
 	}
 
 	/* (non-Javadoc)
-	 * @see freemind.extensions.PermanentNodeHook#filterAction(freemind.modes.mindmapmode.actions.xml.ActionPair)
+	 * @see freebranch.extensions.PermanentNodeHook#filterAction(freebranch.modes.mindmapmode.actions.xml.ActionPair)
 	 */
 	public ActionPair filterAction(ActionPair pPair) {
 		return null;
@@ -242,7 +242,7 @@ public class PermanentNodeHookAdapter extends NodeHookAdapter implements
 	}
 
 	/* (non-Javadoc)
-	 * @see freemind.extensions.PermanentNodeHook#saveHtml(java.io.Writer)
+	 * @see freebranch.extensions.PermanentNodeHook#saveHtml(java.io.Writer)
 	 */
 	public void saveHtml(Writer pFileout) throws IOException {
 	}

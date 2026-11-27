@@ -21,11 +21,11 @@
  * Created on 10.07.2005
  * Copyright (C) 2005 Dimitri Polivaev
  */
-package freemind.modes.attributes;
+package freebranch.modes.attributes;
 
 import javax.swing.table.TableModel;
 
-import freemind.modes.MindMapNode;
+import freebranch.modes.MindMapNode;
 
 /**
  * @author Dimitri Polivaev 10.07.2005

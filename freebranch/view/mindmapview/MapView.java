@@ -17,7 +17,7 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.view.mindmapview;
+package freebranch.view.mindmapview;
 
 import java.awt.BasicStroke;
 import java.awt.Color;
@@ -62,20 +62,20 @@ import javax.swing.JScrollPane;
 import javax.swing.JViewport;
 import javax.swing.KeyStroke;
 
-import freemind.controller.Controller;
-import freemind.controller.NodeKeyListener;
-import freemind.controller.NodeMotionListener;
-import freemind.controller.NodeMouseMotionListener;
-import freemind.main.FreeMind;
-import freemind.main.MapStyle;
-import freemind.main.Resources;
-import freemind.main.Tools;
-import freemind.main.Tools.Pair;
-import freemind.modes.MindMap;
-import freemind.modes.MindMapArrowLink;
-import freemind.modes.MindMapLink;
-import freemind.modes.MindMapNode;
-import freemind.preferences.FreemindPropertyListener;
+import freebranch.controller.Controller;
+import freebranch.controller.NodeKeyListener;
+import freebranch.controller.NodeMotionListener;
+import freebranch.controller.NodeMouseMotionListener;
+import freebranch.main.FreeMind;
+import freebranch.main.MapStyle;
+import freebranch.main.Resources;
+import freebranch.main.Tools;
+import freebranch.main.Tools.Pair;
+import freebranch.modes.MindMap;
+import freebranch.modes.MindMapArrowLink;
+import freebranch.modes.MindMapLink;
+import freebranch.modes.MindMapNode;
+import freebranch.preferences.FreemindPropertyListener;
 
 /**
  * This class represents the view of a whole MindMap (in analogy to class
@@ -326,7 +326,7 @@ public class MapView extends JPanel implements Printable, Autoscroll {
 						FreeMind.RESOURCES_BACKGROUND_COLOR);
 				standardMapBackgroundColor = Tools.xmlToColor(stdcolor);
 			} catch (Exception ex) {
-				freemind.main.Resources.getInstance().logException(ex);
+				freebranch.main.Resources.getInstance().logException(ex);
 				standardMapBackgroundColor = Color.WHITE;
 			}
 			try {
@@ -334,7 +334,7 @@ public class MapView extends JPanel implements Printable, Autoscroll {
 						FreeMind.RESOURCES_NODE_TEXT_COLOR);
 				standardNodeTextColor = Tools.xmlToColor(stdcolor);
 			} catch (Exception ex) {
-				freemind.main.Resources.getInstance().logException(ex);
+				freebranch.main.Resources.getInstance().logException(ex);
 				standardSelectColor = Color.WHITE;
 			}
 			// initialize the selectedColor:
@@ -343,7 +343,7 @@ public class MapView extends JPanel implements Printable, Autoscroll {
 						FreeMind.RESOURCES_SELECTED_NODE_COLOR);
 				standardSelectColor = Tools.xmlToColor(stdcolor);
 			} catch (Exception ex) {
-				freemind.main.Resources.getInstance().logException(ex);
+				freebranch.main.Resources.getInstance().logException(ex);
 				standardSelectColor = Color.BLUE.darker();
 			}
 
@@ -353,7 +353,7 @@ public class MapView extends JPanel implements Printable, Autoscroll {
 						FreeMind.RESOURCES_SELECTED_NODE_RECTANGLE_COLOR);
 				standardSelectRectangleColor = Tools.xmlToColor(stdtextcolor);
 			} catch (Exception ex) {
-				freemind.main.Resources.getInstance().logException(ex);
+				freebranch.main.Resources.getInstance().logException(ex);
 				standardSelectRectangleColor = Color.WHITE;
 			}
 			try {
@@ -362,7 +362,7 @@ public class MapView extends JPanel implements Printable, Autoscroll {
 				standardDrawRectangleForSelection = Tools
 						.xmlToBoolean(drawCircle);
 			} catch (Exception ex) {
-				freemind.main.Resources.getInstance().logException(ex);
+				freebranch.main.Resources.getInstance().logException(ex);
 				standardDrawRectangleForSelection = false;
 			}
 
@@ -371,7 +371,7 @@ public class MapView extends JPanel implements Printable, Autoscroll {
 						FreeMind.RESOURCE_PRINT_ON_WHITE_BACKGROUND);
 				printOnWhiteBackground = Tools.xmlToBoolean(printOnWhite);
 			} catch (Exception ex) {
-				freemind.main.Resources.getInstance().logException(ex);
+				freebranch.main.Resources.getInstance().logException(ex);
 				printOnWhiteBackground = true;
 			}
 
@@ -486,7 +486,7 @@ public class MapView extends JPanel implements Printable, Autoscroll {
 				maxNodeWidth = Integer.parseInt(controller
 						.getProperty("max_node_width"));
 			} catch (NumberFormatException e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 				maxNodeWidth = Integer.parseInt(controller
 						.getProperty("el__max_default_window_width"));
 			}
@@ -1432,7 +1432,7 @@ public class MapView extends JPanel implements Printable, Autoscroll {
 			userZoomFactor = Double.parseDouble(controller
 					.getProperty("user_zoom"));
 		} catch (Exception e) {
-			// freemind.main.Resources.getInstance().logException(e);
+			// freebranch.main.Resources.getInstance().logException(e);
 		}
 		userZoomFactor = Math.max(0, userZoomFactor);
 		userZoomFactor = Math.min(2, userZoomFactor);

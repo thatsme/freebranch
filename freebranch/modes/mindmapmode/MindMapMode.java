@@ -18,7 +18,7 @@
  */
 
 
-package freemind.modes.mindmapmode;
+package freebranch.modes.mindmapmode;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -27,10 +27,10 @@ import java.net.MalformedURLException;
 import java.net.URISyntaxException;
 import java.util.logging.Logger;
 
-import freemind.controller.Controller;
-import freemind.main.XMLParseException;
-import freemind.modes.Mode;
-import freemind.modes.ModeController;
+import freebranch.controller.Controller;
+import freebranch.main.XMLParseException;
+import freebranch.modes.Mode;
+import freebranch.modes.ModeController;
 
 public class MindMapMode extends Mode {
 

@@ -18,7 +18,7 @@
  */
 
 
-package freemind.modes;
+package freebranch.modes;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -32,8 +32,8 @@ import java.util.List;
 import javax.swing.tree.TreeModel;
 import javax.swing.tree.TreeNode;
 
-import freemind.controller.filter.Filter;
-import freemind.main.XMLParseException;
+import freebranch.controller.filter.Filter;
+import freebranch.main.XMLParseException;
 
 public interface MindMap extends TreeModel {
 

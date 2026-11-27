@@ -17,11 +17,11 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 /*$Id: MindMapHook.java,v 1.1.4.4.2.2 2006/07/25 20:28:20 christianfoltin Exp $*/
-package freemind.extensions;
+package freebranch.extensions;
 
 import java.util.Properties;
 
-import freemind.modes.ModeController;
+import freebranch.modes.ModeController;
 
 /**
  * @author foltin

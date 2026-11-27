@@ -21,7 +21,7 @@
  * Created on 08.05.2005
  *
  */
-package freemind.common;
+package freebranch.common;
 
 /**
  * Utility Class for displaying local object names in GUI components.

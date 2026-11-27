@@ -18,7 +18,7 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.controller;
+package freebranch.controller;
 
 import java.util.Collections;
 import java.util.Comparator;
@@ -28,11 +28,11 @@ import java.util.Map.Entry;
 import java.util.TreeMap;
 import java.util.Vector;
 
-import freemind.controller.actions.generated.instance.MindmapLastStateMapStorage;
-import freemind.controller.actions.generated.instance.MindmapLastStateStorage;
-import freemind.controller.actions.generated.instance.NodeListMember;
-import freemind.controller.actions.generated.instance.XmlAction;
-import freemind.main.Tools;
+import freebranch.controller.actions.generated.instance.MindmapLastStateMapStorage;
+import freebranch.controller.actions.generated.instance.MindmapLastStateStorage;
+import freebranch.controller.actions.generated.instance.NodeListMember;
+import freebranch.controller.actions.generated.instance.XmlAction;
+import freebranch.main.Tools;
 
 /**
  * @author foltin
@@ -45,7 +45,7 @@ public class LastStateStorageManagement {
 
 	public LastStateStorageManagement(String pXml) {
 		if (logger == null) {
-			logger = freemind.main.Resources.getInstance().getLogger(
+			logger = freebranch.main.Resources.getInstance().getLogger(
 					this.getClass().getName());
 		}
 		try {
@@ -57,7 +57,7 @@ public class LastStateStorageManagement {
 				}
 			}
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		}
 		if (mLastStatesMap == null) {
 			logger.warning("Creating a new last state map storage as there was no old one or it was corrupt.");

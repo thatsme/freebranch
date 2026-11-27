@@ -21,7 +21,7 @@
  */
 /*$Id: XmlBindingTools.java,v 1.1.2.2.2.5 2009/05/20 19:19:11 christianfoltin Exp $*/
 
-package freemind.common;
+package freebranch.common;
 
 import java.awt.Dimension;
 import java.awt.Frame;
@@ -39,10 +39,10 @@ import org.jibx.runtime.IMarshallingContext;
 import org.jibx.runtime.IUnmarshallingContext;
 import org.jibx.runtime.JiBXException;
 
-import freemind.controller.Controller;
-import freemind.controller.actions.generated.instance.WindowConfigurationStorage;
-import freemind.controller.actions.generated.instance.XmlAction;
-import freemind.main.Resources;
+import freebranch.controller.Controller;
+import freebranch.controller.actions.generated.instance.WindowConfigurationStorage;
+import freebranch.controller.actions.generated.instance.XmlAction;
+import freebranch.main.Resources;
 
 /**
  * @author foltin Singleton
@@ -61,7 +61,7 @@ public class XmlBindingTools {
 			try {
 				mBindingFactory = BindingDirectory.getFactory(XmlAction.class);
 			} catch (JiBXException e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			}
 
 		}
@@ -72,7 +72,7 @@ public class XmlBindingTools {
 		try {
 			return mBindingFactory.createMarshallingContext();
 		} catch (JiBXException e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 			return null;
 		}
 	}
@@ -81,7 +81,7 @@ public class XmlBindingTools {
 		try {
 			return mBindingFactory.createUnmarshallingContext();
 		} catch (JiBXException e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 			return null;
 		}
 	}
@@ -158,7 +158,7 @@ public class XmlBindingTools {
 		try {
 			m.marshalDocument(action, "UTF-8", null, writer);
 		} catch (JiBXException e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 			return null;
 		}
 		String result = writer.toString();
@@ -180,7 +180,7 @@ public class XmlBindingTools {
 			XmlAction doAction = (XmlAction) u.unmarshalDocument(reader, null);
 			return doAction;
 		} catch (JiBXException e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 			return null;
 		}
 	}

@@ -1,4 +1,4 @@
-package freemind.modes;
+package freebranch.modes;
 
 import javax.swing.ImageIcon;
 import javax.swing.KeyStroke;

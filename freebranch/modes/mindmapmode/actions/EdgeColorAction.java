@@ -21,7 +21,7 @@
  * Created on 25.08.2004
  */
 
-package freemind.modes.mindmapmode.actions;
+package freebranch.modes.mindmapmode.actions;
 
 import java.awt.Color;
 import java.awt.event.ActionEvent;
@@ -29,17 +29,17 @@ import java.util.ListIterator;
 
 import javax.swing.AbstractAction;
 
-import freemind.controller.Controller;
-import freemind.controller.actions.generated.instance.EdgeColorFormatAction;
-import freemind.controller.actions.generated.instance.XmlAction;
-import freemind.main.Tools;
-import freemind.modes.EdgeAdapter;
-import freemind.modes.MindMapNode;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.MindMapEdgeModel;
-import freemind.modes.mindmapmode.MindMapNodeModel;
-import freemind.modes.mindmapmode.actions.xml.ActionPair;
-import freemind.modes.mindmapmode.actions.xml.ActorXml;
+import freebranch.controller.Controller;
+import freebranch.controller.actions.generated.instance.EdgeColorFormatAction;
+import freebranch.controller.actions.generated.instance.XmlAction;
+import freebranch.main.Tools;
+import freebranch.modes.EdgeAdapter;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.MindMapEdgeModel;
+import freebranch.modes.mindmapmode.MindMapNodeModel;
+import freebranch.modes.mindmapmode.actions.xml.ActionPair;
+import freebranch.modes.mindmapmode.actions.xml.ActorXml;
 
 public class EdgeColorAction extends AbstractAction implements ActorXml {
 	private final MindMapController controller;
@@ -78,7 +78,7 @@ public class EdgeColorAction extends AbstractAction implements ActorXml {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.controller.actions.ActorXml#act(freemind.controller.actions.
+	 * freebranch.controller.actions.ActorXml#act(freebranch.controller.actions.
 	 * generated.instance.XmlAction)
 	 */
 	public void act(XmlAction action) {
@@ -107,7 +107,7 @@ public class EdgeColorAction extends AbstractAction implements ActorXml {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.controller.actions.ActorXml#getDoActionClass()
+	 * @see freebranch.controller.actions.ActorXml#getDoActionClass()
 	 */
 	public Class getDoActionClass() {
 		return EdgeColorFormatAction.class;

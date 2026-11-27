@@ -18,14 +18,14 @@
  */
 
 
-package freemind.modes.mindmapmode.hooks;
+package freebranch.modes.mindmapmode.hooks;
 
 import javax.swing.Action;
 import javax.swing.JMenuItem;
 import javax.swing.KeyStroke;
 
-import freemind.extensions.ModeControllerHookAdapter;
-import freemind.modes.mindmapmode.MindMapController;
+import freebranch.extensions.ModeControllerHookAdapter;
+import freebranch.modes.mindmapmode.MindMapController;
 
 /** */
 public class MindMapHookAdapter extends ModeControllerHookAdapter {

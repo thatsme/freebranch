@@ -18,7 +18,7 @@
  */
 /*$Id: MindMapLink.java,v 1.3.18.1 2004/10/17 23:00:08 dpolivaev Exp $*/
 
-package freemind.modes;
+package freebranch.modes;
 
 
 public interface MindMapLink extends MindMapLine {

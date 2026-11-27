@@ -21,12 +21,12 @@
  * Created on 29.02.2004
  *
  */
-package freemind.extensions;
+package freebranch.extensions;
 
 import java.net.URL;
 import java.util.Properties;
 
-import freemind.modes.ModeController;
+import freebranch.modes.ModeController;
 
 /**
  * Implments MindMapHook as an Adapter class. Implementation is straight
@@ -53,7 +53,7 @@ public class HookAdapter implements MindMapHook {
 	 */
 	public HookAdapter() {
 		if (logger == null)
-			logger = freemind.main.Resources.getInstance().getLogger(
+			logger = freebranch.main.Resources.getInstance().getLogger(
 					this.getClass().getName());
 		baseClass = null;
 	}
@@ -61,7 +61,7 @@ public class HookAdapter implements MindMapHook {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.modes.NodeHook#getName()
+	 * @see freebranch.modes.NodeHook#getName()
 	 */
 	public String getName() {
 		return this.name;
@@ -74,7 +74,7 @@ public class HookAdapter implements MindMapHook {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.modes.NodeHook#startupMapHook(java.lang.String)
+	 * @see freebranch.modes.NodeHook#startupMapHook(java.lang.String)
 	 */
 	public void startupMapHook() {
 		// TODO Auto-generated method stub
@@ -84,7 +84,7 @@ public class HookAdapter implements MindMapHook {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.modes.NodeHook#shutdownMapHook()
+	 * @see freebranch.modes.NodeHook#shutdownMapHook()
 	 */
 	public void shutdownMapHook() {
 		controller = null;
@@ -117,7 +117,7 @@ public class HookAdapter implements MindMapHook {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.extensions.MindMapHook#getResourceString(java.lang.String)
+	 * @see freebranch.extensions.MindMapHook#getResourceString(java.lang.String)
 	 */
 	public String getResourceString(String property) {
 		String result = properties.getProperty(property);
@@ -137,7 +137,7 @@ public class HookAdapter implements MindMapHook {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.extensions.MindMapHook#getPluginBaseClass()
+	 * @see freebranch.extensions.MindMapHook#getPluginBaseClass()
 	 */
 	public Object getPluginBaseClass() {
 		return baseClass.getPluginBaseObject();

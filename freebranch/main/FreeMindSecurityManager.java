@@ -21,7 +21,7 @@
  */
 /*$Id: FreeMindSecurityManager.java,v 1.1.2.1 2008/03/14 21:15:22 christianfoltin Exp $*/
 
-package freemind.main;
+package freebranch.main;
 
 import java.io.FileDescriptor;
 import java.net.InetAddress;

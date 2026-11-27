@@ -47,7 +47,7 @@ import org.xml.sax.helpers.DefaultHandler;
  * 
  */
 public class CompileXsdStart extends DefaultHandler {
-	public static final String FREEMIND_PACKAGE = "freemind.controller.actions.generated.instance";
+	public static final String FREEMIND_PACKAGE = "freebranch.controller.actions.generated.instance";
 	private static final String DESTINATION_DIR = "binding/src/"
 			+ FREEMIND_PACKAGE.replace('.', File.separatorChar);
 	private static final String FREEMIND_ACTIONS_XSD = "freemind_actions.xsd";

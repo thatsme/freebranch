@@ -29,14 +29,14 @@ import java.util.Iterator;
 import javax.swing.Action;
 import javax.swing.JMenuItem;
 
-import freemind.controller.MenuItemEnabledListener;
-import freemind.controller.MenuItemSelectedListener;
-import freemind.extensions.HookRegistration;
-import freemind.extensions.PermanentNodeHook;
-import freemind.modes.MindMap;
-import freemind.modes.ModeController;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.actions.NodeHookAction;
+import freebranch.controller.MenuItemEnabledListener;
+import freebranch.controller.MenuItemSelectedListener;
+import freebranch.extensions.HookRegistration;
+import freebranch.extensions.PermanentNodeHook;
+import freebranch.modes.MindMap;
+import freebranch.modes.ModeController;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.actions.NodeHookAction;
 
 public class DatabaseRegistration implements HookRegistration,
 		MenuItemSelectedListener, MenuItemEnabledListener {

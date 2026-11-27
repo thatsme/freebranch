@@ -20,7 +20,7 @@
  * Created on 25.02.2006
  */
 /*$Id: IconProperty.java,v 1.1.2.1.2.4 2007/08/05 22:15:21 dpolivaev Exp $*/
-package freemind.common;
+package freebranch.common;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -32,9 +32,9 @@ import javax.swing.JLabel;
 
 import com.jgoodies.forms.builder.DefaultFormBuilder;
 
-import freemind.main.FreeMindMain;
-import freemind.modes.MindIcon;
-import freemind.modes.common.dialogs.IconSelectionPopupDialog;
+import freebranch.main.FreeMindMain;
+import freebranch.modes.MindIcon;
+import freebranch.modes.common.dialogs.IconSelectionPopupDialog;
 
 public class IconProperty extends PropertyBean implements PropertyControl,
 		ActionListener {

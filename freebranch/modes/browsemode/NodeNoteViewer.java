@@ -17,7 +17,7 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.modes.browsemode;
+package freebranch.modes.browsemode;
 
 import java.awt.Color;
 import java.awt.Dimension;
@@ -27,11 +27,11 @@ import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JScrollPane;
 
-import freemind.modes.ControllerAdapter;
-import freemind.modes.MindMapNode;
-import freemind.modes.ModeController.NodeSelectionListener;
-import freemind.modes.common.plugins.NodeNoteBase;
-import freemind.view.mindmapview.NodeView;
+import freebranch.modes.ControllerAdapter;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.ModeController.NodeSelectionListener;
+import freebranch.modes.common.plugins.NodeNoteBase;
+import freebranch.view.mindmapview.NodeView;
 
 /**
  * @author foltin
@@ -95,7 +95,7 @@ public class NodeNoteViewer extends NodeNoteBase implements
 	}
 
 	/* (non-Javadoc)
-	 * @see freemind.modes.ModeController.NodeSelectionListener#onSelectionChange(freemind.modes.MindMapNode, boolean)
+	 * @see freebranch.modes.ModeController.NodeSelectionListener#onSelectionChange(freebranch.modes.MindMapNode, boolean)
 	 */
 	public void onSelectionChange(NodeView pNode, boolean pIsSelected) {
 	}

@@ -18,7 +18,7 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.controller;
+package freebranch.controller;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -54,15 +54,15 @@ import javax.swing.UIManager;
 import javax.swing.event.TableModelEvent;
 import javax.swing.event.TableModelListener;
 
-import freemind.modes.MindMap;
-import freemind.modes.MindMapNode;
-import freemind.modes.ModeController;
-import freemind.modes.attributes.AttributeRegistry;
-import freemind.modes.attributes.AttributeRegistryElement;
-import freemind.modes.attributes.NodeAttributeTableModel;
-import freemind.modes.attributes.MapSettings;
-import freemind.modes.attributes.PropertyType;
-import freemind.view.mindmapview.NodeView;
+import freebranch.modes.MindMap;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.ModeController;
+import freebranch.modes.attributes.AttributeRegistry;
+import freebranch.modes.attributes.AttributeRegistryElement;
+import freebranch.modes.attributes.NodeAttributeTableModel;
+import freebranch.modes.attributes.MapSettings;
+import freebranch.modes.attributes.PropertyType;
+import freebranch.view.mindmapview.NodeView;
 
 /**
  * Side bar tab with the properties (attributes) of the selected node, each

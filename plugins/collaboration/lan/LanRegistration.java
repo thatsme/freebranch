@@ -26,10 +26,10 @@ import java.util.Collections;
 import javax.swing.SwingUtilities;
 import javax.swing.Timer;
 
-import freemind.extensions.HookRegistration;
-import freemind.modes.MindMap;
-import freemind.modes.ModeController;
-import freemind.modes.mindmapmode.MindMapController;
+import freebranch.extensions.HookRegistration;
+import freebranch.modes.MindMap;
+import freebranch.modes.ModeController;
+import freebranch.modes.mindmapmode.MindMapController;
 
 /**
  * Plugin registration. For automatic tests, system properties start a
@@ -75,8 +75,8 @@ public class LanRegistration implements HookRegistration {
 		Timer t = new Timer(10000, e -> {
 			MindMapController mc = (MindMapController) mController
 					.getController().getModeController();
-			freemind.modes.MindMapNode root = mc.getMap().getRootNode();
-			freemind.modes.MindMapNode child = mc.addNewNode(root, root
+			freebranch.modes.MindMapNode root = mc.getMap().getRootNode();
+			freebranch.modes.MindMapNode child = mc.addNewNode(root, root
 					.getChildCount(), false);
 			mc.setNodeText(child, text);
 		});
@@ -94,7 +94,7 @@ public class LanRegistration implements HookRegistration {
 				new LanHost(mc, "Host", share.toCharArray(), LanCollaboration
 						.mapTitle(mc));
 			} catch (Exception e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			}
 			return;
 		}
@@ -107,7 +107,7 @@ public class LanRegistration implements HookRegistration {
 							.parseCode(address), "Guest", password
 							.toCharArray());
 				} catch (Exception e) {
-					freemind.main.Resources.getInstance().logException(e);
+					freebranch.main.Resources.getInstance().logException(e);
 				}
 			});
 			return;
@@ -128,7 +128,7 @@ public class LanRegistration implements HookRegistration {
 						.singletonList(new InetSocketAddress(s.address, s.port)),
 						"Guest", password.toCharArray());
 			} catch (Exception e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			}
 		});
 	}

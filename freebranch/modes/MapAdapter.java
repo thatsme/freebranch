@@ -18,7 +18,7 @@
  */
 
 
-package freemind.modes;
+package freebranch.modes;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -41,12 +41,12 @@ import javax.swing.event.TreeModelListener;
 import javax.swing.tree.DefaultTreeModel;
 import javax.swing.tree.TreeNode;
 
-import freemind.controller.filter.DefaultFilter;
-import freemind.controller.filter.Filter;
-import freemind.controller.filter.condition.NoFilteringCondition;
-import freemind.main.FreeMindMain;
-import freemind.main.Tools;
-import freemind.main.XMLParseException;
+import freebranch.controller.filter.DefaultFilter;
+import freebranch.controller.filter.Filter;
+import freebranch.controller.filter.condition.NoFilteringCondition;
+import freebranch.main.FreeMindMain;
+import freebranch.main.Tools;
+import freebranch.main.XMLParseException;
 
 public abstract class MapAdapter extends DefaultTreeModel implements MindMap {
 
@@ -119,7 +119,7 @@ public abstract class MapAdapter extends DefaultTreeModel implements MindMap {
 							mFileTime = lastModified;
 						}
 					} catch (Exception e) {
-						freemind.main.Resources.getInstance().logException(e);
+						freebranch.main.Resources.getInstance().logException(e);
 					}
 				}
 			}
@@ -150,9 +150,9 @@ public abstract class MapAdapter extends DefaultTreeModel implements MindMap {
 		try {
 			load(Tools.fileToUrl(file));
 		} catch (XMLParseException e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		} catch (URISyntaxException e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		}
 	}
 
@@ -500,7 +500,7 @@ public abstract class MapAdapter extends DefaultTreeModel implements MindMap {
 				// Issue event here.
 				pMapSourceChangedObserver.mapSourceChanged(this);
 			} catch (Exception e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			}
 		}
 		mMapSourceChangedObserverSet.add(pMapSourceChangedObserver);

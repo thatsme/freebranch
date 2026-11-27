@@ -21,13 +21,13 @@
  */
 
 
-package freemind.modes.mindmapmode.actions;
+package freebranch.modes.mindmapmode.actions;
 
 import java.awt.event.ActionEvent;
 import java.util.List;
 
-import freemind.modes.MindMapNode;
-import freemind.modes.mindmapmode.MindMapController;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.mindmapmode.MindMapController;
 
 /**
  * @author foltin

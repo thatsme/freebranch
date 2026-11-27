@@ -55,12 +55,12 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.Element;
 
 import plugins.script.ScriptingEngine.ErrorHandler;
-import freemind.controller.BlindIcon;
-import freemind.controller.StructuredMenuHolder;
-import freemind.controller.actions.generated.instance.ScriptEditorWindowConfigurationStorage;
-import freemind.main.FreeMindMain;
-import freemind.main.Resources;
-import freemind.main.Tools;
+import freebranch.controller.BlindIcon;
+import freebranch.controller.StructuredMenuHolder;
+import freebranch.controller.actions.generated.instance.ScriptEditorWindowConfigurationStorage;
+import freebranch.main.FreeMindMain;
+import freebranch.main.Resources;
+import freebranch.main.Tools;
 
 /**
  * @author foltin TODO:
@@ -324,7 +324,7 @@ public class ScriptEditorPanel extends JDialog {
 									- mScriptTextField
 											.getLineStartOffset(lineOfOffset) + 1));
 				} catch (BadLocationException e) {
-					freemind.main.Resources.getInstance().logException(e);
+					freebranch.main.Resources.getInstance().logException(e);
 				}
 
 			}

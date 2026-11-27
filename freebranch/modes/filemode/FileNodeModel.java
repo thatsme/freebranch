@@ -18,7 +18,7 @@
  */
 /*$Id: FileNodeModel.java,v 1.11.18.1.4.5 2008/11/01 21:11:43 christianfoltin Exp $*/
 
-package freemind.modes.filemode;
+package freebranch.modes.filemode;
 
 import java.awt.Color;
 import java.io.File;
@@ -27,11 +27,11 @@ import java.util.Collections;
 import java.util.LinkedList;
 import java.util.ListIterator;
 
-import freemind.main.FreeMindMain;
-import freemind.main.Tools;
-import freemind.modes.MindMap;
-import freemind.modes.MindMapNode;
-import freemind.modes.NodeAdapter;
+import freebranch.main.FreeMindMain;
+import freebranch.main.Tools;
+import freebranch.modes.MindMap;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.NodeAdapter;
 
 /**
  * This class represents a single Node of a Tree. It contains direct handles to
@@ -162,7 +162,7 @@ public class FileNodeModel extends NodeAdapter {
 		try {
 			return Tools.fileToUrl(file).toString();
 		} catch (MalformedURLException e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		}
 		return file.toString();
 	}

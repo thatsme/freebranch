@@ -21,19 +21,19 @@
  * Created on 08.05.2005
  *
  */
-package freemind.controller.filter.condition;
+package freebranch.controller.filter.condition;
 
 import java.util.Vector;
 
 import javax.swing.JComponent;
 import javax.swing.JLabel;
 
-import freemind.controller.Controller;
-import freemind.controller.filter.FilterController;
-import freemind.main.Resources;
-import freemind.main.Tools;
-import freemind.main.XMLElement;
-import freemind.modes.MindMapNode;
+import freebranch.controller.Controller;
+import freebranch.controller.filter.FilterController;
+import freebranch.main.Resources;
+import freebranch.main.Tools;
+import freebranch.main.XMLElement;
+import freebranch.modes.MindMapNode;
 
 /**
  * @author dimitri 08.05.2005
@@ -55,7 +55,7 @@ public class ConditionNotSatisfiedDecorator implements Condition {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.controller.filter.condition.Condition#checkNode(freemind.modes
+	 * freebranch.controller.filter.condition.Condition#checkNode(freebranch.modes
 	 * .MindMapNode)
 	 */
 	public boolean checkNode(Controller c, MindMapNode node) {
@@ -66,7 +66,7 @@ public class ConditionNotSatisfiedDecorator implements Condition {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.controller.filter.condition.Condition#getListCellRendererComponent
+	 * freebranch.controller.filter.condition.Condition#getListCellRendererComponent
 	 * ()
 	 */
 	public JComponent getListCellRendererComponent() {

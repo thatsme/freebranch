@@ -18,7 +18,7 @@
  */
 /*$Id: MainToolBar.java,v 1.16.14.2.4.8 2009/07/04 20:38:27 christianfoltin Exp $*/
 
-package freemind.controller;
+package freebranch.controller;
 
 import java.awt.Insets;
 import java.util.logging.Logger;

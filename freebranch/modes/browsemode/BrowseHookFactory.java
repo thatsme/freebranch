@@ -20,19 +20,19 @@
  * Created on 31.12.2005
  */
 
-package freemind.modes.browsemode;
+package freebranch.modes.browsemode;
 
 import java.util.List;
 import java.util.Properties;
 import java.util.Vector;
 
-import freemind.extensions.HookFactoryAdapter;
-import freemind.extensions.HookInstanciationMethod;
-import freemind.extensions.ModeControllerHook;
-import freemind.extensions.NodeHook;
-import freemind.extensions.PermanentNodeHookSubstituteUnknown;
-import freemind.modes.common.plugins.MapNodePositionHolderBase;
-import freemind.modes.common.plugins.ReminderHookBase;
+import freebranch.extensions.HookFactoryAdapter;
+import freebranch.extensions.HookInstanciationMethod;
+import freebranch.extensions.ModeControllerHook;
+import freebranch.extensions.NodeHook;
+import freebranch.extensions.PermanentNodeHookSubstituteUnknown;
+import freebranch.modes.common.plugins.MapNodePositionHolderBase;
+import freebranch.modes.common.plugins.ReminderHookBase;
 
 /**
  * @author foltin
@@ -50,7 +50,7 @@ public class BrowseHookFactory extends HookFactoryAdapter {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.extensions.HookFactory#getPossibleNodeHooks()
+	 * @see freebranch.extensions.HookFactory#getPossibleNodeHooks()
 	 */
 	public Vector getPossibleNodeHooks() {
 		return new Vector();
@@ -59,7 +59,7 @@ public class BrowseHookFactory extends HookFactoryAdapter {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.extensions.HookFactory#getPossibleModeControllerHooks()
+	 * @see freebranch.extensions.HookFactory#getPossibleModeControllerHooks()
 	 */
 	public Vector getPossibleModeControllerHooks() {
 		return new Vector();
@@ -69,7 +69,7 @@ public class BrowseHookFactory extends HookFactoryAdapter {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.extensions.HookFactory#createModeControllerHook(java.lang.String
+	 * freebranch.extensions.HookFactory#createModeControllerHook(java.lang.String
 	 * )
 	 */
 	public ModeControllerHook createModeControllerHook(String hookName) {
@@ -80,7 +80,7 @@ public class BrowseHookFactory extends HookFactoryAdapter {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.extensions.HookFactory#createNodeHook(java.lang.String)
+	 * @see freebranch.extensions.HookFactory#createNodeHook(java.lang.String)
 	 */
 	public NodeHook createNodeHook(String hookName) {
 		// System.out.println("create node hook:"+hookName);
@@ -103,7 +103,7 @@ public class BrowseHookFactory extends HookFactoryAdapter {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.extensions.HookFactory#getHookMenuPositions(java.lang.String)
+	 * freebranch.extensions.HookFactory#getHookMenuPositions(java.lang.String)
 	 */
 	public List getHookMenuPositions(String hookName) {
 		// TODO Auto-generated method stub
@@ -114,7 +114,7 @@ public class BrowseHookFactory extends HookFactoryAdapter {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.extensions.HookFactory#getInstanciationMethod(java.lang.String)
+	 * freebranch.extensions.HookFactory#getInstanciationMethod(java.lang.String)
 	 */
 	public HookInstanciationMethod getInstanciationMethod(String hookName) {
 		// TODO Auto-generated method stub
@@ -124,7 +124,7 @@ public class BrowseHookFactory extends HookFactoryAdapter {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.extensions.HookFactory#getRegistrations()
+	 * @see freebranch.extensions.HookFactory#getRegistrations()
 	 */
 	public List getRegistrations() {
 		// TODO Auto-generated method stub
@@ -134,7 +134,7 @@ public class BrowseHookFactory extends HookFactoryAdapter {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.extensions.HookFactory#getPluginBaseClass(java.lang.String)
+	 * @see freebranch.extensions.HookFactory#getPluginBaseClass(java.lang.String)
 	 */
 	public Object getPluginBaseClass(String hookName) {
 		// TODO Auto-generated method stub

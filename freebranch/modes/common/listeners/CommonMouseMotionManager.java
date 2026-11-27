@@ -20,14 +20,14 @@
  * Created on 11.11.2005
  */
 
-package freemind.modes.common.listeners;
+package freebranch.modes.common.listeners;
 
 import java.awt.Rectangle;
 import java.awt.event.MouseEvent;
 
-import freemind.controller.MapMouseMotionListener.MapMouseMotionReceiver;
-import freemind.modes.ModeController;
-import freemind.view.mindmapview.MapView;
+import freebranch.controller.MapMouseMotionListener.MapMouseMotionReceiver;
+import freebranch.modes.ModeController;
+import freebranch.view.mindmapview.MapView;
 
 /**
  * @author foltin

@@ -46,23 +46,23 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.WindowConstants;
 
-import freemind.controller.MapModuleManager.MapModuleChangeObserver;
-import freemind.controller.MenuItemSelectedListener;
-import freemind.controller.StructuredMenuHolder;
-import freemind.controller.actions.generated.instance.LogFileViewerConfigurationStorage;
-import freemind.extensions.HookRegistration;
-import freemind.main.FreeMind;
-import freemind.main.LogFileLogHandler;
-import freemind.main.LogFileLogHandler.LogReceiver;
-import freemind.main.Tools;
-import freemind.modes.MindMap;
-import freemind.modes.Mode;
-import freemind.modes.ModeController;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.actions.xml.ActionHandler;
-import freemind.modes.mindmapmode.actions.xml.PrintActionHandler;
-import freemind.modes.mindmapmode.hooks.MindMapHookAdapter;
-import freemind.view.MapModule;
+import freebranch.controller.MapModuleManager.MapModuleChangeObserver;
+import freebranch.controller.MenuItemSelectedListener;
+import freebranch.controller.StructuredMenuHolder;
+import freebranch.controller.actions.generated.instance.LogFileViewerConfigurationStorage;
+import freebranch.extensions.HookRegistration;
+import freebranch.main.FreeMind;
+import freebranch.main.LogFileLogHandler;
+import freebranch.main.LogFileLogHandler.LogReceiver;
+import freebranch.main.Tools;
+import freebranch.modes.MindMap;
+import freebranch.modes.Mode;
+import freebranch.modes.ModeController;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.actions.xml.ActionHandler;
+import freebranch.modes.mindmapmode.actions.xml.PrintActionHandler;
+import freebranch.modes.mindmapmode.hooks.MindMapHookAdapter;
+import freebranch.view.MapModule;
 
 public class LogFileViewer extends MindMapHookAdapter implements
 		MapModuleChangeObserver, LogReceiver {
@@ -89,7 +89,7 @@ public class LogFileViewer extends MindMapHookAdapter implements
 
 		public void togglePrintAction() {
 			if (!mPrintActionHandler.containsKey(modeController)) {
-				PrintActionHandler printActionHandler = new freemind.modes.mindmapmode.actions.xml.PrintActionHandler(
+				PrintActionHandler printActionHandler = new freebranch.modes.mindmapmode.actions.xml.PrintActionHandler(
 						modeController);
 				modeController.getActionFactory().registerHandler(
 						printActionHandler);
@@ -160,7 +160,7 @@ public class LogFileViewer extends MindMapHookAdapter implements
 		 * (non-Javadoc)
 		 * 
 		 * @see
-		 * freemind.controller.MenuItemSelectedListener#isSelected(javax.swing
+		 * freebranch.controller.MenuItemSelectedListener#isSelected(javax.swing
 		 * .JMenuItem, javax.swing.Action)
 		 */
 		public boolean isSelected(JMenuItem pCheckItem, Action pAction) {
@@ -200,7 +200,7 @@ public class LogFileViewer extends MindMapHookAdapter implements
 		 * (non-Javadoc)
 		 * 
 		 * @see
-		 * freemind.controller.MenuItemSelectedListener#isSelected(javax.swing
+		 * freebranch.controller.MenuItemSelectedListener#isSelected(javax.swing
 		 * .JMenuItem, javax.swing.Action)
 		 */
 		public boolean isSelected(JMenuItem pCheckItem, Action pAction) {
@@ -216,12 +216,12 @@ public class LogFileViewer extends MindMapHookAdapter implements
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.extensions.HookAdapter#startupMapHook()
+	 * @see freebranch.extensions.HookAdapter#startupMapHook()
 	 */
 	public void startupMapHook() {
 		super.startupMapHook();
 		if (logger == null) {
-			logger = freemind.main.Resources.getInstance().getLogger(
+			logger = freebranch.main.Resources.getInstance().getLogger(
 					this.getClass().getName());
 		}
 		mMyMindMapController = super.getMindMapController();
@@ -353,9 +353,9 @@ public class LogFileViewer extends MindMapHookAdapter implements
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.controller.MapModuleManager.MapModuleChangeObserver#
-	 * isMapModuleChangeAllowed(freemind.view.MapModule, freemind.modes.Mode,
-	 * freemind.view.MapModule, freemind.modes.Mode)
+	 * @see freebranch.controller.MapModuleManager.MapModuleChangeObserver#
+	 * isMapModuleChangeAllowed(freebranch.view.MapModule, freebranch.modes.Mode,
+	 * freebranch.view.MapModule, freebranch.modes.Mode)
 	 */
 	public boolean isMapModuleChangeAllowed(MapModule pOldMapModule,
 			Mode pOldMode, MapModule pNewMapModule, Mode pNewMode) {
@@ -365,9 +365,9 @@ public class LogFileViewer extends MindMapHookAdapter implements
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.controller.MapModuleManager.MapModuleChangeObserver#
-	 * beforeMapModuleChange(freemind.view.MapModule, freemind.modes.Mode,
-	 * freemind.view.MapModule, freemind.modes.Mode)
+	 * @see freebranch.controller.MapModuleManager.MapModuleChangeObserver#
+	 * beforeMapModuleChange(freebranch.view.MapModule, freebranch.modes.Mode,
+	 * freebranch.view.MapModule, freebranch.modes.Mode)
 	 */
 	public void beforeMapModuleChange(MapModule pOldMapModule, Mode pOldMode,
 			MapModule pNewMapModule, Mode pNewMode) {
@@ -377,8 +377,8 @@ public class LogFileViewer extends MindMapHookAdapter implements
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.controller.MapModuleManager.MapModuleChangeObserver#afterMapClose
-	 * (freemind.view.MapModule, freemind.modes.Mode)
+	 * freebranch.controller.MapModuleManager.MapModuleChangeObserver#afterMapClose
+	 * (freebranch.view.MapModule, freebranch.modes.Mode)
 	 */
 	public void afterMapClose(MapModule pOldMapModule, Mode pOldMode) {
 		disposeDialog();
@@ -387,9 +387,9 @@ public class LogFileViewer extends MindMapHookAdapter implements
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.controller.MapModuleManager.MapModuleChangeObserver#
-	 * afterMapModuleChange(freemind.view.MapModule, freemind.modes.Mode,
-	 * freemind.view.MapModule, freemind.modes.Mode)
+	 * @see freebranch.controller.MapModuleManager.MapModuleChangeObserver#
+	 * afterMapModuleChange(freebranch.view.MapModule, freebranch.modes.Mode,
+	 * freebranch.view.MapModule, freebranch.modes.Mode)
 	 */
 	public void afterMapModuleChange(MapModule pOldMapModule, Mode pOldMode,
 			MapModule pNewMapModule, Mode pNewMode) {
@@ -399,7 +399,7 @@ public class LogFileViewer extends MindMapHookAdapter implements
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.controller.MapModuleManager.MapModuleChangeObserver#
+	 * @see freebranch.controller.MapModuleManager.MapModuleChangeObserver#
 	 * numberOfOpenMapInformation(int, int)
 	 */
 	public void numberOfOpenMapInformation(int pNumber, int pIndex) {
@@ -488,7 +488,7 @@ public class LogFileViewer extends MindMapHookAdapter implements
 			try {
 				Thread.sleep(100);
 			} catch (InterruptedException e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 				
 			}
 		}

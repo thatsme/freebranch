@@ -18,18 +18,18 @@
  */
 
 
-package freemind.modes.filemode;
+package freebranch.modes.filemode;
 
 import java.io.File;
 import java.io.IOException;
 import java.io.Writer;
 import java.net.URL;
 
-import freemind.main.FreeMindMain;
-import freemind.modes.MapAdapter;
-import freemind.modes.MindMapLinkRegistry;
-import freemind.modes.MindMapNode;
-import freemind.modes.ModeController;
+import freebranch.main.FreeMindMain;
+import freebranch.modes.MapAdapter;
+import freebranch.modes.MindMapLinkRegistry;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.ModeController;
 
 public class FileMapModel extends MapAdapter {
 
@@ -105,7 +105,7 @@ public class FileMapModel extends MapAdapter {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.modes.MindMap#setLinkInclinationChanged()
+	 * @see freebranch.modes.MindMap#setLinkInclinationChanged()
 	 */
 	public void setLinkInclinationChanged() {
 	}
@@ -113,7 +113,7 @@ public class FileMapModel extends MapAdapter {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.modes.MindMap#getXml(java.io.Writer)
+	 * @see freebranch.modes.MindMap#getXml(java.io.Writer)
 	 */
 	public void getXml(Writer fileout) throws IOException {
 		// nothing.
@@ -124,7 +124,7 @@ public class FileMapModel extends MapAdapter {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.modes.MindMap#getFilteredXml(java.io.Writer)
+	 * @see freebranch.modes.MindMap#getFilteredXml(java.io.Writer)
 	 */
 	public void getFilteredXml(Writer fileout) throws IOException {
 		// nothing.

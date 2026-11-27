@@ -1,12 +1,12 @@
 <?xml version="1.0"?>
 <plugin label="accessories/plugins/ExportWithXSLT">
-	<plugin_action documentation="%accessories/plugins/ExportWithXSLT.properties_documentation" name="%accessories/plugins/ExportWithXSLT.properties_name" base="freemind.extensions.ModeControllerHookAdapter" label="accessories/plugins/ExportWithXSLT.properties" class_name="accessories.plugins.ExportWithXSLT">
-		<plugin_mode class_name="freemind.modes.mindmapmode"/>
+	<plugin_action documentation="%accessories/plugins/ExportWithXSLT.properties_documentation" name="%accessories/plugins/ExportWithXSLT.properties_name" base="freebranch.extensions.ModeControllerHookAdapter" label="accessories/plugins/ExportWithXSLT.properties" class_name="accessories.plugins.ExportWithXSLT">
+		<plugin_mode class_name="freebranch.modes.mindmapmode"/>
 		<plugin_menu location="menu_bar/file/export/other/exportXslt"/>
 		<plugin_property name="file_type" value="user"/>
 	</plugin_action>
-	<plugin_action documentation="%accessories/plugins/ExportWithXSLT_HTML3.properties_documentation" name="%accessories/plugins/ExportWithXSLT_HTML3.properties_name" base="freemind.extensions.ModeControllerHookAdapter" label="accessories/plugins/ExportWithXSLT_HTML3.properties" class_name="accessories.plugins.ExportWithXSLT">
-		<plugin_mode class_name="freemind.modes.mindmapmode"/>
+	<plugin_action documentation="%accessories/plugins/ExportWithXSLT_HTML3.properties_documentation" name="%accessories/plugins/ExportWithXSLT_HTML3.properties_name" base="freebranch.extensions.ModeControllerHookAdapter" label="accessories/plugins/ExportWithXSLT_HTML3.properties" class_name="accessories.plugins.ExportWithXSLT">
+		<plugin_mode class_name="freebranch.modes.mindmapmode"/>
 		<plugin_menu location="menu_bar/file/export/html/exportHTML_III"/>
 		<plugin_property name="file_type" value="html"/>
 		<plugin_property name="file_description" value="%accessories/plugins/ExportWithXSLT_Applet.properties_webpage"/>
@@ -19,8 +19,8 @@
 		<plugin_property name="create_html_linked_image" value="true"/>
 		<plugin_property name="link_replacement_regexp" value="FM$1FM"/>
 	</plugin_action>
-	<plugin_action documentation="%accessories/plugins/ExportCsv.properties_documentation" name="%accessories/plugins/ExportCsv.properties_name" base="freemind.extensions.ModeControllerHookAdapter" label="accessories/plugins/ExportCsv.properties" class_name="accessories.plugins.ExportWithXSLT">
-		<plugin_mode class_name="freemind.modes.mindmapmode"/>
+	<plugin_action documentation="%accessories/plugins/ExportCsv.properties_documentation" name="%accessories/plugins/ExportCsv.properties_name" base="freebranch.extensions.ModeControllerHookAdapter" label="accessories/plugins/ExportCsv.properties" class_name="accessories.plugins.ExportWithXSLT">
+		<plugin_mode class_name="freebranch.modes.mindmapmode"/>
 		<plugin_menu location="menu_bar/file/export/other/exportCsv"/>
 		<plugin_property name="file_type" value="csv"/>
 		<plugin_property name="file_description" value="CSV (*.csv)"/>
@@ -29,8 +29,8 @@
 		<plugin_property name="create_dir" value="false"/>
 		<plugin_property name="create_html_linked_image" value="false"/>
 	</plugin_action>
-	<plugin_action documentation="%accessories/plugins/ExportOpml.properties_documentation" name="%accessories/plugins/ExportOpml.properties_name" base="freemind.extensions.ModeControllerHookAdapter" label="accessories/plugins/ExportOpml.properties" class_name="accessories.plugins.ExportWithXSLT">
-		<plugin_mode class_name="freemind.modes.mindmapmode"/>
+	<plugin_action documentation="%accessories/plugins/ExportOpml.properties_documentation" name="%accessories/plugins/ExportOpml.properties_name" base="freebranch.extensions.ModeControllerHookAdapter" label="accessories/plugins/ExportOpml.properties" class_name="accessories.plugins.ExportWithXSLT">
+		<plugin_mode class_name="freebranch.modes.mindmapmode"/>
 		<plugin_menu location="menu_bar/file/export/other/exportOpml"/>
 		<plugin_property name="file_type" value="opml"/>
 		<plugin_property name="file_description" value="OPML (*.opml)"/>
@@ -39,8 +39,8 @@
 		<plugin_property name="create_dir" value="false"/>
 		<plugin_property name="create_html_linked_image" value="false"/>
 	</plugin_action>
-	<plugin_action documentation="%accessories/plugins/ExportWithXSLT_TASKSTJI.properties_documentation" name="%accessories/plugins/ExportWithXSLT_TASKSTJI.properties_name" base="freemind.extensions.ModeControllerHookAdapter" label="accessories/plugins/ExportWithXSLT_TASKSTJI.properties" class_name="accessories.plugins.ExportWithXSLT">
-		<plugin_mode class_name="freemind.modes.mindmapmode"/>
+	<plugin_action documentation="%accessories/plugins/ExportWithXSLT_TASKSTJI.properties_documentation" name="%accessories/plugins/ExportWithXSLT_TASKSTJI.properties_name" base="freebranch.extensions.ModeControllerHookAdapter" label="accessories/plugins/ExportWithXSLT_TASKSTJI.properties" class_name="accessories.plugins.ExportWithXSLT">
+		<plugin_mode class_name="freebranch.modes.mindmapmode"/>
 		<plugin_menu location="menu_bar/file/export/other/exportTASKSTJI"/>
 		<plugin_property name="file_type" value="tji"/>
         <plugin_property name="name_extension" value=".tasks"/>
@@ -51,8 +51,8 @@
 		<plugin_property name="create_dir" value="false"/>
 		<plugin_property name="create_html_linked_image" value="false"/>
 	</plugin_action>
-        <plugin_action documentation="%accessories/plugins/ExportWithXSLT_RESOURCESTJI.properties_documentation" name="%accessories/plugins/ExportWithXSLT_RESOURCESTJI.properties_name" base="freemind.extensions.ModeControllerHookAdapter" label="accessories/plugins/ExportWithXSLT_RESOURCESTJI.properties" class_name="accessories.plugins.ExportWithXSLT">
-		<plugin_mode class_name="freemind.modes.mindmapmode"/>
+        <plugin_action documentation="%accessories/plugins/ExportWithXSLT_RESOURCESTJI.properties_documentation" name="%accessories/plugins/ExportWithXSLT_RESOURCESTJI.properties_name" base="freebranch.extensions.ModeControllerHookAdapter" label="accessories/plugins/ExportWithXSLT_RESOURCESTJI.properties" class_name="accessories.plugins.ExportWithXSLT">
+		<plugin_mode class_name="freebranch.modes.mindmapmode"/>
 		<plugin_menu location="menu_bar/file/export/other/exportRESOURCESTJI"/>
 		<plugin_property name="file_type" value="tji"/>
         <plugin_property name="name_extension" value=".resources"/>
@@ -65,9 +65,9 @@
 	</plugin_action>
 <!--     <plugin_action
 	documentation="%accessories/plugins/ExportToLatex.properties_documentation"
-	name="%accessories/plugins/ExportToLatex.properties_name" base="freemind.extensions.ModeControllerHookAdapter"
+	name="%accessories/plugins/ExportToLatex.properties_name" base="freebranch.extensions.ModeControllerHookAdapter"
 	label="accessories/plugins/ExportToLatex.properties" class_name="accessories.plugins.ExportWithXSLT">
-	<plugin_mode class_name="freemind.modes.mindmapmode" />
+	<plugin_mode class_name="freebranch.modes.mindmapmode" />
 	<plugin_menu location="menu_bar/file/export/other/exportLatex" />
 	<plugin_property name="file_type" value="tex" />
 	<plugin_property name="name_extension" value="" />

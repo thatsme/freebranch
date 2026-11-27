@@ -31,12 +31,12 @@ import java.util.Vector;
 import accessories.plugins.ClonePasteAction.CloneProperties;
 import accessories.plugins.ClonePasteAction.ClonePropertiesObserver;
 import accessories.plugins.ClonePasteAction.Registration;
-import freemind.extensions.PermanentNodeHook;
-import freemind.main.Tools;
-import freemind.main.XMLElement;
-import freemind.modes.MindMapNode;
-import freemind.modes.ModeController.NodeLifetimeListener;
-import freemind.modes.mindmapmode.hooks.PermanentMindMapNodeHookAdapter;
+import freebranch.extensions.PermanentNodeHook;
+import freebranch.main.Tools;
+import freebranch.main.XMLElement;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.ModeController.NodeLifetimeListener;
+import freebranch.modes.mindmapmode.hooks.PermanentMindMapNodeHookAdapter;
 
 public class ClonePlugin extends PermanentMindMapNodeHookAdapter implements
 		NodeLifetimeListener, ClonePropertiesObserver {
@@ -260,7 +260,7 @@ public class ClonePlugin extends PermanentMindMapNodeHookAdapter implements
 					mCloneNodes.add(getMindMapController().getNodeFromID(
 							cloneId));
 				} catch (IllegalArgumentException e) {
-					// freemind.main.Resources.getInstance().logException(e);
+					// freebranch.main.Resources.getInstance().logException(e);
 					it.remove();
 				}
 			}
@@ -335,7 +335,7 @@ public class ClonePlugin extends PermanentMindMapNodeHookAdapter implements
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.extensions.PermanentNodeHookAdapter#processUnfinishedLinks()
+	 * freebranch.extensions.PermanentNodeHookAdapter#processUnfinishedLinks()
 	 */
 	public void processUnfinishedLinks() {
 		super.processUnfinishedLinks();

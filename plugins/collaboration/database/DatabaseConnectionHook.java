@@ -26,12 +26,12 @@ package plugins.collaboration.database;
 import java.io.Writer;
 import java.lang.reflect.InvocationTargetException;
 
-import freemind.extensions.DontSaveMarker;
-import freemind.extensions.PermanentNodeHook;
-import freemind.main.XMLElement;
-import freemind.modes.MindMapNode;
-import freemind.modes.mindmapmode.actions.xml.ActionPair;
-import freemind.view.mindmapview.NodeView;
+import freebranch.extensions.DontSaveMarker;
+import freebranch.extensions.PermanentNodeHook;
+import freebranch.main.XMLElement;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.mindmapmode.actions.xml.ActionPair;
+import freebranch.view.mindmapview.NodeView;
 
 /**
  * @author foltin
@@ -113,26 +113,26 @@ public class DatabaseConnectionHook extends DatabaseBasics implements
 	}
 
 	/* (non-Javadoc)
-	 * @see freemind.extensions.PermanentNodeHook#executeTransaction(freemind.modes.mindmapmode.actions.xml.ActionPair)
+	 * @see freebranch.extensions.PermanentNodeHook#executeTransaction(freebranch.modes.mindmapmode.actions.xml.ActionPair)
 	 */
 	protected void executeTransaction(final ActionPair pair)
 			throws InterruptedException, InvocationTargetException {
 	}
 
 	/* (non-Javadoc)
-	 * @see freemind.extensions.PermanentNodeHook#registerFilter()
+	 * @see freebranch.extensions.PermanentNodeHook#registerFilter()
 	 */
 	public void registerFilter() {
 	}
 
 	/* (non-Javadoc)
-	 * @see freemind.extensions.PermanentNodeHook#deregisterFilter()
+	 * @see freebranch.extensions.PermanentNodeHook#deregisterFilter()
 	 */
 	public void deregisterFilter() {
 	}
 
 	/* (non-Javadoc)
-	 * @see freemind.extensions.PermanentNodeHook#filterAction(freemind.modes.mindmapmode.actions.xml.ActionPair)
+	 * @see freebranch.extensions.PermanentNodeHook#filterAction(freebranch.modes.mindmapmode.actions.xml.ActionPair)
 	 */
 	public ActionPair filterAction(ActionPair pPair) {
 		return null;
@@ -141,7 +141,7 @@ public class DatabaseConnectionHook extends DatabaseBasics implements
 	}
 
 	/* (non-Javadoc)
-	 * @see freemind.extensions.PermanentNodeHook#saveHtml(java.io.Writer)
+	 * @see freebranch.extensions.PermanentNodeHook#saveHtml(java.io.Writer)
 	 */
 	public void saveHtml(Writer pFileout) {
 	}

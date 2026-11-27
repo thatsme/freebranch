@@ -21,7 +21,7 @@
  * Created on 05.05.2005
  * Copyright (C) 2005 Dimitri Polivaev
  */
-package freemind.controller.filter;
+package freebranch.controller.filter;
 
 import java.awt.BorderLayout;
 import java.awt.Component;
@@ -55,21 +55,21 @@ import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.filechooser.FileFilter;
 
-import freemind.common.NamedObject;
-import freemind.controller.Controller;
-import freemind.controller.filter.condition.Condition;
-import freemind.controller.filter.condition.ConditionNotSatisfiedDecorator;
-import freemind.controller.filter.condition.ConjunctConditions;
-import freemind.controller.filter.condition.DisjunctConditions;
-import freemind.controller.filter.util.ExtendedComboBoxModel;
-import freemind.main.Resources;
-import freemind.main.Tools;
-import freemind.modes.FreeMindFileDialog;
-import freemind.modes.MapRegistry;
-import freemind.modes.MindIcon;
-import freemind.modes.MindMap;
-import freemind.modes.ModeController;
-import freemind.modes.attributes.AttributeRegistry;
+import freebranch.common.NamedObject;
+import freebranch.controller.Controller;
+import freebranch.controller.filter.condition.Condition;
+import freebranch.controller.filter.condition.ConditionNotSatisfiedDecorator;
+import freebranch.controller.filter.condition.ConjunctConditions;
+import freebranch.controller.filter.condition.DisjunctConditions;
+import freebranch.controller.filter.util.ExtendedComboBoxModel;
+import freebranch.main.Resources;
+import freebranch.main.Tools;
+import freebranch.modes.FreeMindFileDialog;
+import freebranch.modes.MapRegistry;
+import freebranch.modes.MindIcon;
+import freebranch.modes.MindMap;
+import freebranch.modes.ModeController;
+import freebranch.modes.attributes.AttributeRegistry;
 
 /**
  * @author dimitri
@@ -330,7 +330,7 @@ public class FilterComposerDialog extends JDialog {
 	}
 
 	static private class MindMapFilterFileFilter extends FileFilter implements
-			freemind.modes.FileExtensionFilter {
+			freebranch.modes.FileExtensionFilter {
 		public String[] getExtensions() {
 			return new String[] { FilterController.FREEMIND_FILTER_EXTENSION_WITHOUT_DOT };
 		}

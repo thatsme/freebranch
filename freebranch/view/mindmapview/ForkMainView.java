@@ -17,7 +17,7 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.view.mindmapview;
+package freebranch.view.mindmapview;
 
 import java.awt.BasicStroke;
 import java.awt.Color;
@@ -27,11 +27,11 @@ import java.awt.Point;
 import java.awt.RenderingHints;
 import java.util.Iterator;
 
-import freemind.main.MapStyle;
-import freemind.main.Tools;
-import freemind.modes.EdgeAdapter;
-import freemind.modes.MindMapEdge;
-import freemind.modes.MindMapNode;
+import freebranch.main.MapStyle;
+import freebranch.main.Tools;
+import freebranch.modes.EdgeAdapter;
+import freebranch.modes.MindMapEdge;
+import freebranch.modes.MindMapNode;
 
 class ForkMainView extends MainView {
 	public void paint(Graphics graphics) {
@@ -103,7 +103,7 @@ class ForkMainView extends MainView {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.view.mindmapview.NodeView#getStyle()
+	 * @see freebranch.view.mindmapview.NodeView#getStyle()
 	 */
 	String getStyle() {
 		return MindMapNode.STYLE_FORK;

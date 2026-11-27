@@ -17,7 +17,7 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.modes.mindmapmode.listeners;
+package freebranch.modes.mindmapmode.listeners;
 
 import java.awt.AWTException;
 import java.awt.Point;
@@ -29,14 +29,14 @@ import java.awt.event.MouseEvent;
 import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
 
-import freemind.controller.NodeMotionListener.NodeMotionAdapter;
-import freemind.main.Tools;
-import freemind.modes.MindMapNode;
-import freemind.modes.NodeAdapter;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.view.mindmapview.MapView;
-import freemind.view.mindmapview.NodeMotionListenerView;
-import freemind.view.mindmapview.NodeView;
+import freebranch.controller.NodeMotionListener.NodeMotionAdapter;
+import freebranch.main.Tools;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.NodeAdapter;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.view.mindmapview.MapView;
+import freebranch.view.mindmapview.NodeMotionListenerView;
+import freebranch.view.mindmapview.NodeView;
 
 /**
  * The MouseMotionListener which belongs to every NodeView
@@ -114,7 +114,7 @@ public class MindMapNodeMotionListener extends NodeMotionAdapter {
 								e.getYOnScreen() + diffy);
 					}
 				} catch (AWTException e1) {
-					freemind.main.Resources.getInstance().logException(e1);
+					freebranch.main.Resources.getInstance().logException(e1);
 				}
 				dragStartingPoint.x += ((node.getHGap() < 0) ? 2 : 1) * diffx;
 				dragStartingPoint.y += ((node.getShiftY() < 0) ? 2 : 1) * diffy;

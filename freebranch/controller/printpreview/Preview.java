@@ -18,7 +18,7 @@
  *  License along with this program; if not, write to the Free Software
  *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
-package freemind.controller.printpreview;
+package freebranch.controller.printpreview;
 
 import java.awt.Color;
 import java.awt.Dimension;
@@ -30,7 +30,7 @@ import java.awt.print.Printable;
 
 import javax.swing.JComponent;
 
-import freemind.view.mindmapview.MapView;
+import freebranch.view.mindmapview.MapView;
 
 class Preview extends JComponent {
 	private final static int DEFAULT_PREVIEW_SIZE = 300;

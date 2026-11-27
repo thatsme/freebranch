@@ -37,7 +37,7 @@ foreach ($h in $homes.Values) {
   Set-Content -Encoding ascii (Join-Path $h '.freemind\auto.properties') 'lookandfeel=flatlight'
 }
 function Start-FM($who, $extra) {
-  $args = @('-Djava.security.manager=allow', "-Duser.home=$($homes[$who])", '-Xmx512M', '-Xss8M') + $extra + @('-cp', $cp, 'freemind.main.FreeMindStarter')
+  $args = @('-Djava.security.manager=allow', "-Duser.home=$($homes[$who])", '-Xmx512M', '-Xss8M') + $extra + @('-cp', $cp, 'freebranch.main.FreeMindStarter')
   Start-Process java -WorkingDirectory $dist -ArgumentList $args -RedirectStandardError (Join-Path $root "bin\lan-$who.log") | Out-Null
 }
 function Get-Ids($who) {
@@ -78,7 +78,7 @@ try {
   $guestArgs = @('-Dfreemind.lan.join=test1234', '-Dfreemind.lan.address=127.0.0.1:47790')
   if ($AutoEdit) { $hostArgs += '-Dfreemind.lan.edit=Edit-from-host'; $guestArgs += '-Dfreemind.lan.edit=Edit-from-guest' }
   $mapArg = @(); if ($Map) { $mapArg = @($Map) }
-  $a = @('-Djava.security.manager=allow', "-Duser.home=$($homes['host'])", '-Xmx512M', '-Xss8M') + $hostArgs + @('-cp', $cp, 'freemind.main.FreeMindStarter') + $mapArg
+  $a = @('-Djava.security.manager=allow', "-Duser.home=$($homes['host'])", '-Xmx512M', '-Xss8M') + $hostArgs + @('-cp', $cp, 'freebranch.main.FreeMindStarter') + $mapArg
   Start-Process java -WorkingDirectory $dist -ArgumentList $a -RedirectStandardError (Join-Path $root 'bin\lan-host.log') | Out-Null
   Start-Sleep -Seconds 8
   Start-FM 'guest' $guestArgs

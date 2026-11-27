@@ -18,11 +18,11 @@
  */
 /*$Id: SchemeEdgeModel.java,v 1.3 2001/03/24 22:45:46 ponder Exp $*/
 
-package freemind.modes.schememode;
+package freebranch.modes.schememode;
 
-import freemind.main.FreeMindMain;
-import freemind.modes.EdgeAdapter;
-import freemind.modes.MindMapNode;
+import freebranch.main.FreeMindMain;
+import freebranch.modes.EdgeAdapter;
+import freebranch.modes.MindMapNode;
 
 public class SchemeEdgeModel extends EdgeAdapter {
 

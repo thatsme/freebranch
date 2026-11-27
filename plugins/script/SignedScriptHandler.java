@@ -37,12 +37,12 @@ import java.util.Iterator;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import freemind.common.TextTranslator;
-import freemind.main.FreeMind;
-import freemind.main.FreeMindMain;
-import freemind.main.Resources;
-import freemind.main.Tools;
-import freemind.modes.common.dialogs.EnterPasswordDialog;
+import freebranch.common.TextTranslator;
+import freebranch.main.FreeMind;
+import freebranch.main.FreeMindMain;
+import freebranch.main.Resources;
+import freebranch.main.Tools;
+import freebranch.modes.common.dialogs.EnterPasswordDialog;
 
 /**
  * @author foltin

@@ -20,14 +20,14 @@
  * Created on 09.11.2005
  */
 
-package freemind.modes.viewmodes;
+package freebranch.modes.viewmodes;
 
 import java.awt.event.ActionEvent;
 import java.util.logging.Logger;
 
 import javax.swing.AbstractAction;
 
-import freemind.view.mindmapview.NodeView;
+import freebranch.view.mindmapview.NodeView;
 
 /**
  * @author foltin

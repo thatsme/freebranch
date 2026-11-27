@@ -18,7 +18,7 @@
  */
 /*$Id: LinearEdgeView.java,v 1.9.30.5 2008/06/09 21:01:16 dpolivaev Exp $*/
 
-package freemind.view.mindmapview;
+package freebranch.view.mindmapview;
 
 import java.awt.Color;
 import java.awt.Graphics2D;

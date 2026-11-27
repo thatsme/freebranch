@@ -17,7 +17,7 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.view.mindmapview;
+package freebranch.view.mindmapview;
 
 import java.awt.BasicStroke;
 import java.awt.Color;
@@ -28,9 +28,9 @@ import java.awt.Point;
 import java.awt.RenderingHints;
 import java.awt.Stroke;
 
-import freemind.main.MapStyle;
-import freemind.main.Tools;
-import freemind.modes.MindMapNode;
+import freebranch.main.MapStyle;
+import freebranch.main.Tools;
+import freebranch.modes.MindMapNode;
 
 class BubbleMainView extends MainView {
 	private final static Stroke BOLD_STROKE = new BasicStroke(2.0f,
@@ -41,7 +41,7 @@ class BubbleMainView extends MainView {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.view.mindmapview.NodeView.MainView#getPreferredSize()
+	 * @see freebranch.view.mindmapview.NodeView.MainView#getPreferredSize()
 	 */
 	public Dimension getPreferredSize() {
 		Dimension prefSize = super.getPreferredSize();
@@ -155,7 +155,7 @@ class BubbleMainView extends MainView {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.view.mindmapview.NodeView#getStyle()
+	 * @see freebranch.view.mindmapview.NodeView#getStyle()
 	 */
 	String getStyle() {
 		return MindMapNode.STYLE_BUBBLE;
@@ -171,7 +171,7 @@ class BubbleMainView extends MainView {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.view.mindmapview.NodeView#getTextWidth()
+	 * @see freebranch.view.mindmapview.NodeView#getTextWidth()
 	 */
 	public int getTextWidth() {
 		return super.getTextWidth() + getNodeView().getMap().getZoomed(5);
@@ -180,7 +180,7 @@ class BubbleMainView extends MainView {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.view.mindmapview.NodeView#getTextX()
+	 * @see freebranch.view.mindmapview.NodeView#getTextX()
 	 */
 	public int getTextX() {
 		return super.getTextX() + getNodeView().getMap().getZoomed(2);

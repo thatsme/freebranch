@@ -55,10 +55,10 @@ import javax.swing.JTextField;
 import javax.swing.UIManager;
 import javax.swing.filechooser.FileNameExtensionFilter;
 
-import freemind.main.FreeMindMain;
-import freemind.main.Tools;
-import freemind.modes.MindMap;
-import freemind.modes.ModeController;
+import freebranch.main.FreeMindMain;
+import freebranch.main.Tools;
+import freebranch.modes.MindMap;
+import freebranch.modes.ModeController;
 
 /**
  * File > Export > Using XSLT: choose a stylesheet (your own, from the
@@ -364,8 +364,8 @@ public class StylesheetExportDialog extends JDialog {
 		Entry e = selected();
 		mCopy.setEnabled(e != null && e.builtIn);
 		if (mUseAsReport != null) {
-			String report = freemind.modes.attributes.MapSettings.get(mMap,
-					freemind.modes.attributes.MapSettings.REPORT);
+			String report = freebranch.modes.attributes.MapSettings.get(mMap,
+					freebranch.modes.attributes.MapSettings.REPORT);
 			mUseAsReport.setSelected(e != null && reportName(e).equals(report));
 		}
 		if (e != null && (mTargetSuggested || mTarget.getText().trim().isEmpty())) {
@@ -455,8 +455,8 @@ public class StylesheetExportDialog extends JDialog {
 	}
 
 	private void browseStylesheet() {
-		freemind.modes.FreeMindFileDialog chooser = mController
-				.getFileChooser(new freemind.main.ExampleFileFilter(
+		freebranch.modes.FreeMindFileDialog chooser = mController
+				.getFileChooser(new freebranch.main.ExampleFileFilter(
 						new String[] { "xsl", "xslt" }, "XSLT"));
 		chooser.setCurrentDirectory(mFolder);
 		if (chooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
@@ -477,7 +477,7 @@ public class StylesheetExportDialog extends JDialog {
 
 	private void browseTarget() {
 		File current = target();
-		freemind.modes.FreeMindFileDialog chooser = mController
+		freebranch.modes.FreeMindFileDialog chooser = mController
 				.getFileChooser(null);
 		if (current.getParentFile() != null) {
 			chooser.setCurrentDirectory(current.getParentFile());
@@ -498,7 +498,7 @@ public class StylesheetExportDialog extends JDialog {
 		try {
 			Desktop.getDesktop().open(mFolder);
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		}
 	}
 
@@ -549,8 +549,8 @@ public class StylesheetExportDialog extends JDialog {
 		mFrame.setProperty(STORE_XSLT, e.key());
 		if (mUseAsReport.isSelected()) {
 			// File > Export > "Report: name" for this map from now on
-			freemind.modes.attributes.MapSettings.set(mMap,
-					freemind.modes.attributes.MapSettings.REPORT, reportName(e));
+			freebranch.modes.attributes.MapSettings.set(mMap,
+					freebranch.modes.attributes.MapSettings.REPORT, reportName(e));
 		}
 		if (target.getParentFile() != null) {
 			mFrame.setProperty(STORE_DIR, target.getParentFile().getPath());
@@ -560,7 +560,7 @@ public class StylesheetExportDialog extends JDialog {
 			try {
 				mFrame.openDocument(Tools.fileToUrl(target));
 			} catch (Exception ex) {
-				freemind.main.Resources.getInstance().logException(ex);
+				freebranch.main.Resources.getInstance().logException(ex);
 			}
 		}
 	}

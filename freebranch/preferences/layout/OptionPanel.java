@@ -20,7 +20,7 @@
  * Created on 06.05.2005
  */
 
-package freemind.preferences.layout;
+package freebranch.preferences.layout;
 
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
@@ -53,32 +53,32 @@ import com.jgoodies.forms.factories.ButtonBarFactory;
 import com.jgoodies.forms.layout.FormLayout;
 import com.jgoodies.forms.layout.RowSpec;
 
-import freemind.common.BooleanProperty;
-import freemind.common.ColorProperty;
-import freemind.common.ComboProperty;
-import freemind.common.DontShowNotificationProperty;
-import freemind.common.NextLineProperty;
-import freemind.common.NumberProperty;
-import freemind.common.PasswordProperty;
-import freemind.common.PropertyBean;
-import freemind.common.PropertyControl;
-import freemind.common.RemindValueProperty;
-import freemind.common.SeparatorProperty;
-import freemind.common.StringProperty;
-import freemind.common.TextTranslator;
-import freemind.common.XmlBindingTools;
-import freemind.controller.StructuredMenuHolder;
-import freemind.controller.actions.generated.instance.OptionPanelWindowConfigurationStorage;
-import freemind.controller.actions.generated.instance.WindowConfigurationStorage;
-import freemind.main.FreeMind;
-import freemind.main.FreeMindCommon;
-import freemind.main.Tools;
-import freemind.modes.IconInformation;
-import freemind.modes.MindIcon;
-import freemind.modes.MindMapNode;
-import freemind.modes.ModeController;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.preferences.FreemindPropertyContributor;
+import freebranch.common.BooleanProperty;
+import freebranch.common.ColorProperty;
+import freebranch.common.ComboProperty;
+import freebranch.common.DontShowNotificationProperty;
+import freebranch.common.NextLineProperty;
+import freebranch.common.NumberProperty;
+import freebranch.common.PasswordProperty;
+import freebranch.common.PropertyBean;
+import freebranch.common.PropertyControl;
+import freebranch.common.RemindValueProperty;
+import freebranch.common.SeparatorProperty;
+import freebranch.common.StringProperty;
+import freebranch.common.TextTranslator;
+import freebranch.common.XmlBindingTools;
+import freebranch.controller.StructuredMenuHolder;
+import freebranch.controller.actions.generated.instance.OptionPanelWindowConfigurationStorage;
+import freebranch.controller.actions.generated.instance.WindowConfigurationStorage;
+import freebranch.main.FreeMind;
+import freebranch.main.FreeMindCommon;
+import freebranch.main.Tools;
+import freebranch.modes.IconInformation;
+import freebranch.modes.MindIcon;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.ModeController;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.preferences.FreemindPropertyContributor;
 
 /**
  * @author foltin
@@ -474,7 +474,7 @@ public class OptionPanel implements TextTranslator {
 		// "The Modes which Freemind will load on startup, full Class names,
 		// comma, identifier, separated by a comma.",
 		// "modes_since_0_8_0")); //
-		// freemind.modes.browsemode.BrowseMode,Browse,freemind.modes.mindmapmode.MindMapMode,MindMap,freemind.modes.filemode.FileMode,File
+		// freebranch.modes.browsemode.BrowseMode,Browse,freebranch.modes.mindmapmode.MindMapMode,MindMap,freebranch.modes.filemode.FileMode,File
 		//
 		// controls.add(new StringProperty(
 		// "The initial mode that is loaded on startup", "initial_mode")); //

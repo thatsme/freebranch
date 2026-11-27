@@ -42,22 +42,22 @@ import java.util.Map;
 import javax.swing.ImageIcon;
 import javax.swing.SwingUtilities;
 
-import freemind.controller.Controller;
-import freemind.controller.MapModuleManager;
-import freemind.controller.MapModuleManager.MapModuleChangeObserver;
-import freemind.controller.MapModuleManager.MapTitleContributor;
-import freemind.modes.MindIcon;
-import freemind.modes.MindMap;
-import freemind.modes.MindMapNode;
-import freemind.modes.Mode;
-import freemind.modes.ModeController;
-import freemind.modes.attributes.NodeAttributeTableModel;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.MindMapMapModel;
-import freemind.modes.mindmapmode.actions.xml.ActionFilter;
-import freemind.modes.mindmapmode.actions.xml.ActionPair;
-import freemind.view.MapModule;
-import freemind.view.mindmapview.NodeView;
+import freebranch.controller.Controller;
+import freebranch.controller.MapModuleManager;
+import freebranch.controller.MapModuleManager.MapModuleChangeObserver;
+import freebranch.controller.MapModuleManager.MapTitleContributor;
+import freebranch.modes.MindIcon;
+import freebranch.modes.MindMap;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.Mode;
+import freebranch.modes.ModeController;
+import freebranch.modes.attributes.NodeAttributeTableModel;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.MindMapMapModel;
+import freebranch.modes.mindmapmode.actions.xml.ActionFilter;
+import freebranch.modes.mindmapmode.actions.xml.ActionPair;
+import freebranch.view.MapModule;
+import freebranch.view.mindmapview.NodeView;
 
 /**
  * A shared map: the host's or a guest's side. Catches every local edit (an
@@ -205,7 +205,7 @@ public abstract class LanSession implements ActionFilter.FinalActionFilter,
 				localEdit(mController.marshall(pair.getDoAction()), mController
 						.marshall(pair.getUndoAction()));
 			} catch (Exception e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			}
 		}
 		return pair;
@@ -225,7 +225,7 @@ public abstract class LanSession implements ActionFilter.FinalActionFilter,
 					mController.unMarshall(undoXml));
 			return mController.doTransaction("collaboration", pair);
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 			return false;
 		} finally {
 			mApplying = false;
@@ -354,7 +354,7 @@ public abstract class LanSession implements ActionFilter.FinalActionFilter,
 				}
 				xml = xml.replace(token, file.toURI().toString());
 			} catch (Exception e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			}
 		}
 		return xml;

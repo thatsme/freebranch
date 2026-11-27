@@ -36,15 +36,15 @@ import org.codehaus.groovy.ast.ASTNode;
 import org.codehaus.groovy.ast.ModuleNode;
 import org.codehaus.groovy.runtime.InvokerHelper;
 
-import freemind.main.FreeMind;
-import freemind.main.FreeMindMain;
-import freemind.main.FreeMindSecurityManager;
-import freemind.main.Tools;
-import freemind.main.Tools.BooleanHolder;
-import freemind.modes.MindMapNode;
-import freemind.modes.attributes.NodeAttributeTableModel;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.hooks.MindMapHookAdapter;
+import freebranch.main.FreeMind;
+import freebranch.main.FreeMindMain;
+import freebranch.main.FreeMindSecurityManager;
+import freebranch.main.Tools;
+import freebranch.main.Tools.BooleanHolder;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.attributes.NodeAttributeTableModel;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.hooks.MindMapHookAdapter;
 import groovy.lang.Binding;
 import groovy.lang.GroovyRuntimeException;
 import groovy.lang.GroovyShell;
@@ -329,7 +329,7 @@ public class ScriptingEngine extends MindMapHookAdapter {
 
 		}
 		if (e2 != null) {
-			freemind.main.Resources.getInstance().logException(e2);
+			freebranch.main.Resources.getInstance().logException(e2);
 			pOutStream.print(e2.getMessage());
 			String cause = ((e2.getCause() != null) ? e2.getCause()
 					.getMessage() : "");

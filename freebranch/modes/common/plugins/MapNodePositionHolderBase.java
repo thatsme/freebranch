@@ -18,7 +18,7 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.modes.common.plugins;
+package freebranch.modes.common.plugins;
 
 import java.io.File;
 import java.util.HashMap;
@@ -26,12 +26,12 @@ import java.util.Iterator;
 
 import javax.swing.ImageIcon;
 
-import freemind.extensions.PermanentNodeHook;
-import freemind.extensions.PermanentNodeHookAdapter;
-import freemind.main.Resources;
-import freemind.main.Tools;
-import freemind.main.XMLElement;
-import freemind.modes.MindMapNode;
+import freebranch.extensions.PermanentNodeHook;
+import freebranch.extensions.PermanentNodeHookAdapter;
+import freebranch.main.Resources;
+import freebranch.main.Tools;
+import freebranch.main.XMLElement;
+import freebranch.modes.MindMapNode;
 
 /**
  * @author foltin
@@ -87,7 +87,7 @@ public class MapNodePositionHolderBase extends PermanentNodeHookAdapter {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.extensions.PermanentNodeHookAdapter#shutdownMapHook()
+	 * @see freebranch.extensions.PermanentNodeHookAdapter#shutdownMapHook()
 	 */
 	public void shutdownMapHook() {
 		setStateIcon(getNode(), false);
@@ -99,7 +99,7 @@ public class MapNodePositionHolderBase extends PermanentNodeHookAdapter {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.extensions.NodeHookAdapter#invoke(freemind.modes.MindMapNode)
+	 * freebranch.extensions.NodeHookAdapter#invoke(freebranch.modes.MindMapNode)
 	 */
 	public void invoke(MindMapNode pNode) {
 		super.invoke(pNode);

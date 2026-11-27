@@ -16,7 +16,7 @@
  *                                                                         *
  ***************************************************************************/
 
-package freemind.main;
+package freebranch.main;
 
 import java.awt.BorderLayout;
 import java.awt.Color;

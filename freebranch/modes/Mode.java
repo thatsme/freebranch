@@ -18,15 +18,15 @@
  */
 
 
-package freemind.modes;
+package freebranch.modes;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.net.MalformedURLException;
 import java.net.URISyntaxException;
 
-import freemind.controller.Controller;
-import freemind.main.XMLParseException;
+import freebranch.controller.Controller;
+import freebranch.main.XMLParseException;
 
 public abstract class Mode {
 

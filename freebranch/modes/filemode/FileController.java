@@ -18,7 +18,7 @@
  */
 
 
-package freemind.modes.filemode;
+package freebranch.modes.filemode;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.MouseEvent;
@@ -30,17 +30,17 @@ import javax.swing.JOptionPane;
 import javax.swing.JPopupMenu;
 import javax.swing.JToolBar;
 
-import freemind.controller.MenuBar;
-import freemind.controller.StructuredMenuHolder;
-import freemind.extensions.HookFactory;
-import freemind.modes.MapAdapter;
-import freemind.modes.MindMap;
-import freemind.modes.MindMapNode;
-import freemind.modes.Mode;
-import freemind.modes.ModeController;
-import freemind.modes.common.actions.NewMapAction;
-import freemind.modes.viewmodes.ViewControllerAdapter;
-import freemind.view.mindmapview.MainView;
+import freebranch.controller.MenuBar;
+import freebranch.controller.StructuredMenuHolder;
+import freebranch.extensions.HookFactory;
+import freebranch.modes.MapAdapter;
+import freebranch.modes.MindMap;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.Mode;
+import freebranch.modes.ModeController;
+import freebranch.modes.common.actions.NewMapAction;
+import freebranch.modes.viewmodes.ViewControllerAdapter;
+import freebranch.view.mindmapview.MainView;
 
 public class FileController extends ViewControllerAdapter {
 
@@ -120,7 +120,7 @@ public class FileController extends ViewControllerAdapter {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.modes.ModeController#updateMenus(freemind.controller.
+	 * @see freebranch.modes.ModeController#updateMenus(freebranch.controller.
 	 * StructuredMenuHolder)
 	 */
 	public void updateMenus(StructuredMenuHolder holder) {

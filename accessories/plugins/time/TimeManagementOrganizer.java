@@ -27,14 +27,14 @@ import java.util.Iterator;
 import javax.swing.Action;
 import javax.swing.JMenuItem;
 
-import freemind.controller.MenuItemEnabledListener;
-import freemind.extensions.HookRegistration;
-import freemind.extensions.PermanentNodeHook;
-import freemind.modes.MindMap;
-import freemind.modes.MindMapNode;
-import freemind.modes.ModeController;
-import freemind.modes.common.plugins.ReminderHookBase;
-import freemind.modes.mindmapmode.actions.NodeHookAction;
+import freebranch.controller.MenuItemEnabledListener;
+import freebranch.extensions.HookRegistration;
+import freebranch.extensions.PermanentNodeHook;
+import freebranch.modes.MindMap;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.ModeController;
+import freebranch.modes.common.plugins.ReminderHookBase;
+import freebranch.modes.mindmapmode.actions.NodeHookAction;
 
 /**
  * Enables the encrypt/decrypt menu item only if the map/node is encrypted.
@@ -65,7 +65,7 @@ public class TimeManagementOrganizer implements HookRegistration,
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.controller.MenuItemEnabledListener#isEnabled(javax.swing.JMenuItem
+	 * freebranch.controller.MenuItemEnabledListener#isEnabled(javax.swing.JMenuItem
 	 * , javax.swing.Action)
 	 */
 	public boolean isEnabled(JMenuItem item, Action action) {

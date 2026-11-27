@@ -20,7 +20,7 @@
  * Created on 25.02.2006
  */
 /*$Id: ComboProperty.java,v 1.1.2.5.2.2 2006/07/25 20:28:19 christianfoltin Exp $*/
-package freemind.common;
+package freebranch.common;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;

@@ -21,13 +21,13 @@
  * Created on 29.01.2006
  * Created by Dimitri Polivaev
  */
-package freemind.modes.mindmapmode.attributeactors;
+package freebranch.modes.mindmapmode.attributeactors;
 
-import freemind.controller.actions.generated.instance.SetAttributeFontSizeElementaryAction;
-import freemind.controller.actions.generated.instance.XmlAction;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.actions.xml.AbstractActorXml;
-import freemind.modes.mindmapmode.actions.xml.ActionPair;
+import freebranch.controller.actions.generated.instance.SetAttributeFontSizeElementaryAction;
+import freebranch.controller.actions.generated.instance.XmlAction;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.actions.xml.AbstractActorXml;
+import freebranch.modes.mindmapmode.actions.xml.ActionPair;
 
 public class SetAttributeFontSizeActor extends AbstractActorXml {
 

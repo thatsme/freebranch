@@ -29,22 +29,22 @@ import java.util.logging.Logger;
 import javax.swing.Action;
 import javax.swing.JMenuItem;
 
-import freemind.controller.MenuItemEnabledListener;
-import freemind.controller.actions.generated.instance.CompoundAction;
-import freemind.controller.actions.generated.instance.FoldAction;
-import freemind.controller.actions.generated.instance.HookNodeAction;
-import freemind.controller.actions.generated.instance.NewNodeAction;
-import freemind.controller.actions.generated.instance.NodeAction;
-import freemind.controller.actions.generated.instance.XmlAction;
-import freemind.extensions.HookRegistration;
-import freemind.main.Tools;
-import freemind.modes.MindMap;
-import freemind.modes.MindMapNode;
-import freemind.modes.ModeController;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.actions.NodeHookAction;
-import freemind.modes.mindmapmode.actions.xml.ActionHandler;
-import freemind.modes.mindmapmode.hooks.MindMapNodeHookAdapter;
+import freebranch.controller.MenuItemEnabledListener;
+import freebranch.controller.actions.generated.instance.CompoundAction;
+import freebranch.controller.actions.generated.instance.FoldAction;
+import freebranch.controller.actions.generated.instance.HookNodeAction;
+import freebranch.controller.actions.generated.instance.NewNodeAction;
+import freebranch.controller.actions.generated.instance.NodeAction;
+import freebranch.controller.actions.generated.instance.XmlAction;
+import freebranch.extensions.HookRegistration;
+import freebranch.main.Tools;
+import freebranch.modes.MindMap;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.ModeController;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.actions.NodeHookAction;
+import freebranch.modes.mindmapmode.actions.xml.ActionHandler;
+import freebranch.modes.mindmapmode.hooks.MindMapNodeHookAdapter;
 
 /**
  * This plugin stores the location of last edit taken place in order to jump to
@@ -70,7 +70,7 @@ public class JumpLastEditLocation extends MindMapNodeHookAdapter {
 			getMindMapController().select(node,
 					Tools.getVectorWithSingleElement(node));
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		}
 	}
 
@@ -110,7 +110,7 @@ public class JumpLastEditLocation extends MindMapNodeHookAdapter {
 					pCurrentNode = controller.getNodeFromID(id);
 					return pCurrentNode;
 				} catch (Exception e) {
-					freemind.main.Resources.getInstance().logException(e);
+					freebranch.main.Resources.getInstance().logException(e);
 				}
 			} while(index > 0);
 			return null;
@@ -174,7 +174,7 @@ public class JumpLastEditLocation extends MindMapNodeHookAdapter {
 					logger.fine("New last edit location: " + lastLocation
 							+ " from " + controller.marshall(doAction));
 				} catch (Exception e) {
-					freemind.main.Resources.getInstance().logException(e);
+					freebranch.main.Resources.getInstance().logException(e);
 					logger.warning("Not able to marshall the action "
 							+ doAction.getClass() + " as " + doAction);
 				}

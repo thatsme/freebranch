@@ -1,4 +1,4 @@
-package freemind.main;
+package freebranch.main;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;

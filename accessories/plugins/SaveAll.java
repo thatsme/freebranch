@@ -29,9 +29,9 @@ import java.util.Vector;
 
 import javax.swing.JOptionPane;
 
-import freemind.controller.Controller;
-import freemind.extensions.ModeControllerHookAdapter;
-import freemind.view.MapModule;
+import freebranch.controller.Controller;
+import freebranch.extensions.ModeControllerHookAdapter;
+import freebranch.view.MapModule;
 
 /**
  * @author foltin

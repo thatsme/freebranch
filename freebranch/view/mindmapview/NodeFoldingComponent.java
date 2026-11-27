@@ -17,7 +17,7 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 /*$Id: NodeMotionListenerView.java,v 1.1.4.4.4.9 2009/03/29 19:37:23 christianfoltin Exp $*/
-package freemind.view.mindmapview;
+package freebranch.view.mindmapview;
 
 import java.awt.Color;
 import java.awt.Component;
@@ -43,10 +43,10 @@ import javax.swing.Timer;
 import javax.swing.plaf.basic.BasicButtonListener;
 import javax.swing.plaf.basic.BasicButtonUI;
 
-import freemind.main.FreeMind;
-import freemind.main.Resources;
-import freemind.main.Tools;
-import freemind.modes.MindMapNode;
+import freebranch.main.FreeMind;
+import freebranch.main.Resources;
+import freebranch.main.Tools;
+import freebranch.modes.MindMapNode;
 
 /**
  * @author Foltin
@@ -66,7 +66,7 @@ public class NodeFoldingComponent extends JButton {
 	public NodeFoldingComponent(NodeView view) {
 		super();
 		if (logger == null) {
-			logger = freemind.main.Resources.getInstance().getLogger(
+			logger = freebranch.main.Resources.getInstance().getLogger(
 					this.getClass().getName());			
 		}
 		this.nodeView = view;

@@ -18,12 +18,12 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.modes;
+package freebranch.modes;
 
-import freemind.main.FreeMindMain;
-import freemind.main.XMLElement;
-import freemind.modes.mindmapmode.MindMapArrowLinkModel;
-import freemind.view.mindmapview.MapView;
+import freebranch.main.FreeMindMain;
+import freebranch.main.XMLElement;
+import freebranch.modes.mindmapmode.MindMapArrowLinkModel;
+import freebranch.view.mindmapview.MapView;
 
 /**
  * Stores targets of arrow links. It is used to enable cut/copy+paste for every
@@ -63,7 +63,7 @@ public class ArrowLinkTarget extends ArrowLinkAdapter {
 	}
 
 	/* (non-Javadoc)
-	 * @see freemind.modes.MindMapArrowLink#changeInclination(freemind.view.mindmapview.MapView, int, int, int, int)
+	 * @see freebranch.modes.MindMapArrowLink#changeInclination(freebranch.view.mindmapview.MapView, int, int, int, int)
 	 */
 	public void changeInclination(MapView pMap, int pOriginX, int pOriginY,
 			int pDeltaX, int pDeltaY) {

@@ -26,16 +26,16 @@ import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
-import freemind.main.XMLElement;
-import freemind.modes.MindMapNode;
-import freemind.modes.mindmapmode.hooks.PermanentMindMapNodeHookAdapter;
-import freemind.view.mindmapview.NodeView;
+import freebranch.main.XMLElement;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.mindmapmode.hooks.PermanentMindMapNodeHookAdapter;
+import freebranch.view.mindmapview.NodeView;
 
 /**
  * @author Dimitry Polivaev
  * 
  * @file LatexNodeHook.java
- * @package freemind.modes.mindmapmode
+ * @package freebranch.modes.mindmapmode
  * */
 public class LatexNodeHook extends PermanentMindMapNodeHookAdapter {
 	private String equation;

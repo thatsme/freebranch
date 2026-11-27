@@ -21,7 +21,7 @@
  * Created on 03.01.2008
  *
  */
-package freemind.controller;
+package freebranch.controller;
 
 import java.util.HashSet;
 import java.util.Iterator;
@@ -41,7 +41,7 @@ public class FreeMindPopupMenu extends JPopupMenu implements
 	
 	public FreeMindPopupMenu() {
 		if (logger == null) {
-			logger = freemind.main.Resources.getInstance().getLogger(
+			logger = freebranch.main.Resources.getInstance().getLogger(
 					this.getClass().getName());
 		}
 	}

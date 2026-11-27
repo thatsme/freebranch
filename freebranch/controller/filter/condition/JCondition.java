@@ -21,7 +21,7 @@
  * Created on 06.11.2005
  * Copyright (C) 2005 Dimitri Polivaev
  */
-package freemind.controller.filter.condition;
+package freebranch.controller.filter.condition;
 
 import javax.swing.BoxLayout;
 import javax.swing.JPanel;

@@ -20,7 +20,7 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.main;
+package freebranch.main;
 
 //{{{ Imports
 import java.io.DataInputStream;
@@ -75,7 +75,7 @@ public class EditServer extends Thread {
 		super("FreeMind server daemon [" + portFile + "]");
 		mFrame = pFrame;
 		if (logger == null) {
-			logger = freemind.main.Resources.getInstance().getLogger(
+			logger = freebranch.main.Resources.getInstance().getLogger(
 					this.getClass().getName());
 		}
 		setDaemon(true);
@@ -225,9 +225,9 @@ public class EditServer extends Thread {
 									.load(urli);
 						}
 					} catch (MalformedURLException e) {
-						freemind.main.Resources.getInstance().logException(e);
+						freebranch.main.Resources.getInstance().logException(e);
 					} catch (Exception e) {
-						freemind.main.Resources.getInstance().logException(e);
+						freebranch.main.Resources.getInstance().logException(e);
 					}
 				}
 			});

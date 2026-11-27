@@ -31,9 +31,9 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Vector;
 
-import freemind.main.Tools;
-import freemind.modes.MindMapNode;
-import freemind.modes.mindmapmode.hooks.MindMapNodeHookAdapter;
+import freebranch.main.Tools;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.mindmapmode.hooks.MindMapNodeHookAdapter;
 
 /**
  * @author foltin
@@ -50,7 +50,7 @@ public class ChangeNodeLevelAction extends MindMapNodeHookAdapter {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.extensions.NodeHook#invoke(freemind.modes.MindMapNode,
+	 * @see freebranch.extensions.NodeHook#invoke(freebranch.modes.MindMapNode,
 	 * java.util.List)
 	 */
 	public void invoke(MindMapNode rootNode) {

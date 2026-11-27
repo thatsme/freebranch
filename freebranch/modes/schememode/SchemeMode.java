@@ -18,14 +18,14 @@
  */
 
 
-package freemind.modes.schememode;
+package freebranch.modes.schememode;
 
 import javax.swing.JToolBar;
 
-import freemind.controller.Controller;
-import freemind.main.FreeMindMain;
-import freemind.modes.Mode;
-import freemind.modes.ModeController;
+import freebranch.controller.Controller;
+import freebranch.main.FreeMindMain;
+import freebranch.modes.Mode;
+import freebranch.modes.ModeController;
 
 public class SchemeMode extends Mode {
 

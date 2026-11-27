@@ -2,10 +2,10 @@
 <plugin label="accessories/plugins/ImportOpml">
 	<plugin_action documentation="%accessories/plugins/ImportOpml.properties_documentation"
 		name="%accessories/plugins/ImportOpml.properties_name"
-		base="freemind.extensions.ModeControllerHookAdapter"
+		base="freebranch.extensions.ModeControllerHookAdapter"
 		label="accessories/plugins/ImportOpml.properties"
 		class_name="accessories.plugins.ImportOpml">
-		<plugin_mode class_name="freemind.modes.mindmapmode"/>
+		<plugin_mode class_name="freebranch.modes.mindmapmode"/>
 		<plugin_menu location="menu_bar/file/import/ImportOpml"/>
 		<plugin_property name="file_description" value="OPML (*.opml)"/>
 	</plugin_action>

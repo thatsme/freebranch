@@ -18,7 +18,7 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.modes.mindmapmode;
+package freebranch.modes.mindmapmode;
 
 import java.io.IOException;
 import java.io.OutputStream;
@@ -30,10 +30,10 @@ import java.util.Locale;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
-import freemind.main.HtmlTools;
-import freemind.modes.MindMapNode;
-import freemind.modes.attributes.PropertyRows;
-import freemind.modes.attributes.PropertyType;
+import freebranch.main.HtmlTools;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.attributes.PropertyRows;
+import freebranch.modes.attributes.PropertyType;
 
 /**
  * A branch as a Word document (.docx, Office Open XML): the root as title,

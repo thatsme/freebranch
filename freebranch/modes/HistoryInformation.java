@@ -20,7 +20,7 @@
  * Created on 05.07.2005
  */
 /*$Id: HistoryInformation.java,v 1.1.2.1 2005/07/06 06:00:03 christianfoltin Exp $*/
-package freemind.modes;
+package freebranch.modes;
 
 import java.util.Date;
 

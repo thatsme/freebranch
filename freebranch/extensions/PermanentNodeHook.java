@@ -23,14 +23,14 @@
  * To change the template for this generated file go to
  * Window&gt;Preferences&gt;Java&gt;Code Generation&gt;Code and Comments
  */
-package freemind.extensions;
+package freebranch.extensions;
 
 import java.io.IOException;
 import java.io.Writer;
 
-import freemind.main.XMLElement;
-import freemind.modes.MindMapNode;
-import freemind.view.mindmapview.NodeView;
+import freebranch.main.XMLElement;
+import freebranch.modes.MindMapNode;
+import freebranch.view.mindmapview.NodeView;
 
 /**
  * @author foltin

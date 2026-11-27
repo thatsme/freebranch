@@ -27,9 +27,9 @@ import java.io.Writer;
 
 import javax.swing.JOptionPane;
 
-import freemind.extensions.ExportHook;
-import freemind.modes.MindMapNode;
-import freemind.modes.mindmapmode.MarkdownConverter;
+import freebranch.extensions.ExportHook;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.mindmapmode.MarkdownConverter;
 
 /** File > Export > Markdown: the whole map, or the selected branch. */
 public class ExportToMarkdown extends ExportHook {
@@ -51,7 +51,7 @@ public class ExportToMarkdown extends ExportHook {
 				"UTF-8")) {
 			out.write(MarkdownConverter.toMarkdown(start));
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 			JOptionPane.showMessageDialog(getController().getFrame()
 					.getContentPane(), e.getLocalizedMessage(), "FreeMind",
 					JOptionPane.ERROR_MESSAGE);

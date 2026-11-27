@@ -18,7 +18,7 @@
  */
 /*$Id: IFreeMindSplash.java,v 1.1.2.1 2007/02/03 23:19:26 christianfoltin Exp $*/
 
-package freemind.main;
+package freebranch.main;
 
 import javax.swing.ImageIcon;
 
@@ -34,4 +34,4 @@ public interface IFreeMindSplash {
 
 }
 // private static java.util.logging.Logger logger =
-// freemind.main.Resources.getInstance().getLogger(IFreeMindSplash.class.getName());
+// freebranch.main.Resources.getInstance().getLogger(IFreeMindSplash.class.getName());

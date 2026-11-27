@@ -21,7 +21,7 @@
  * Created on 18.06.2005
  * Copyright (C) 2005 Dimitri Polivaev
  */
-package freemind.controller.filter.util;
+package freebranch.controller.filter.util;
 
 import java.util.NoSuchElementException;
 import java.util.Vector;

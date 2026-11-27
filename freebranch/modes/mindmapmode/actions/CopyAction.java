@@ -21,7 +21,7 @@
  * Created on 25.08.2004
  */
 
-package freemind.modes.mindmapmode.actions;
+package freebranch.modes.mindmapmode.actions;
 
 import java.awt.datatransfer.Transferable;
 import java.awt.event.ActionEvent;
@@ -29,7 +29,7 @@ import java.awt.event.ActionEvent;
 import javax.swing.AbstractAction;
 import javax.swing.ImageIcon;
 
-import freemind.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.MindMapController;
 
 public class CopyAction extends AbstractAction {
 	private final MindMapController controller;

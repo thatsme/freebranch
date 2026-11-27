@@ -18,7 +18,7 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.modes.mindmapmode.actions;
+package freebranch.modes.mindmapmode.actions;
 
 import java.awt.Dimension;
 import java.awt.Graphics2D;
@@ -35,8 +35,8 @@ import javax.imageio.ImageIO;
 import javax.imageio.ImageReader;
 import javax.imageio.stream.ImageInputStream;
 
-import freemind.main.FreeMindCommon;
-import freemind.main.Tools;
+import freebranch.main.FreeMindCommon;
+import freebranch.main.Tools;
 
 /**
  * Images pasted or dropped into a map. Clipboard images are stored as PNG in

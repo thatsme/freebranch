@@ -29,15 +29,15 @@ import javax.swing.Action;
 import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
 
-import freemind.common.OptionalDontShowMeAgainDialog;
-import freemind.controller.MenuItemEnabledListener;
-import freemind.extensions.HookRegistration;
-import freemind.main.FreeMind;
-import freemind.modes.MindMap;
-import freemind.modes.MindMapNode;
-import freemind.modes.ModeController;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.hooks.MindMapNodeHookAdapter;
+import freebranch.common.OptionalDontShowMeAgainDialog;
+import freebranch.controller.MenuItemEnabledListener;
+import freebranch.extensions.HookRegistration;
+import freebranch.main.FreeMind;
+import freebranch.modes.MindMap;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.ModeController;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.hooks.MindMapNodeHookAdapter;
 
 /**
  * @author foltin

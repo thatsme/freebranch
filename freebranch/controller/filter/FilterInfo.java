@@ -21,7 +21,7 @@
  * Created on 15.05.2005
  *
  */
-package freemind.controller.filter;
+package freebranch.controller.filter;
 
 /**
  * @author dimitri 15.05.2005

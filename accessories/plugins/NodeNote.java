@@ -23,8 +23,8 @@ import java.awt.KeyboardFocusManager;
 
 import javax.swing.JSplitPane;
 
-import freemind.main.FreeMind;
-import freemind.modes.mindmapmode.hooks.MindMapNodeHookAdapter;
+import freebranch.main.FreeMind;
+import freebranch.modes.mindmapmode.hooks.MindMapNodeHookAdapter;
 
 /**
  * @author foltin

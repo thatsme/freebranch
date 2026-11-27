@@ -18,7 +18,7 @@
  */
 /*$Id: HtmlTools.java,v 1.1.2.28 2010/12/04 21:07:23 christianfoltin Exp $*/
 
-package freemind.main;
+package freebranch.main;
 
 import java.io.IOException;
 import java.io.StringReader;
@@ -88,9 +88,9 @@ public class HtmlTools {
 				return resultXml;
 			}
 		} catch (IOException e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		} catch (BadLocationException e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		}
 		// fallback:
 		String fallbackText = toXMLEscapedText(htmlText);

@@ -20,13 +20,13 @@
  * Created on 25.08.2004
  */
 
-package freemind.modes.mindmapmode.actions;
+package freebranch.modes.mindmapmode.actions;
 
 import java.awt.event.ActionEvent;
 
 import javax.swing.AbstractAction;
 
-import freemind.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.MindMapController;
 
 public class NewSiblingAction extends AbstractAction {
 	private final MindMapController controller;

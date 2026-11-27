@@ -18,17 +18,17 @@
  */
 
 
-package freemind.modes;
+package freebranch.modes;
 
 import java.awt.Color;
 
-import freemind.controller.Controller;
-import freemind.main.FreeMind;
-import freemind.main.FreeMindMain;
-import freemind.main.MapStyle;
-import freemind.main.Tools;
-import freemind.main.XMLElement;
-import freemind.preferences.FreemindPropertyListener;
+import freebranch.controller.Controller;
+import freebranch.main.FreeMind;
+import freebranch.main.FreeMindMain;
+import freebranch.main.MapStyle;
+import freebranch.main.Tools;
+import freebranch.main.XMLElement;
+import freebranch.preferences.FreemindPropertyListener;
 
 public abstract class EdgeAdapter extends LineAdapter implements MindMapEdge {
 
@@ -187,7 +187,7 @@ public abstract class EdgeAdapter extends LineAdapter implements MindMapEdge {
 	}
 
 	/* (non-Javadoc)
-	 * @see freemind.modes.MindMapEdge#getStyleAsInt()
+	 * @see freebranch.modes.MindMapEdge#getStyleAsInt()
 	 */
 	public int getStyleAsInt() {
 		final String edgeStyle = getStyle();

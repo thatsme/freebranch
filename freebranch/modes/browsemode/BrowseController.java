@@ -18,7 +18,7 @@
  */
 
 
-package freemind.modes.browsemode;
+package freebranch.modes.browsemode;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.MouseEvent;
@@ -40,24 +40,24 @@ import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 import javax.swing.JToolBar;
 
-import freemind.controller.MenuBar;
-import freemind.controller.MenuItemEnabledListener;
-import freemind.controller.StructuredMenuHolder;
-import freemind.extensions.HookFactory;
-import freemind.main.Tools;
-import freemind.main.XMLElement;
-import freemind.main.XMLParseException;
-import freemind.modes.MapAdapter;
-import freemind.modes.MindMap;
-import freemind.modes.MindMapNode;
-import freemind.modes.Mode;
-import freemind.modes.ModeController;
-import freemind.modes.NodeAdapter;
-import freemind.modes.common.GotoLinkNodeAction;
-import freemind.modes.common.plugins.MapNodePositionHolderBase;
-import freemind.modes.common.plugins.NodeNoteBase;
-import freemind.modes.viewmodes.ViewControllerAdapter;
-import freemind.view.mindmapview.MainView;
+import freebranch.controller.MenuBar;
+import freebranch.controller.MenuItemEnabledListener;
+import freebranch.controller.StructuredMenuHolder;
+import freebranch.extensions.HookFactory;
+import freebranch.main.Tools;
+import freebranch.main.XMLElement;
+import freebranch.main.XMLParseException;
+import freebranch.modes.MapAdapter;
+import freebranch.modes.MindMap;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.Mode;
+import freebranch.modes.ModeController;
+import freebranch.modes.NodeAdapter;
+import freebranch.modes.common.GotoLinkNodeAction;
+import freebranch.modes.common.plugins.MapNodePositionHolderBase;
+import freebranch.modes.common.plugins.NodeNoteBase;
+import freebranch.modes.viewmodes.ViewControllerAdapter;
+import freebranch.view.mindmapview.MainView;
 
 public class BrowseController extends ViewControllerAdapter {
 
@@ -115,10 +115,10 @@ public class BrowseController extends ViewControllerAdapter {
 					logger.fine("Try to open link " + link);
 					modeController.getFrame().openDocument(new URL(link));
 				} catch (MalformedURLException e1) {
-					freemind.main.Resources.getInstance().logException(e1);
+					freebranch.main.Resources.getInstance().logException(e1);
 
 				} catch (Exception e1) {
-					freemind.main.Resources.getInstance().logException(e1);
+					freebranch.main.Resources.getInstance().logException(e1);
 				}
 			}
 		}
@@ -131,7 +131,7 @@ public class BrowseController extends ViewControllerAdapter {
 		}
 
 		/* (non-Javadoc)
-		 * @see freemind.controller.MenuItemEnabledListener#isEnabled(javax.swing.JMenuItem, javax.swing.Action)
+		 * @see freebranch.controller.MenuItemEnabledListener#isEnabled(javax.swing.JMenuItem, javax.swing.Action)
 		 */
 		public boolean isEnabled(JMenuItem pItem, Action pAction) {
 			return getHook() != null;
@@ -304,7 +304,7 @@ public class BrowseController extends ViewControllerAdapter {
 	// absolute = new URL(getMap().getURL(), relative);
 	// getFrame().out(absolute.toString());
 	// } catch (MalformedURLException ex) {
-	// freemind.main.Resources.getInstance().logExecption(ex);
+	// freebranch.main.Resources.getInstance().logExecption(ex);
 	// getController().errorMessage(
 	// getText("url_error") + " " + ex.getMessage());
 	// // getFrame().err(getText("url_error"));
@@ -314,7 +314,7 @@ public class BrowseController extends ViewControllerAdapter {
 	// String type = Tools.getExtension(absolute.getFile());
 	// try {
 	// if
-	// (type.equals(freemind.main.FreeMindCommon.FREEMIND_FILE_EXTENSION_WITHOUT_DOT))
+	// (type.equals(freebranch.main.FreeMindCommon.FREEMIND_FILE_EXTENSION_WITHOUT_DOT))
 	// {
 	// getFrame().setWaitingCursor(true);
 	// load(absolute);
@@ -323,7 +323,7 @@ public class BrowseController extends ViewControllerAdapter {
 	// }
 	// } catch (Exception ex) {
 	// getController().errorMessage(getText("url_load_error") + absolute);
-	// freemind.main.Resources.getInstance().logExecption( ex);
+	// freebranch.main.Resources.getInstance().logExecption( ex);
 	// // for some reason, this exception is thrown anytime...
 	// } finally {
 	// getFrame().setWaitingCursor(false);
@@ -398,7 +398,7 @@ public class BrowseController extends ViewControllerAdapter {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.modes.ModeController#updateMenus(freemind.controller.
+	 * @see freebranch.modes.ModeController#updateMenus(freebranch.controller.
 	 * StructuredMenuHolder)
 	 */
 	public void updateMenus(StructuredMenuHolder holder) {

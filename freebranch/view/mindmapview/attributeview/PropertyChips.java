@@ -18,7 +18,7 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.view.mindmapview.attributeview;
+package freebranch.view.mindmapview.attributeview;
 
 import java.awt.Color;
 import java.awt.Dimension;
@@ -36,15 +36,15 @@ import java.util.Locale;
 
 import javax.swing.JComponent;
 
-import freemind.main.MapStyle;
-import freemind.modes.MindMapNode;
-import freemind.modes.attributes.AttributeRegistry;
-import freemind.modes.attributes.AttributeRegistryElement;
-import freemind.modes.attributes.AttributeTableLayoutModel;
-import freemind.modes.attributes.PropertyTotals;
-import freemind.modes.attributes.AttributeTableModel;
-import freemind.modes.attributes.PropertyType;
-import freemind.view.mindmapview.MapView;
+import freebranch.main.MapStyle;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.attributes.AttributeRegistry;
+import freebranch.modes.attributes.AttributeRegistryElement;
+import freebranch.modes.attributes.AttributeTableLayoutModel;
+import freebranch.modes.attributes.PropertyTotals;
+import freebranch.modes.attributes.AttributeTableModel;
+import freebranch.modes.attributes.PropertyType;
+import freebranch.view.mindmapview.MapView;
 
 /**
  * Node properties shown as small labels below the node text (modern map
@@ -67,7 +67,7 @@ class PropertyChips extends JComponent {
 						mView.getNodeView());
 				mView.getNode().getMap().getModeController().getController()
 						.getSideBar()
-						.show(freemind.controller.SideBar.PROPERTIES);
+						.show(freebranch.controller.SideBar.PROPERTIES);
 				e.consume();
 			}
 		});
@@ -107,7 +107,7 @@ class PropertyChips extends JComponent {
 		Locale locale = Locale.getDefault();
 		for (int row = 0; row < model.getRowCount(); row++) {
 			String name = String.valueOf(model.getValueAt(row, 0));
-			if (freemind.modes.attributes.MapSettings.isSetting(name)) {
+			if (freebranch.modes.attributes.MapSettings.isSetting(name)) {
 				continue; // settings of the map, not shown on it
 			}
 			Object v = model.getValueAt(row, 1);

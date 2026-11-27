@@ -21,7 +21,7 @@
  */
 
 
-package freemind.modes.mindmapmode.actions;
+package freebranch.modes.mindmapmode.actions;
 
 import java.util.List;
 
@@ -29,16 +29,16 @@ import javax.swing.Action;
 import javax.swing.ImageIcon;
 import javax.swing.KeyStroke;
 
-import freemind.controller.actions.generated.instance.AddIconAction;
-import freemind.controller.actions.generated.instance.RemoveIconXmlAction;
-import freemind.controller.actions.generated.instance.XmlAction;
-import freemind.main.Tools;
-import freemind.modes.IconInformation;
-import freemind.modes.MindIcon;
-import freemind.modes.MindMap;
-import freemind.modes.MindMapNode;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.actions.xml.ActionPair;
+import freebranch.controller.actions.generated.instance.AddIconAction;
+import freebranch.controller.actions.generated.instance.RemoveIconXmlAction;
+import freebranch.controller.actions.generated.instance.XmlAction;
+import freebranch.main.Tools;
+import freebranch.modes.IconInformation;
+import freebranch.modes.MindIcon;
+import freebranch.modes.MindMap;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.actions.xml.ActionPair;
 
 /**
  * @author foltin
@@ -89,8 +89,8 @@ public class RemoveIconAction extends NodeGeneralAction implements
     */
 
 	public void act(XmlAction action) {
-		if (action instanceof freemind.controller.actions.generated.instance.RemoveIconXmlAction) {
-			freemind.controller.actions.generated.instance.RemoveIconXmlAction removeAction = (freemind.controller.actions.generated.instance.RemoveIconXmlAction) action;
+		if (action instanceof freebranch.controller.actions.generated.instance.RemoveIconXmlAction) {
+			freebranch.controller.actions.generated.instance.RemoveIconXmlAction removeAction = (freebranch.controller.actions.generated.instance.RemoveIconXmlAction) action;
 			MindMapNode node = modeController.getNodeFromID(removeAction
 					.getNode());
 			int position = removeAction.getIconPosition();

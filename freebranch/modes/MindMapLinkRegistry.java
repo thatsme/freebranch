@@ -18,7 +18,7 @@
  */
 /*$Id: MindMapLinkRegistry.java,v 1.6.18.1.16.4 2008/12/09 21:09:43 christianfoltin Exp $*/
 
-package freemind.modes;
+package freebranch.modes;
 
 import java.util.Collection;
 import java.util.HashMap;
@@ -26,7 +26,7 @@ import java.util.HashSet;
 import java.util.ListIterator;
 import java.util.Vector;
 
-import freemind.main.Tools;
+import freebranch.main.Tools;
 
 /**
  * Interface for the registry, which manages the ids of nodes and the existing
@@ -106,7 +106,7 @@ public class MindMapLinkRegistry {
 	// //////////////////////////////////////////////////////////////////////////////////////
 	public MindMapLinkRegistry(/* MindMap map */) {
 		if (logger == null) {
-			logger = freemind.main.Resources.getInstance().getLogger(
+			logger = freebranch.main.Resources.getInstance().getLogger(
 					this.getClass().getName());
 		}
 		mTargetToId = new HashMap();

@@ -50,13 +50,13 @@ import javax.xml.transform.stream.StreamResult;
 import javax.xml.transform.stream.StreamSource;
 
 import accessories.plugins.util.html.ClickableImageCreator;
-import freemind.extensions.ExportHook;
-import freemind.main.Resources;
-import freemind.main.Tools;
-import freemind.modes.MindIcon;
-import freemind.modes.MindMap;
-import freemind.modes.MindMapNode;
-import freemind.modes.ModeController;
+import freebranch.extensions.ExportHook;
+import freebranch.main.Resources;
+import freebranch.main.Tools;
+import freebranch.modes.MindIcon;
+import freebranch.modes.MindMap;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.ModeController;
 
 /**
  * @author foltin
@@ -92,7 +92,7 @@ public class ExportWithXSLT extends ExportHook {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.extensions.MindMapHook#startupMapHook()
+	 * @see freebranch.extensions.MindMapHook#startupMapHook()
 	 */
 	public void startupMapHook() {
 		super.startupMapHook();
@@ -126,7 +126,7 @@ public class ExportWithXSLT extends ExportHook {
 					}
 				}
 			} catch (Exception e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 				mTransformResultWithoutError = false;
 			}
 		}
@@ -236,7 +236,7 @@ public class ExportWithXSLT extends ExportHook {
 			ImageIO.write(image, "png", out);
 			out.close();
 		} catch (IOException e1) {
-			freemind.main.Resources.getInstance().logException(e1);
+			freebranch.main.Resources.getInstance().logException(e1);
 		}
 	}
 
@@ -318,7 +318,7 @@ public class ExportWithXSLT extends ExportHook {
 		StringWriter writer = new StringWriter();
 		// get XML
 		// properties with formatted values and totals
-		freemind.modes.attributes.NodeAttributeTableModel.exportXml(
+		freebranch.modes.attributes.NodeAttributeTableModel.exportXml(
 				getController().getMap(), writer);
 		return writer;
 	}
@@ -366,7 +366,7 @@ public class ExportWithXSLT extends ExportHook {
 			trans.transform(xmlSource, result);
 		} catch (Exception e) {
 			// System.err.println("error applying the xslt file "+e);
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 			return false;
 		}
 		;

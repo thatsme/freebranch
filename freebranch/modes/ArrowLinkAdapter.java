@@ -18,13 +18,13 @@
  */
 /*$Id: ArrowLinkAdapter.java,v 1.4.18.5.12.1 2007/05/06 21:12:19 christianfoltin Exp $*/
 
-package freemind.modes;
+package freebranch.modes;
 
 import java.awt.Point;
 
-import freemind.main.FreeMindMain;
-import freemind.main.Tools;
-import freemind.main.XMLElement;
+import freebranch.main.FreeMindMain;
+import freebranch.main.Tools;
+import freebranch.main.XMLElement;
 
 public abstract class ArrowLinkAdapter extends LinkAdapter implements
 		MindMapArrowLink {

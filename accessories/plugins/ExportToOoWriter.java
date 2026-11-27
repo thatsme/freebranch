@@ -44,8 +44,8 @@ import javax.xml.transform.TransformerFactory;
 import javax.xml.transform.stream.StreamResult;
 import javax.xml.transform.stream.StreamSource;
 
-import freemind.extensions.ExportHook;
-import freemind.main.Tools;
+import freebranch.extensions.ExportHook;
+import freebranch.main.Tools;
 
 /**
  * @author foltin
@@ -60,7 +60,7 @@ public class ExportToOoWriter extends ExportHook {
 	public ExportToOoWriter() {
 		super();
 		if (logger == null) {
-			logger = freemind.main.Resources.getInstance().getLogger(
+			logger = freebranch.main.Resources.getInstance().getLogger(
 					this.getClass().getName());
 		}
 	}
@@ -68,7 +68,7 @@ public class ExportToOoWriter extends ExportHook {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.extensions.MindMapHook#startupMapHook()
+	 * @see freebranch.extensions.MindMapHook#startupMapHook()
 	 */
 	public void startupMapHook() {
 		super.startupMapHook();
@@ -86,7 +86,7 @@ public class ExportToOoWriter extends ExportHook {
 		try {
 			exportToOoWriter(chosenFile);
 		} catch (IOException e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		}
 		getController().getFrame().setWaitingCursor(false);
 	}
@@ -96,7 +96,7 @@ public class ExportToOoWriter extends ExportHook {
 		StringWriter writer = new StringWriter();
 		// get XML
 		// properties with formatted values and totals
-		freemind.modes.attributes.NodeAttributeTableModel.exportXml(
+		freebranch.modes.attributes.NodeAttributeTableModel.exportXml(
 				getController().getMap(), writer);
 		String xslts = getResourceString("files");
 		return exportToOoWriter(chosenFile, writer, xslts);
@@ -135,7 +135,7 @@ public class ExportToOoWriter extends ExportHook {
 			return true;
 		} catch (Exception e) {
 			// System.err.println("error applying the xslt file "+e);
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 			return false;
 		}
 	}
@@ -190,7 +190,7 @@ public class ExportToOoWriter extends ExportHook {
 			logger.severe("File not found or could not be copied. "
 					+ "Was earching for " + fileName + " and should go to "
 					+ out);
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 			return false;
 		}
 

@@ -21,15 +21,15 @@
  */
 
 
-package freemind.modes.mindmapmode.actions.xml;
+package freebranch.modes.mindmapmode.actions.xml;
 
 import java.awt.event.ActionEvent;
 
 import javax.swing.Action;
 import javax.swing.Icon;
 
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.actions.FreemindAction;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.actions.FreemindAction;
 
 /**
  * @author foltin

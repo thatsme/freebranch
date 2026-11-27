@@ -49,7 +49,7 @@
 //package nanoxml;
 //</delete>
 //<insert>
-package freemind.main;
+package freebranch.main;
 
 //</insert>
 

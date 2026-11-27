@@ -18,11 +18,11 @@
 *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 */
 
-package freemind.common;
+package freebranch.common;
 
 import javax.swing.JPasswordField;
 
-import freemind.main.Tools;
+import freebranch.main.Tools;
 
 /**
  * @author foltin

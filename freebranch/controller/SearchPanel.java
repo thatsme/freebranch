@@ -18,7 +18,7 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.controller;
+package freebranch.controller;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -55,11 +55,11 @@ import javax.swing.UIManager;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 
-import freemind.main.FreeMind;
-import freemind.main.HtmlTools;
-import freemind.modes.MindMap;
-import freemind.modes.MindMapNode;
-import freemind.modes.ModeController;
+import freebranch.main.FreeMind;
+import freebranch.main.HtmlTools;
+import freebranch.modes.MindMap;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.ModeController;
 
 /**
  * Panel at the right of the main window listing all nodes of the current map
@@ -280,12 +280,12 @@ public class SearchPanel extends JPanel implements SideBar.Tab {
 	private void replaceAll() {
 		String find = mQuery.getText().trim();
 		ModeController mc = mController.getModeController();
-		if (find.isEmpty() || !(mc instanceof freemind.modes.mindmapmode.MindMapController)
+		if (find.isEmpty() || !(mc instanceof freebranch.modes.mindmapmode.MindMapController)
 				|| mController.getMap() == null
 				|| mController.getMap().isReadOnly()) {
 			return;
 		}
-		freemind.modes.mindmapmode.MindMapController mmc = (freemind.modes.mindmapmode.MindMapController) mc;
+		freebranch.modes.mindmapmode.MindMapController mmc = (freebranch.modes.mindmapmode.MindMapController) mc;
 		List nodes = new ArrayList();
 		for (int i = 0; i < mModel.getSize(); i++) {
 			nodes.add(((Result) mModel.get(i)).node);

@@ -23,7 +23,7 @@
  * To change the template for this generated file go to
  * Window&gt;Preferences&gt;Java&gt;Code Generation&gt;Code and Comments
  */
-package freemind.view.mindmapview;
+package freebranch.view.mindmapview;
 
 import java.awt.Shape;
 import java.awt.geom.PathIterator;

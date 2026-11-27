@@ -21,21 +21,21 @@
  * Created on 22.01.2006
  * Created by Dimitri Polivaev
  */
-package freemind.modes.mindmapmode.attributeactors;
+package freebranch.modes.mindmapmode.attributeactors;
 
 import java.util.ListIterator;
 import java.util.NoSuchElementException;
 
-import freemind.controller.filter.util.SortedComboBoxModel;
-import freemind.modes.MindMapNode;
-import freemind.modes.attributes.Attribute;
-import freemind.modes.attributes.AttributeController;
-import freemind.modes.attributes.AttributeRegistry;
-import freemind.modes.attributes.AttributeRegistryElement;
-import freemind.modes.attributes.NodeAttributeTableModel;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.MindMapNodeModel;
-import freemind.modes.mindmapmode.actions.xml.ActionPair;
+import freebranch.controller.filter.util.SortedComboBoxModel;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.attributes.Attribute;
+import freebranch.modes.attributes.AttributeController;
+import freebranch.modes.attributes.AttributeRegistry;
+import freebranch.modes.attributes.AttributeRegistryElement;
+import freebranch.modes.attributes.NodeAttributeTableModel;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.MindMapNodeModel;
+import freebranch.modes.mindmapmode.actions.xml.ActionPair;
 
 public class MindMapModeAttributeController implements AttributeController {
 	private static interface Visitor {
@@ -57,7 +57,7 @@ public class MindMapModeAttributeController implements AttributeController {
 		 * (non-Javadoc)
 		 * 
 		 * @see
-		 * freemind.modes.attributes.AttributeRegistry.Visitor#visit(freemind
+		 * freebranch.modes.attributes.AttributeRegistry.Visitor#visit(freemind
 		 * .modes.attributes.ConcreteAttributeTableModel)
 		 */
 		public void visit(NodeAttributeTableModel model) {
@@ -90,7 +90,7 @@ public class MindMapModeAttributeController implements AttributeController {
 		 * (non-Javadoc)
 		 * 
 		 * @see
-		 * freemind.modes.attributes.AttributeRegistry.Visitor#visit(freemind
+		 * freebranch.modes.attributes.AttributeRegistry.Visitor#visit(freemind
 		 * .modes.attributes.ConcreteAttributeTableModel)
 		 */
 		public void visit(NodeAttributeTableModel model) {
@@ -119,7 +119,7 @@ public class MindMapModeAttributeController implements AttributeController {
 		 * (non-Javadoc)
 		 * 
 		 * @see
-		 * freemind.modes.attributes.AttributeRegistry.Visitor#visit(freemind
+		 * freebranch.modes.attributes.AttributeRegistry.Visitor#visit(freemind
 		 * .modes.attributes.ConcreteAttributeTableModel)
 		 */
 		public void visit(NodeAttributeTableModel model) {
@@ -150,7 +150,7 @@ public class MindMapModeAttributeController implements AttributeController {
 		 * (non-Javadoc)
 		 * 
 		 * @see
-		 * freemind.modes.attributes.AttributeRegistry.Visitor#visit(freemind
+		 * freebranch.modes.attributes.AttributeRegistry.Visitor#visit(freemind
 		 * .modes.attributes.ConcreteAttributeTableModel)
 		 */
 		public void visit(NodeAttributeTableModel model) {

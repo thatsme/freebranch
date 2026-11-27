@@ -17,7 +17,7 @@
  *along with this program; if not, write to the Free Software
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package freemind.modes.mindmapmode.actions;
+package freebranch.modes.mindmapmode.actions;
 
 import java.awt.event.ActionEvent;
 import java.io.File;
@@ -26,11 +26,11 @@ import java.net.MalformedURLException;
 import javax.swing.AbstractAction;
 import javax.swing.JFileChooser;
 
-import freemind.main.FreeMindMain;
-import freemind.main.Tools;
-import freemind.modes.FreeMindFileDialog;
-import freemind.modes.MindMapNode;
-import freemind.modes.mindmapmode.MindMapController;
+import freebranch.main.FreeMindMain;
+import freebranch.main.Tools;
+import freebranch.modes.FreeMindFileDialog;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.mindmapmode.MindMapController;
 
 public class ImportFolderStructureAction extends AbstractAction {
 	// Logging:
@@ -67,7 +67,7 @@ public class ImportFolderStructureAction extends AbstractAction {
 																		 */
 						true);
 			} catch (Exception ex) {
-				freemind.main.Resources.getInstance().logException(ex);
+				freebranch.main.Resources.getInstance().logException(ex);
 			}
 			frame.setWaitingCursor(false);
 			frame.out("Folder structure imported.");

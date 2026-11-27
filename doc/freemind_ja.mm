@@ -3133,10 +3133,10 @@
     </p>
     <ul>
       <li>
-        node is the current node. It is a freemind.modes.MindMapNode. This node can be used to retrieve information about the contents, its children or its formatting. <i>Don't use the setter to change the node. Use the following instead:</i>
+        node is the current node. It is a freebranch.modes.MindMapNode. This node can be used to retrieve information about the contents, its children or its formatting. <i>Don't use the setter to change the node. Use the following instead:</i>
       </li>
       <li>
-        c is the current controller. It is a freemind.modes.mindmapmode.MindMapController. This controller <b>should</b>&#160; &#160;&#160;&#160;be used to change information. For example, if you want to change the nodes text or if you want to add children. The methods that can be used are sumarized in freemind.modes.mindmapmode.actions.MindMapActions.
+        c is the current controller. It is a freebranch.modes.mindmapmode.MindMapController. This controller <b>should</b>&#160; &#160;&#160;&#160;be used to change information. For example, if you want to change the nodes text or if you want to add children. The methods that can be used are sumarized in freebranch.modes.mindmapmode.actions.MindMapActions.
       </li>
     </ul>
     <p>
@@ -3238,31 +3238,31 @@ calcWork(c.getRootNode());</pre>
       <li>
         A very advanced example: the last script is integrated into a listener that detects node changes, so the sums are always recreated when a node is changed. This script introduces a new element in scripting: the &quot;cookies&quot;. It is a usual HashMap where scripts can store values that they need the next time, they are executed. For every map, there is a new cookie map, such that cookies are map local. Moreover, they are not stored persistently and are lost after termination of FreeMind or after closing a map. In this example, they serve as a static variable in which it is stored whether or not the script was already executed and which listener was used in order to deregister the old one first.<br />
 
-        <pre>class MyNodeListener implements freemind.modes.ModeController.NodeSelectionListener {
-	freemind.modes.mindmapmode.MindMapController c;
-        MyNodeListener(freemind.modes.mindmapmode.MindMapController con) {
+        <pre>class MyNodeListener implements freebranch.modes.ModeController.NodeSelectionListener {
+	freebranch.modes.mindmapmode.MindMapController c;
+        MyNodeListener(freebranch.modes.mindmapmode.MindMapController con) {
 		this.c = con;
 		}
 
 		/** 
          * Sent, if a node is changed
          * */
-        void onUpdateNodeHook(freemind.modes.MindMapNode node){		
+        void onUpdateNodeHook(freebranch.modes.MindMapNode node){		
 			calcWork(c.getRootNode());
 		};
 
         /** Is sent when a node is selected.
          */
-        void onSelectHook(freemind.view.mindmapview.NodeView node){};
+        void onSelectHook(freebranch.view.mindmapview.NodeView node){};
         /**
          * Is sent when a node is deselected.
          */
-        void onDeselectHook(freemind.view.mindmapview.NodeView node){};
+        void onDeselectHook(freebranch.view.mindmapview.NodeView node){};
 
 		/**
 		 * Is issued before a node is saved (eg. to save its notes, too, even if the notes is currently edited).
 		 */
-		void onSaveNode(freemind.modes.MindMapNode node){};
+		void onSaveNode(freebranch.modes.MindMapNode node){};
 
 def calcWork(child) {
 	def sum = 0;
@@ -3298,7 +3298,7 @@ import java.util.Comparator;
 import java.util.Iterator;
 import java.util.TreeSet;
 import java.util.Vector;
-import freemind.modes.MindMapNode;
+import freebranch.modes.MindMapNode;
 
 	class IconComparator implements java.util.Comparator {
 			int compare(java.lang.Object pArg0, java.lang.Object pArg1) {
@@ -3349,21 +3349,21 @@ import freemind.modes.MindMapNode;
       <li>
         A presentation script. Everytime you select a node, all other nodes are closed and this node is expanded by one. Just give it a try..<br />
 
-        <pre>class MyNodeListener implements freemind.modes.ModeController.NodeSelectionListener {
-	freemind.modes.mindmapmode.MindMapController c;
-        MyNodeListener(freemind.modes.mindmapmode.MindMapController con) {
+        <pre>class MyNodeListener implements freebranch.modes.ModeController.NodeSelectionListener {
+	freebranch.modes.mindmapmode.MindMapController c;
+        MyNodeListener(freebranch.modes.mindmapmode.MindMapController con) {
 		this.c = con;
 		}
 
 		/** 
          * Sent, if a node is changed
          * */
-        void onUpdateNodeHook(freemind.modes.MindMapNode node){		
+        void onUpdateNodeHook(freebranch.modes.MindMapNode node){		
 		};
 
         /** Is sent when a node is selected.
          */
-        void onSelectHook(freemind.view.mindmapview.NodeView node){
+        void onSelectHook(freebranch.view.mindmapview.NodeView node){
 			if(c.getSelecteds().size()&gt;1)
 				return;
 			// unfold node:
@@ -3380,12 +3380,12 @@ import freemind.modes.MindMapNode;
         /**
          * Is sent when a node is deselected.
          */
-        void onDeselectHook(freemind.view.mindmapview.NodeView node){};
+        void onDeselectHook(freebranch.view.mindmapview.NodeView node){};
 
 		/**
 		 * Is issued before a node is saved (eg. to save its notes, too, even if the notes is currently edited).
 		 */
-		void onSaveNode(freemind.modes.MindMapNode node){};
+		void onSaveNode(freebranch.modes.MindMapNode node){};
 def foldEverybody(child, exception) {
 		if(child == null || child.isRoot())
 			return;
@@ -3436,9 +3436,9 @@ c.registerNodeSelectionListener(newListener);</pre>
       name=&quot;<b>GroovyGroovy</b>&quot;
       documentation=&quot;<b>this is my first installed groovy script.</b>&quot;
       label=&quot;<b>plugins/GroovyScript1</b>&quot;
-      base=&quot;freemind.extensions.ModeControllerHookAdapter&quot;
+      base=&quot;freebranch.extensions.ModeControllerHookAdapter&quot;
       class_name=&quot;plugins.script.ScriptingEngine&quot;&gt;
-      &lt;plugin_mode class_name=&quot;freemind.modes.mindmapmode&quot;/&gt;
+      &lt;plugin_mode class_name=&quot;freebranch.modes.mindmapmode&quot;/&gt;
       &lt;plugin_menu location=&quot;<b>menu_bar/extras/first/scripting/groovy1</b>&quot;/&gt;
       &lt;plugin_property name=&quot;ScriptLocation&quot; value=&quot;<b>/home/foltin/test.groovy</b>&quot;/&gt;
       &lt;/plugin_action&gt;
@@ -3457,9 +3457,9 @@ c.registerNodeSelectionListener(newListener);</pre>
       documentation=&quot;this is my first installed groovy script.&quot;
       label=&quot;plugins/GroovyScript1&quot;
       <b>key_stroke=&quot;control shift M&quot; </b>
-      base=&quot;freemind.extensions.ModeControllerHookAdapter&quot;
+      base=&quot;freebranch.extensions.ModeControllerHookAdapter&quot;
       class_name=&quot;plugins.script.ScriptingEngine&quot;&gt;
-      &lt;plugin_mode class_name=&quot;freemind.modes.mindmapmode&quot;/&gt;
+      &lt;plugin_mode class_name=&quot;freebranch.modes.mindmapmode&quot;/&gt;
       &lt;plugin_menu location=&quot;menu_bar/extras/first/scripting/groovy1&quot;/&gt;
       &lt;plugin_property name=&quot;ScriptLocation&quot; value=&quot;/home/foltin/test.groovy&quot;/&gt;
       &lt;/plugin_action&gt;

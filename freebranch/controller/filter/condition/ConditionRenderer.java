@@ -21,7 +21,7 @@
  * Created on 06.05.2005
  *
  */
-package freemind.controller.filter.condition;
+package freebranch.controller.filter.condition;
 
 import java.awt.Color;
 import java.awt.Component;
@@ -31,8 +31,8 @@ import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.ListCellRenderer;
 
-import freemind.main.Resources;
-import freemind.modes.MindIcon;
+import freebranch.main.Resources;
+import freebranch.modes.MindIcon;
 
 ;
 

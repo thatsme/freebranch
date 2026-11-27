@@ -21,7 +21,7 @@
  */
 /*$Id: UndoAction.java,v 1.1.2.2.2.4 2006/11/26 10:20:44 dpolivaev Exp $*/
 
-package freemind.modes.mindmapmode.actions;
+package freebranch.modes.mindmapmode.actions;
 
 import java.awt.EventQueue;
 import java.awt.event.ActionEvent;
@@ -32,12 +32,12 @@ import java.util.logging.Logger;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
 
-import freemind.controller.actions.generated.instance.CompoundAction;
-import freemind.controller.actions.generated.instance.XmlAction;
-import freemind.main.Tools;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.actions.xml.AbstractXmlAction;
-import freemind.modes.mindmapmode.actions.xml.ActionPair;
+import freebranch.controller.actions.generated.instance.CompoundAction;
+import freebranch.controller.actions.generated.instance.XmlAction;
+import freebranch.main.Tools;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.actions.xml.AbstractXmlAction;
+import freebranch.modes.mindmapmode.actions.xml.ActionPair;
 
 public class UndoAction extends AbstractXmlAction {
 
@@ -77,7 +77,7 @@ public class UndoAction extends AbstractXmlAction {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.controller.actions.AbstractXmlAction#xmlActionPerformed(java
+	 * freebranch.controller.actions.AbstractXmlAction#xmlActionPerformed(java
 	 * .awt.event.ActionEvent)
 	 */
 	protected void xmlActionPerformed(ActionEvent arg0) {
@@ -155,7 +155,7 @@ public class UndoAction extends AbstractXmlAction {
 				maxEntries = new Integer(controller.getFrame().getProperty(
 						"undo_levels")).intValue();
 			} catch (NumberFormatException e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			}
 			while (actionPairList.size() > maxEntries) {
 				actionPairList.remove(actionPairList.size() - 1); // remove

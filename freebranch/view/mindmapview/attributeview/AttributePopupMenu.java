@@ -21,7 +21,7 @@
  * Created on 26.11.2005
  * Copyright (C) 2005 Dimitri Polivaev
  */
-package freemind.view.mindmapview.attributeview;
+package freebranch.view.mindmapview.attributeview;
 
 import java.awt.Component;
 import java.awt.EventQueue;
@@ -38,9 +38,9 @@ import javax.swing.JPopupMenu;
 import javax.swing.SwingUtilities;
 import javax.swing.table.JTableHeader;
 
-import freemind.main.Resources;
-import freemind.modes.attributes.AttributeTableLayoutModel;
-import freemind.modes.attributes.AttributeTableModel;
+import freebranch.main.Resources;
+import freebranch.modes.attributes.AttributeTableLayoutModel;
+import freebranch.modes.attributes.AttributeTableModel;
 
 /**
  * @author Dimitri Polivaev 26.11.2005

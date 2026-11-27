@@ -31,18 +31,18 @@ import java.util.Vector;
 import javax.swing.Action;
 import javax.swing.JMenuItem;
 
-import freemind.controller.Controller;
-import freemind.controller.MenuItemEnabledListener;
-import freemind.extensions.HookRegistration;
-import freemind.modes.MindMap;
-import freemind.modes.MindMapNode;
-import freemind.modes.ModeController;
-import freemind.modes.ModeController.NodeSelectionListener;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.actions.NodeHookAction;
-import freemind.modes.mindmapmode.hooks.MindMapNodeHookAdapter;
-import freemind.view.MapModule;
-import freemind.view.mindmapview.NodeView;
+import freebranch.controller.Controller;
+import freebranch.controller.MenuItemEnabledListener;
+import freebranch.extensions.HookRegistration;
+import freebranch.modes.MindMap;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.ModeController;
+import freebranch.modes.ModeController.NodeSelectionListener;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.actions.NodeHookAction;
+import freebranch.modes.mindmapmode.hooks.MindMapNodeHookAdapter;
+import freebranch.view.MapModule;
+import freebranch.view.mindmapview.NodeView;
 
 /**
  * @author foltin
@@ -196,7 +196,7 @@ public class NodeHistory extends MindMapNodeHookAdapter {
 		}
 
 		/* (non-Javadoc)
-		 * @see freemind.modes.ModeController.NodeSelectionListener#onSelectionChange(freemind.modes.MindMapNode, boolean)
+		 * @see freebranch.modes.ModeController.NodeSelectionListener#onSelectionChange(freebranch.modes.MindMapNode, boolean)
 		 */
 		public void onSelectionChange(NodeView pNode, boolean pIsSelected) {
 		}

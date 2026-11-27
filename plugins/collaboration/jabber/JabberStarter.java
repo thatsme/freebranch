@@ -25,8 +25,8 @@ package plugins.collaboration.jabber;
 
 import plugins.collaboration.jabber.mindmap.MapSharingController;
 import plugins.collaboration.jabber.view.MapSharingWizardView;
-import freemind.extensions.ModeControllerHookAdapter;
-import freemind.modes.mindmapmode.MindMapController;
+import freebranch.extensions.ModeControllerHookAdapter;
+import freebranch.modes.mindmapmode.MindMapController;
 
 /**
  * @author foltin

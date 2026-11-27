@@ -18,7 +18,7 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.view.mindmapview;
+package freebranch.view.mindmapview;
 
 import java.awt.BorderLayout;
 import java.awt.Graphics;
@@ -35,13 +35,13 @@ import java.net.URISyntaxException;
 import javax.imageio.ImageIO;
 import javax.swing.JPanel;
 
-import tests.freemind.FreeMindMainMock;
-import freemind.controller.Controller;
-import freemind.main.FreeMindMain;
-import freemind.main.Tools;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.MindMapMapModel;
-import freemind.modes.mindmapmode.MindMapMode;
+import tests.freebranch.FreeMindMainMock;
+import freebranch.controller.Controller;
+import freebranch.main.FreeMindMain;
+import freebranch.main.Tools;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.MindMapMapModel;
+import freebranch.modes.mindmapmode.MindMapMode;
 
 /**
  * @author foltin
@@ -53,7 +53,7 @@ public class IndependantMapViewCreator {
 		System.setProperty("java.awt.headless", "true");
 		if (args.length != 2) {
 			System.out
-					.println("Export map to png.\nUsage:\n java -jar lib/freemind.jar freemind.view.mindmapview.IndependantMapViewCreator <map_path>.mm <picture_path>.png");
+					.println("Export map to png.\nUsage:\n java -jar lib/freemind.jar freebranch.view.mindmapview.IndependantMapViewCreator <map_path>.mm <picture_path>.png");
 			System.exit(0);
 		}
 		FreeMindMainMock freeMindMain = new FreeMindMainMock();
@@ -65,15 +65,15 @@ public class IndependantMapViewCreator {
 			System.exit(0);
 		} catch (FileNotFoundException e) {
 			// TODO Auto-generated catch block
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 
 		} catch (URISyntaxException e) {
 			// TODO Auto-generated catch block
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 
 		}
 		System.err.println("Error.");
@@ -86,7 +86,7 @@ public class IndependantMapViewCreator {
 		Controller controller = new Controller(pFreeMindMain);
 		controller.initialization();
 		MindMapMode mode = new MindMapMode() {
-			public freemind.modes.ModeController createModeController() {
+			public freebranch.modes.ModeController createModeController() {
 				return new MindMapController(this) {
 					protected void init() {
 					}

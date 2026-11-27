@@ -18,7 +18,7 @@
  */
 
 
-package freemind.modes;
+package freebranch.modes;
 
 import java.awt.Color;
 import java.awt.Component;
@@ -37,17 +37,17 @@ import javax.swing.JPopupMenu;
 import javax.swing.JToolBar;
 import javax.swing.filechooser.FileFilter;
 
-import freemind.common.TextTranslator;
-import freemind.controller.Controller;
-import freemind.controller.MapModuleManager;
-import freemind.controller.StructuredMenuHolder;
-import freemind.extensions.HookFactory;
-import freemind.main.FreeMindMain;
-import freemind.main.XMLParseException;
-import freemind.modes.attributes.AttributeController;
-import freemind.view.MapModule;
-import freemind.view.mindmapview.MapView;
-import freemind.view.mindmapview.NodeView;
+import freebranch.common.TextTranslator;
+import freebranch.controller.Controller;
+import freebranch.controller.MapModuleManager;
+import freebranch.controller.StructuredMenuHolder;
+import freebranch.extensions.HookFactory;
+import freebranch.main.FreeMindMain;
+import freebranch.main.XMLParseException;
+import freebranch.modes.attributes.AttributeController;
+import freebranch.view.MapModule;
+import freebranch.view.mindmapview.MapView;
+import freebranch.view.mindmapview.NodeView;
 
 public interface ModeController extends TextTranslator {
 

@@ -30,13 +30,13 @@ import javax.imageio.ImageIO;
 
 import org.openstreetmap.gui.jmapviewer.Coordinate;
 
-import freemind.main.Resources;
-import freemind.main.Tools;
-import freemind.main.XMLElement;
-import freemind.modes.MindMapNode;
-import freemind.modes.common.plugins.MapNodePositionHolderBase;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.view.mindmapview.NodeView;
+import freebranch.main.Resources;
+import freebranch.main.Tools;
+import freebranch.main.XMLElement;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.common.plugins.MapNodePositionHolderBase;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.view.mindmapview.NodeView;
 
 /**
  * @author foltin
@@ -57,7 +57,7 @@ public class MapNodePositionHolder extends MapNodePositionHolderBase {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.extensions.NodeHookAdapter#invoke(freemind.modes.MindMapNode)
+	 * freebranch.extensions.NodeHookAdapter#invoke(freebranch.modes.MindMapNode)
 	 */
 	public void invoke(MindMapNode pNode) {
 		super.invoke(pNode);
@@ -88,7 +88,7 @@ public class MapNodePositionHolder extends MapNodePositionHolderBase {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.extensions.PermanentNodeHookAdapter#shutdownMapHook()
+	 * @see freebranch.extensions.PermanentNodeHookAdapter#shutdownMapHook()
 	 */
 	public void shutdownMapHook() {
 		getRegistration().deregisterMapNode(this);
@@ -99,7 +99,7 @@ public class MapNodePositionHolder extends MapNodePositionHolderBase {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.extensions.PermanentNodeHookAdapter#save(freemind.main.XMLElement
+	 * freebranch.extensions.PermanentNodeHookAdapter#save(freebranch.main.XMLElement
 	 * )
 	 */
 	public void save(XMLElement xml) {
@@ -138,7 +138,7 @@ public class MapNodePositionHolder extends MapNodePositionHolderBase {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.extensions.PermanentNodeHookAdapter#loadFrom(freemind.main.
+	 * @see freebranch.extensions.PermanentNodeHookAdapter#loadFrom(freebranch.main.
 	 * XMLElement)
 	 */
 	public void loadFrom(XMLElement pChild) {
@@ -167,7 +167,7 @@ public class MapNodePositionHolder extends MapNodePositionHolderBase {
 		try {
 			return Double.parseDouble((String) pObject);
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 			return 0.0;
 		}
 	}
@@ -183,7 +183,7 @@ public class MapNodePositionHolder extends MapNodePositionHolderBase {
 		try {
 			return Integer.parseInt((String) pObject);
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 			return 1;
 		}
 	}
@@ -268,7 +268,7 @@ public class MapNodePositionHolder extends MapNodePositionHolderBase {
 			imageTag = "<img src=\"" + Tools.fileToUrl(getTooltipFile(false))
 					+ "\"/>";
 		} catch (MalformedURLException e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 
 		}
 		return imageTag;
@@ -297,7 +297,7 @@ public class MapNodePositionHolder extends MapNodePositionHolderBase {
 					mTooltipFile.deleteOnExit();
 				}
 			} catch (IOException e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			}
 		} else {
 			String createdFileName = mapFile.getAbsolutePath() + "_map_"
@@ -325,7 +325,7 @@ public class MapNodePositionHolder extends MapNodePositionHolderBase {
 				ImageIO.write(tileImage.getImage(), "png", tooltipFile);
 				addTooltip();
 			} catch (IOException e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			}
 		} else {
 			tileImage = null;
@@ -369,7 +369,7 @@ public class MapNodePositionHolder extends MapNodePositionHolderBase {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.extensions.PermanentNodeHookAdapter#onViewCreatedHook(freemind
+	 * freebranch.extensions.PermanentNodeHookAdapter#onViewCreatedHook(freemind
 	 * .view.mindmapview.NodeView)
 	 */
 	public void onViewCreatedHook(NodeView pNodeView) {
@@ -382,7 +382,7 @@ public class MapNodePositionHolder extends MapNodePositionHolderBase {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.extensions.PermanentNodeHookAdapter#onViewRemovedHook(freemind
+	 * freebranch.extensions.PermanentNodeHookAdapter#onViewRemovedHook(freemind
 	 * .view.mindmapview.NodeView)
 	 */
 	public void onViewRemovedHook(NodeView pNodeView) {
@@ -401,7 +401,7 @@ public class MapNodePositionHolder extends MapNodePositionHolderBase {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.extensions.PermanentNodeHookAdapter#saveHtml(java.io.Writer)
+	 * freebranch.extensions.PermanentNodeHookAdapter#saveHtml(java.io.Writer)
 	 */
 	public void saveHtml(Writer pFileout) throws IOException {
 		super.saveHtml(pFileout);

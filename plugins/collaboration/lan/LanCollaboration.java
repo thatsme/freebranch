@@ -49,10 +49,10 @@ import javax.swing.ListSelectionModel;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 
-import freemind.controller.Controller;
-import freemind.main.Tools;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.hooks.MindMapHookAdapter;
+import freebranch.controller.Controller;
+import freebranch.main.Tools;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.hooks.MindMapHookAdapter;
 
 /**
  * Tools > Collaboration: "Share this map on the network" (or, for a shared
@@ -165,7 +165,7 @@ public class LanCollaboration extends MindMapHookAdapter {
 					mDialog.dispose();
 					new SessionDialog(mc, host).setVisible(true);
 				} catch (Exception ex) {
-					freemind.main.Resources.getInstance().logException(ex);
+					freebranch.main.Resources.getInstance().logException(ex);
 					error(mDialog, c, "lan_error_share", ex
 							.getLocalizedMessage());
 				}
@@ -347,7 +347,7 @@ public class LanCollaboration extends MindMapHookAdapter {
 						LanGuest.join(c, target, myName, pw);
 						SwingUtilities.invokeLater(this::close);
 					} catch (LanGuest.JoinException ex) {
-						freemind.main.Resources.getInstance().logException(ex);
+						freebranch.main.Resources.getInstance().logException(ex);
 						SwingUtilities.invokeLater(() -> {
 							join.setEnabled(true);
 							status.setText(" ");

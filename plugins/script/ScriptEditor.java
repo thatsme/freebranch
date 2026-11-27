@@ -29,12 +29,12 @@ import java.util.Vector;
 import plugins.script.ScriptEditorPanel.ScriptHolder;
 import plugins.script.ScriptEditorPanel.ScriptModel;
 import plugins.script.ScriptingEngine.ErrorHandler;
-import freemind.controller.actions.generated.instance.ScriptEditorWindowConfigurationStorage;
-import freemind.main.Tools.BooleanHolder;
-import freemind.modes.MindMapNode;
-import freemind.modes.attributes.Attribute;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.hooks.MindMapHookAdapter;
+import freebranch.controller.actions.generated.instance.ScriptEditorWindowConfigurationStorage;
+import freebranch.main.Tools.BooleanHolder;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.attributes.Attribute;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.hooks.MindMapHookAdapter;
 
 /**
  * @author foltin

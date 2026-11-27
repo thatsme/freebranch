@@ -2,6 +2,6 @@
 <plugin label="accessories.plugins.MacChanges">
 <!--	 Invoked directly by FreeMind. 
     <plugin_registration class_name="accessories.plugins.MacChanges">
-		<plugin_mode class_name="freemind.modes.mindmapmode"/>
+		<plugin_mode class_name="freebranch.modes.mindmapmode"/>
 	</plugin_registration> -->
 </plugin>

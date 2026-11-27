@@ -18,7 +18,7 @@
  */
 
 
-package freemind.modes;
+package freebranch.modes;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -27,7 +27,7 @@ import java.util.StringTokenizer;
 import java.util.TreeMap;
 import java.util.logging.Logger;
 
-import freemind.controller.Controller;
+import freebranch.controller.Controller;
 
 /**
  * This class creates all the modes that are available. To add your own mode,
@@ -95,7 +95,7 @@ public class ModesCreator {
 				mCreatedModes.put(modeName, mode);
 			} catch (Exception ex) {
 				logger.severe("Mode " + modeName + " could not be loaded.");
-				freemind.main.Resources.getInstance().logException(ex);
+				freebranch.main.Resources.getInstance().logException(ex);
 			}
 		}
 		return (Mode) mCreatedModes.get(modeName);

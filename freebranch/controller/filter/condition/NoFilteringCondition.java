@@ -21,15 +21,15 @@
  * Created on 18.04.2006
  * Created by Dimitri Polivaev
  */
-package freemind.controller.filter.condition;
+package freebranch.controller.filter.condition;
 
 import javax.swing.JComponent;
 import javax.swing.JLabel;
 
-import freemind.controller.Controller;
-import freemind.main.Resources;
-import freemind.main.XMLElement;
-import freemind.modes.MindMapNode;
+import freebranch.controller.Controller;
+import freebranch.main.Resources;
+import freebranch.main.XMLElement;
+import freebranch.modes.MindMapNode;
 
 public class NoFilteringCondition implements Condition {
 

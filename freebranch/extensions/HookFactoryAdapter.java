@@ -20,12 +20,12 @@
  * Created on 31.12.2005
  */
 /*$Id: HookFactoryAdapter.java,v 1.1.2.1.2.2 2006/07/25 20:28:20 christianfoltin Exp $*/
-package freemind.extensions;
+package freebranch.extensions;
 
 import java.util.HashMap;
 import java.util.Iterator;
 
-import freemind.modes.MindMapNode;
+import freebranch.modes.MindMapNode;
 
 /**
  * @author foltin

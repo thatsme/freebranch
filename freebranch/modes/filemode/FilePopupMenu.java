@@ -18,7 +18,7 @@
  */
 /*$Id: FilePopupMenu.java,v 1.8.34.1 2006/12/16 20:42:31 dpolivaev Exp $*/
 
-package freemind.modes.filemode;
+package freebranch.modes.filemode;
 
 import javax.swing.Action;
 import javax.swing.JMenuItem;

@@ -18,7 +18,7 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.modes.mindmapmode;
+package freebranch.modes.mindmapmode;
 
 import java.io.IOException;
 import java.io.OutputStream;
@@ -32,11 +32,11 @@ import java.util.ListIterator;
 import java.util.Set;
 import java.util.zip.ZipOutputStream;
 
-import freemind.modes.MindMapNode;
-import freemind.modes.attributes.AttributeRegistry;
-import freemind.modes.attributes.AttributeRegistryElement;
-import freemind.modes.attributes.NodeAttributeTableModel;
-import freemind.modes.attributes.PropertyType;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.attributes.AttributeRegistry;
+import freebranch.modes.attributes.AttributeRegistryElement;
+import freebranch.modes.attributes.NodeAttributeTableModel;
+import freebranch.modes.attributes.PropertyType;
 
 /**
  * A branch as an Excel workbook (.xlsx, Office Open XML): one row per node
@@ -76,7 +76,7 @@ public final class XlsxWriter {
 		if (attributes != null) {
 			for (int i = 0; i < attributes.getRowCount(); i++) {
 				String name = String.valueOf(attributes.getName(i));
-				if (!freemind.modes.attributes.MapSettings.isSetting(name)) {
+				if (!freebranch.modes.attributes.MapSettings.isSetting(name)) {
 					mNames.add(name);
 				}
 			}

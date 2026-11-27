@@ -1,4 +1,4 @@
-package freemind.common;
+package freebranch.common;
 
 /**
  * 

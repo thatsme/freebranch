@@ -18,11 +18,11 @@
  */
 /*$Id: FileEdgeModel.java,v 1.5 2001/03/24 22:45:46 ponder Exp $*/
 
-package freemind.modes.filemode;
+package freebranch.modes.filemode;
 
-import freemind.main.FreeMindMain;
-import freemind.modes.EdgeAdapter;
-import freemind.modes.MindMapNode;
+import freebranch.main.FreeMindMain;
+import freebranch.modes.EdgeAdapter;
+import freebranch.modes.MindMapNode;
 
 public class FileEdgeModel extends EdgeAdapter {
 

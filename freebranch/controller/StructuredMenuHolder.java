@@ -21,7 +21,7 @@
  */
 /*$Id: StructuredMenuHolder.java,v 1.1.4.7.4.11 2010/09/30 22:38:47 christianfoltin Exp $*/
 
-package freemind.controller;
+package freebranch.controller;
 
 import java.util.HashMap;
 import java.util.Iterator;
@@ -42,9 +42,9 @@ import javax.swing.JToolBar;
 import javax.swing.event.MenuEvent;
 import javax.swing.event.MenuListener;
 
-import freemind.main.HtmlTools;
-import freemind.main.Resources;
-import freemind.main.Tools;
+import freebranch.main.HtmlTools;
+import freebranch.main.Resources;
+import freebranch.main.Tools;
 
 /**
  * @author foltin
@@ -71,7 +71,7 @@ public class StructuredMenuHolder {
 
 	public StructuredMenuHolder() {
 		if (logger == null) {
-			logger = freemind.main.Resources.getInstance().getLogger(
+			logger = freebranch.main.Resources.getInstance().getLogger(
 					this.getClass().getName());
 		}
 		menuMap = new HashMap();
@@ -408,7 +408,7 @@ public class StructuredMenuHolder {
 		 * (non-Javadoc)
 		 * 
 		 * @see
-		 * freemind.controller.StructuredMenuHolder.MenuAdderCreator#createAdder
+		 * freebranch.controller.StructuredMenuHolder.MenuAdderCreator#createAdder
 		 * (javax.swing.JMenu)
 		 */
 		public MenuAdder createAdder(JMenu baseObject) {
@@ -485,7 +485,7 @@ public class StructuredMenuHolder {
 		 * (non-Javadoc)
 		 * 
 		 * @see
-		 * freemind.controller.StructuredMenuHolder.MenuAdderCreator#createAdder
+		 * freebranch.controller.StructuredMenuHolder.MenuAdderCreator#createAdder
 		 * (javax.swing.JMenu)
 		 */
 		public MenuAdder createAdder(JMenu baseObject) {

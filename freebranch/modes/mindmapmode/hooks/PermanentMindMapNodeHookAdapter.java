@@ -18,12 +18,12 @@
  */
 
 
-package freemind.modes.mindmapmode.hooks;
+package freebranch.modes.mindmapmode.hooks;
 
-import freemind.extensions.PermanentNodeHook;
-import freemind.extensions.PermanentNodeHookAdapter;
-import freemind.modes.MindMapNode;
-import freemind.modes.mindmapmode.MindMapController;
+import freebranch.extensions.PermanentNodeHook;
+import freebranch.extensions.PermanentNodeHookAdapter;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.mindmapmode.MindMapController;
 
 /**
  * Normal Permanent... enhanced by the getMindMapController method.

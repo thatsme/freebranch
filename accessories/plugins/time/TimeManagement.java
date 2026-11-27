@@ -62,13 +62,13 @@ import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 
-import freemind.controller.DatePicker;
-import freemind.main.Tools;
-import freemind.modes.MindMapNode;
-import freemind.modes.common.plugins.ReminderHookBase;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.hooks.MindMapHookAdapter;
-import freemind.view.mindmapview.NodeView;
+import freebranch.controller.DatePicker;
+import freebranch.main.Tools;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.common.plugins.ReminderHookBase;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.hooks.MindMapHookAdapter;
+import freebranch.view.mindmapview.NodeView;
 
 /**
  * Reminder popup (Tools > Reminder, Ctrl+T): a small window next to the

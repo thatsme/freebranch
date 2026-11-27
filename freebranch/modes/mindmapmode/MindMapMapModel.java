@@ -18,7 +18,7 @@
  */
 
 
-package freemind.modes.mindmapmode;
+package freebranch.modes.mindmapmode;
 
 import java.awt.Color;
 import java.awt.EventQueue;
@@ -50,25 +50,25 @@ import java.util.Vector;
 
 import javax.swing.JOptionPane;
 
-import freemind.common.OptionalDontShowMeAgainDialog;
-import freemind.common.UnicodeReader;
-import freemind.main.FreeMind;
-import freemind.main.FreeMindMain;
-import freemind.main.HtmlTools;
-import freemind.main.Resources;
-import freemind.main.Tools;
-import freemind.main.XMLParseException;
-import freemind.modes.MapAdapter;
-import freemind.modes.MindMapLinkRegistry;
-import freemind.modes.MindMapNode;
-import freemind.modes.ModeController;
-import freemind.modes.NodeAdapter;
+import freebranch.common.OptionalDontShowMeAgainDialog;
+import freebranch.common.UnicodeReader;
+import freebranch.main.FreeMind;
+import freebranch.main.FreeMindMain;
+import freebranch.main.HtmlTools;
+import freebranch.main.Resources;
+import freebranch.main.Tools;
+import freebranch.main.XMLParseException;
+import freebranch.modes.MapAdapter;
+import freebranch.modes.MindMapLinkRegistry;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.ModeController;
+import freebranch.modes.NodeAdapter;
 
 public class MindMapMapModel extends MapAdapter {
 
 	public static final String MAP_INITIAL_START = "<map version=\"";
 	public static final String RESTORE_MODE_MIND_MAP = "MindMap:";
-	public static final String FREEMIND_VERSION_UPDATER_XSLT = "freemind/modes/mindmapmode/freemind_version_updater.xslt";
+	public static final String FREEMIND_VERSION_UPDATER_XSLT = "freebranch/modes/mindmapmode/freemind_version_updater.xslt";
 	LockManager lockManager;
 	private MindMapLinkRegistry linkRegistry;
 	private Timer timerForAutomaticSaving;
@@ -154,7 +154,7 @@ public class MindMapMapModel extends MapAdapter {
 
 			return stringWriter.toString();
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 			return null;
 		}
 	}
@@ -173,7 +173,7 @@ public class MindMapMapModel extends MapAdapter {
 			return stringWriter.toString();
 
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 			return null;
 		}
 	}
@@ -189,7 +189,7 @@ public class MindMapMapModel extends MapAdapter {
 
 		} catch (Exception e) {
 			System.err.println("Error in MindMapMapModel.saveTXT(): ");
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 			return false;
 		}
 	}
@@ -204,7 +204,7 @@ public class MindMapMapModel extends MapAdapter {
 
 			return stringWriter.toString();
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 			return null;
 		}
 	}
@@ -247,7 +247,7 @@ public class MindMapMapModel extends MapAdapter {
 			fileout.write("}");
 			return true;
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 			return false;
 		}
 	}
@@ -301,7 +301,7 @@ public class MindMapMapModel extends MapAdapter {
 				getFrame().out(message);
 		} catch (Exception e) {
 			logger.severe("Error in MindMapMapModel.save(): ");
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		}
 		scheduleTimerForAutomaticSaving();
 		return false;
@@ -394,7 +394,7 @@ public class MindMapMapModel extends MapAdapter {
 					readOnly = false;
 				}
 			} catch (Exception e) { // Thrown by tryToLock
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 				getFrame().getController().informationMessage(
 						Tools.expandPlaceholders(
 								getText("locking_failed_by_open"),
@@ -536,7 +536,7 @@ public class MindMapMapModel extends MapAdapter {
 		} catch (Exception ex) {
 			String errorMessage = "Error while parsing file:" + ex;
 			System.err.println(errorMessage);
-			freemind.main.Resources.getInstance().logException(ex);
+			freebranch.main.Resources.getInstance().logException(ex);
 			MindMapXMLElement mapElement = new MindMapXMLElement(
 					mModeController);
 			NodeAdapter result = mapElement.createNodeAdapter(getFrame(), null);
@@ -568,7 +568,7 @@ public class MindMapMapModel extends MapAdapter {
 			}
 			in.close();
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 			return new StringBuffer();
 		}
 		return buffer;
@@ -727,7 +727,7 @@ public class MindMapMapModel extends MapAdapter {
 
 				writeSemaphoreFile(lockedSemaphoreFile);
 			} catch (Exception e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			}
 		}
 	}
@@ -764,7 +764,7 @@ public class MindMapMapModel extends MapAdapter {
 				new java.io.FileOutputStream(origin), "UTF-8")) {
 			out.write(mapFile != null ? mapFile.getAbsolutePath() : "");
 		} catch (IOException e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		}
 		if (deleteOnExit) {
 			origin.deleteOnExit();
@@ -799,7 +799,7 @@ public class MindMapMapModel extends MapAdapter {
 			try {
 				tryToLock(originalFile);
 			} catch (Exception e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			}
 		}
 		setSaved(false);
@@ -851,7 +851,7 @@ public class MindMapMapModel extends MapAdapter {
 										"FM_"
 												+ ((model.toString() == null) ? "unnamed"
 														: model.toString()),
-										freemind.main.FreeMindCommon.FREEMIND_FILE_EXTENSION,
+										freebranch.main.FreeMindCommon.FREEMIND_FILE_EXTENSION,
 										pathToStore);
 								if (filesShouldBeDeletedAfterShutdown)
 									tempFile.deleteOnExit();
@@ -859,7 +859,7 @@ public class MindMapMapModel extends MapAdapter {
 								System.err
 										.println("Error in automatic MindMapMapModel.save(): "
 												+ e.getMessage());
-								freemind.main.Resources.getInstance()
+								freebranch.main.Resources.getInstance()
 										.logException(e);
 								return;
 							}
@@ -878,16 +878,16 @@ public class MindMapMapModel extends MapAdapter {
 							System.err
 									.println("Error in automatic MindMapMapModel.save(): "
 											+ e.getMessage());
-							freemind.main.Resources.getInstance().logException(
+							freebranch.main.Resources.getInstance().logException(
 									e);
 						}
 						tempFileStack.add(tempFile); // add at the back.
 					}
 				});
 			} catch (InterruptedException e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			} catch (InvocationTargetException e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			}
 		}
 	}

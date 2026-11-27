@@ -18,7 +18,7 @@
  */
 
 
-package freemind.modes.schememode;
+package freebranch.modes.schememode;
 
 import java.io.BufferedWriter;
 import java.io.File;
@@ -33,9 +33,9 @@ import java.io.StreamTokenizer;
 import java.io.Writer;
 import java.net.URL;
 
-import freemind.main.FreeMindMain;
-import freemind.modes.MapAdapter;
-import freemind.modes.ModeController;
+import freebranch.main.FreeMindMain;
+import freebranch.modes.MapAdapter;
+import freebranch.modes.ModeController;
 
 public class SchemeMapModel extends MapAdapter {
 
@@ -66,7 +66,7 @@ public class SchemeMapModel extends MapAdapter {
 
 		} catch (Exception e) {
 			System.err.println("Error in SchemeMapModel.save: ");
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 			return false;
 		}
 	}
@@ -154,7 +154,7 @@ public class SchemeMapModel extends MapAdapter {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.modes.MindMap#getXml(java.io.Writer)
+	 * @see freebranch.modes.MindMap#getXml(java.io.Writer)
 	 */
 	public void getXml(Writer fileout) throws IOException {
 		fileout.write(getCode());
@@ -163,7 +163,7 @@ public class SchemeMapModel extends MapAdapter {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.modes.MindMap#getFilteredXml(java.io.Writer)
+	 * @see freebranch.modes.MindMap#getFilteredXml(java.io.Writer)
 	 */
 	public void getFilteredXml(Writer fileout) throws IOException {
 		// nothing.

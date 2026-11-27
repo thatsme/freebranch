@@ -21,17 +21,17 @@
  * Created on 18.06.2005
  * Copyright (C) 2005 Dimitri Polivaev
  */
-package freemind.view.mindmapview.attributeview;
+package freebranch.view.mindmapview.attributeview;
 
 import javax.swing.event.ChangeListener;
 import javax.swing.event.TableModelEvent;
 import javax.swing.event.TableModelListener;
 import javax.swing.table.AbstractTableModel;
 
-import freemind.modes.MindMapNode;
-import freemind.modes.attributes.AttributeRegistry;
-import freemind.modes.attributes.AttributeTableModel;
-import freemind.modes.attributes.NodeAttributeTableModel;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.attributes.AttributeRegistry;
+import freebranch.modes.attributes.AttributeTableModel;
+import freebranch.modes.attributes.NodeAttributeTableModel;
 
 /**
  * @author Dimitri Polivaev 18.06.2005

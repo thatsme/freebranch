@@ -20,7 +20,7 @@
  * Created on 10.01.2006
  */
 /*$Id: FreeMindCommon.java,v 1.1.2.2.2.39 2009/05/18 19:47:57 christianfoltin Exp $*/
-package freemind.main;
+package freebranch.main;
 
 import java.io.File;
 import java.io.IOException;
@@ -81,7 +81,7 @@ public class FreeMindCommon {
 				// if(languageResources == null)
 				defaultResources = getLanguageResources(DEFAULT_LANGUAGE);
 			} catch (Exception ex) {
-				freemind.main.Resources.getInstance().logException(ex);
+				freebranch.main.Resources.getInstance().logException(ex);
 				logger.severe("Error loading Resources");
 			}
 			// printResourceTable();
@@ -261,7 +261,7 @@ public class FreeMindCommon {
 			return new URLClassLoader(new URL[] { Tools.fileToUrl(new File(
 					getFreemindBaseDir())) }, classLoader);
 		} catch (MalformedURLException e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 			return classLoader;
 		}
 	}

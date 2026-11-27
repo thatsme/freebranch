@@ -30,16 +30,16 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.util.Vector;
 
-import freemind.common.NumberProperty;
-import freemind.common.StringProperty;
-import freemind.extensions.DontSaveMarker;
-import freemind.extensions.PermanentNodeHook;
-import freemind.main.Tools;
-import freemind.main.XMLElement;
-import freemind.modes.MindMapNode;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.actions.xml.ActionPair;
-import freemind.view.mindmapview.NodeView;
+import freebranch.common.NumberProperty;
+import freebranch.common.StringProperty;
+import freebranch.extensions.DontSaveMarker;
+import freebranch.extensions.PermanentNodeHook;
+import freebranch.main.Tools;
+import freebranch.main.XMLElement;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.actions.xml.ActionPair;
+import freebranch.view.mindmapview.NodeView;
 
 /**
  * @author foltin
@@ -112,7 +112,7 @@ public class DatabaseStarter extends DatabaseBasics implements
 			logger.info("Starting update thread...");
 			mUpdateThread.start();
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 			// TODO: Need a better message here.
 			controller.getController().errorMessage(e.getLocalizedMessage());
 			if (mUpdateThread != null) {
@@ -184,26 +184,26 @@ public class DatabaseStarter extends DatabaseBasics implements
 	}
 
 	/* (non-Javadoc)
-	 * @see freemind.extensions.PermanentNodeHook#executeTransaction(freemind.modes.mindmapmode.actions.xml.ActionPair)
+	 * @see freebranch.extensions.PermanentNodeHook#executeTransaction(freebranch.modes.mindmapmode.actions.xml.ActionPair)
 	 */
 	protected void executeTransaction(final ActionPair pair)
 			throws InterruptedException, InvocationTargetException {
 	}
 
 	/* (non-Javadoc)
-	 * @see freemind.extensions.PermanentNodeHook#registerFilter()
+	 * @see freebranch.extensions.PermanentNodeHook#registerFilter()
 	 */
 	public void registerFilter() {
 	}
 
 	/* (non-Javadoc)
-	 * @see freemind.extensions.PermanentNodeHook#deregisterFilter()
+	 * @see freebranch.extensions.PermanentNodeHook#deregisterFilter()
 	 */
 	public void deregisterFilter() {
 	}
 
 	/* (non-Javadoc)
-	 * @see freemind.extensions.PermanentNodeHook#filterAction(freemind.modes.mindmapmode.actions.xml.ActionPair)
+	 * @see freebranch.extensions.PermanentNodeHook#filterAction(freebranch.modes.mindmapmode.actions.xml.ActionPair)
 	 */
 	public ActionPair filterAction(ActionPair pPair) {
 		return null;
@@ -212,7 +212,7 @@ public class DatabaseStarter extends DatabaseBasics implements
 	}
 
 	/* (non-Javadoc)
-	 * @see freemind.extensions.PermanentNodeHook#saveHtml(java.io.Writer)
+	 * @see freebranch.extensions.PermanentNodeHook#saveHtml(java.io.Writer)
 	 */
 	public void saveHtml(Writer pFileout) {
 	}

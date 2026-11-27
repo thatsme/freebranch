@@ -17,7 +17,7 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.modes;
+package freebranch.modes;
 
 import java.awt.Color;
 import java.awt.Font;
@@ -47,23 +47,23 @@ import javax.swing.tree.MutableTreeNode;
 import javax.swing.tree.TreeNode;
 import javax.swing.tree.TreePath;
 
-import freemind.controller.Controller;
-import freemind.controller.filter.Filter;
-import freemind.controller.filter.FilterInfo;
-import freemind.extensions.DontSaveMarker;
-import freemind.extensions.NodeHook;
-import freemind.extensions.PermanentNodeHook;
-import freemind.main.FreeMind;
-import freemind.main.FreeMindCommon;
-import freemind.main.FreeMindMain;
-import freemind.main.HtmlTools;
-import freemind.main.Tools;
-import freemind.main.XMLElement;
-import freemind.modes.attributes.Attribute;
-import freemind.modes.attributes.NodeAttributeTableModel;
-import freemind.preferences.FreemindPropertyListener;
-import freemind.view.mindmapview.NodeView;
-import freemind.view.mindmapview.NodeViewVisitor;
+import freebranch.controller.Controller;
+import freebranch.controller.filter.Filter;
+import freebranch.controller.filter.FilterInfo;
+import freebranch.extensions.DontSaveMarker;
+import freebranch.extensions.NodeHook;
+import freebranch.extensions.PermanentNodeHook;
+import freebranch.main.FreeMind;
+import freebranch.main.FreeMindCommon;
+import freebranch.main.FreeMindMain;
+import freebranch.main.HtmlTools;
+import freebranch.main.Tools;
+import freebranch.main.XMLElement;
+import freebranch.modes.attributes.Attribute;
+import freebranch.modes.attributes.NodeAttributeTableModel;
+import freebranch.preferences.FreemindPropertyListener;
+import freebranch.view.mindmapview.NodeView;
+import freebranch.view.mindmapview.NodeViewVisitor;
 
 /**
  * This class represents a single Node of a Tree. It contains direct handles to
@@ -634,7 +634,7 @@ public abstract class NodeAdapter implements MindMapNode {
 			copy.setFolded(false);
 			return copy;
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 			return null;
 		}
 	}
@@ -689,7 +689,7 @@ public abstract class NodeAdapter implements MindMapNode {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.modes.MindMapNode#sortedChildrenUnfolded()
+	 * @see freebranch.modes.MindMapNode#sortedChildrenUnfolded()
 	 */
 	public ListIterator sortedChildrenUnfolded() {
 		if (children == null)
@@ -940,7 +940,7 @@ public abstract class NodeAdapter implements MindMapNode {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.modes.MindMapNode#addHook(freemind.modes.NodeHook)
+	 * @see freebranch.modes.MindMapNode#addHook(freebranch.modes.NodeHook)
 	 */
 	public PermanentNodeHook addHook(PermanentNodeHook hook) {
 		// add then
@@ -962,7 +962,7 @@ public abstract class NodeAdapter implements MindMapNode {
 			// FIXME: Do something special here, but in any case, do not add the
 			// hook
 			// to the activatedHooks:
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 			return;
 		}
 		if (hook instanceof PermanentNodeHook) {
@@ -1007,7 +1007,7 @@ public abstract class NodeAdapter implements MindMapNode {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.modes.MindMapNode#getHooks()
+	 * @see freebranch.modes.MindMapNode#getHooks()
 	 */
 	public List getHooks() {
 		if (hooks == null)
@@ -1018,7 +1018,7 @@ public abstract class NodeAdapter implements MindMapNode {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.modes.MindMapNode#getActivatedHooks()
+	 * @see freebranch.modes.MindMapNode#getActivatedHooks()
 	 */
 	public Collection getActivatedHooks() {
 		if (activatedHooks == null) {
@@ -1030,7 +1030,7 @@ public abstract class NodeAdapter implements MindMapNode {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.modes.MindMapNode#removeHook(freemind.modes.NodeHook)
+	 * @see freebranch.modes.MindMapNode#removeHook(freebranch.modes.NodeHook)
 	 */
 	public void removeHook(PermanentNodeHook hook) {
 		// the order is crucial here: the shutdown method should be able to
@@ -1060,7 +1060,7 @@ public abstract class NodeAdapter implements MindMapNode {
 			try {
 				removeHook(hook);
 			} catch (Exception e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			}
 		}
 	}
@@ -1092,7 +1092,7 @@ public abstract class NodeAdapter implements MindMapNode {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.modes.MindMapNode#getNodeId()
+	 * @see freebranch.modes.MindMapNode#getNodeId()
 	 */
 	public String getObjectId(ModeController controller) {
 		return controller.getNodeID(this);
@@ -1500,7 +1500,7 @@ public abstract class NodeAdapter implements MindMapNode {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.modes.MindMapNode#acceptViewVisitor(freemind.view.mindmapview
+	 * freebranch.modes.MindMapNode#acceptViewVisitor(freebranch.view.mindmapview
 	 * .NodeViewVisitor)
 	 */
 	public void acceptViewVisitor(NodeViewVisitor visitor) {

@@ -18,7 +18,7 @@
  */
 /*$Id: ExportBranchAction.java,v 1.1.2.8 2008/11/12 21:44:34 christianfoltin Exp $*/
 
-package freemind.modes.mindmapmode.actions;
+package freebranch.modes.mindmapmode.actions;
 
 import java.awt.event.ActionEvent;
 import java.io.File;
@@ -29,13 +29,13 @@ import javax.swing.AbstractAction;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
-import freemind.main.Tools;
-import freemind.modes.FreeMindFileDialog;
-import freemind.modes.MindMapNode;
-import freemind.modes.ModeController;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.MindMapMapModel;
-import freemind.modes.mindmapmode.MindMapNodeModel;
+import freebranch.main.Tools;
+import freebranch.modes.FreeMindFileDialog;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.ModeController;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.MindMapMapModel;
+import freebranch.modes.mindmapmode.MindMapNodeModel;
 
 /** */
 public class ExportBranchAction extends AbstractAction {
@@ -67,7 +67,7 @@ public class ExportBranchAction extends AbstractAction {
 		// branch should be stored
 		FreeMindFileDialog chooser = mMindMapController.getFileChooser();
 		chooser.setSelectedFile(new File(Tools.getFileNameProposal(node)
-				+ freemind.main.FreeMindCommon.FREEMIND_FILE_EXTENSION));
+				+ freebranch.main.FreeMindCommon.FREEMIND_FILE_EXTENSION));
 		int returnVal = chooser.showSaveDialog(mMindMapController
 				.getSelectedView());
 		if (returnVal == JFileChooser.APPROVE_OPTION) {
@@ -75,11 +75,11 @@ public class ExportBranchAction extends AbstractAction {
 			URL link;
 			// Force the extension to be .mm
 			String ext = Tools.getExtension(chosenFile.getName());
-			if (!ext.equals(freemind.main.FreeMindCommon.FREEMIND_FILE_EXTENSION_WITHOUT_DOT)) {
+			if (!ext.equals(freebranch.main.FreeMindCommon.FREEMIND_FILE_EXTENSION_WITHOUT_DOT)) {
 				chosenFile = new File(
 						chosenFile.getParent(),
 						chosenFile.getName()
-								+ freemind.main.FreeMindCommon.FREEMIND_FILE_EXTENSION);
+								+ freebranch.main.FreeMindCommon.FREEMIND_FILE_EXTENSION);
 			}
 			try {
 				link = Tools.fileToUrl(chosenFile);
@@ -139,4 +139,4 @@ public class ExportBranchAction extends AbstractAction {
 }
 
 // private static java.util.logging.Logger logger =
-// freemind.main.Resources.getInstance().getLogger(ExportBranchAction.class.getName());
+// freebranch.main.Resources.getInstance().getLogger(ExportBranchAction.class.getName());

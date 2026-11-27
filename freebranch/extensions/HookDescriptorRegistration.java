@@ -20,13 +20,13 @@
  * Created on 18.08.2006
  */
 /*$Id: HookDescriptorRegistration.java,v 1.1.2.1 2006/08/20 19:34:25 christianfoltin Exp $*/
-package freemind.extensions;
+package freebranch.extensions;
 
 import java.util.List;
 
-import freemind.controller.actions.generated.instance.Plugin;
-import freemind.controller.actions.generated.instance.PluginRegistration;
-import freemind.main.FreeMindMain;
+import freebranch.controller.actions.generated.instance.Plugin;
+import freebranch.controller.actions.generated.instance.PluginRegistration;
+import freebranch.main.FreeMindMain;
 
 /**
  * @author foltin

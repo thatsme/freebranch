@@ -18,11 +18,11 @@
  */
 
 
-package freemind.modes.mindmapmode.actions;
+package freebranch.modes.mindmapmode.actions;
 
 import java.awt.event.ActionEvent;
 
-import freemind.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.MindMapController;
 
 /** */
 public class SelectBranchAction extends FreemindAction {

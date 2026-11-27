@@ -52,21 +52,21 @@ import plugins.map.FreeMindMapController.CursorPositionListener;
 import plugins.map.MapNodePositionHolder.MapNodePositionListener;
 import plugins.map.Registration.NodeVisibilityListener;
 import accessories.plugins.time.TableSorter;
-import freemind.common.TextTranslator;
-import freemind.controller.MapModuleManager.MapModuleChangeObserver;
-import freemind.controller.actions.generated.instance.MapLocationStorage;
-import freemind.controller.actions.generated.instance.MapWindowConfigurationStorage;
-import freemind.controller.actions.generated.instance.Place;
-import freemind.controller.actions.generated.instance.TableColumnSetting;
-import freemind.main.Resources;
-import freemind.main.Tools;
-import freemind.modes.MindMapNode;
-import freemind.modes.Mode;
-import freemind.modes.ModeController.NodeSelectionListener;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.hooks.MindMapHookAdapter;
-import freemind.view.MapModule;
-import freemind.view.mindmapview.NodeView;
+import freebranch.common.TextTranslator;
+import freebranch.controller.MapModuleManager.MapModuleChangeObserver;
+import freebranch.controller.actions.generated.instance.MapLocationStorage;
+import freebranch.controller.actions.generated.instance.MapWindowConfigurationStorage;
+import freebranch.controller.actions.generated.instance.Place;
+import freebranch.controller.actions.generated.instance.TableColumnSetting;
+import freebranch.main.Resources;
+import freebranch.main.Tools;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.Mode;
+import freebranch.modes.ModeController.NodeSelectionListener;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.hooks.MindMapHookAdapter;
+import freebranch.view.MapModule;
+import freebranch.view.mindmapview.NodeView;
 
 /**
  * 
@@ -316,7 +316,7 @@ public class MapDialog extends MindMapHookAdapter implements
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.extensions.HookAdapter#startupMapHook()
+	 * @see freebranch.extensions.HookAdapter#startupMapHook()
 	 */
 	public void startupMapHook() {
 		super.startupMapHook();
@@ -775,9 +775,9 @@ public class MapDialog extends MindMapHookAdapter implements
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.controller.MapModuleManager.MapModuleChangeObserver#
-	 * isMapModuleChangeAllowed(freemind.view.MapModule, freemind.modes.Mode,
-	 * freemind.view.MapModule, freemind.modes.Mode)
+	 * @see freebranch.controller.MapModuleManager.MapModuleChangeObserver#
+	 * isMapModuleChangeAllowed(freebranch.view.MapModule, freebranch.modes.Mode,
+	 * freebranch.view.MapModule, freebranch.modes.Mode)
 	 */
 	public boolean isMapModuleChangeAllowed(MapModule pOldMapModule,
 			Mode pOldMode, MapModule pNewMapModule, Mode pNewMode) {
@@ -787,9 +787,9 @@ public class MapDialog extends MindMapHookAdapter implements
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.controller.MapModuleManager.MapModuleChangeObserver#
-	 * beforeMapModuleChange(freemind.view.MapModule, freemind.modes.Mode,
-	 * freemind.view.MapModule, freemind.modes.Mode)
+	 * @see freebranch.controller.MapModuleManager.MapModuleChangeObserver#
+	 * beforeMapModuleChange(freebranch.view.MapModule, freebranch.modes.Mode,
+	 * freebranch.view.MapModule, freebranch.modes.Mode)
 	 */
 	public void beforeMapModuleChange(MapModule pOldMapModule, Mode pOldMode,
 			MapModule pNewMapModule, Mode pNewMode) {
@@ -799,8 +799,8 @@ public class MapDialog extends MindMapHookAdapter implements
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.controller.MapModuleManager.MapModuleChangeObserver#afterMapClose
-	 * (freemind.view.MapModule, freemind.modes.Mode)
+	 * freebranch.controller.MapModuleManager.MapModuleChangeObserver#afterMapClose
+	 * (freebranch.view.MapModule, freebranch.modes.Mode)
 	 */
 	public void afterMapClose(MapModule pOldMapModule, Mode pOldMode) {
 		disposeDialog();
@@ -809,9 +809,9 @@ public class MapDialog extends MindMapHookAdapter implements
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.controller.MapModuleManager.MapModuleChangeObserver#
-	 * afterMapModuleChange(freemind.view.MapModule, freemind.modes.Mode,
-	 * freemind.view.MapModule, freemind.modes.Mode)
+	 * @see freebranch.controller.MapModuleManager.MapModuleChangeObserver#
+	 * afterMapModuleChange(freebranch.view.MapModule, freebranch.modes.Mode,
+	 * freebranch.view.MapModule, freebranch.modes.Mode)
 	 */
 	public void afterMapModuleChange(MapModule pOldMapModule, Mode pOldMode,
 			MapModule pNewMapModule, Mode pNewMode) {
@@ -821,7 +821,7 @@ public class MapDialog extends MindMapHookAdapter implements
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.controller.MapModuleManager.MapModuleChangeObserver#
+	 * @see freebranch.controller.MapModuleManager.MapModuleChangeObserver#
 	 * numberOfOpenMapInformation(int, int)
 	 */
 	public void numberOfOpenMapInformation(int pNumber, int pIndex) {
@@ -854,8 +854,8 @@ public class MapDialog extends MindMapHookAdapter implements
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.modes.ModeController.NodeSelectionListener#onUpdateNodeHook(
-	 * freemind.modes.MindMapNode)
+	 * freebranch.modes.ModeController.NodeSelectionListener#onUpdateNodeHook(
+	 * freebranch.modes.MindMapNode)
 	 */
 	public void onUpdateNodeHook(MindMapNode pNode) {
 		// update MapMarkerLocation if present:
@@ -873,7 +873,7 @@ public class MapDialog extends MindMapHookAdapter implements
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.modes.ModeController.NodeSelectionListener#onSelectHook(freemind
+	 * freebranch.modes.ModeController.NodeSelectionListener#onSelectHook(freemind
 	 * .view.mindmapview.NodeView)
 	 */
 	public void onFocusNode(NodeView pNode) {
@@ -897,7 +897,7 @@ public class MapDialog extends MindMapHookAdapter implements
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.modes.ModeController.NodeSelectionListener#onDeselectHook(freemind
+	 * freebranch.modes.ModeController.NodeSelectionListener#onDeselectHook(freemind
 	 * .view.mindmapview.NodeView)
 	 */
 	public void onLostFocusNode(NodeView pNode) {
@@ -908,7 +908,7 @@ public class MapDialog extends MindMapHookAdapter implements
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.modes.ModeController.NodeSelectionListener#onSaveNode(freemind
+	 * freebranch.modes.ModeController.NodeSelectionListener#onSaveNode(freemind
 	 * .modes.MindMapNode)
 	 */
 	public void onSaveNode(MindMapNode pNode) {
@@ -918,8 +918,8 @@ public class MapDialog extends MindMapHookAdapter implements
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.modes.ModeController.NodeSelectionListener#onSelectionChange
-	 * (freemind.modes.MindMapNode, boolean)
+	 * freebranch.modes.ModeController.NodeSelectionListener#onSelectionChange
+	 * (freebranch.modes.MindMapNode, boolean)
 	 */
 	public void onSelectionChange(NodeView pNode, boolean pIsSelected) {
 		selectMapPosition(pNode, pIsSelected);

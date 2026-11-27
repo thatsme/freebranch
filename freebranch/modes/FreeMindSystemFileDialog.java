@@ -18,7 +18,7 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.modes;
+package freebranch.modes;
 
 import java.awt.Component;
 import java.awt.HeadlessException;
@@ -63,7 +63,7 @@ public class FreeMindSystemFileDialog implements FreeMindFileDialog {
 					mListener.setChosenDirectory(dir);
 				}
 			} catch (Exception e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			}
 		}
 		return JFileChooser.APPROVE_OPTION;

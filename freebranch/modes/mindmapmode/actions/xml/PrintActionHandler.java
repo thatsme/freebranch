@@ -21,10 +21,10 @@
  */
 
 
-package freemind.modes.mindmapmode.actions.xml;
+package freebranch.modes.mindmapmode.actions.xml;
 
-import freemind.controller.actions.generated.instance.XmlAction;
-import freemind.modes.mindmapmode.MindMapController;
+import freebranch.controller.actions.generated.instance.XmlAction;
+import freebranch.modes.mindmapmode.MindMapController;
 
 /**
  * @author foltin
@@ -51,7 +51,7 @@ public class PrintActionHandler implements ActionHandler {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.controller.actions.ActionHandler#startTransaction(java.lang.
+	 * freebranch.controller.actions.ActionHandler#startTransaction(java.lang.
 	 * String)
 	 */
 	public void startTransaction(String name) {
@@ -62,7 +62,7 @@ public class PrintActionHandler implements ActionHandler {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.controller.actions.ActionHandler#endTransaction(java.lang.String
+	 * freebranch.controller.actions.ActionHandler#endTransaction(java.lang.String
 	 * )
 	 */
 	public void endTransaction(String name) {
@@ -73,7 +73,7 @@ public class PrintActionHandler implements ActionHandler {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.controller.actions.ActionHandler#executeAction(freemind.controller
+	 * freebranch.controller.actions.ActionHandler#executeAction(freebranch.controller
 	 * .actions.ActionPair)
 	 */
 	public void executeAction(XmlAction action) {

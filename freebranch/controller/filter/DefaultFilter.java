@@ -21,17 +21,17 @@
  * Created on 07.05.2005
  *
  */
-package freemind.controller.filter;
+package freebranch.controller.filter;
 
 import java.util.LinkedList;
 import java.util.ListIterator;
 
-import freemind.controller.Controller;
-import freemind.controller.filter.condition.Condition;
-import freemind.modes.MindMap;
-import freemind.modes.MindMapNode;
-import freemind.view.mindmapview.MapView;
-import freemind.view.mindmapview.NodeView;
+import freebranch.controller.Controller;
+import freebranch.controller.filter.condition.Condition;
+import freebranch.modes.MindMap;
+import freebranch.modes.MindMapNode;
+import freebranch.view.mindmapview.MapView;
+import freebranch.view.mindmapview.NodeView;
 
 /**
  * @author dimitri 07.05.2005
@@ -59,7 +59,7 @@ public class DefaultFilter implements Filter {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.controller.filter.Filter#applyFilter(freemind.modes.MindMap)
+	 * freebranch.controller.filter.Filter#applyFilter(freebranch.modes.MindMap)
 	 */
 	public void applyFilter(Controller c) {
 		if (condition != null) {
@@ -150,7 +150,7 @@ public class DefaultFilter implements Filter {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.controller.filter.Filter#isVisible(freemind.modes.MindMapNode)
+	 * freebranch.controller.filter.Filter#isVisible(freebranch.modes.MindMapNode)
 	 */
 	public boolean isVisible(MindMapNode node) {
 		if (condition == null)
@@ -172,7 +172,7 @@ public class DefaultFilter implements Filter {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.controller.filter.Filter#areMatchedShown()
+	 * @see freebranch.controller.filter.Filter#areMatchedShown()
 	 */
 	public boolean areMatchedShown() {
 		return true;
@@ -181,7 +181,7 @@ public class DefaultFilter implements Filter {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.controller.filter.Filter#areHiddenShown()
+	 * @see freebranch.controller.filter.Filter#areHiddenShown()
 	 */
 	public boolean areHiddenShown() {
 		return false;
@@ -190,7 +190,7 @@ public class DefaultFilter implements Filter {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.controller.filter.Filter#areAncestorsShown()
+	 * @see freebranch.controller.filter.Filter#areAncestorsShown()
 	 */
 	public boolean areAncestorsShown() {
 		return 0 != (options & FILTER_SHOW_ANCESTOR);
@@ -199,7 +199,7 @@ public class DefaultFilter implements Filter {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.controller.filter.Filter#areDescendantsShown()
+	 * @see freebranch.controller.filter.Filter#areDescendantsShown()
 	 */
 	public boolean areDescendantsShown() {
 		return 0 != (options & FILTER_SHOW_DESCENDANT);
@@ -208,7 +208,7 @@ public class DefaultFilter implements Filter {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.controller.filter.Filter#areEclipsedShown()
+	 * @see freebranch.controller.filter.Filter#areEclipsedShown()
 	 */
 	public boolean areEclipsedShown() {
 		return true;

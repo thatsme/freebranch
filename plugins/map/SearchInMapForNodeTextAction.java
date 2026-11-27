@@ -26,12 +26,12 @@ import java.util.List;
 
 import javax.swing.JOptionPane;
 
-import freemind.common.OptionalDontShowMeAgainDialog;
-import freemind.common.TextTranslator;
-import freemind.main.FreeMind;
-import freemind.main.HtmlTools;
-import freemind.modes.MindMapNode;
-import freemind.modes.mindmapmode.hooks.MindMapNodeHookAdapter;
+import freebranch.common.OptionalDontShowMeAgainDialog;
+import freebranch.common.TextTranslator;
+import freebranch.main.FreeMind;
+import freebranch.main.HtmlTools;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.mindmapmode.hooks.MindMapNodeHookAdapter;
 
 /**
  * @author foltin
@@ -49,7 +49,7 @@ public class SearchInMapForNodeTextAction extends MindMapNodeHookAdapter {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.extensions.NodeHookAdapter#invoke(freemind.modes.MindMapNode)
+	 * freebranch.extensions.NodeHookAdapter#invoke(freebranch.modes.MindMapNode)
 	 */
 	public void invoke(MindMapNode pNode) {
 		// generate string to search for

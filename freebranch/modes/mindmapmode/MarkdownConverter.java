@@ -18,7 +18,7 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.modes.mindmapmode;
+package freebranch.modes.mindmapmode;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,8 +26,8 @@ import java.util.ListIterator;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import freemind.main.HtmlTools;
-import freemind.modes.MindMapNode;
+import freebranch.main.HtmlTools;
+import freebranch.modes.MindMapNode;
 
 /**
  * Converts between maps and Markdown.
@@ -134,7 +134,7 @@ public final class MarkdownConverter {
 	/** The node's properties as {name, stored value}, non-empty only. */
 	private static List properties(MindMapNode node) {
 		List result = new ArrayList();
-		freemind.modes.attributes.NodeAttributeTableModel attributes = node
+		freebranch.modes.attributes.NodeAttributeTableModel attributes = node
 				.getAttributes();
 		if (attributes == null) {
 			return result;
@@ -143,7 +143,7 @@ public final class MarkdownConverter {
 			Object v = attributes.getValue(i);
 			String value = v == null ? "" : oneLine(v.toString());
 			if (value.length() > 0
-					&& !freemind.modes.attributes.MapSettings
+					&& !freebranch.modes.attributes.MapSettings
 							.isSetting(attributes.getName(i))) {
 				result.add(new String[] {
 						oneLine(String.valueOf(attributes.getName(i))), value });

@@ -18,15 +18,15 @@
  */
 /*$Id: LinkAdapter.java,v 1.3.18.2.4.1 2007/05/06 21:12:19 christianfoltin Exp $*/
 
-package freemind.modes;
+package freebranch.modes;
 
 import java.awt.Color;
 
-import freemind.controller.Controller;
-import freemind.main.FreeMind;
-import freemind.main.FreeMindMain;
-import freemind.main.Tools;
-import freemind.preferences.FreemindPropertyListener;
+import freebranch.controller.Controller;
+import freebranch.main.FreeMind;
+import freebranch.main.FreeMindMain;
+import freebranch.main.Tools;
+import freebranch.preferences.FreemindPropertyListener;
 
 public abstract class LinkAdapter extends LineAdapter implements MindMapLink {
 

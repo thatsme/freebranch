@@ -79,25 +79,25 @@ import org.openstreetmap.gui.jmapviewer.interfaces.TileSource;
 import org.openstreetmap.gui.jmapviewer.tilesources.AbstractOsmTileSource;
 import org.openstreetmap.gui.jmapviewer.tilesources.OsmTileSource;
 
-import freemind.common.FreeMindTask;
-import freemind.common.XmlBindingTools;
-import freemind.controller.MenuItemEnabledListener;
-import freemind.controller.MenuItemSelectedListener;
-import freemind.controller.StructuredMenuHolder;
-import freemind.controller.actions.generated.instance.Place;
-import freemind.controller.actions.generated.instance.Result;
-import freemind.controller.actions.generated.instance.Reversegeocode;
-import freemind.controller.actions.generated.instance.Searchresults;
-import freemind.extensions.ExportHook;
-import freemind.main.Resources;
-import freemind.main.Tools;
-import freemind.modes.MindMapNode;
-import freemind.modes.ModeController;
-import freemind.modes.common.plugins.MapNodePositionHolderBase;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.view.mindmapview.EditNodeBase;
-import freemind.view.mindmapview.EditNodeTextField;
-import freemind.view.mindmapview.NodeView;
+import freebranch.common.FreeMindTask;
+import freebranch.common.XmlBindingTools;
+import freebranch.controller.MenuItemEnabledListener;
+import freebranch.controller.MenuItemSelectedListener;
+import freebranch.controller.StructuredMenuHolder;
+import freebranch.controller.actions.generated.instance.Place;
+import freebranch.controller.actions.generated.instance.Result;
+import freebranch.controller.actions.generated.instance.Reversegeocode;
+import freebranch.controller.actions.generated.instance.Searchresults;
+import freebranch.extensions.ExportHook;
+import freebranch.main.Resources;
+import freebranch.main.Tools;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.ModeController;
+import freebranch.modes.common.plugins.MapNodePositionHolderBase;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.view.mindmapview.EditNodeBase;
+import freebranch.view.mindmapview.EditNodeTextField;
+import freebranch.view.mindmapview.NodeView;
 
 /**
  * Default map controller which implements map moving by pressing the right
@@ -168,7 +168,7 @@ public class FreeMindMapController extends JMapController implements
 
 	private static final long WHEEL_ZOOM_MINIMAL_TIME_BETWEEN_CHANGES = 333;
 
-	protected static java.util.logging.Logger logger = freemind.main.Resources
+	protected static java.util.logging.Logger logger = freebranch.main.Resources
 			.getInstance().getLogger("plugins.map.FreeMindMapController");
 
 	private JPopupMenu mPopupMenu = new JPopupMenu();
@@ -393,7 +393,7 @@ public class FreeMindMapController extends JMapController implements
 		 * (non-Javadoc)
 		 * 
 		 * @see
-		 * freemind.controller.MenuItemSelectedListener#isSelected(javax.swing
+		 * freebranch.controller.MenuItemSelectedListener#isSelected(javax.swing
 		 * .JMenuItem, javax.swing.Action)
 		 */
 		public boolean isSelected(JMenuItem pCheckItem, Action pAction) {
@@ -752,7 +752,7 @@ public class FreeMindMapController extends JMapController implements
 				int zoom = Integer.parseInt(splitResult[2]);
 				return new PositionHolder(lat, lon, zoom);
 			} catch (Exception e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 				return null;
 			}
 		}
@@ -1173,7 +1173,7 @@ public class FreeMindMapController extends JMapController implements
 				ImageIO.write(myImage, "png", out);
 				out.close();
 			} catch (IOException e1) {
-				freemind.main.Resources.getInstance().logException(e1);
+				freebranch.main.Resources.getInstance().logException(e1);
 			}
 			map.setZoomContolsVisible(zoomContolsVisible);
 			mMindMapController.getFrame().setWaitingCursor(false);
@@ -2178,7 +2178,7 @@ public class FreeMindMapController extends JMapController implements
 				}
 			}
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 			returnValue = false;
 		}
 		setCursor(Cursor.DEFAULT_CURSOR, false);
@@ -2201,7 +2201,7 @@ public class FreeMindMapController extends JMapController implements
 					.getInstance().unMarshall(result);
 			return reversegeocode;
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		}
 		return null;
 	}
@@ -2376,7 +2376,7 @@ public class FreeMindMapController extends JMapController implements
 		} catch (Exception e) {
 			logger.fine("Searching for " + b.toString() + " gave an error");
 			final String errorString = e.toString();
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 			logger.warning("Result was " + result);
 			results.addPlace(getErrorPlace(errorString, "ERROR"));
 		}
@@ -2638,7 +2638,7 @@ public class FreeMindMapController extends JMapController implements
 		/*
 		 * (non-Javadoc)
 		 * 
-		 * @see freemind.common.FreeMindTask#processAction()
+		 * @see freebranch.common.FreeMindTask#processAction()
 		 */
 		protected boolean processAction() throws Exception {
 			int selIndex = getRounds();

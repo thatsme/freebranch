@@ -21,7 +21,7 @@
  */
 /*$Id: UndoEventReceiver.java,v 1.1.4.2 2005/02/13 22:39:56 christianfoltin Exp $*/
 
-package freemind.extensions;
+package freebranch.extensions;
 
 /**
  * This is a marker interface for hooks. If a PermanentNodeHook implements this

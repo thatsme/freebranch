@@ -18,14 +18,14 @@
  */
 /*$Id: BrowseNodeModel.java,v 1.7.18.1.14.2 2008/05/26 19:25:07 christianfoltin Exp $*/
 
-package freemind.modes.browsemode;
+package freebranch.modes.browsemode;
 
 import java.util.LinkedList;
 
-import freemind.main.FreeMindMain;
-import freemind.main.XMLElement;
-import freemind.modes.MindMap;
-import freemind.modes.NodeAdapter;
+import freebranch.main.FreeMindMain;
+import freebranch.main.XMLElement;
+import freebranch.modes.MindMap;
+import freebranch.modes.NodeAdapter;
 
 /**
  * This class represents a single Node of a Tree. It contains direct handles to

@@ -39,7 +39,7 @@ import javax.imageio.ImageIO;
 import org.openstreetmap.gui.jmapviewer.Tile;
 import org.openstreetmap.gui.jmapviewer.TileController;
 
-import freemind.main.Tools;
+import freebranch.main.Tools;
 
 public class TileImage implements ImageObserver {
 
@@ -122,7 +122,7 @@ public class TileImage implements ImageObserver {
 			mTilesPresent = false;
 			mImageCreated = true;
 		} catch (IOException e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		}
 	}
 
@@ -132,7 +132,7 @@ public class TileImage implements ImageObserver {
 			mTilesPresent = false;
 			mImageCreated = true;
 		} catch (IOException e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		}
 	}
 	
@@ -143,7 +143,7 @@ public class TileImage implements ImageObserver {
 			stream.close();
 			return Tools.toBase64(stream.toByteArray());
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		}
 		return null;
 

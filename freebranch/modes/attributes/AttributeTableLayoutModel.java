@@ -21,7 +21,7 @@
  * Created on 24.07.2005
  * Copyright (C) 2005 Dimitri Polivaev
  */
-package freemind.modes.attributes;
+package freebranch.modes.attributes;
 
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.EventListenerList;

@@ -25,10 +25,10 @@ package accessories.plugins;
 
 import javax.swing.JOptionPane;
 
-import freemind.controller.actions.generated.instance.Pattern;
-import freemind.modes.MindMapNode;
-import freemind.modes.StylePatternFactory;
-import freemind.modes.mindmapmode.hooks.MindMapNodeHookAdapter;
+import freebranch.controller.actions.generated.instance.Pattern;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.StylePatternFactory;
+import freebranch.modes.mindmapmode.hooks.MindMapNodeHookAdapter;
 
 /**
  * @author foltin

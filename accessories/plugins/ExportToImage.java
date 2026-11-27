@@ -38,7 +38,7 @@ import javax.xml.transform.TransformerFactory;
 import javax.xml.transform.stream.StreamResult;
 import javax.xml.transform.stream.StreamSource;
 
-import freemind.extensions.ExportHook;
+import freebranch.extensions.ExportHook;
 
 /**
  * @author foltin
@@ -58,7 +58,7 @@ public class ExportToImage extends ExportHook {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.extensions.MindMapHook#startupMapHook()
+	 * @see freebranch.extensions.MindMapHook#startupMapHook()
 	 */
 	public void startupMapHook() {
 		super.startupMapHook();
@@ -90,7 +90,7 @@ public class ExportToImage extends ExportHook {
 			// encoder.encode(image);
 			out.close();
 		} catch (IOException e1) {
-			freemind.main.Resources.getInstance().logException(e1);
+			freebranch.main.Resources.getInstance().logException(e1);
 		}
 		getController().getFrame().setWaitingCursor(false);
 		return true;
@@ -119,7 +119,7 @@ public class ExportToImage extends ExportHook {
 			trans.transform(xmlSource, result);
 		} catch (Exception e) {
 			// System.err.println("error applying the xslt file "+e);
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		}
 		return;
 	}

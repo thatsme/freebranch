@@ -20,7 +20,7 @@
  *
  * @author <a href="mailto:labe@users.sourceforge.net">Lars Berning</a>
  */
-package freemind.modes.common.dialogs;
+package freebranch.modes.common.dialogs;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
@@ -43,8 +43,8 @@ import javax.swing.JPanel;
 import javax.swing.KeyStroke;
 import javax.swing.border.BevelBorder;
 
-import freemind.main.FreeMindMain;
-import freemind.modes.IconInformation;
+import freebranch.main.FreeMindMain;
+import freebranch.modes.IconInformation;
 
 public class IconSelectionPopupDialog extends JDialog implements KeyListener,
 		MouseListener {

@@ -18,13 +18,13 @@
  */
 /*$Id: BrowseArrowLinkModel.java,v 1.1.18.1.16.1 2007/04/21 15:11:21 dpolivaev Exp $*/
 
-package freemind.modes.browsemode;
+package freebranch.modes.browsemode;
 
-import freemind.main.FreeMindMain;
-import freemind.main.XMLElement;
-import freemind.modes.ArrowLinkAdapter;
-import freemind.modes.MindMapNode;
-import freemind.view.mindmapview.MapView;
+import freebranch.main.FreeMindMain;
+import freebranch.main.XMLElement;
+import freebranch.modes.ArrowLinkAdapter;
+import freebranch.modes.MindMapNode;
+import freebranch.view.mindmapview.MapView;
 
 public class BrowseArrowLinkModel extends ArrowLinkAdapter {
 
@@ -47,7 +47,7 @@ public class BrowseArrowLinkModel extends ArrowLinkAdapter {
 	}
 
 	/**
-	 * @see freemind.modes.MindMapArrowLink#changeInclination(MapView, int, int,
+	 * @see freebranch.modes.MindMapArrowLink#changeInclination(MapView, int, int,
 	 *      int, int)
 	 */
 	public void changeInclination(MapView map, int oldX, int oldY, int deltaX,

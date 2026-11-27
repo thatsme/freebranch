@@ -20,19 +20,19 @@
  * Created on 22.07.2004
  */
 /*$Id: HookDescriptorPluginAction.java,v 1.1.2.2 2008/01/13 20:55:34 christianfoltin Exp $*/
-package freemind.extensions;
+package freebranch.extensions;
 
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Properties;
 import java.util.Vector;
 
-import freemind.controller.actions.generated.instance.Plugin;
-import freemind.controller.actions.generated.instance.PluginAction;
-import freemind.controller.actions.generated.instance.PluginMenu;
-import freemind.controller.actions.generated.instance.PluginMode;
-import freemind.controller.actions.generated.instance.PluginProperty;
-import freemind.main.FreeMindMain;
+import freebranch.controller.actions.generated.instance.Plugin;
+import freebranch.controller.actions.generated.instance.PluginAction;
+import freebranch.controller.actions.generated.instance.PluginMenu;
+import freebranch.controller.actions.generated.instance.PluginMode;
+import freebranch.controller.actions.generated.instance.PluginProperty;
+import freebranch.main.FreeMindMain;
 
 /**
  * This is an information class that holds all outer properties of a hook, i.e.

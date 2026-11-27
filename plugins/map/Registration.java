@@ -47,29 +47,29 @@ import org.openstreetmap.gui.jmapviewer.interfaces.TileSource;
 import org.openstreetmap.gui.jmapviewer.tilesources.OsmTileSource;
 
 import plugins.map.MapNodePositionHolder.MapNodePositionListener;
-import freemind.common.BooleanProperty;
-import freemind.common.DontShowNotificationProperty;
-import freemind.common.SeparatorProperty;
-import freemind.common.TextTranslator;
-import freemind.controller.MenuItemEnabledListener;
-import freemind.controller.actions.generated.instance.PlaceNodeXmlAction;
-import freemind.controller.actions.generated.instance.XmlAction;
-import freemind.extensions.HookRegistration;
-import freemind.main.FreeMind;
-import freemind.main.FreeMindMain.VersionInformation;
-import freemind.main.Resources;
-import freemind.main.Tools;
-import freemind.main.Tools.IntHolder;
-import freemind.modes.MindMap;
-import freemind.modes.MindMapNode;
-import freemind.modes.ModeController;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.actions.NodeHookAction;
-import freemind.modes.mindmapmode.actions.xml.ActionFactory;
-import freemind.modes.mindmapmode.actions.xml.ActionPair;
-import freemind.modes.mindmapmode.actions.xml.ActorXml;
-import freemind.preferences.FreemindPropertyContributor;
-import freemind.preferences.layout.OptionPanel;
+import freebranch.common.BooleanProperty;
+import freebranch.common.DontShowNotificationProperty;
+import freebranch.common.SeparatorProperty;
+import freebranch.common.TextTranslator;
+import freebranch.controller.MenuItemEnabledListener;
+import freebranch.controller.actions.generated.instance.PlaceNodeXmlAction;
+import freebranch.controller.actions.generated.instance.XmlAction;
+import freebranch.extensions.HookRegistration;
+import freebranch.main.FreeMind;
+import freebranch.main.FreeMindMain.VersionInformation;
+import freebranch.main.Resources;
+import freebranch.main.Tools;
+import freebranch.main.Tools.IntHolder;
+import freebranch.modes.MindMap;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.ModeController;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.actions.NodeHookAction;
+import freebranch.modes.mindmapmode.actions.xml.ActionFactory;
+import freebranch.modes.mindmapmode.actions.xml.ActionPair;
+import freebranch.modes.mindmapmode.actions.xml.ActorXml;
+import freebranch.preferences.FreemindPropertyContributor;
+import freebranch.preferences.layout.OptionPanel;
 
 public class Registration implements HookRegistration, ActorXml,
 		TileLoaderListener, MenuItemEnabledListener {
@@ -161,7 +161,7 @@ public class Registration implements HookRegistration, ActorXml,
 					tagFile.delete();
 					imageFile.delete();
 				} catch (Exception e) {
-					freemind.main.Resources.getInstance().logException(e);
+					freebranch.main.Resources.getInstance().logException(e);
 				}
 			}
 		}
@@ -290,7 +290,7 @@ public class Registration implements HookRegistration, ActorXml,
 				}
 				Thread.sleep(100);
 			} catch (Exception e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			}
 		}
 		return tileImage;
@@ -314,7 +314,7 @@ public class Registration implements HookRegistration, ActorXml,
 			try {
 				listener.registerMapNode(pMapNodePositionHolder);
 			} catch (Exception e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			}
 		}
 	}
@@ -331,7 +331,7 @@ public class Registration implements HookRegistration, ActorXml,
 			try {
 				listener.deregisterMapNode(pMapNodePositionHolder);
 			} catch (Exception e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			}
 		}
 	}
@@ -361,7 +361,7 @@ public class Registration implements HookRegistration, ActorXml,
 						/ OsmFileCacheTileLoader.FILE_AGE_ONE_DAY + " days.");
 				osmFileCacheTileLoader.setCacheMaxFileAge(maxFileAge);
 			} catch (Exception e1) {
-				freemind.main.Resources.getInstance().logException(e1);
+				freebranch.main.Resources.getInstance().logException(e1);
 			}
 		}
 		if (loader == null) {
@@ -441,7 +441,7 @@ public class Registration implements HookRegistration, ActorXml,
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.modes.mindmapmode.actions.xml.ActorXml#act(freemind.controller
+	 * freebranch.modes.mindmapmode.actions.xml.ActorXml#act(freebranch.controller
 	 * .actions.generated.instance.XmlAction)
 	 */
 	public void act(XmlAction pAction) {
@@ -473,7 +473,7 @@ public class Registration implements HookRegistration, ActorXml,
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.modes.mindmapmode.actions.xml.ActorXml#getDoActionClass()
+	 * @see freebranch.modes.mindmapmode.actions.xml.ActorXml#getDoActionClass()
 	 */
 	public Class getDoActionClass() {
 		return PlaceNodeXmlAction.class;
@@ -504,7 +504,7 @@ public class Registration implements HookRegistration, ActorXml,
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.controller.MenuItemEnabledListener#isEnabled(javax.swing.JMenuItem
+	 * freebranch.controller.MenuItemEnabledListener#isEnabled(javax.swing.JMenuItem
 	 * , javax.swing.Action)
 	 */
 	public boolean isEnabled(JMenuItem pItem, Action pAction) {
@@ -572,7 +572,7 @@ public class Registration implements HookRegistration, ActorXml,
 			try {
 				listener.nodeVisibilityChanged(pMapNodePositionHolder, pVisible);
 			} catch (Exception e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			}
 		}
 	}

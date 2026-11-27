@@ -20,7 +20,7 @@
  * Created on 25.02.2006
  */
 /*$Id: SeparatorProperty.java,v 1.1.2.2 2006/03/14 21:56:27 christianfoltin Exp $*/
-package freemind.common;
+package freebranch.common;
 
 import com.jgoodies.forms.builder.DefaultFormBuilder;
 

@@ -18,7 +18,7 @@
  */
 
 
-package freemind.modes.common.dialogs;
+package freebranch.modes.common.dialogs;
 
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
@@ -34,8 +34,8 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPasswordField;
 
-import freemind.common.TextTranslator;
-import freemind.main.Tools;
+import freebranch.common.TextTranslator;
+import freebranch.main.Tools;
 
 /** */
 public class EnterPasswordDialog extends JDialog {

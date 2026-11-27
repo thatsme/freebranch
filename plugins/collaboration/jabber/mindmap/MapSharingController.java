@@ -29,9 +29,9 @@ import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 
 import plugins.collaboration.jabber.view.MapSharingWizardView;
-import freemind.controller.actions.generated.instance.RevertXmlAction;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.actions.xml.ActionPair;
+import freebranch.controller.actions.generated.instance.RevertXmlAction;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.actions.xml.ActionPair;
 
 /**
  * @author RReppel
@@ -413,7 +413,7 @@ public class MapSharingController {
                  * sw.write(" </map>\n");
                  * 
                  * sender.sendMap(sw.getBuffer().toString()); } catch(Exception
-                 * e) { freemind.main.Resources.getInstance().logException(e); }
+                 * e) { freebranch.main.Resources.getInstance().logException(e); }
                  */
                 jabberConnectionWizardView.showSharingAcceptedMessage(userName);
             } else {

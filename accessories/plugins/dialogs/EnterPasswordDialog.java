@@ -34,7 +34,7 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPasswordField;
 
-import freemind.modes.ModeController;
+import freebranch.modes.ModeController;
 
 /** */
 public class EnterPasswordDialog extends JDialog {

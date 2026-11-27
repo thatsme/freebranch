@@ -18,7 +18,7 @@
  */
 /*$Id: MapMouseWheelListener.java,v 1.8.18.1 2006/01/12 23:10:12 christianfoltin Exp $*/
 
-package freemind.controller;
+package freebranch.controller;
 
 import java.awt.event.MouseWheelEvent;
 import java.awt.event.MouseWheelListener;

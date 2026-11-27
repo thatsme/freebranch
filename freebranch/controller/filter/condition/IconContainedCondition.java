@@ -21,7 +21,7 @@
  * Created on 05.05.2005
  * Copyright (C) 2005 Dimitri Polivaev
  */
-package freemind.controller.filter.condition;
+package freebranch.controller.filter.condition;
 
 import java.util.Iterator;
 import java.util.List;
@@ -31,11 +31,11 @@ import java.util.Set;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
 
-import freemind.controller.Controller;
-import freemind.main.Resources;
-import freemind.main.XMLElement;
-import freemind.modes.MindIcon;
-import freemind.modes.MindMapNode;
+import freebranch.controller.Controller;
+import freebranch.main.Resources;
+import freebranch.main.XMLElement;
+import freebranch.modes.MindIcon;
+import freebranch.modes.MindMapNode;
 
 public class IconContainedCondition implements Condition {
 	static final String ICON = "icon";

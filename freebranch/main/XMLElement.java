@@ -50,7 +50,7 @@
  * toUpperCase(Locale.ENGLISH) for turkish added.
  */
 
-package freemind.main;
+package freebranch.main;
 
 import java.io.ByteArrayOutputStream;
 import java.io.CharArrayReader;
@@ -160,7 +160,7 @@ public class XMLElement {
 	 * compatible. If the major version is different, you may need to modify the
 	 * client source code.
 	 * 
-	 * @see freemind.main.XMLElement#NANOXML_MINOR_VERSION
+	 * @see freebranch.main.XMLElement#NANOXML_MINOR_VERSION
 	 */
 	public static final int NANOXML_MAJOR_VERSION = 2;
 
@@ -170,7 +170,7 @@ public class XMLElement {
 	 * compatible. If the major version is different, you may need to modify the
 	 * client source code.
 	 * 
-	 * @see freemind.main.XMLElement#NANOXML_MAJOR_VERSION
+	 * @see freebranch.main.XMLElement#NANOXML_MAJOR_VERSION
 	 */
 	public static final int NANOXML_MINOR_VERSION = 2;
 
@@ -350,10 +350,10 @@ public class XMLElement {
 	 * </dd>
 	 * </dl>
 	 * 
-	 * @see freemind.main.XMLElement#XMLElement(java.util.Hashtable)
+	 * @see freebranch.main.XMLElement#XMLElement(java.util.Hashtable)
 	 *      XMLElement(Hashtable)
-	 * @see freemind.main.XMLElement#XMLElement(boolean)
-	 * @see freemind.main.XMLElement#XMLElement(java.util.Hashtable,boolean)
+	 * @see freebranch.main.XMLElement#XMLElement(boolean)
+	 * @see freebranch.main.XMLElement#XMLElement(java.util.Hashtable,boolean)
 	 *      XMLElement(Hashtable, boolean)
 	 */
 	public XMLElement() {
@@ -396,9 +396,9 @@ public class XMLElement {
 	 * </dl>
 	 * <dl>
 	 * 
-	 * @see freemind.main.XMLElement#XMLElement()
-	 * @see freemind.main.XMLElement#XMLElement(boolean)
-	 * @see freemind.main.XMLElement#XMLElement(java.util.Hashtable,boolean)
+	 * @see freebranch.main.XMLElement#XMLElement()
+	 * @see freebranch.main.XMLElement#XMLElement(boolean)
+	 * @see freebranch.main.XMLElement#XMLElement(java.util.Hashtable,boolean)
 	 *      XMLElement(Hashtable, boolean)
 	 */
 	public XMLElement(Hashtable entities) {
@@ -433,10 +433,10 @@ public class XMLElement {
 	 * </dl>
 	 * <dl>
 	 * 
-	 * @see freemind.main.XMLElement#XMLElement()
-	 * @see freemind.main.XMLElement#XMLElement(java.util.Hashtable)
+	 * @see freebranch.main.XMLElement#XMLElement()
+	 * @see freebranch.main.XMLElement#XMLElement(java.util.Hashtable)
 	 *      XMLElement(Hashtable)
-	 * @see freemind.main.XMLElement#XMLElement(java.util.Hashtable,boolean)
+	 * @see freebranch.main.XMLElement#XMLElement(java.util.Hashtable,boolean)
 	 *      XMLElement(Hashtable, boolean)
 	 */
 	public XMLElement(boolean skipLeadingWhitespace) {
@@ -480,9 +480,9 @@ public class XMLElement {
 	 * </dl>
 	 * <dl>
 	 * 
-	 * @see freemind.main.XMLElement#XMLElement()
-	 * @see freemind.main.XMLElement#XMLElement(boolean)
-	 * @see freemind.main.XMLElement#XMLElement(java.util.Hashtable)
+	 * @see freebranch.main.XMLElement#XMLElement()
+	 * @see freebranch.main.XMLElement#XMLElement(boolean)
+	 * @see freebranch.main.XMLElement#XMLElement(java.util.Hashtable)
 	 *      XMLElement(Hashtable)
 	 */
 	public XMLElement(Hashtable entities, boolean skipLeadingWhitespace) {
@@ -522,11 +522,11 @@ public class XMLElement {
 	 * </dl>
 	 * <dl>
 	 * 
-	 * @see freemind.main.XMLElement#XMLElement()
-	 * @see freemind.main.XMLElement#XMLElement(boolean)
-	 * @see freemind.main.XMLElement#XMLElement(java.util.Hashtable)
+	 * @see freebranch.main.XMLElement#XMLElement()
+	 * @see freebranch.main.XMLElement#XMLElement(boolean)
+	 * @see freebranch.main.XMLElement#XMLElement(java.util.Hashtable)
 	 *      XMLElement(Hashtable)
-	 * @see freemind.main.XMLElement#XMLElement(java.util.Hashtable,boolean)
+	 * @see freebranch.main.XMLElement#XMLElement(java.util.Hashtable,boolean)
 	 *      XMLElement(Hashtable, boolean)
 	 */
 	public XMLElement(Hashtable entities, boolean skipLeadingWhitespace,
@@ -576,7 +576,7 @@ public class XMLElement {
 	 * </dl>
 	 * <dl>
 	 * 
-	 * @see freemind.main.XMLElement#createAnotherElement()
+	 * @see freebranch.main.XMLElement#createAnotherElement()
 	 */
 	protected XMLElement(Hashtable entities, boolean skipLeadingWhitespace,
 			boolean fillBasicConversionTable, boolean ignoreCase) {
@@ -640,10 +640,10 @@ public class XMLElement {
 	 * </dl>
 	 * <dl>
 	 * 
-	 * @see freemind.main.XMLElement#countChildren()
-	 * @see freemind.main.XMLElement#enumerateChildren()
-	 * @see freemind.main.XMLElement#getChildren()
-	 * @see freemind.main.XMLElement#removeChild(XMLElement)
+	 * @see freebranch.main.XMLElement#countChildren()
+	 * @see freebranch.main.XMLElement#enumerateChildren()
+	 * @see freebranch.main.XMLElement#getChildren()
+	 * @see freebranch.main.XMLElement#removeChild(XMLElement)
 	 *      removeChild(XMLElement)
 	 */
 	public void addChild(XMLElement child) {
@@ -678,23 +678,23 @@ public class XMLElement {
 	 * </dl>
 	 * <dl>
 	 * 
-	 * @see freemind.main.XMLElement#setDoubleAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#setDoubleAttribute(java.lang.String,
 	 *      double) setDoubleAttribute(String, double)
-	 * @see freemind.main.XMLElement#setIntAttribute(java.lang.String, int)
+	 * @see freebranch.main.XMLElement#setIntAttribute(java.lang.String, int)
 	 *      setIntAttribute(String, int)
-	 * @see freemind.main.XMLElement#enumerateAttributeNames()
-	 * @see freemind.main.XMLElement#getAttribute(java.lang.String)
+	 * @see freebranch.main.XMLElement#enumerateAttributeNames()
+	 * @see freebranch.main.XMLElement#getAttribute(java.lang.String)
 	 *      getAttribute(String)
-	 * @see freemind.main.XMLElement#getAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#getAttribute(java.lang.String,
 	 *      java.lang.Object) getAttribute(String, Object)
-	 * @see freemind.main.XMLElement#getAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#getAttribute(java.lang.String,
 	 *      java.util.Hashtable, java.lang.String, boolean) getAttribute(String,
 	 *      Hashtable, String, boolean)
-	 * @see freemind.main.XMLElement#getStringAttribute(java.lang.String)
+	 * @see freebranch.main.XMLElement#getStringAttribute(java.lang.String)
 	 *      getStringAttribute(String)
-	 * @see freemind.main.XMLElement#getStringAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#getStringAttribute(java.lang.String,
 	 *      java.lang.String) getStringAttribute(String, String)
-	 * @see freemind.main.XMLElement#getStringAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#getStringAttribute(java.lang.String,
 	 *      java.util.Hashtable, java.lang.String, boolean)
 	 *      getStringAttribute(String, Hashtable, String, boolean)
 	 */
@@ -744,18 +744,18 @@ public class XMLElement {
 	 * </dl>
 	 * <dl>
 	 * 
-	 * @see freemind.main.XMLElement#setDoubleAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#setDoubleAttribute(java.lang.String,
 	 *      double) setDoubleAttribute(String, double)
-	 * @see freemind.main.XMLElement#setAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#setAttribute(java.lang.String,
 	 *      java.lang.Object) setAttribute(String, Object)
-	 * @see freemind.main.XMLElement#removeAttribute(java.lang.String)
+	 * @see freebranch.main.XMLElement#removeAttribute(java.lang.String)
 	 *      removeAttribute(String)
-	 * @see freemind.main.XMLElement#enumerateAttributeNames()
-	 * @see freemind.main.XMLElement#getIntAttribute(java.lang.String)
+	 * @see freebranch.main.XMLElement#enumerateAttributeNames()
+	 * @see freebranch.main.XMLElement#getIntAttribute(java.lang.String)
 	 *      getIntAttribute(String)
-	 * @see freemind.main.XMLElement#getIntAttribute(java.lang.String, int)
+	 * @see freebranch.main.XMLElement#getIntAttribute(java.lang.String, int)
 	 *      getIntAttribute(String, int)
-	 * @see freemind.main.XMLElement#getIntAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#getIntAttribute(java.lang.String,
 	 *      java.util.Hashtable, java.lang.String, boolean)
 	 *      getIntAttribute(String, Hashtable, String, boolean)
 	 */
@@ -805,18 +805,18 @@ public class XMLElement {
 	 * </dl>
 	 * <dl>
 	 * 
-	 * @see freemind.main.XMLElement#setIntAttribute(java.lang.String, int)
+	 * @see freebranch.main.XMLElement#setIntAttribute(java.lang.String, int)
 	 *      setIntAttribute(String, int)
-	 * @see freemind.main.XMLElement#setAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#setAttribute(java.lang.String,
 	 *      java.lang.Object) setAttribute(String, Object)
-	 * @see freemind.main.XMLElement#removeAttribute(java.lang.String)
+	 * @see freebranch.main.XMLElement#removeAttribute(java.lang.String)
 	 *      removeAttribute(String)
-	 * @see freemind.main.XMLElement#enumerateAttributeNames()
-	 * @see freemind.main.XMLElement#getDoubleAttribute(java.lang.String)
+	 * @see freebranch.main.XMLElement#enumerateAttributeNames()
+	 * @see freebranch.main.XMLElement#getDoubleAttribute(java.lang.String)
 	 *      getDoubleAttribute(String)
-	 * @see freemind.main.XMLElement#getDoubleAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#getDoubleAttribute(java.lang.String,
 	 *      double) getDoubleAttribute(String, double)
-	 * @see freemind.main.XMLElement#getDoubleAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#getDoubleAttribute(java.lang.String,
 	 *      java.util.Hashtable, java.lang.String, boolean)
 	 *      getDoubleAttribute(String, Hashtable, String, boolean)
 	 */
@@ -851,10 +851,10 @@ public class XMLElement {
 	 * </dd>
 	 * </dl>
 	 * 
-	 * @see freemind.main.XMLElement#addChild(XMLElement) addChild(XMLElement)
-	 * @see freemind.main.XMLElement#enumerateChildren()
-	 * @see freemind.main.XMLElement#getChildren()
-	 * @see freemind.main.XMLElement#removeChild(XMLElement)
+	 * @see freebranch.main.XMLElement#addChild(XMLElement) addChild(XMLElement)
+	 * @see freebranch.main.XMLElement#enumerateChildren()
+	 * @see freebranch.main.XMLElement#getChildren()
+	 * @see freebranch.main.XMLElement#removeChild(XMLElement)
 	 *      removeChild(XMLElement)
 	 */
 	public int countChildren() {
@@ -873,43 +873,43 @@ public class XMLElement {
 	 * </dd>
 	 * </dl>
 	 * 
-	 * @see freemind.main.XMLElement#setDoubleAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#setDoubleAttribute(java.lang.String,
 	 *      double) setDoubleAttribute(String, double)
-	 * @see freemind.main.XMLElement#setIntAttribute(java.lang.String, int)
+	 * @see freebranch.main.XMLElement#setIntAttribute(java.lang.String, int)
 	 *      setIntAttribute(String, int)
-	 * @see freemind.main.XMLElement#setAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#setAttribute(java.lang.String,
 	 *      java.lang.Object) setAttribute(String, Object)
-	 * @see freemind.main.XMLElement#removeAttribute(java.lang.String)
+	 * @see freebranch.main.XMLElement#removeAttribute(java.lang.String)
 	 *      removeAttribute(String)
-	 * @see freemind.main.XMLElement#getAttribute(java.lang.String)
+	 * @see freebranch.main.XMLElement#getAttribute(java.lang.String)
 	 *      getAttribute(String)
-	 * @see freemind.main.XMLElement#getAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#getAttribute(java.lang.String,
 	 *      java.lang.Object) getAttribute(String, String)
-	 * @see freemind.main.XMLElement#getAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#getAttribute(java.lang.String,
 	 *      java.util.Hashtable, java.lang.String, boolean) getAttribute(String,
 	 *      Hashtable, String, boolean)
-	 * @see freemind.main.XMLElement#getStringAttribute(java.lang.String)
+	 * @see freebranch.main.XMLElement#getStringAttribute(java.lang.String)
 	 *      getStringAttribute(String)
-	 * @see freemind.main.XMLElement#getStringAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#getStringAttribute(java.lang.String,
 	 *      java.lang.String) getStringAttribute(String, String)
-	 * @see freemind.main.XMLElement#getStringAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#getStringAttribute(java.lang.String,
 	 *      java.util.Hashtable, java.lang.String, boolean)
 	 *      getStringAttribute(String, Hashtable, String, boolean)
-	 * @see freemind.main.XMLElement#getIntAttribute(java.lang.String)
+	 * @see freebranch.main.XMLElement#getIntAttribute(java.lang.String)
 	 *      getIntAttribute(String)
-	 * @see freemind.main.XMLElement#getIntAttribute(java.lang.String, int)
+	 * @see freebranch.main.XMLElement#getIntAttribute(java.lang.String, int)
 	 *      getIntAttribute(String, int)
-	 * @see freemind.main.XMLElement#getIntAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#getIntAttribute(java.lang.String,
 	 *      java.util.Hashtable, java.lang.String, boolean)
 	 *      getIntAttribute(String, Hashtable, String, boolean)
-	 * @see freemind.main.XMLElement#getDoubleAttribute(java.lang.String)
+	 * @see freebranch.main.XMLElement#getDoubleAttribute(java.lang.String)
 	 *      getDoubleAttribute(String)
-	 * @see freemind.main.XMLElement#getDoubleAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#getDoubleAttribute(java.lang.String,
 	 *      double) getDoubleAttribute(String, double)
-	 * @see freemind.main.XMLElement#getDoubleAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#getDoubleAttribute(java.lang.String,
 	 *      java.util.Hashtable, java.lang.String, boolean)
 	 *      getDoubleAttribute(String, Hashtable, String, boolean)
-	 * @see freemind.main.XMLElement#getBooleanAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#getBooleanAttribute(java.lang.String,
 	 *      java.lang.String, java.lang.String, boolean)
 	 *      getBooleanAttribute(String, String, String, boolean)
 	 */
@@ -939,10 +939,10 @@ public class XMLElement {
 	 * </dd>
 	 * </dl>
 	 * 
-	 * @see freemind.main.XMLElement#addChild(XMLElement) addChild(XMLElement)
-	 * @see freemind.main.XMLElement#countChildren()
-	 * @see freemind.main.XMLElement#getChildren()
-	 * @see freemind.main.XMLElement#removeChild(XMLElement)
+	 * @see freebranch.main.XMLElement#addChild(XMLElement) addChild(XMLElement)
+	 * @see freebranch.main.XMLElement#countChildren()
+	 * @see freebranch.main.XMLElement#getChildren()
+	 * @see freebranch.main.XMLElement#removeChild(XMLElement)
 	 *      removeChild(XMLElement)
 	 */
 	public Enumeration enumerateChildren() {
@@ -961,10 +961,10 @@ public class XMLElement {
 	 * </dd>
 	 * </dl>
 	 * 
-	 * @see freemind.main.XMLElement#addChild(XMLElement) addChild(XMLElement)
-	 * @see freemind.main.XMLElement#countChildren()
-	 * @see freemind.main.XMLElement#enumerateChildren()
-	 * @see freemind.main.XMLElement#removeChild(XMLElement)
+	 * @see freebranch.main.XMLElement#addChild(XMLElement) addChild(XMLElement)
+	 * @see freebranch.main.XMLElement#countChildren()
+	 * @see freebranch.main.XMLElement#enumerateChildren()
+	 * @see freebranch.main.XMLElement#removeChild(XMLElement)
 	 *      removeChild(XMLElement)
 	 */
 	public Vector getChildren() {
@@ -991,7 +991,7 @@ public class XMLElement {
 	 * Returns the PCDATA content of the object. If there is no such content,
 	 * <CODE>null</CODE> is returned.
 	 * 
-	 * @see freemind.main.XMLElement#setContent(java.lang.String)
+	 * @see freebranch.main.XMLElement#setContent(java.lang.String)
 	 *      setContent(String)
 	 */
 	public String getContent() {
@@ -1034,14 +1034,14 @@ public class XMLElement {
 	 *            </dl>
 	 *            <dl>
 	 * 
-	 * @see freemind.main.XMLElement#setAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#setAttribute(java.lang.String,
 	 *      java.lang.Object) setAttribute(String, Object)
-	 * @see freemind.main.XMLElement#removeAttribute(java.lang.String)
+	 * @see freebranch.main.XMLElement#removeAttribute(java.lang.String)
 	 *      removeAttribute(String)
-	 * @see freemind.main.XMLElement#enumerateAttributeNames()
-	 * @see freemind.main.XMLElement#getAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#enumerateAttributeNames()
+	 * @see freebranch.main.XMLElement#getAttribute(java.lang.String,
 	 *      java.lang.Object) getAttribute(String, Object)
-	 * @see freemind.main.XMLElement#getAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#getAttribute(java.lang.String,
 	 *      java.util.Hashtable, java.lang.String, boolean) getAttribute(String,
 	 *      Hashtable, String, boolean)
 	 */
@@ -1070,14 +1070,14 @@ public class XMLElement {
 	 *            </dl>
 	 *            <dl>
 	 * 
-	 * @see freemind.main.XMLElement#setAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#setAttribute(java.lang.String,
 	 *      java.lang.Object) setAttribute(String, Object)
-	 * @see freemind.main.XMLElement#removeAttribute(java.lang.String)
+	 * @see freebranch.main.XMLElement#removeAttribute(java.lang.String)
 	 *      removeAttribute(String)
-	 * @see freemind.main.XMLElement#enumerateAttributeNames()
-	 * @see freemind.main.XMLElement#getAttribute(java.lang.String)
+	 * @see freebranch.main.XMLElement#enumerateAttributeNames()
+	 * @see freebranch.main.XMLElement#getAttribute(java.lang.String)
 	 *      getAttribute(String)
-	 * @see freemind.main.XMLElement#getAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#getAttribute(java.lang.String,
 	 *      java.util.Hashtable, java.lang.String, boolean) getAttribute(String,
 	 *      Hashtable, String, boolean)
 	 */
@@ -1118,14 +1118,14 @@ public class XMLElement {
 	 * </dl>
 	 * <dl>
 	 * 
-	 * @see freemind.main.XMLElement#setAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#setAttribute(java.lang.String,
 	 *      java.lang.Object) setAttribute(String, Object)
-	 * @see freemind.main.XMLElement#removeAttribute(java.lang.String)
+	 * @see freebranch.main.XMLElement#removeAttribute(java.lang.String)
 	 *      removeAttribute(String)
-	 * @see freemind.main.XMLElement#enumerateAttributeNames()
-	 * @see freemind.main.XMLElement#getAttribute(java.lang.String)
+	 * @see freebranch.main.XMLElement#enumerateAttributeNames()
+	 * @see freebranch.main.XMLElement#getAttribute(java.lang.String)
 	 *      getAttribute(String)
-	 * @see freemind.main.XMLElement#getAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#getAttribute(java.lang.String,
 	 *      java.lang.Object) getAttribute(String, Object)
 	 */
 	public Object getAttribute(String name, Hashtable valueSet,
@@ -1168,14 +1168,14 @@ public class XMLElement {
 	 *            </dl>
 	 *            <dl>
 	 * 
-	 * @see freemind.main.XMLElement#setAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#setAttribute(java.lang.String,
 	 *      java.lang.Object) setAttribute(String, Object)
-	 * @see freemind.main.XMLElement#removeAttribute(java.lang.String)
+	 * @see freebranch.main.XMLElement#removeAttribute(java.lang.String)
 	 *      removeAttribute(String)
-	 * @see freemind.main.XMLElement#enumerateAttributeNames()
-	 * @see freemind.main.XMLElement#getStringAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#enumerateAttributeNames()
+	 * @see freebranch.main.XMLElement#getStringAttribute(java.lang.String,
 	 *      java.lang.String) getStringAttribute(String, String)
-	 * @see freemind.main.XMLElement#getStringAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#getStringAttribute(java.lang.String,
 	 *      java.util.Hashtable, java.lang.String, boolean)
 	 *      getStringAttribute(String, Hashtable, String, boolean)
 	 */
@@ -1204,14 +1204,14 @@ public class XMLElement {
 	 *            </dl>
 	 *            <dl>
 	 * 
-	 * @see freemind.main.XMLElement#setAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#setAttribute(java.lang.String,
 	 *      java.lang.Object) setAttribute(String, Object)
-	 * @see freemind.main.XMLElement#removeAttribute(java.lang.String)
+	 * @see freebranch.main.XMLElement#removeAttribute(java.lang.String)
 	 *      removeAttribute(String)
-	 * @see freemind.main.XMLElement#enumerateAttributeNames()
-	 * @see freemind.main.XMLElement#getStringAttribute(java.lang.String)
+	 * @see freebranch.main.XMLElement#enumerateAttributeNames()
+	 * @see freebranch.main.XMLElement#getStringAttribute(java.lang.String)
 	 *      getStringAttribute(String)
-	 * @see freemind.main.XMLElement#getStringAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#getStringAttribute(java.lang.String,
 	 *      java.util.Hashtable, java.lang.String, boolean)
 	 *      getStringAttribute(String, Hashtable, String, boolean)
 	 */
@@ -1246,14 +1246,14 @@ public class XMLElement {
 	 * </dl>
 	 * <dl>
 	 * 
-	 * @see freemind.main.XMLElement#setAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#setAttribute(java.lang.String,
 	 *      java.lang.Object) setAttribute(String, Object)
-	 * @see freemind.main.XMLElement#removeAttribute(java.lang.String)
+	 * @see freebranch.main.XMLElement#removeAttribute(java.lang.String)
 	 *      removeAttribute(String)
-	 * @see freemind.main.XMLElement#enumerateAttributeNames()
-	 * @see freemind.main.XMLElement#getStringAttribute(java.lang.String)
+	 * @see freebranch.main.XMLElement#enumerateAttributeNames()
+	 * @see freebranch.main.XMLElement#getStringAttribute(java.lang.String)
 	 *      getStringAttribute(String)
-	 * @see freemind.main.XMLElement#getStringAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#getStringAttribute(java.lang.String,
 	 *      java.lang.String) getStringAttribute(String, String)
 	 */
 	public String getStringAttribute(String name, Hashtable valueSet,
@@ -1281,12 +1281,12 @@ public class XMLElement {
 	 *            </dl>
 	 *            <dl>
 	 * 
-	 * @see freemind.main.XMLElement#setIntAttribute(java.lang.String, int)
+	 * @see freebranch.main.XMLElement#setIntAttribute(java.lang.String, int)
 	 *      setIntAttribute(String, int)
-	 * @see freemind.main.XMLElement#enumerateAttributeNames()
-	 * @see freemind.main.XMLElement#getIntAttribute(java.lang.String, int)
+	 * @see freebranch.main.XMLElement#enumerateAttributeNames()
+	 * @see freebranch.main.XMLElement#getIntAttribute(java.lang.String, int)
 	 *      getIntAttribute(String, int)
-	 * @see freemind.main.XMLElement#getIntAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#getIntAttribute(java.lang.String,
 	 *      java.util.Hashtable, java.lang.String, boolean)
 	 *      getIntAttribute(String, Hashtable, String, boolean)
 	 */
@@ -1315,12 +1315,12 @@ public class XMLElement {
 	 *            </dl>
 	 *            <dl>
 	 * 
-	 * @see freemind.main.XMLElement#setIntAttribute(java.lang.String, int)
+	 * @see freebranch.main.XMLElement#setIntAttribute(java.lang.String, int)
 	 *      setIntAttribute(String, int)
-	 * @see freemind.main.XMLElement#enumerateAttributeNames()
-	 * @see freemind.main.XMLElement#getIntAttribute(java.lang.String)
+	 * @see freebranch.main.XMLElement#enumerateAttributeNames()
+	 * @see freebranch.main.XMLElement#getIntAttribute(java.lang.String)
 	 *      getIntAttribute(String)
-	 * @see freemind.main.XMLElement#getIntAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#getIntAttribute(java.lang.String,
 	 *      java.util.Hashtable, java.lang.String, boolean)
 	 *      getIntAttribute(String, Hashtable, String, boolean)
 	 */
@@ -1370,12 +1370,12 @@ public class XMLElement {
 	 * </dl>
 	 * <dl>
 	 * 
-	 * @see freemind.main.XMLElement#setIntAttribute(java.lang.String, int)
+	 * @see freebranch.main.XMLElement#setIntAttribute(java.lang.String, int)
 	 *      setIntAttribute(String, int)
-	 * @see freemind.main.XMLElement#enumerateAttributeNames()
-	 * @see freemind.main.XMLElement#getIntAttribute(java.lang.String)
+	 * @see freebranch.main.XMLElement#enumerateAttributeNames()
+	 * @see freebranch.main.XMLElement#getIntAttribute(java.lang.String)
 	 *      getIntAttribute(String)
-	 * @see freemind.main.XMLElement#getIntAttribute(java.lang.String, int)
+	 * @see freebranch.main.XMLElement#getIntAttribute(java.lang.String, int)
 	 *      getIntAttribute(String, int)
 	 */
 	public int getIntAttribute(String name, Hashtable valueSet,
@@ -1425,12 +1425,12 @@ public class XMLElement {
 	 *            </dl>
 	 *            <dl>
 	 * 
-	 * @see freemind.main.XMLElement#setDoubleAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#setDoubleAttribute(java.lang.String,
 	 *      double) setDoubleAttribute(String, double)
-	 * @see freemind.main.XMLElement#enumerateAttributeNames()
-	 * @see freemind.main.XMLElement#getDoubleAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#enumerateAttributeNames()
+	 * @see freebranch.main.XMLElement#getDoubleAttribute(java.lang.String,
 	 *      double) getDoubleAttribute(String, double)
-	 * @see freemind.main.XMLElement#getDoubleAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#getDoubleAttribute(java.lang.String,
 	 *      java.util.Hashtable, java.lang.String, boolean)
 	 *      getDoubleAttribute(String, Hashtable, String, boolean)
 	 */
@@ -1459,12 +1459,12 @@ public class XMLElement {
 	 *            </dl>
 	 *            <dl>
 	 * 
-	 * @see freemind.main.XMLElement#setDoubleAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#setDoubleAttribute(java.lang.String,
 	 *      double) setDoubleAttribute(String, double)
-	 * @see freemind.main.XMLElement#enumerateAttributeNames()
-	 * @see freemind.main.XMLElement#getDoubleAttribute(java.lang.String)
+	 * @see freebranch.main.XMLElement#enumerateAttributeNames()
+	 * @see freebranch.main.XMLElement#getDoubleAttribute(java.lang.String)
 	 *      getDoubleAttribute(String)
-	 * @see freemind.main.XMLElement#getDoubleAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#getDoubleAttribute(java.lang.String,
 	 *      java.util.Hashtable, java.lang.String, boolean)
 	 *      getDoubleAttribute(String, Hashtable, String, boolean)
 	 */
@@ -1515,12 +1515,12 @@ public class XMLElement {
 	 * </dl>
 	 * <dl>
 	 * 
-	 * @see freemind.main.XMLElement#setDoubleAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#setDoubleAttribute(java.lang.String,
 	 *      double) setDoubleAttribute(String, double)
-	 * @see freemind.main.XMLElement#enumerateAttributeNames()
-	 * @see freemind.main.XMLElement#getDoubleAttribute(java.lang.String)
+	 * @see freebranch.main.XMLElement#enumerateAttributeNames()
+	 * @see freebranch.main.XMLElement#getDoubleAttribute(java.lang.String)
 	 *      getDoubleAttribute(String)
-	 * @see freemind.main.XMLElement#getDoubleAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#getDoubleAttribute(java.lang.String,
 	 *      double) getDoubleAttribute(String, double)
 	 */
 	public double getDoubleAttribute(String name, Hashtable valueSet,
@@ -1583,11 +1583,11 @@ public class XMLElement {
 	 *            </dl>
 	 *            <dl>
 	 * 
-	 * @see freemind.main.XMLElement#setAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#setAttribute(java.lang.String,
 	 *      java.lang.Object) setAttribute(String, Object)
-	 * @see freemind.main.XMLElement#removeAttribute(java.lang.String)
+	 * @see freebranch.main.XMLElement#removeAttribute(java.lang.String)
 	 *      removeAttribute(String)
-	 * @see freemind.main.XMLElement#enumerateAttributeNames()
+	 * @see freebranch.main.XMLElement#enumerateAttributeNames()
 	 */
 	public boolean getBooleanAttribute(String name, String trueValue,
 			String falseValue, boolean defaultValue) {
@@ -1721,7 +1721,7 @@ public class XMLElement {
 	/**
 	 * Returns the name of the element.
 	 * 
-	 * @see freemind.main.XMLElement#setName(java.lang.String) setName(String)
+	 * @see freebranch.main.XMLElement#setName(java.lang.String) setName(String)
 	 */
 	public String getName() {
 		return this.name;
@@ -2104,10 +2104,10 @@ public class XMLElement {
 	 * </dl>
 	 * <dl>
 	 * 
-	 * @see freemind.main.XMLElement#addChild(XMLElement) addChild(XMLElement)
-	 * @see freemind.main.XMLElement#countChildren()
-	 * @see freemind.main.XMLElement#enumerateChildren()
-	 * @see freemind.main.XMLElement#getChildren()
+	 * @see freebranch.main.XMLElement#addChild(XMLElement) addChild(XMLElement)
+	 * @see freebranch.main.XMLElement#countChildren()
+	 * @see freebranch.main.XMLElement#enumerateChildren()
+	 * @see freebranch.main.XMLElement#getChildren()
 	 */
 	public void removeChild(XMLElement child) {
 		this.children.removeElement(child);
@@ -2140,42 +2140,42 @@ public class XMLElement {
 	 * </dl>
 	 * <dl>
 	 * 
-	 * @see freemind.main.XMLElement#enumerateAttributeNames()
-	 * @see freemind.main.XMLElement#setDoubleAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#enumerateAttributeNames()
+	 * @see freebranch.main.XMLElement#setDoubleAttribute(java.lang.String,
 	 *      double) setDoubleAttribute(String, double)
-	 * @see freemind.main.XMLElement#setIntAttribute(java.lang.String, int)
+	 * @see freebranch.main.XMLElement#setIntAttribute(java.lang.String, int)
 	 *      setIntAttribute(String, int)
-	 * @see freemind.main.XMLElement#setAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#setAttribute(java.lang.String,
 	 *      java.lang.Object) setAttribute(String, Object)
-	 * @see freemind.main.XMLElement#getAttribute(java.lang.String)
+	 * @see freebranch.main.XMLElement#getAttribute(java.lang.String)
 	 *      getAttribute(String)
-	 * @see freemind.main.XMLElement#getAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#getAttribute(java.lang.String,
 	 *      java.lang.Object) getAttribute(String, Object)
-	 * @see freemind.main.XMLElement#getAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#getAttribute(java.lang.String,
 	 *      java.util.Hashtable, java.lang.String, boolean) getAttribute(String,
 	 *      Hashtable, String, boolean)
-	 * @see freemind.main.XMLElement#getStringAttribute(java.lang.String)
+	 * @see freebranch.main.XMLElement#getStringAttribute(java.lang.String)
 	 *      getStringAttribute(String)
-	 * @see freemind.main.XMLElement#getStringAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#getStringAttribute(java.lang.String,
 	 *      java.lang.String) getStringAttribute(String, String)
-	 * @see freemind.main.XMLElement#getStringAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#getStringAttribute(java.lang.String,
 	 *      java.util.Hashtable, java.lang.String, boolean)
 	 *      getStringAttribute(String, Hashtable, String, boolean)
-	 * @see freemind.main.XMLElement#getIntAttribute(java.lang.String)
+	 * @see freebranch.main.XMLElement#getIntAttribute(java.lang.String)
 	 *      getIntAttribute(String)
-	 * @see freemind.main.XMLElement#getIntAttribute(java.lang.String, int)
+	 * @see freebranch.main.XMLElement#getIntAttribute(java.lang.String, int)
 	 *      getIntAttribute(String, int)
-	 * @see freemind.main.XMLElement#getIntAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#getIntAttribute(java.lang.String,
 	 *      java.util.Hashtable, java.lang.String, boolean)
 	 *      getIntAttribute(String, Hashtable, String, boolean)
-	 * @see freemind.main.XMLElement#getDoubleAttribute(java.lang.String)
+	 * @see freebranch.main.XMLElement#getDoubleAttribute(java.lang.String)
 	 *      getDoubleAttribute(String)
-	 * @see freemind.main.XMLElement#getDoubleAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#getDoubleAttribute(java.lang.String,
 	 *      double) getDoubleAttribute(String, double)
-	 * @see freemind.main.XMLElement#getDoubleAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#getDoubleAttribute(java.lang.String,
 	 *      java.util.Hashtable, java.lang.String, boolean)
 	 *      getDoubleAttribute(String, Hashtable, String, boolean)
-	 * @see freemind.main.XMLElement#getBooleanAttribute(java.lang.String,
+	 * @see freebranch.main.XMLElement#getBooleanAttribute(java.lang.String,
 	 *      java.lang.String, java.lang.String, boolean)
 	 *      getBooleanAttribute(String, String, String, boolean)
 	 */
@@ -2271,7 +2271,7 @@ public class XMLElement {
 	 * </dd>
 	 * </dl>
 	 * 
-	 * @see freemind.main.XMLElement#getName()
+	 * @see freebranch.main.XMLElement#getName()
 	 */
 	public void setName(String name) {
 		this.name = name;
@@ -2280,7 +2280,7 @@ public class XMLElement {
 	/**
 	 * Writes the XML element to a string.
 	 * 
-	 * @see freemind.main.XMLElement#write(java.io.Writer) write(Writer)
+	 * @see freebranch.main.XMLElement#write(java.io.Writer) write(Writer)
 	 */
 	public String toString() {
 		try {
@@ -2314,7 +2314,7 @@ public class XMLElement {
 	 * @throws java.io.IOException
 	 *             If the data could not be written to the writer.
 	 * 
-	 * @see freemind.main.XMLElement#toString()
+	 * @see freebranch.main.XMLElement#toString()
 	 */
 	public void write(Writer writer) throws IOException {
 		write(writer, true);

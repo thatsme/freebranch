@@ -18,13 +18,13 @@
  */
 
 
-package freemind.modes.filemode;
+package freebranch.modes.filemode;
 
 import javax.swing.JToolBar;
 
-import freemind.controller.Controller;
-import freemind.modes.Mode;
-import freemind.modes.ModeController;
+import freebranch.controller.Controller;
+import freebranch.modes.Mode;
+import freebranch.modes.ModeController;
 
 public class FileMode extends Mode {
 

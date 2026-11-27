@@ -18,7 +18,7 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.controller;
+package freebranch.controller;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -36,9 +36,9 @@ import javax.swing.JTabbedPane;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 
-import freemind.modes.MindMap;
-import freemind.modes.Mode;
-import freemind.view.MapModule;
+import freebranch.modes.MindMap;
+import freebranch.modes.Mode;
+import freebranch.view.MapModule;
 
 /**
  * Panel at the right of the main window with tabs (outline, search,

@@ -21,16 +21,16 @@
  */
 
 
-package freemind.modes.mindmapmode.actions;
+package freebranch.modes.mindmapmode.actions;
 
 import java.awt.event.ActionEvent;
 
 import javax.swing.AbstractAction;
 
-import freemind.controller.actions.generated.instance.CompoundAction;
-import freemind.controller.actions.generated.instance.XmlAction;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.actions.xml.ActorXml;
+import freebranch.controller.actions.generated.instance.CompoundAction;
+import freebranch.controller.actions.generated.instance.XmlAction;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.actions.xml.ActorXml;
 
 /**
  * @author foltin
@@ -49,7 +49,7 @@ public class CompoundActionHandler extends AbstractAction implements ActorXml {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.controller.actions.ActorXml#act(freemind.controller.actions.
+	 * freebranch.controller.actions.ActorXml#act(freebranch.controller.actions.
 	 * generated.instance.XmlAction)
 	 */
 	public void act(XmlAction action) {
@@ -68,7 +68,7 @@ public class CompoundActionHandler extends AbstractAction implements ActorXml {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.controller.actions.ActorXml#getDoActionClass()
+	 * @see freebranch.controller.actions.ActorXml#getDoActionClass()
 	 */
 	public Class getDoActionClass() {
 		return CompoundAction.class;

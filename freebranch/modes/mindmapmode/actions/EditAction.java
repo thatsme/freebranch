@@ -23,7 +23,7 @@
  * To change the template for this generated file go to
  * Window&gt;Preferences&gt;Java&gt;Code Generation&gt;Code and Comments
  */
-package freemind.modes.mindmapmode.actions;
+package freebranch.modes.mindmapmode.actions;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
@@ -33,24 +33,24 @@ import java.util.regex.Pattern;
 import javax.swing.AbstractAction;
 import javax.swing.JOptionPane;
 
-import freemind.common.OptionalDontShowMeAgainDialog;
-import freemind.controller.actions.generated.instance.EditNodeAction;
-import freemind.controller.actions.generated.instance.XmlAction;
-import freemind.main.FreeMind;
-import freemind.main.HtmlTools;
-import freemind.main.Tools;
-import freemind.modes.MindMapNode;
-import freemind.modes.NodeAdapter;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.actions.xml.ActionPair;
-import freemind.modes.mindmapmode.actions.xml.ActorXml;
-import freemind.view.mindmapview.EditNodeBase;
-import freemind.view.mindmapview.EditNodeDialog;
-import freemind.view.mindmapview.EditNodeExternalApplication;
-import freemind.view.mindmapview.EditNodeTextField;
-import freemind.view.mindmapview.EditNodeWYSIWYG;
-import freemind.view.mindmapview.MapView;
-import freemind.view.mindmapview.NodeView;
+import freebranch.common.OptionalDontShowMeAgainDialog;
+import freebranch.controller.actions.generated.instance.EditNodeAction;
+import freebranch.controller.actions.generated.instance.XmlAction;
+import freebranch.main.FreeMind;
+import freebranch.main.HtmlTools;
+import freebranch.main.Tools;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.NodeAdapter;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.actions.xml.ActionPair;
+import freebranch.modes.mindmapmode.actions.xml.ActorXml;
+import freebranch.view.mindmapview.EditNodeBase;
+import freebranch.view.mindmapview.EditNodeDialog;
+import freebranch.view.mindmapview.EditNodeExternalApplication;
+import freebranch.view.mindmapview.EditNodeTextField;
+import freebranch.view.mindmapview.EditNodeWYSIWYG;
+import freebranch.view.mindmapview.MapView;
+import freebranch.view.mindmapview.NodeView;
 
 //
 //Node editing
@@ -78,7 +78,7 @@ public class EditAction extends AbstractAction implements ActorXml {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.controller.actions.ActorXml#act(freemind.controller.actions.
+	 * freebranch.controller.actions.ActorXml#act(freebranch.controller.actions.
 	 * generated.instance.XmlAction)
 	 */
 	public void act(XmlAction action) {
@@ -94,7 +94,7 @@ public class EditAction extends AbstractAction implements ActorXml {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.controller.actions.ActorXml#getDoActionClass()
+	 * @see freebranch.controller.actions.ActorXml#getDoActionClass()
 	 */
 	public Class getDoActionClass() {
 		return EditNodeAction.class;

@@ -21,7 +21,7 @@
  */
 
 
-package freemind.modes.mindmapmode.actions;
+package freebranch.modes.mindmapmode.actions;
 
 import java.awt.datatransfer.Transferable;
 import java.awt.event.ActionEvent;
@@ -31,20 +31,20 @@ import javax.swing.AbstractAction;
 import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 
-import freemind.common.OptionalDontShowMeAgainDialog;
-import freemind.controller.actions.generated.instance.DeleteNodeAction;
-import freemind.controller.actions.generated.instance.PasteNodeAction;
-import freemind.controller.actions.generated.instance.UndoPasteNodeAction;
-import freemind.controller.actions.generated.instance.XmlAction;
-import freemind.extensions.PermanentNodeHook;
-import freemind.main.FreeMind;
-import freemind.modes.MindMapNode;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.actions.PasteAction.NodeCoordinate;
-import freemind.modes.mindmapmode.actions.xml.ActionPair;
-import freemind.modes.mindmapmode.actions.xml.ActorXml;
-import freemind.view.mindmapview.MapView;
-import freemind.view.mindmapview.NodeView;
+import freebranch.common.OptionalDontShowMeAgainDialog;
+import freebranch.controller.actions.generated.instance.DeleteNodeAction;
+import freebranch.controller.actions.generated.instance.PasteNodeAction;
+import freebranch.controller.actions.generated.instance.UndoPasteNodeAction;
+import freebranch.controller.actions.generated.instance.XmlAction;
+import freebranch.extensions.PermanentNodeHook;
+import freebranch.main.FreeMind;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.actions.PasteAction.NodeCoordinate;
+import freebranch.modes.mindmapmode.actions.xml.ActionPair;
+import freebranch.modes.mindmapmode.actions.xml.ActorXml;
+import freebranch.view.mindmapview.MapView;
+import freebranch.view.mindmapview.NodeView;
 
 public class DeleteChildAction extends AbstractAction implements ActorXml {
 	private final MindMapController mMindMapController;
@@ -91,7 +91,7 @@ public class DeleteChildAction extends AbstractAction implements ActorXml {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.controller.actions.ActorXml#act(freemind.controller.actions.
+	 * freebranch.controller.actions.ActorXml#act(freebranch.controller.actions.
 	 * generated.instance.XmlAction)
 	 */
 	public void act(XmlAction action) {
@@ -157,7 +157,7 @@ public class DeleteChildAction extends AbstractAction implements ActorXml {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.controller.actions.ActorXml#getDoActionClass()
+	 * @see freebranch.controller.actions.ActorXml#getDoActionClass()
 	 */
 	public Class getDoActionClass() {
 		return DeleteNodeAction.class;

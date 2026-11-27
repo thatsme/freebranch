@@ -18,7 +18,7 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.modes.mindmapmode;
+package freebranch.modes.mindmapmode;
 
 import java.awt.Dimension;
 import java.awt.GridLayout;
@@ -41,7 +41,7 @@ import javax.swing.JScrollPane;
 import javax.swing.ScrollPaneConstants;
 import javax.swing.SwingUtilities;
 
-import freemind.main.FreeMindMain;
+import freebranch.main.FreeMindMain;
 
 /**
  * The node icons as a floating palette window instead of a column at the

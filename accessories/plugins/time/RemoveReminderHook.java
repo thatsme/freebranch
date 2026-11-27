@@ -25,9 +25,9 @@ package accessories.plugins.time;
 import java.util.Arrays;
 import java.util.List;
 
-import freemind.modes.MindMapNode;
-import freemind.modes.common.plugins.ReminderHookBase;
-import freemind.modes.mindmapmode.hooks.MindMapNodeHookAdapter;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.common.plugins.ReminderHookBase;
+import freebranch.modes.mindmapmode.hooks.MindMapNodeHookAdapter;
 
 /**
  * @author foltin

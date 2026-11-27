@@ -18,12 +18,12 @@
  */
 /*$Id: BrowseCloudModel.java,v 1.1 2003/12/03 07:15:56 christianfoltin Exp $*/
 
-package freemind.modes.browsemode;
+package freebranch.modes.browsemode;
 
-import freemind.main.FreeMindMain;
-import freemind.main.XMLElement;
-import freemind.modes.CloudAdapter;
-import freemind.modes.MindMapNode;
+import freebranch.main.FreeMindMain;
+import freebranch.main.XMLElement;
+import freebranch.modes.CloudAdapter;
+import freebranch.modes.MindMapNode;
 
 public class BrowseCloudModel extends CloudAdapter {
 

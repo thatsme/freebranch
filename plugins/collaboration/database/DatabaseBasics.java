@@ -46,18 +46,18 @@ import com.jgoodies.forms.builder.DefaultFormBuilder;
 import com.jgoodies.forms.factories.ButtonBarFactory;
 import com.jgoodies.forms.layout.FormLayout;
 
-import freemind.common.NumberProperty;
-import freemind.common.PropertyBean;
-import freemind.common.PropertyControl;
-import freemind.controller.Controller;
-import freemind.controller.MapModuleManager.MapTitleContributor;
-import freemind.main.Resources;
-import freemind.main.Tools;
-import freemind.modes.MindMap;
-import freemind.modes.MindMapNode;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.hooks.MindMapNodeHookAdapter;
-import freemind.view.MapModule;
+import freebranch.common.NumberProperty;
+import freebranch.common.PropertyBean;
+import freebranch.common.PropertyControl;
+import freebranch.controller.Controller;
+import freebranch.controller.MapModuleManager.MapTitleContributor;
+import freebranch.main.Resources;
+import freebranch.main.Tools;
+import freebranch.modes.MindMap;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.hooks.MindMapNodeHookAdapter;
+import freebranch.view.MapModule;
 
 public abstract class DatabaseBasics extends MindMapNodeHookAdapter implements
 		MapTitleContributor {
@@ -115,7 +115,7 @@ public abstract class DatabaseBasics extends MindMapNodeHookAdapter implements
 	public void startupMapHook() {
 		super.startupMapHook();
 		if (logger == null) {
-			logger = freemind.main.Resources.getInstance().getLogger(
+			logger = freebranch.main.Resources.getInstance().getLogger(
 					this.getClass().getName());
 		}
 		getMindMapController().getController()
@@ -291,7 +291,7 @@ public abstract class DatabaseBasics extends MindMapNodeHookAdapter implements
 				}
 			} catch (SQLException e) {
 				// TODO Auto-generated catch block
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 
 			}
 		}

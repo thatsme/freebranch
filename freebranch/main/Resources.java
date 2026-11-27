@@ -21,7 +21,7 @@
  * Created on 12.07.2005
  * Copyright (C) 2005-2008 Dimitri Polivaev, Christian Foltin
  */
-package freemind.main;
+package freebranch.main;
 
 import java.net.URL;
 import java.text.MessageFormat;
@@ -31,10 +31,10 @@ import java.util.ResourceBundle;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-import tests.freemind.FreeMindMainMock;
-import freemind.common.NamedObject;
-import freemind.common.TextTranslator;
-import freemind.main.FreeMindMain.VersionInformation;
+import tests.freebranch.FreeMindMainMock;
+import freebranch.common.NamedObject;
+import freebranch.common.TextTranslator;
+import freebranch.main.FreeMindMain.VersionInformation;
 
 /**
  * @author Dimitri Polivaev 12.07.2005

@@ -20,7 +20,7 @@
  * Created on 25.02.2006
  */
 /*$Id: ScriptEditorProperty.java,v 1.1.2.6 2008/07/04 20:44:02 christianfoltin Exp $*/
-package freemind.common;
+package freebranch.common;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -32,9 +32,9 @@ import javax.swing.JPopupMenu;
 
 import com.jgoodies.forms.builder.DefaultFormBuilder;
 
-import freemind.main.HtmlTools;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.MindMapController.MindMapControllerPlugin;
+import freebranch.main.HtmlTools;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.MindMapController.MindMapControllerPlugin;
 
 public class ScriptEditorProperty extends PropertyBean implements
 		PropertyControl, ActionListener {

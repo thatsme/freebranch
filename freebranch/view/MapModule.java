@@ -18,12 +18,12 @@
  */
 
 
-package freemind.view;
+package freebranch.view;
 
-import freemind.modes.MindMap;
-import freemind.modes.Mode;
-import freemind.modes.ModeController;
-import freemind.view.mindmapview.MapView;
+import freebranch.modes.MindMap;
+import freebranch.modes.Mode;
+import freebranch.modes.ModeController;
+import freebranch.view.mindmapview.MapView;
 
 /**
  * This class is the key to one Model/View bundle which represents one map.

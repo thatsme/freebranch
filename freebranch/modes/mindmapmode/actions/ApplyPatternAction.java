@@ -25,23 +25,23 @@
  * Exp $
  */
 
-package freemind.modes.mindmapmode.actions;
+package freebranch.modes.mindmapmode.actions;
 
 import java.util.Iterator;
 import java.util.List;
 import java.util.ListIterator;
 
-import freemind.controller.actions.generated.instance.Pattern;
-import freemind.controller.actions.generated.instance.PatternEdgeWidth;
-import freemind.main.Tools;
-import freemind.modes.EdgeAdapter;
-import freemind.modes.MindIcon;
-import freemind.modes.MindMapNode;
-import freemind.modes.NodeAdapter;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.MindMapController.MindMapControllerPlugin;
-import freemind.modes.mindmapmode.MindMapMapModel;
-import freemind.modes.mindmapmode.MindMapNodeModel;
+import freebranch.controller.actions.generated.instance.Pattern;
+import freebranch.controller.actions.generated.instance.PatternEdgeWidth;
+import freebranch.main.Tools;
+import freebranch.modes.EdgeAdapter;
+import freebranch.modes.MindIcon;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.NodeAdapter;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.MindMapController.MindMapControllerPlugin;
+import freebranch.modes.mindmapmode.MindMapMapModel;
+import freebranch.modes.mindmapmode.MindMapNodeModel;
 
 public class ApplyPatternAction extends NodeGeneralAction implements
 		SingleNodeOperation {

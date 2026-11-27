@@ -20,7 +20,7 @@
  * Created on 11.03.2005
  */
 
-package freemind.modes.mindmapmode.actions;
+package freebranch.modes.mindmapmode.actions;
 
 import java.awt.event.ActionEvent;
 import java.io.File;
@@ -30,12 +30,12 @@ import java.io.StringWriter;
 
 import javax.swing.JOptionPane;
 
-import freemind.controller.actions.generated.instance.RevertXmlAction;
-import freemind.controller.actions.generated.instance.XmlAction;
-import freemind.modes.MindMap;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.actions.xml.ActionPair;
-import freemind.modes.mindmapmode.actions.xml.ActorXml;
+import freebranch.controller.actions.generated.instance.RevertXmlAction;
+import freebranch.controller.actions.generated.instance.XmlAction;
+import freebranch.modes.MindMap;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.actions.xml.ActionPair;
+import freebranch.modes.mindmapmode.actions.xml.ActorXml;
 
 /**
  * Reverts the map to the saved version. In Xml, the old map is stored as xml
@@ -86,7 +86,7 @@ public class RevertAction extends FreemindAction implements ActorXml {
 					this.getClass().getName(),
 					new ActionPair(doAction, undoAction));
 		} catch (IOException e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		}
 
 	}
@@ -101,7 +101,7 @@ public class RevertAction extends FreemindAction implements ActorXml {
 					this.getClass().getName(),
 					new ActionPair(doAction, undoAction));
 		} catch (IOException e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		}
 	}
 
@@ -141,7 +141,7 @@ public class RevertAction extends FreemindAction implements ActorXml {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.controller.actions.ActorXml#act(freemind.controller.actions.
+	 * freebranch.controller.actions.ActorXml#act(freebranch.controller.actions.
 	 * generated.instance.XmlAction)
 	 */
 	public void act(XmlAction action) {
@@ -165,7 +165,7 @@ public class RevertAction extends FreemindAction implements ActorXml {
 					mindMapController.load(xmlMap, filePrefix);
 				}
 			} catch (Exception e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			}
 		}
 	}
@@ -173,7 +173,7 @@ public class RevertAction extends FreemindAction implements ActorXml {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.controller.actions.ActorXml#getDoActionClass()
+	 * @see freebranch.controller.actions.ActorXml#getDoActionClass()
 	 */
 	public Class getDoActionClass() {
 		return RevertXmlAction.class;

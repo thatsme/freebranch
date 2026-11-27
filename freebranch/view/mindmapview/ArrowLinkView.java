@@ -18,7 +18,7 @@
  */
 /*$Id: ArrowLinkView.java,v 1.8.14.4.4.6 2008/06/08 14:00:32 dpolivaev Exp $*/
 
-package freemind.view.mindmapview;
+package freebranch.view.mindmapview;
 
 import java.awt.BasicStroke;
 import java.awt.Color;
@@ -34,7 +34,7 @@ import java.awt.geom.PathIterator;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 
-import freemind.modes.MindMapArrowLink;
+import freebranch.modes.MindMapArrowLink;
 
 // end Convex Hull
 

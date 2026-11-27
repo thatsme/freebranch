@@ -40,10 +40,10 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.text.BadLocationException;
 
-import freemind.main.FreeMindMain;
-import freemind.main.XMLElement;
-import freemind.modes.mindmapmode.hooks.PermanentMindMapNodeHookAdapter;
-import freemind.view.mindmapview.NodeView;
+import freebranch.main.FreeMindMain;
+import freebranch.main.XMLElement;
+import freebranch.modes.mindmapmode.hooks.PermanentMindMapNodeHookAdapter;
+import freebranch.view.mindmapview.NodeView;
 
 /**
  * @author foltin
@@ -170,7 +170,7 @@ public class FormularEditor extends PermanentMindMapNodeHookAdapter {
 						setValue(text);
 						nodeChanged(getNode());
 					} catch (BadLocationException e1) {
-						freemind.main.Resources.getInstance().logException(e1);
+						freebranch.main.Resources.getInstance().logException(e1);
 					}
 				}
 			});
@@ -288,7 +288,7 @@ public class FormularEditor extends PermanentMindMapNodeHookAdapter {
 		 * (non-Javadoc)
 		 * 
 		 * @see
-		 * accessories.plugins.FormularEditor.FormularEntity#save(freemind.main
+		 * accessories.plugins.FormularEditor.FormularEntity#save(freebranch.main
 		 * .XMLElement)
 		 */
 		public void save(XMLElement child) {
@@ -318,7 +318,7 @@ public class FormularEditor extends PermanentMindMapNodeHookAdapter {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.extensions.PermanentNodeHook#loadFrom(freemind.main.XMLElement)
+	 * freebranch.extensions.PermanentNodeHook#loadFrom(freebranch.main.XMLElement)
 	 */
 	public void loadFrom(XMLElement child) {
 		super.loadFrom(child);
@@ -343,7 +343,7 @@ public class FormularEditor extends PermanentMindMapNodeHookAdapter {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.extensions.PermanentNodeHook#save(freemind.main.XMLElement)
+	 * @see freebranch.extensions.PermanentNodeHook#save(freebranch.main.XMLElement)
 	 */
 	public void save(XMLElement xml) {
 		super.save(xml);
@@ -359,7 +359,7 @@ public class FormularEditor extends PermanentMindMapNodeHookAdapter {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.extensions.PermanentNodeHook#onDeselectHook()
+	 * @see freebranch.extensions.PermanentNodeHook#onDeselectHook()
 	 */
 	public void onLostFocusNode(NodeView nodeView) {
 		super.onLostFocusNode(nodeView);
@@ -387,7 +387,7 @@ public class FormularEditor extends PermanentMindMapNodeHookAdapter {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.extensions.PermanentNodeHook#onSelectHook()
+	 * @see freebranch.extensions.PermanentNodeHook#onSelectHook()
 	 */
 	public void onFocusNode(NodeView nodeView) {
 		super.onFocusNode(nodeView);
@@ -410,7 +410,7 @@ public class FormularEditor extends PermanentMindMapNodeHookAdapter {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.extensions.MindMapHook#shutdownMapHook()
+	 * @see freebranch.extensions.MindMapHook#shutdownMapHook()
 	 */
 	public void shutdownMapHook() {
 		shutDownDisplay();

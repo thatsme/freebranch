@@ -22,9 +22,9 @@
 
 package accessories.plugins.time;
 
-import freemind.modes.MindMapNode;
-import freemind.modes.common.plugins.ReminderHookBase;
-import freemind.modes.mindmapmode.MindMapController;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.common.plugins.ReminderHookBase;
+import freebranch.modes.mindmapmode.MindMapController;
 
 public class ReminderHook extends ReminderHookBase {
 

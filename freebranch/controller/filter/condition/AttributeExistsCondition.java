@@ -21,13 +21,13 @@
  * Created on 12.07.2005
  * Copyright (C) 2005 Dimitri Polivaev
  */
-package freemind.controller.filter.condition;
+package freebranch.controller.filter.condition;
 
-import freemind.controller.Controller;
-import freemind.main.Resources;
-import freemind.main.XMLElement;
-import freemind.modes.MindMapNode;
-import freemind.modes.attributes.AttributeTableModel;
+import freebranch.controller.Controller;
+import freebranch.main.Resources;
+import freebranch.main.XMLElement;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.attributes.AttributeTableModel;
 
 /**
  * @author Dimitri Polivaev 12.07.2005
@@ -48,7 +48,7 @@ public class AttributeExistsCondition extends NodeCondition {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.controller.filter.condition.Condition#checkNode(freemind.modes
+	 * freebranch.controller.filter.condition.Condition#checkNode(freebranch.modes
 	 * .MindMapNode)
 	 */
 	public boolean checkNode(Controller c, MindMapNode node) {

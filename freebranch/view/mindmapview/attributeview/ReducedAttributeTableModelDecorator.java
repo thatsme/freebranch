@@ -21,14 +21,14 @@
  * Created on 10.07.2005
  * Copyright (C) 2005 Dimitri Polivaev
  */
-package freemind.view.mindmapview.attributeview;
+package freebranch.view.mindmapview.attributeview;
 
 import java.util.Vector;
 
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.TableModelEvent;
 
-import freemind.modes.attributes.Attribute;
+import freebranch.modes.attributes.Attribute;
 
 /**
  * @author Dimitri Polivaev 10.07.2005
@@ -77,8 +77,8 @@ class ReducedAttributeTableModelDecorator extends
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.modes.attributes.AttributeTableModel#insertRow(int,
-	 * freemind.modes.attributes.Attribute)
+	 * @see freebranch.modes.attributes.AttributeTableModel#insertRow(int,
+	 * freebranch.modes.attributes.Attribute)
 	 */
 	public void insertRow(int index, Attribute newAttribute) {
 		throw new Error();
@@ -87,7 +87,7 @@ class ReducedAttributeTableModelDecorator extends
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.modes.attributes.AttributeTableModel#addRow(freemind.modes.
+	 * @see freebranch.modes.attributes.AttributeTableModel#addRow(freebranch.modes.
 	 * attributes.Attribute)
 	 */
 	public void addRow(Attribute newAttribute) {
@@ -97,7 +97,7 @@ class ReducedAttributeTableModelDecorator extends
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.modes.attributes.AttributeTableModel#removeRow(int)
+	 * @see freebranch.modes.attributes.AttributeTableModel#removeRow(int)
 	 */
 	public Object removeRow(int index) {
 		throw new Error();
@@ -145,7 +145,7 @@ class ReducedAttributeTableModelDecorator extends
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.view.mindmapview.attributeview.AttributeTableModelDecoratorAdapter
+	 * freebranch.view.mindmapview.attributeview.AttributeTableModelDecoratorAdapter
 	 * #areAttributesVisible()
 	 */
 	public boolean areAttributesVisible() {

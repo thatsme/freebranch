@@ -28,10 +28,10 @@ import java.util.Locale;
 
 import javax.swing.JOptionPane;
 
-import freemind.extensions.ExportHook;
-import freemind.modes.MindMapNode;
-import freemind.modes.mindmapmode.DocxWriter;
-import freemind.modes.mindmapmode.XlsxWriter;
+import freebranch.extensions.ExportHook;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.mindmapmode.DocxWriter;
+import freebranch.modes.mindmapmode.XlsxWriter;
 
 /**
  * File > Export > As Word document (.docx) / As Excel workbook (.xlsx). The
@@ -56,7 +56,7 @@ public class ExportToOffice extends ExportHook {
 				DocxWriter.write(root, out, Locale.getDefault());
 			}
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 			JOptionPane.showMessageDialog(getController().getFrame()
 					.getContentPane(), e.getLocalizedMessage(), "FreeMind",
 					JOptionPane.ERROR_MESSAGE);

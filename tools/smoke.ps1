@@ -43,7 +43,7 @@ if ($prefLines.Count -gt 0) {
 $cp = 'lib\freemind.jar;lib\forms-1.0.5.jar;lib\jibx\jibx-run.jar;lib\jibx\xpp3.jar;lib\bindings.jar;lib\xalan.jar;lib\serializer.jar;lib\xml-apis.jar;lib\xercesImpl.jar;lib\jortho.jar;lib\flatlaf-3.8.jar;lib\flatlaf-extras-3.8.jar;lib\jsvg-2.2.0.jar'
 $log = Join-Path $root "bin\$Out.log"
 $javaArgs = @('-Djava.security.manager=allow', "-Duser.home=$fmHome",
-  '-Xmx512M', '-Xss8M') + $JvmArgs + @('-cp', $cp, 'freemind.main.FreeMindStarter')
+  '-Xmx512M', '-Xss8M') + $JvmArgs + @('-cp', $cp, 'freebranch.main.FreeMindStarter')
 if ($Map) { $javaArgs += $Map }
 $p = Start-Process java -WorkingDirectory $dist -PassThru -RedirectStandardError $log -ArgumentList $javaArgs
 

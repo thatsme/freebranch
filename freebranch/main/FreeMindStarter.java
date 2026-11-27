@@ -20,7 +20,7 @@
  * Created on 06.07.2006
  */
 /*$Id: FreeMindStarter.java,v 1.1.2.11 2009/03/29 19:37:23 christianfoltin Exp $*/
-package freemind.main;
+package freebranch.main;
 
 import java.awt.Toolkit;
 import java.io.File;
@@ -83,7 +83,7 @@ public class FreeMindStarter {
 		// FreeMind.main(args, defaultPreferences, userPreferences,
 		// starter.getUserPreferencesFile(defaultPreferences));
 		try {
-			Class mainClass = Class.forName("freemind.main.FreeMind");
+			Class mainClass = Class.forName("freebranch.main.FreeMind");
 			Method mainMethod = mainClass.getMethod("main", new Class[] {
 					String[].class, Properties.class, Properties.class,
 					File.class });
@@ -97,7 +97,7 @@ public class FreeMindStarter {
 		} catch (Exception e) {
 			e.printStackTrace();
 			JOptionPane.showMessageDialog(null,
-					"freemind.main.FreeMind can't be started",
+					"freebranch.main.FreeMind can't be started",
 					"Startup problem", JOptionPane.ERROR_MESSAGE);
 			System.exit(1);
 		}

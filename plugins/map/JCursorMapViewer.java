@@ -39,7 +39,7 @@ import org.openstreetmap.gui.jmapviewer.JMapViewer;
 import org.openstreetmap.gui.jmapviewer.TileController;
 import org.openstreetmap.gui.jmapviewer.interfaces.TileCache;
 
-import freemind.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.MindMapController;
 
 /**
  * @author foltin

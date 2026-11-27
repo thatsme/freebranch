@@ -18,7 +18,7 @@
  */
 /*$Id: StdFormatter.java,v 1.1.2.5 2008/02/03 21:50:04 dpolivaev Exp $*/
 
-package freemind.main;
+package freebranch.main;
 
 import java.util.logging.Level;
 import java.util.logging.LogRecord;

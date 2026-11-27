@@ -21,7 +21,7 @@
  * Created on 18.06.2005
  * Copyright (C) 2005 Dimitri Polivaev
  */
-package freemind.modes.attributes;
+package freebranch.modes.attributes;
 
 /**
  * @author Dimitri Polivaev 18.06.2005

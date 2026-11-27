@@ -1326,7 +1326,7 @@
 
   <xs:element name="plugin_mode">
     <xs:complexType>
-				<!-- The mode class (e.g. freemind.modes.mindmapmode) -->
+				<!-- The mode class (e.g. freebranch.modes.mindmapmode) -->
 	      <xs:attribute name="class_name" use="required" type="xs:string"/>
     </xs:complexType>
   </xs:element>
@@ -1352,7 +1352,7 @@
 			<xs:attribute name="label" use="required" type="xs:string"/>
 			<!-- A name string starting with '%' is searched in the resource bundle.  -->
 			<xs:attribute name="name" use="optional" type="xs:string"/>
-			<!-- The hook base class (e.g. freemind.extensions.ModeControllerHookAdapter). -->
+			<!-- The hook base class (e.g. freebranch.extensions.ModeControllerHookAdapter). -->
 			<xs:attribute name="base" use="required" type="xs:string"/>
 			<!-- The hook fully qualified class (e.g. accessories.plugins.AutomaticLayout). -->
 			<xs:attribute name="class_name" use="required" type="xs:string"/>

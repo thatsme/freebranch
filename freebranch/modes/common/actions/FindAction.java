@@ -18,15 +18,15 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.modes.common.actions;
+package freebranch.modes.common.actions;
 
 import java.awt.event.ActionEvent;
 
 import javax.swing.AbstractAction;
 import javax.swing.ImageIcon;
 
-import freemind.controller.SideBar;
-import freemind.modes.ControllerAdapter;
+import freebranch.controller.SideBar;
+import freebranch.modes.ControllerAdapter;
 
 /**
  * Edit > Find (Ctrl+F): opens the Search panel of the side bar, which lists

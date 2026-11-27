@@ -21,7 +21,7 @@
  */
 /*$Id: OptionalDontShowMeAgainDialog.java,v 1.1.2.6 2009/12/09 21:57:39 christianfoltin Exp $*/
 
-package freemind.common;
+package freebranch.common;
 
 import java.awt.Component;
 import java.awt.GridBagConstraints;
@@ -40,9 +40,9 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 
-import freemind.controller.Controller;
-import freemind.main.Resources;
-import freemind.main.Tools;
+import freebranch.controller.Controller;
+import freebranch.main.Resources;
+import freebranch.main.Tools;
 
 /**
  * Dialog with a decision that can be disabled.
@@ -107,7 +107,7 @@ public class OptionalDontShowMeAgainDialog {
 			String pMessageId, String pTitleId, TextTranslator pTextTranslator,
 			DontShowPropertyHandler pDontShowPropertyHandler, int pMessageType) {
 		if (logger == null) {
-			logger = freemind.main.Resources.getInstance().getLogger(
+			logger = freebranch.main.Resources.getInstance().getLogger(
 					this.getClass().getName());
 		}
 		mComponent = pComponent;

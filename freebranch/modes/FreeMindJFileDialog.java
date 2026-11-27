@@ -18,7 +18,7 @@
 *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 */
 
-package freemind.modes;
+package freebranch.modes;
 
 import java.awt.Component;
 import java.awt.HeadlessException;
@@ -37,7 +37,7 @@ public class FreeMindJFileDialog extends JFileChooser implements FreeMindFileDia
 	private DirectoryResultListener mDirectoryResultListener = null;
 
 	/* (non-Javadoc)
-	 * @see freemind.modes.FreeMindFileDialog#registerDirectoryResultListener(freemind.modes.FreeMindFileDialog.DirectoryResultListener)
+	 * @see freebranch.modes.FreeMindFileDialog#registerDirectoryResultListener(freebranch.modes.FreeMindFileDialog.DirectoryResultListener)
 	 */
 	public void registerDirectoryResultListener(
 			DirectoryResultListener pDirectoryResultListener) {
@@ -50,7 +50,7 @@ public class FreeMindJFileDialog extends JFileChooser implements FreeMindFileDia
 			try {
 				mDirectoryResultListener.setChosenDirectory(getCurrentDirectory());
 			} catch (Exception e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			}
 		}
 	}
@@ -76,7 +76,7 @@ public class FreeMindJFileDialog extends JFileChooser implements FreeMindFileDia
 	}
 
 	/* (non-Javadoc)
-	 * @see freemind.modes.FreeMindFileDialog#addChoosableFileFilterAsDefault(javax.swing.filechooser.FileFilter)
+	 * @see freebranch.modes.FreeMindFileDialog#addChoosableFileFilterAsDefault(javax.swing.filechooser.FileFilter)
 	 */
 	public void addChoosableFileFilterAsDefault(FileFilter pFilter) {
 		addChoosableFileFilter(pFilter);

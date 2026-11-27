@@ -21,10 +21,10 @@
  * Created on 07.05.2005
  *
  */
-package freemind.controller.filter;
+package freebranch.controller.filter;
 
-import freemind.controller.Controller;
-import freemind.modes.MindMapNode;
+import freebranch.controller.Controller;
+import freebranch.modes.MindMapNode;
 
 /**
  * @author dimitri 07.05.2005

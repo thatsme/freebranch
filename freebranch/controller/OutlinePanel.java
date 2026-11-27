@@ -18,7 +18,7 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.controller;
+package freebranch.controller;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -44,10 +44,10 @@ import javax.swing.tree.DefaultTreeModel;
 import javax.swing.tree.TreePath;
 import javax.swing.tree.TreeSelectionModel;
 
-import freemind.modes.MindMap;
-import freemind.modes.MindMapNode;
-import freemind.modes.ModeController;
-import freemind.view.mindmapview.NodeView;
+import freebranch.modes.MindMap;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.ModeController;
+import freebranch.view.mindmapview.NodeView;
 
 /**
  * The current map as a tree. Its expanded/collapsed state is independent of

@@ -33,14 +33,14 @@ import javax.xml.transform.TransformerFactory;
 import javax.xml.transform.stream.StreamResult;
 import javax.xml.transform.stream.StreamSource;
 
-import freemind.controller.Controller;
-import freemind.extensions.ExportHook;
-import freemind.extensions.ModeControllerHookAdapter;
-import freemind.main.FreeMindCommon;
-import freemind.modes.FreeMindFileDialog;
-import freemind.modes.MindMap;
-import freemind.modes.ModeController;
-import freemind.modes.mindmapmode.MindMapMapModel;
+import freebranch.controller.Controller;
+import freebranch.extensions.ExportHook;
+import freebranch.extensions.ModeControllerHookAdapter;
+import freebranch.main.FreeMindCommon;
+import freebranch.modes.FreeMindFileDialog;
+import freebranch.modes.MindMap;
+import freebranch.modes.ModeController;
+import freebranch.modes.mindmapmode.MindMapMapModel;
 
 /**
  * File > Import > OPML: opens an outline (from XMind, OmniOutliner,
@@ -83,7 +83,7 @@ public class ImportOpml extends ModeControllerHookAdapter {
 				temp.delete();
 			}
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 			JOptionPane.showMessageDialog(controller.getFrame()
 					.getContentPane(), e.getLocalizedMessage(), "FreeMind",
 					JOptionPane.ERROR_MESSAGE);

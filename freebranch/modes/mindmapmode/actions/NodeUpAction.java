@@ -20,7 +20,7 @@
  * Created on 21.08.2004
  */
 
-package freemind.modes.mindmapmode.actions;
+package freebranch.modes.mindmapmode.actions;
 
 import java.awt.event.ActionEvent;
 import java.util.Collections;
@@ -33,14 +33,14 @@ import java.util.logging.Logger;
 
 import javax.swing.AbstractAction;
 
-import freemind.controller.actions.generated.instance.MoveNodesAction;
-import freemind.controller.actions.generated.instance.NodeListMember;
-import freemind.controller.actions.generated.instance.XmlAction;
-import freemind.modes.MapAdapter;
-import freemind.modes.MindMapNode;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.actions.xml.ActionPair;
-import freemind.modes.mindmapmode.actions.xml.ActorXml;
+import freebranch.controller.actions.generated.instance.MoveNodesAction;
+import freebranch.controller.actions.generated.instance.NodeListMember;
+import freebranch.controller.actions.generated.instance.XmlAction;
+import freebranch.modes.MapAdapter;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.actions.xml.ActionPair;
+import freebranch.modes.mindmapmode.actions.xml.ActorXml;
 
 public class NodeUpAction extends AbstractAction implements ActorXml {
 	private final MindMapController modeController;

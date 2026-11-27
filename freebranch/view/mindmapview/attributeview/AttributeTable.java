@@ -21,7 +21,7 @@
  * Created on 12.06.2005
  *
  */
-package freemind.view.mindmapview.attributeview;
+package freebranch.view.mindmapview.attributeview;
 
 import java.awt.Component;
 import java.awt.Dimension;
@@ -50,16 +50,16 @@ import javax.swing.table.TableCellEditor;
 import javax.swing.table.TableCellRenderer;
 import javax.swing.table.TableModel;
 
-import freemind.main.Resources;
-import freemind.modes.MindMapNode;
-import freemind.modes.attributes.AttributeController;
-import freemind.modes.attributes.AttributeRegistry;
-import freemind.modes.attributes.AttributeTableLayoutModel;
-import freemind.modes.attributes.AttributeTableModel;
-import freemind.modes.attributes.ColumnWidthChangeEvent;
-import freemind.modes.attributes.ColumnWidthChangeListener;
-import freemind.view.mindmapview.MapView;
-import freemind.view.mindmapview.NodeView;
+import freebranch.main.Resources;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.attributes.AttributeController;
+import freebranch.modes.attributes.AttributeRegistry;
+import freebranch.modes.attributes.AttributeTableLayoutModel;
+import freebranch.modes.attributes.AttributeTableModel;
+import freebranch.modes.attributes.ColumnWidthChangeEvent;
+import freebranch.modes.attributes.ColumnWidthChangeListener;
+import freebranch.view.mindmapview.MapView;
+import freebranch.view.mindmapview.NodeView;
 
 /**
  * @author dimitri 12.06.2005

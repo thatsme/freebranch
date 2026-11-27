@@ -18,15 +18,15 @@
  */
 
 
-package freemind.modes.mindmapmode.listeners;
+package freebranch.modes.mindmapmode.listeners;
 
 import java.awt.Point;
 import java.awt.event.MouseEvent;
 
-import freemind.controller.MapMouseMotionListener.MapMouseMotionReceiver;
-import freemind.modes.MindMapArrowLink;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.view.mindmapview.MapView;
+import freebranch.controller.MapMouseMotionListener.MapMouseMotionReceiver;
+import freebranch.modes.MindMapArrowLink;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.view.mindmapview.MapView;
 
 /** */
 public class MindMapMouseMotionManager implements MapMouseMotionReceiver {

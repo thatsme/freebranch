@@ -21,7 +21,7 @@ package plugins.map;
 
 
 
-import freemind.modes.MindMapNode;
+import freebranch.modes.MindMapNode;
 
 public class MapMarkerLocation extends MapMarkerBase {
 

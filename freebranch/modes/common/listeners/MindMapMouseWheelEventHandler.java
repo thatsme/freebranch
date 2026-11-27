@@ -20,7 +20,7 @@
  * Created on 09.11.2005
  */
 
-package freemind.modes.common.listeners;
+package freebranch.modes.common.listeners;
 
 import java.awt.event.InputEvent;
 import java.awt.event.MouseWheelEvent;
@@ -28,12 +28,12 @@ import java.awt.event.MouseWheelListener;
 import java.util.Iterator;
 import java.util.Set;
 
-import freemind.controller.Controller;
-import freemind.main.FreeMind;
-import freemind.modes.ControllerAdapter;
-import freemind.modes.mindmapmode.actions.MindMapActions.MouseWheelEventHandler;
-import freemind.preferences.FreemindPropertyListener;
-import freemind.view.mindmapview.MapView;
+import freebranch.controller.Controller;
+import freebranch.main.FreeMind;
+import freebranch.modes.ControllerAdapter;
+import freebranch.modes.mindmapmode.actions.MindMapActions.MouseWheelEventHandler;
+import freebranch.preferences.FreemindPropertyListener;
+import freebranch.view.mindmapview.MapView;
 
 /**
  * @author foltin
@@ -56,7 +56,7 @@ public class MindMapMouseWheelEventHandler implements MouseWheelListener {
 	public MindMapMouseWheelEventHandler(ControllerAdapter controller) {
 		super();
 		if (logger == null) {
-			logger = freemind.main.Resources.getInstance().getLogger(
+			logger = freebranch.main.Resources.getInstance().getLogger(
 					this.getClass().getName());
 		}
 		Controller.addPropertyChangeListener(new FreemindPropertyListener() {
@@ -77,7 +77,7 @@ public class MindMapMouseWheelEventHandler implements MouseWheelListener {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.modes.ModeController.MouseWheelEventHandler#handleMouseWheelEvent
+	 * freebranch.modes.ModeController.MouseWheelEventHandler#handleMouseWheelEvent
 	 * (java.awt.event.MouseWheelEvent)
 	 */
 	public void mouseWheelMoved(MouseWheelEvent e) {

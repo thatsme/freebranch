@@ -18,7 +18,7 @@
  */
 
 
-package freemind.modes.mindmapmode;
+package freebranch.modes.mindmapmode;
 
 import java.io.IOException;
 import java.io.StringWriter;
@@ -29,15 +29,15 @@ import java.util.Vector;
 import javax.swing.ImageIcon;
 import javax.swing.tree.MutableTreeNode;
 
-import freemind.main.FreeMindMain;
-import freemind.main.HtmlTools;
-import freemind.main.MapEncryption;
-import freemind.main.XMLElement;
-import freemind.modes.MindIcon;
-import freemind.modes.MindMap;
-import freemind.modes.MindMapLinkRegistry;
-import freemind.modes.MindMapNode;
-import freemind.modes.ModeController;
+import freebranch.main.FreeMindMain;
+import freebranch.main.HtmlTools;
+import freebranch.main.MapEncryption;
+import freebranch.main.XMLElement;
+import freebranch.modes.MindIcon;
+import freebranch.modes.MindMap;
+import freebranch.modes.MindMapLinkRegistry;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.ModeController;
 
 public class EncryptedMindMapNode extends MindMapNodeModel {
 
@@ -133,7 +133,7 @@ public class EncryptedMindMapNode extends MindMapNodeModel {
 				}
 				isDecrypted = true;
 			} catch (Exception e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 				setAccessible(false);
 			}
 		}
@@ -238,7 +238,7 @@ public class EncryptedMindMapNode extends MindMapNodeModel {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.modes.MindMapNode#getIcons()
+	 * @see freebranch.modes.MindMapNode#getIcons()
 	 */
 	public void updateIcon() {
 		if (isAccessible()) {
@@ -346,7 +346,7 @@ public class EncryptedMindMapNode extends MindMapNodeModel {
 			// always the current format (older content is upgraded here)
 			return cryptoFor(password).encrypt(childXml.toString());
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		}
 		throw new IllegalArgumentException("Can't encrypt the node.");
 	}

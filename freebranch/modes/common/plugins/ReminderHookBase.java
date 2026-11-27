@@ -20,7 +20,7 @@
  * Created on 06.02.2005
  */
 
-package freemind.modes.common.plugins;
+package freebranch.modes.common.plugins;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -31,10 +31,10 @@ import java.util.HashMap;
 import javax.swing.ImageIcon;
 import javax.swing.Timer;
 
-import freemind.extensions.PermanentNodeHookAdapter;
-import freemind.main.XMLElement;
-import freemind.modes.MindIcon;
-import freemind.modes.MindMapNode;
+import freebranch.extensions.PermanentNodeHookAdapter;
+import freebranch.main.XMLElement;
+import freebranch.modes.MindIcon;
+import freebranch.modes.MindMapNode;
 
 /**
  * @author foltin

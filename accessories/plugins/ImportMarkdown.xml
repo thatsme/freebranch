@@ -2,10 +2,10 @@
 <plugin label="accessories/plugins/ImportMarkdown">
 	<plugin_action documentation="%accessories/plugins/ImportMarkdown.properties_documentation"
 		name="%accessories/plugins/ImportMarkdown.properties_name"
-		base="freemind.extensions.ModeControllerHookAdapter"
+		base="freebranch.extensions.ModeControllerHookAdapter"
 		label="accessories/plugins/ImportMarkdown.properties"
 		class_name="accessories.plugins.ImportMarkdown">
-		<plugin_mode class_name="freemind.modes.mindmapmode"/>
+		<plugin_mode class_name="freebranch.modes.mindmapmode"/>
 		<plugin_menu location="menu_bar/file/import/ImportMarkdown"/>
 		<plugin_property name="file_description" value="Markdown (*.md)"/>
 	</plugin_action>

@@ -82,7 +82,7 @@ public final class ScriptGuard {
 			"groovy.lang.MetaClass", "groovy.lang.ExpandoMetaClass",
 			"groovy.util.Eval", "groovy.util.GroovyScriptEngine",
 			"groovy.grape.", "org.codehaus.groovy.", "org.apache.groovy.",
-			"freemind.main.Tools", "freemind.main.Resources" };
+			"freebranch.main.Tools", "freebranch.main.Resources" };
 
 	private static final String[] FILES = { "java.io.File",
 			"java.io.FileInputStream", "java.io.FileOutputStream",

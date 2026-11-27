@@ -21,14 +21,14 @@
  * Created on 29.01.2006
  * Created by Dimitri Polivaev
  */
-package freemind.modes.mindmapmode.actions.xml;
+package freebranch.modes.mindmapmode.actions.xml;
 
-import freemind.controller.actions.generated.instance.CompoundAction;
-import freemind.modes.MindMapNode;
-import freemind.modes.NodeAdapter;
-import freemind.modes.attributes.AttributeController;
-import freemind.modes.attributes.AttributeRegistry;
-import freemind.modes.mindmapmode.MindMapController;
+import freebranch.controller.actions.generated.instance.CompoundAction;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.NodeAdapter;
+import freebranch.modes.attributes.AttributeController;
+import freebranch.modes.attributes.AttributeRegistry;
+import freebranch.modes.mindmapmode.MindMapController;
 
 public abstract class AbstractActorXml implements ActorXml {
 	private MindMapController mindMapModeController;

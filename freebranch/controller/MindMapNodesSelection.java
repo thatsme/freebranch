@@ -20,7 +20,7 @@
  * Created on ???
  */
 /*$Id: MindMapNodesSelection.java,v 1.2.18.2.12.3 2007/02/04 22:02:02 dpolivaev Exp $*/
-package freemind.controller;
+package freebranch.controller;
 
 import java.awt.datatransfer.Clipboard;
 import java.awt.datatransfer.ClipboardOwner;

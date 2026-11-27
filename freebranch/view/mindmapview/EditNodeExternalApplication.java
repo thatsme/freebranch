@@ -21,7 +21,7 @@
  */
 /*$Id: EditNodeExternalApplication.java,v 1.1.4.3 2008/03/14 21:15:24 christianfoltin Exp $*/
 
-package freemind.view.mindmapview;
+package freebranch.view.mindmapview;
 
 import java.awt.event.KeyEvent;
 import java.io.File;
@@ -30,8 +30,8 @@ import java.text.MessageFormat;
 
 import javax.swing.JFrame;
 
-import freemind.main.Tools;
-import freemind.modes.ModeController;
+import freebranch.main.Tools;
+import freebranch.modes.ModeController;
 
 /**
  * @author Daniel Polansky
@@ -93,7 +93,7 @@ public class EditNodeExternalApplication extends EditNodeBase {
 					getEditControl().ok(content);
 					lastEditingWasSuccessful = true;
 				} catch (Exception e) {
-					freemind.main.Resources.getInstance().logException(e);
+					freebranch.main.Resources.getInstance().logException(e);
 					try {
 						if (writer != null) {
 							writer.close();

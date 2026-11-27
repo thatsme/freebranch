@@ -22,7 +22,7 @@
  * Copyright (C) 2005 Dimitri Polivaev
  *
  */
-package freemind.controller.filter.util;
+package freebranch.controller.filter.util;
 
 import javax.swing.ListModel;
 

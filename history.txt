@@ -362,7 +362,7 @@ Changes made in FreeMind 1.0.0 Alpha6
 * New functionality: "File changed on disk: do you want to reload?" 
 * New functionality: Paste images from clipboard. Thanks to Anantha!
 * Accelerators for search&replace. (Translators: add accelerators in your language to use this function!).
-* Headless export to png added. Usage: java -cp lib/freemind.jar freemind.view.mindmapview.IndependantMapViewCreator <map_path>.mm <picture_path>.png
+* Headless export to png added. Usage: java -cp lib/freemind.jar freebranch.view.mindmapview.IndependantMapViewCreator <map_path>.mm <picture_path>.png
 
 
 ===============================
@@ -947,7 +947,7 @@ Changes made in FreeMind 0.9.0 Beta 9
 * SimplyHTML Properties integrated
 * Bug Fix in copy to clipboard
 * MAC Java options include more memory (for graphics export)
-* Writing of HTML refactored out to class MindMapHTMLWriter in package freemind.modes.mindmapmode
+* Writing of HTML refactored out to class MindMapHTMLWriter in package freebranch.modes.mindmapmode
 * Copy creates HTML for multiple selection.
 * Light Bulb as icon integrated.
 * new spanish translation of documentation map. Thanks to Natxo.

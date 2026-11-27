@@ -21,17 +21,17 @@
  * Created on 18.06.2005
  * Copyright (C) 2005 Dimitri Polivaev
  */
-package freemind.modes.attributes;
+package freebranch.modes.attributes;
 
 import java.util.Vector;
 
 import javax.swing.ImageIcon;
 import javax.swing.table.AbstractTableModel;
 
-import freemind.main.Resources;
-import freemind.main.XMLElement;
-import freemind.modes.MindMapNode;
-import freemind.modes.XMLElementAdapter;
+import freebranch.main.Resources;
+import freebranch.main.XMLElement;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.XMLElementAdapter;
 
 /**
  * @author Dimitri Polivaev 18.06.2005
@@ -110,7 +110,7 @@ public class NodeAttributeTableModel extends AbstractTableModel implements
 	public void enableStateIcon() {
 		// the modern map style shows properties as labels instead
 		if (SHOW_ATTRIBUTE_ICON && getRowCount() == 1
-				&& !freemind.main.MapStyle.isModern()) {
+				&& !freebranch.main.MapStyle.isModern()) {
 			if (noteIcon == null) {
 				noteIcon = new ImageIcon(Resources.getInstance().getResource(
 						"images/showAttributes.gif"));
@@ -166,7 +166,7 @@ public class NodeAttributeTableModel extends AbstractTableModel implements
 	 * DISPLAY&gt; elements for the totals of number properties below it.
 	 * Stylesheets can use these; saved map files never contain them.
 	 */
-	public static void exportXml(freemind.modes.MindMap map,
+	public static void exportXml(freebranch.modes.MindMap map,
 			java.io.Writer writer) throws java.io.IOException {
 		sExportLocale = java.util.Locale.getDefault();
 		try {
@@ -251,7 +251,7 @@ public class NodeAttributeTableModel extends AbstractTableModel implements
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.modes.attributes.AttributeTableModel#get(int)
+	 * @see freebranch.modes.attributes.AttributeTableModel#get(int)
 	 */
 	public Attribute getAttribute(int row) {
 		return (Attribute) attributes.get(row);

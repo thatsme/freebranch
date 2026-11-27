@@ -26,19 +26,19 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.logging.Logger;
 
-import freemind.controller.actions.generated.instance.CompoundAction;
-import freemind.controller.actions.generated.instance.FormatNodeAction;
-import freemind.controller.actions.generated.instance.NewNodeAction;
-import freemind.controller.actions.generated.instance.NodeAction;
-import freemind.controller.actions.generated.instance.XmlAction;
-import freemind.extensions.HookRegistration;
-import freemind.main.Tools;
-import freemind.modes.MindMap;
-import freemind.modes.ModeController;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.actions.xml.ActionFilter;
-import freemind.modes.mindmapmode.actions.xml.ActionHandler;
-import freemind.modes.mindmapmode.actions.xml.ActionPair;
+import freebranch.controller.actions.generated.instance.CompoundAction;
+import freebranch.controller.actions.generated.instance.FormatNodeAction;
+import freebranch.controller.actions.generated.instance.NewNodeAction;
+import freebranch.controller.actions.generated.instance.NodeAction;
+import freebranch.controller.actions.generated.instance.XmlAction;
+import freebranch.extensions.HookRegistration;
+import freebranch.main.Tools;
+import freebranch.modes.MindMap;
+import freebranch.modes.ModeController;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.actions.xml.ActionFilter;
+import freebranch.modes.mindmapmode.actions.xml.ActionHandler;
+import freebranch.modes.mindmapmode.actions.xml.ActionPair;
 
 /**
  * This plugin formats new nodes using the formats given to former nodes.

@@ -21,7 +21,7 @@
  * Created on 31.10.2005
  * Copyright (C) 2005 Dimitri Polivaev
  */
-package freemind.modes;
+package freebranch.modes;
 
 import java.util.EventListener;
 

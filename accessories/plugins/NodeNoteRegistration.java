@@ -50,23 +50,23 @@ import com.inet.jortho.SpellChecker;
 import com.lightdev.app.shtm.SHTMLPanel;
 import com.lightdev.app.shtm.TextResources;
 
-import freemind.controller.MenuItemSelectedListener;
-import freemind.controller.actions.generated.instance.EditNoteToNodeAction;
-import freemind.controller.actions.generated.instance.XmlAction;
-import freemind.extensions.HookRegistration;
-import freemind.main.FreeMind;
-import freemind.main.FreeMindCommon;
-import freemind.main.Resources;
-import freemind.main.Tools;
-import freemind.modes.MindMap;
-import freemind.modes.MindMapNode;
-import freemind.modes.ModeController;
-import freemind.modes.ModeController.NodeLifetimeListener;
-import freemind.modes.ModeController.NodeSelectionListener;
-import freemind.modes.common.plugins.NodeNoteBase;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.actions.xml.ActorXml;
-import freemind.view.mindmapview.NodeView;
+import freebranch.controller.MenuItemSelectedListener;
+import freebranch.controller.actions.generated.instance.EditNoteToNodeAction;
+import freebranch.controller.actions.generated.instance.XmlAction;
+import freebranch.extensions.HookRegistration;
+import freebranch.main.FreeMind;
+import freebranch.main.FreeMindCommon;
+import freebranch.main.Resources;
+import freebranch.main.Tools;
+import freebranch.modes.MindMap;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.ModeController;
+import freebranch.modes.ModeController.NodeLifetimeListener;
+import freebranch.modes.ModeController.NodeSelectionListener;
+import freebranch.modes.common.plugins.NodeNoteBase;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.actions.xml.ActorXml;
+import freebranch.view.mindmapview.NodeView;
 
 public class NodeNoteRegistration implements HookRegistration, ActorXml,
 		MenuItemSelectedListener {
@@ -248,7 +248,7 @@ public class NodeNoteRegistration implements HookRegistration, ActorXml,
 				editorPane.setSelectionEnd(selectionEnd);
 				editorPane.setSelectionStart(selectionStart);
 			} catch (Exception e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			}
 		}
 
@@ -265,7 +265,7 @@ public class NodeNoteRegistration implements HookRegistration, ActorXml,
 		}
 
 		/* (non-Javadoc)
-		 * @see freemind.modes.ModeController.NodeSelectionListener#onSelectionChange(freemind.modes.MindMapNode, boolean)
+		 * @see freebranch.modes.ModeController.NodeSelectionListener#onSelectionChange(freebranch.modes.MindMapNode, boolean)
 		 */
 		public void onSelectionChange(NodeView pNode, boolean pIsSelected) {
 		}
@@ -434,7 +434,7 @@ public class NodeNoteRegistration implements HookRegistration, ActorXml,
 					getMindMapController().getFrame().openDocument(
 							new URL(pE.getActionCommand()));
 				} catch (Exception e) {
-					freemind.main.Resources.getInstance().logException(e);
+					freebranch.main.Resources.getInstance().logException(e);
 				}
 			}
 		});

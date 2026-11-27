@@ -21,7 +21,7 @@
  * Created on 09.04.2006
  * Created by Dimitri Polivaev
  */
-package freemind.preferences.layout;
+package freebranch.preferences.layout;
 
 import java.awt.CardLayout;
 import java.awt.Component;

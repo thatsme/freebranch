@@ -17,7 +17,7 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.view.mindmapview.attributeview;
+package freebranch.view.mindmapview.attributeview;
 
 import java.awt.Component;
 import java.awt.Graphics;
@@ -28,7 +28,7 @@ import javax.swing.JTable;
 import javax.swing.UIManager;
 import javax.swing.table.DefaultTableCellRenderer;
 
-import freemind.view.mindmapview.MainView;
+import freebranch.view.mindmapview.MainView;
 
 public class AttributeTableCellRenderer extends DefaultTableCellRenderer {
 

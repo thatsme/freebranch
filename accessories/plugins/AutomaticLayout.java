@@ -43,24 +43,24 @@ import accessories.plugins.dialogs.ChooseFormatPopupDialog;
 
 import com.jgoodies.forms.builder.DefaultFormBuilder;
 
-import freemind.common.PropertyBean;
-import freemind.common.PropertyControl;
-import freemind.common.SeparatorProperty;
-import freemind.common.TextTranslator;
-import freemind.common.XmlBindingTools;
-import freemind.controller.Controller;
-import freemind.controller.actions.generated.instance.Pattern;
-import freemind.controller.actions.generated.instance.Patterns;
-import freemind.extensions.HookRegistration;
-import freemind.modes.MindMap;
-import freemind.modes.MindMapNode;
-import freemind.modes.ModeController;
-import freemind.modes.StylePatternFactory;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.hooks.PermanentMindMapNodeHookAdapter;
-import freemind.preferences.FreemindPropertyContributor;
-import freemind.preferences.FreemindPropertyListener;
-import freemind.preferences.layout.OptionPanel;
+import freebranch.common.PropertyBean;
+import freebranch.common.PropertyControl;
+import freebranch.common.SeparatorProperty;
+import freebranch.common.TextTranslator;
+import freebranch.common.XmlBindingTools;
+import freebranch.controller.Controller;
+import freebranch.controller.actions.generated.instance.Pattern;
+import freebranch.controller.actions.generated.instance.Patterns;
+import freebranch.extensions.HookRegistration;
+import freebranch.modes.MindMap;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.ModeController;
+import freebranch.modes.StylePatternFactory;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.hooks.PermanentMindMapNodeHookAdapter;
+import freebranch.preferences.FreemindPropertyContributor;
+import freebranch.preferences.FreemindPropertyListener;
+import freebranch.preferences.layout.OptionPanel;
 
 /**
  * @author foltin
@@ -401,7 +401,7 @@ public class AutomaticLayout extends PermanentMindMapNodeHookAdapter {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.extensions.PermanentNodeHook#onAddChild(freemind.modes.MindMapNode
+	 * freebranch.extensions.PermanentNodeHook#onAddChild(freebranch.modes.MindMapNode
 	 * )
 	 */
 	public void onAddChildren(MindMapNode newChildNode) {
@@ -414,7 +414,7 @@ public class AutomaticLayout extends PermanentMindMapNodeHookAdapter {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.extensions.PermanentNodeHook#onUpdateChildrenHook(freemind.modes
+	 * freebranch.extensions.PermanentNodeHook#onUpdateChildrenHook(freebranch.modes
 	 * .MindMapNode)
 	 */
 	public void onUpdateChildrenHook(MindMapNode updatedNode) {
@@ -425,7 +425,7 @@ public class AutomaticLayout extends PermanentMindMapNodeHookAdapter {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.extensions.PermanentNodeHook#onUpdateNodeHook()
+	 * @see freebranch.extensions.PermanentNodeHook#onUpdateNodeHook()
 	 */
 	public void onUpdateNodeHook() {
 		super.onUpdateNodeHook();
@@ -435,7 +435,7 @@ public class AutomaticLayout extends PermanentMindMapNodeHookAdapter {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.extensions.NodeHook#invoke(freemind.modes.MindMapNode)
+	 * @see freebranch.extensions.NodeHook#invoke(freebranch.modes.MindMapNode)
 	 */
 	public void invoke(MindMapNode node) {
 		super.invoke(node);

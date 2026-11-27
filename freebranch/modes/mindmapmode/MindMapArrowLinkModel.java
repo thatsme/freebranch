@@ -18,15 +18,15 @@
  */
 /*$Id: MindMapArrowLinkModel.java,v 1.5.18.4.12.1 2007/04/21 15:11:21 dpolivaev Exp $*/
 
-package freemind.modes.mindmapmode;
+package freebranch.modes.mindmapmode;
 
 import java.awt.Point;
 
-import freemind.main.FreeMindMain;
-import freemind.modes.ArrowLinkAdapter;
-import freemind.modes.MindMapNode;
-import freemind.view.mindmapview.MapView;
-import freemind.view.mindmapview.NodeView;
+import freebranch.main.FreeMindMain;
+import freebranch.modes.ArrowLinkAdapter;
+import freebranch.modes.MindMapNode;
+import freebranch.view.mindmapview.MapView;
+import freebranch.view.mindmapview.NodeView;
 
 public class MindMapArrowLinkModel extends ArrowLinkAdapter {
 
@@ -48,7 +48,7 @@ public class MindMapArrowLinkModel extends ArrowLinkAdapter {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.modes.MindMapArrowLink#changeInclination(int, int, int,
+	 * @see freebranch.modes.MindMapArrowLink#changeInclination(int, int, int,
 	 * int)
 	 */
 	public void changeInclination(MapView map, int originX, int originY,

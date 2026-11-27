@@ -21,7 +21,7 @@
  * Created on 26.05.2005
  *
  */
-package freemind.modes;
+package freebranch.modes;
 
 import java.io.IOException;
 import java.io.Writer;
@@ -29,9 +29,9 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.ListIterator;
 
-import freemind.controller.filter.util.SortedMapListModel;
-import freemind.modes.attributes.AttributeRegistry;
-import freemind.modes.attributes.NodeAttributeTableModel;
+import freebranch.controller.filter.util.SortedMapListModel;
+import freebranch.modes.attributes.AttributeRegistry;
+import freebranch.modes.attributes.NodeAttributeTableModel;
 
 /**
  * @author dimitri 26.05.2005

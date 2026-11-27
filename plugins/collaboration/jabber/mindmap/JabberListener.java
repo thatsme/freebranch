@@ -35,12 +35,12 @@ import com.echomine.jabber.JabberMessageException;
 import com.echomine.jabber.JabberMessageListener;
 import com.echomine.jabber.JabberSession;
 
-import freemind.controller.actions.generated.instance.CollaborationAction;
-import freemind.controller.actions.generated.instance.CompoundAction;
-import freemind.controller.actions.generated.instance.XmlAction;
-import freemind.main.Tools;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.actions.xml.ActionPair;
+import freebranch.controller.actions.generated.instance.CollaborationAction;
+import freebranch.controller.actions.generated.instance.CompoundAction;
+import freebranch.controller.actions.generated.instance.XmlAction;
+import freebranch.main.Tools;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.actions.xml.ActionPair;
 
 /**
  * @author RReppel - Connects to a jabber server. - Establishes a private chat
@@ -90,7 +90,7 @@ public class JabberListener {
                     sharingWizardController)); //end addMessageListener
         } //end MindMapJabberController
         catch (Exception ex) {
-            freemind.main.Resources.getInstance().logException(ex);
+            freebranch.main.Resources.getInstance().logException(ex);
             String message;
             //TODO: Descriptive error message on Jabber server connection
             // failure.
@@ -188,7 +188,7 @@ public class JabberListener {
                             logger.warning("Unknown command:" + cmd);
                         }
                     } catch (Exception e) {
-                        freemind.main.Resources.getInstance().logException(e);
+                        freebranch.main.Resources.getInstance().logException(e);
                     } //end catch
                 } else if (action instanceof CompoundAction) {
                     CompoundAction pair = (CompoundAction) action;
@@ -228,7 +228,7 @@ public class JabberListener {
                                 .executeAction(ePair);
                     } catch (Exception e) {
                         // TODO: handle exception
-                        freemind.main.Resources.getInstance().logException(e);
+                        freebranch.main.Resources.getInstance().logException(e);
                     }
                     sharingWizardController.setSendingEnabled(true);
                 }

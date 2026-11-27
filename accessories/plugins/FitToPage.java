@@ -30,8 +30,8 @@ import java.awt.Rectangle;
 import javax.swing.JScrollPane;
 import javax.swing.JViewport;
 
-import freemind.extensions.ModeControllerHookAdapter;
-import freemind.view.mindmapview.MapView;
+import freebranch.extensions.ModeControllerHookAdapter;
+import freebranch.view.mindmapview.MapView;
 
 /**
  * @author foltin

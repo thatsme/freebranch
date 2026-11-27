@@ -21,7 +21,7 @@
  * Created on 26.02.2006
  * Created by Dimitri Polivaev
  */
-package freemind.modes.mindmapmode.attributeactors;
+package freebranch.modes.mindmapmode.attributeactors;
 
 import java.util.EventListener;
 

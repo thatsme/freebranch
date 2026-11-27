@@ -27,11 +27,11 @@ import java.util.Vector;
 
 import javax.swing.JComponent;
 
-import freemind.main.HtmlTools;
-import freemind.modes.MindMapNode;
-import freemind.modes.ModeController;
-import freemind.view.mindmapview.MapView;
-import freemind.view.mindmapview.NodeView;
+import freebranch.main.HtmlTools;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.ModeController;
+import freebranch.view.mindmapview.MapView;
+import freebranch.view.mindmapview.NodeView;
 
 /** */
 public class ClickableImageCreator {

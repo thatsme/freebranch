@@ -20,14 +20,14 @@
  * Created on 31.01.2006
  */
 
-package freemind.modes.common.dialogs;
+package freebranch.modes.common.dialogs;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 import javax.swing.JComboBox;
 
-import freemind.modes.ModeController;
+import freebranch.modes.ModeController;
 
 public class PersistentEditableComboBox extends JComboBox {
 	private ActionListener actionListener = null;

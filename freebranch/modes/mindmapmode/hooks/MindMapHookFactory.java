@@ -17,7 +17,7 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.modes.mindmapmode.hooks;
+package freebranch.modes.mindmapmode.hooks;
 
 import java.io.InputStream;
 import java.net.URL;
@@ -35,29 +35,29 @@ import javax.swing.KeyStroke;
 
 import org.jibx.runtime.IUnmarshallingContext;
 
-import freemind.common.XmlBindingTools;
-import freemind.controller.actions.generated.instance.Plugin;
-import freemind.controller.actions.generated.instance.PluginAction;
-import freemind.controller.actions.generated.instance.PluginClasspath;
-import freemind.controller.actions.generated.instance.PluginMode;
-import freemind.controller.actions.generated.instance.PluginRegistration;
-import freemind.extensions.HookDescriptorPluginAction;
-import freemind.extensions.HookDescriptorRegistration;
-import freemind.extensions.HookFactoryAdapter;
-import freemind.extensions.HookInstanciationMethod;
-import freemind.extensions.ImportWizard;
-import freemind.extensions.MindMapHook;
-import freemind.extensions.MindMapHook.PluginBaseClassSearcher;
-import freemind.extensions.ModeControllerHook;
-import freemind.extensions.NodeHook;
-import freemind.main.FreeMindMain;
-import freemind.modes.mindmapmode.MindMapController;
+import freebranch.common.XmlBindingTools;
+import freebranch.controller.actions.generated.instance.Plugin;
+import freebranch.controller.actions.generated.instance.PluginAction;
+import freebranch.controller.actions.generated.instance.PluginClasspath;
+import freebranch.controller.actions.generated.instance.PluginMode;
+import freebranch.controller.actions.generated.instance.PluginRegistration;
+import freebranch.extensions.HookDescriptorPluginAction;
+import freebranch.extensions.HookDescriptorRegistration;
+import freebranch.extensions.HookFactoryAdapter;
+import freebranch.extensions.HookInstanciationMethod;
+import freebranch.extensions.ImportWizard;
+import freebranch.extensions.MindMapHook;
+import freebranch.extensions.MindMapHook.PluginBaseClassSearcher;
+import freebranch.extensions.ModeControllerHook;
+import freebranch.extensions.NodeHook;
+import freebranch.main.FreeMindMain;
+import freebranch.modes.mindmapmode.MindMapController;
 
 /**
  * @author christianfoltin
  *
  * @file HookFactory.java
- * @package freemind.modes
+ * @package freebranch.modes
  */
 /**
  * @author foltin
@@ -136,7 +136,7 @@ public class MindMapHookFactory extends HookFactoryAdapter {
 				}
 			} catch (ClassNotFoundException e) {
 				logger.severe("Class not found.");
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			}
 		}
 		return returnValue;
@@ -179,7 +179,7 @@ public class MindMapHookFactory extends HookFactoryAdapter {
 								null);
 					} catch (Exception e) {
 						// error case
-						freemind.main.Resources.getInstance().logException(e);
+						freebranch.main.Resources.getInstance().logException(e);
 						continue;
 					}
 					// plugin is loaded.
@@ -229,7 +229,7 @@ public class MindMapHookFactory extends HookFactoryAdapter {
 				PluginClasspath plPath = (PluginClasspath) it.next();
 				path += plPath.getJar() + ";";
 			}
-			freemind.main.Resources.getInstance().logException(
+			freebranch.main.Resources.getInstance().logException(
 					e,
 					"Error occurred loading hook: " + descriptor.getClassName()
 							+ "\nClasspath: " + path + "\nException:");
@@ -347,7 +347,7 @@ public class MindMapHookFactory extends HookFactoryAdapter {
 				container.isPluginBase = descriptor.getIsPluginBase();
 				returnValue.add(container);
 			} catch (ClassNotFoundException e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			}
 		}
 		return returnValue;

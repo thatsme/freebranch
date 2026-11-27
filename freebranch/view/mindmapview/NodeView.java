@@ -18,7 +18,7 @@
  */
 
 
-package freemind.view.mindmapview;
+package freebranch.view.mindmapview;
 
 import java.awt.Color;
 import java.awt.Component;
@@ -51,20 +51,20 @@ import javax.swing.event.TreeModelEvent;
 import javax.swing.event.TreeModelListener;
 import javax.swing.tree.TreeNode;
 
-import freemind.controller.Controller;
-import freemind.main.FreeMind;
-import freemind.main.FreeMindMain;
-import freemind.main.HtmlTools;
-import freemind.main.MapStyle;
-import freemind.main.Resources;
-import freemind.main.Tools;
-import freemind.modes.MindIcon;
-import freemind.modes.MindMapCloud;
-import freemind.modes.MindMapNode;
-import freemind.modes.ModeController;
-import freemind.modes.NodeAdapter;
-import freemind.preferences.FreemindPropertyListener;
-import freemind.view.mindmapview.attributeview.AttributeView;
+import freebranch.controller.Controller;
+import freebranch.main.FreeMind;
+import freebranch.main.FreeMindMain;
+import freebranch.main.HtmlTools;
+import freebranch.main.MapStyle;
+import freebranch.main.Resources;
+import freebranch.main.Tools;
+import freebranch.modes.MindIcon;
+import freebranch.modes.MindMapCloud;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.ModeController;
+import freebranch.modes.NodeAdapter;
+import freebranch.preferences.FreemindPropertyListener;
+import freebranch.view.mindmapview.attributeview.AttributeView;
 
 /**
  * This class represents a single Node of a MindMap (in analogy to

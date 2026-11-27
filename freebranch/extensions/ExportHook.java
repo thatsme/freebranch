@@ -21,7 +21,7 @@
  */
 /*$Id: ExportHook.java,v 1.1.4.7.2.12 2010/02/27 09:27:50 christianfoltin Exp $*/
 
-package freemind.extensions;
+package freebranch.extensions;
 
 import java.awt.Container;
 import java.awt.Graphics;
@@ -39,10 +39,10 @@ import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.filechooser.FileFilter;
 
-import freemind.main.Tools;
-import freemind.modes.FreeMindFileDialog;
-import freemind.modes.ModeController;
-import freemind.view.mindmapview.MapView;
+import freebranch.main.Tools;
+import freebranch.modes.FreeMindFileDialog;
+import freebranch.modes.ModeController;
+import freebranch.view.mindmapview.MapView;
 
 /**
  * @author foltin
@@ -105,7 +105,7 @@ public class ExportHook extends ModeControllerHookAdapter {
 	}
 
 	public static class ImageFilter extends FileFilter implements
-			freemind.modes.FileExtensionFilter {
+			freebranch.modes.FileExtensionFilter {
 		private String type;
 		private final String description;
 
@@ -206,7 +206,7 @@ public class ExportHook extends ModeControllerHookAdapter {
 			logger.severe("File not found or could not be copied. "
 					+ "Was earching for " + prefix + fileName
 					+ " and should go to " + destinationDirectory);
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		}
 
 	}
@@ -235,7 +235,7 @@ public class ExportHook extends ModeControllerHookAdapter {
 			logger.severe("File not found or could not be copied. "
 					+ "Was earching for " + dir + fileName
 					+ " and should go to " + destinationDirectory);
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		}
 
 	}

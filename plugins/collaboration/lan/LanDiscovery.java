@@ -104,7 +104,7 @@ public final class LanDiscovery {
 					Thread.sleep(2000);
 				}
 			} catch (Exception e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			}
 		});
 		return () -> running[0] = false;
@@ -157,7 +157,7 @@ public final class LanDiscovery {
 					consumer.accept(new ArrayList<>(shares.values()));
 				}
 			} catch (Exception e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			}
 		});
 		return () -> running[0] = false;

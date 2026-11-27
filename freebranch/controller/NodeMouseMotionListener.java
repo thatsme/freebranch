@@ -18,7 +18,7 @@
  */
 /*$Id: NodeMouseMotionListener.java,v 1.15.14.3 2006/01/12 23:10:12 christianfoltin Exp $*/
 
-package freemind.controller;
+package freebranch.controller;
 
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;

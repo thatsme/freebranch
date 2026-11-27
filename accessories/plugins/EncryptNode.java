@@ -29,20 +29,20 @@ import javax.swing.JFrame;
 import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
 
-import freemind.controller.MenuItemEnabledListener;
-import freemind.extensions.HookRegistration;
-import freemind.modes.MapAdapter;
-import freemind.modes.MindMap;
-import freemind.modes.MindMapNode;
-import freemind.modes.ModeController;
-import freemind.modes.common.dialogs.EnterPasswordDialog;
-import freemind.modes.mindmapmode.EncryptedMindMapNode;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.MindMapController.NewNodeCreator;
-import freemind.modes.mindmapmode.MindMapMapModel;
-import freemind.modes.mindmapmode.actions.NodeHookAction;
-import freemind.modes.mindmapmode.hooks.MindMapNodeHookAdapter;
-import freemind.view.mindmapview.MapView;
+import freebranch.controller.MenuItemEnabledListener;
+import freebranch.extensions.HookRegistration;
+import freebranch.modes.MapAdapter;
+import freebranch.modes.MindMap;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.ModeController;
+import freebranch.modes.common.dialogs.EnterPasswordDialog;
+import freebranch.modes.mindmapmode.EncryptedMindMapNode;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.MindMapController.NewNodeCreator;
+import freebranch.modes.mindmapmode.MindMapMapModel;
+import freebranch.modes.mindmapmode.actions.NodeHookAction;
+import freebranch.modes.mindmapmode.hooks.MindMapNodeHookAdapter;
+import freebranch.view.mindmapview.MapView;
 
 /**
  * @author foltin
@@ -81,7 +81,7 @@ public class EncryptNode extends MindMapNodeHookAdapter {
 		 * (non-Javadoc)
 		 * 
 		 * @see
-		 * freemind.controller.MenuItemEnabledListener#isEnabled(javax.swing
+		 * freebranch.controller.MenuItemEnabledListener#isEnabled(javax.swing
 		 * .JMenuItem, javax.swing.Action)
 		 */
 		public boolean isEnabled(JMenuItem item, Action action) {

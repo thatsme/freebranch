@@ -21,7 +21,7 @@
  */
 
 
-package freemind.modes.mindmapmode.actions;
+package freebranch.modes.mindmapmode.actions;
 
 import java.awt.event.ActionEvent;
 import java.util.ListIterator;
@@ -29,17 +29,17 @@ import java.util.logging.Logger;
 
 import javax.swing.AbstractAction;
 
-import freemind.controller.actions.generated.instance.CompoundAction;
-import freemind.controller.actions.generated.instance.FoldAction;
-import freemind.controller.actions.generated.instance.XmlAction;
-import freemind.main.FreeMind;
-import freemind.main.Resources;
-import freemind.main.Tools;
-import freemind.modes.MindMapNode;
-import freemind.modes.common.CommonToggleFoldedAction;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.actions.xml.ActionPair;
-import freemind.modes.mindmapmode.actions.xml.ActorXml;
+import freebranch.controller.actions.generated.instance.CompoundAction;
+import freebranch.controller.actions.generated.instance.FoldAction;
+import freebranch.controller.actions.generated.instance.XmlAction;
+import freebranch.main.FreeMind;
+import freebranch.main.Resources;
+import freebranch.main.Tools;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.common.CommonToggleFoldedAction;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.actions.xml.ActionPair;
+import freebranch.modes.mindmapmode.actions.xml.ActorXml;
 
 public class ToggleFoldedAction extends AbstractAction implements ActorXml {
 	private final MindMapController modeController;

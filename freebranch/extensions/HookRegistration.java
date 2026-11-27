@@ -21,7 +21,7 @@
  */
 /*$Id: HookRegistration.java,v 1.1.4.1 2004/10/17 23:00:07 dpolivaev Exp $*/
 
-package freemind.extensions;
+package freebranch.extensions;
 
 /**
  * @author foltin

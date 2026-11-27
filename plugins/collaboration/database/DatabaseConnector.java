@@ -29,10 +29,10 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.Vector;
 
-import freemind.common.NumberProperty;
-import freemind.common.StringProperty;
-import freemind.extensions.PermanentNodeHook;
-import freemind.modes.mindmapmode.MindMapController;
+import freebranch.common.NumberProperty;
+import freebranch.common.StringProperty;
+import freebranch.extensions.PermanentNodeHook;
+import freebranch.modes.mindmapmode.MindMapController;
 
 /**
  * @author foltin
@@ -94,7 +94,7 @@ public class DatabaseConnector extends DatabaseBasics {
 			mUpdateThread.insertUser();
 			mUpdateThread.start();
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 			// TODO: Need a better message here.
 			controller.getController().errorMessage(e.getLocalizedMessage());
 			return;

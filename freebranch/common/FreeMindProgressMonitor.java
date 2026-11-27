@@ -18,7 +18,7 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.common;
+package freebranch.common;
 
 import java.awt.Dimension;
 import java.awt.EventQueue;
@@ -33,10 +33,10 @@ import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JProgressBar;
 
-import tests.freemind.FreeMindMainMock;
-import freemind.controller.actions.generated.instance.WindowConfigurationStorage;
-import freemind.main.Resources;
-import freemind.main.Tools;
+import tests.freebranch.FreeMindMainMock;
+import freebranch.controller.actions.generated.instance.WindowConfigurationStorage;
+import freebranch.main.Resources;
+import freebranch.main.Tools;
 
 /**
  * @author foltin

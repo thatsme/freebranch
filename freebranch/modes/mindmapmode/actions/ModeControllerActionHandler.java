@@ -21,12 +21,12 @@
  */
 
 
-package freemind.modes.mindmapmode.actions;
+package freebranch.modes.mindmapmode.actions;
 
-import freemind.controller.actions.generated.instance.XmlAction;
-import freemind.modes.mindmapmode.actions.xml.ActionFactory;
-import freemind.modes.mindmapmode.actions.xml.ActionHandler;
-import freemind.modes.mindmapmode.actions.xml.ActorXml;
+import freebranch.controller.actions.generated.instance.XmlAction;
+import freebranch.modes.mindmapmode.actions.xml.ActionFactory;
+import freebranch.modes.mindmapmode.actions.xml.ActionHandler;
+import freebranch.modes.mindmapmode.actions.xml.ActorXml;
 
 /**
  * @author foltin
@@ -44,7 +44,7 @@ public class ModeControllerActionHandler implements ActionHandler {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.controller.actions.ActionHandler#executeAction(freemind.controller
+	 * freebranch.controller.actions.ActionHandler#executeAction(freebranch.controller
 	 * .actions.ActionPair)
 	 */
 	public void executeAction(XmlAction action) {
@@ -57,7 +57,7 @@ public class ModeControllerActionHandler implements ActionHandler {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.controller.actions.ActionHandler#startTransaction(java.lang.
+	 * freebranch.controller.actions.ActionHandler#startTransaction(java.lang.
 	 * String)
 	 */
 	public void startTransaction(String name) {
@@ -68,7 +68,7 @@ public class ModeControllerActionHandler implements ActionHandler {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.controller.actions.ActionHandler#endTransaction(java.lang.String
+	 * freebranch.controller.actions.ActionHandler#endTransaction(java.lang.String
 	 * )
 	 */
 	public void endTransaction(String name) {

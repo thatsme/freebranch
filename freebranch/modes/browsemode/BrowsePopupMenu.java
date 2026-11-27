@@ -18,7 +18,7 @@
  */
 /*$Id: BrowsePopupMenu.java,v 1.4.34.2 2007/08/05 10:29:06 dpolivaev Exp $*/
 
-package freemind.modes.browsemode;
+package freebranch.modes.browsemode;
 
 import javax.swing.Action;
 import javax.swing.JMenuItem;

@@ -20,7 +20,7 @@
  * Created on 15.07.2004
  */
 /*$Id: MenuItemEnabledListener.java,v 1.1.4.1.16.1 2008/01/13 20:55:34 christianfoltin Exp $*/
-package freemind.controller;
+package freebranch.controller;
 
 import javax.swing.Action;
 import javax.swing.JMenuItem;

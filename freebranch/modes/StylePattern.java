@@ -18,7 +18,7 @@
  */
 
 
-package freemind.modes;
+package freebranch.modes;
 
 import java.awt.Color;
 import java.io.BufferedReader;
@@ -31,8 +31,8 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.ListIterator;
 
-import freemind.main.Tools;
-import freemind.main.XMLElement;
+import freebranch.main.Tools;
+import freebranch.main.XMLElement;
 
 // Daniel: this seems like a description of what pattern should do rather
 // than of that what it actually does.
@@ -456,7 +456,7 @@ public class StylePattern {
 				if (child.getStringAttribute("width") != null) {
 					if (child.getStringAttribute("width").equals("thin")) {
 						setEdgeWidth(new Integer(
-								freemind.modes.EdgeAdapter.WIDTH_THIN));
+								freebranch.modes.EdgeAdapter.WIDTH_THIN));
 					} else {
 						setEdgeWidth(new Integer(Integer.parseInt(child
 								.getStringAttribute("width"))));
@@ -572,6 +572,6 @@ public class StylePattern {
  * 
  * } catch(Exception e) {
  * System.err.println("Error in MindMapMapModel.saveXML(): ");
- * freemind.main.Resources.getInstance().logExecption(e); } }
+ * freebranch.main.Resources.getInstance().logExecption(e); } }
  */
 

@@ -18,7 +18,7 @@
  */
 /*$Id: CloudView.java,v 1.1.16.2.12.4 2008/03/06 20:00:07 dpolivaev Exp $*/
 
-package freemind.view.mindmapview;
+package freebranch.view.mindmapview;
 
 import java.awt.BasicStroke;
 import java.awt.Color;
@@ -32,7 +32,7 @@ import java.awt.geom.QuadCurve2D;
 import java.util.LinkedList;
 import java.util.Vector;
 
-import freemind.modes.MindMapCloud;
+import freebranch.modes.MindMapCloud;
 
 // end Convex Hull
 

@@ -18,7 +18,7 @@
  */
 /*$Id: FileToolBar.java,v 1.7 2003/11/03 11:00:18 sviles Exp $*/
 
-package freemind.modes.filemode;
+package freebranch.modes.filemode;
 
 import javax.swing.JButton;
 import javax.swing.JToolBar;

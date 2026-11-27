@@ -21,7 +21,7 @@
  * Created on 08.10.2005
  * Copyright (C) 2005 Dimitri Polivaev
  */
-package freemind.modes.attributes;
+package freebranch.modes.attributes;
 
 import java.io.IOException;
 import java.io.Writer;
@@ -32,13 +32,13 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.EventListenerList;
 
-import freemind.controller.filter.util.SortedComboBoxModel;
-import freemind.controller.filter.util.SortedListModel;
-import freemind.controller.filter.util.SortedMapVector;
-import freemind.main.XMLElement;
-import freemind.modes.MapRegistry;
-import freemind.modes.XMLElementAdapter;
-import freemind.modes.mindmapmode.attributeactors.AttributesListener;
+import freebranch.controller.filter.util.SortedComboBoxModel;
+import freebranch.controller.filter.util.SortedListModel;
+import freebranch.controller.filter.util.SortedMapVector;
+import freebranch.main.XMLElement;
+import freebranch.modes.MapRegistry;
+import freebranch.modes.XMLElementAdapter;
+import freebranch.modes.mindmapmode.attributeactors.AttributesListener;
 
 /**
  * @author Dimitri Polivaev 08.10.2005

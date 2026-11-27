@@ -28,7 +28,7 @@ import java.net.URL;
 import javax.help.HelpBroker;
 import javax.help.HelpSet;
 
-import freemind.extensions.ModeControllerHookAdapter;
+import freebranch.extensions.ModeControllerHookAdapter;
 
 /**
  * @author foltin
@@ -54,7 +54,7 @@ public class FreemindHelpStarter extends ModeControllerHookAdapter {
 			hb.setViewDisplayed(true);
 		} catch (Exception ee) {
 			// Say what the exception really is
-			freemind.main.Resources.getInstance().logException(ee);
+			freebranch.main.Resources.getInstance().logException(ee);
 			logger.warning("HelpSet " + ee.getMessage() + ee);
 			logger.warning("HelpSet " + helpHS + " not found");
 			return;

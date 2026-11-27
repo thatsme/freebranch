@@ -21,7 +21,7 @@
  * Created on 14.05.2005
  *
  */
-package freemind.controller.filter.util;
+package freebranch.controller.filter.util;
 
 import java.util.Vector;
 

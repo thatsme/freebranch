@@ -3,18 +3,18 @@
 	<plugin_registration 
 		class_name="accessories.plugins.NodeHistory$Registration" 
 		isPluginBase="true">
-		<plugin_mode class_name="freemind.modes.mindmapmode"/>
+		<plugin_mode class_name="freebranch.modes.mindmapmode"/>
 	</plugin_registration>
     <plugin_action 
     	documentation="%accessories/plugins/NodeHistoryBack.properties_documentation" 
     	name="%accessories/plugins/NodeHistoryBack.properties_name" 
     	key_stroke="%keystroke_accessories/plugins/NodeHistoryBack.keystroke.alt_BACK" 
-    	base="freemind.extensions.NodeHookAdapter" 
+    	base="freebranch.extensions.NodeHookAdapter" 
     	icon_path="accessories/plugins/icons/back.png" 
     	label="accessories/plugins/NodeHistoryBack.properties" 
     	class_name="accessories.plugins.NodeHistory" 
     	instanciation="Other">
-        <plugin_mode class_name="freemind.modes.mindmapmode"/>
+        <plugin_mode class_name="freebranch.modes.mindmapmode"/>
         <plugin_menu location="menu_bar/navigate/folding/NodeHistoryBack"/>
         <plugin_property value="back" name="direction"/>
     </plugin_action>
@@ -22,12 +22,12 @@
     	documentation="%accessories/plugins/NodeHistoryForward.properties_documentation" 
     	name="%accessories/plugins/NodeHistoryForward.properties_name" 
     	key_stroke="%keystroke_accessories/plugins/NodeHistoryForward.keystroke.alt_FORWARD" 
-    	base="freemind.extensions.NodeHookAdapter" 
+    	base="freebranch.extensions.NodeHookAdapter" 
     	icon_path="accessories/plugins/icons/forward.png" 
     	label="accessories/plugins/NodeHistoryForward.properties" 
     	class_name="accessories.plugins.NodeHistory" 
     	instanciation="Other">
-        <plugin_mode class_name="freemind.modes.mindmapmode"/>
+        <plugin_mode class_name="freebranch.modes.mindmapmode"/>
         <plugin_menu location="menu_bar/navigate/folding/NodeHistoryForward"/>
         <plugin_property value="forward" name="direction"/>
     </plugin_action>

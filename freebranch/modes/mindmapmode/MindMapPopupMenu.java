@@ -21,12 +21,12 @@
  * Exp $
  */
 
-package freemind.modes.mindmapmode;
+package freebranch.modes.mindmapmode;
 
 import java.util.logging.Logger;
 
-import freemind.controller.FreeMindPopupMenu;
-import freemind.controller.StructuredMenuHolder;
+import freebranch.controller.FreeMindPopupMenu;
+import freebranch.controller.StructuredMenuHolder;
 
 public class MindMapPopupMenu extends FreeMindPopupMenu {
 

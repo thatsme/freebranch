@@ -17,7 +17,7 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.view.mindmapview;
+package freebranch.view.mindmapview;
 
 import java.awt.Color;
 import java.awt.Cursor;
@@ -36,12 +36,12 @@ import javax.swing.JLabel;
 import javax.swing.KeyStroke;
 import javax.swing.SwingUtilities;
 
-import freemind.controller.Controller;
-import freemind.controller.MenuBar;
-import freemind.main.HtmlTools;
-import freemind.main.MapStyle;
-import freemind.main.Tools;
-import freemind.modes.MindMapNode;
+import freebranch.controller.Controller;
+import freebranch.controller.MenuBar;
+import freebranch.main.HtmlTools;
+import freebranch.main.MapStyle;
+import freebranch.main.Tools;
+import freebranch.modes.MindMapNode;
 
 /**
  * Base class for all node views.
@@ -59,7 +59,7 @@ public abstract class MainView extends JLabel {
 
 	MainView() {
 		if (logger == null) {
-			logger = freemind.main.Resources.getInstance().getLogger(
+			logger = freebranch.main.Resources.getInstance().getLogger(
 					this.getClass().getName());
 		}
 		isPainting = false;

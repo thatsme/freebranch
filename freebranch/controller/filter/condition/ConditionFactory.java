@@ -21,14 +21,14 @@
  * Created on 17.05.2005
  *
  */
-package freemind.controller.filter.condition;
+package freebranch.controller.filter.condition;
 
 import javax.swing.JComponent;
 import javax.swing.JLabel;
 
-import freemind.common.NamedObject;
-import freemind.main.Resources;
-import freemind.main.XMLElement;
+import freebranch.common.NamedObject;
+import freebranch.main.Resources;
+import freebranch.main.XMLElement;
 
 /**
  * @author dimitri 17.05.2005

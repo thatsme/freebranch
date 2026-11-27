@@ -18,7 +18,7 @@
  */
 
 
-package freemind.modes;
+package freebranch.modes;
 
 import java.awt.Color;
 import java.awt.Font;
@@ -36,14 +36,14 @@ import javax.swing.event.TreeModelListener;
 import javax.swing.tree.MutableTreeNode;
 import javax.swing.tree.TreePath;
 
-import freemind.controller.filter.FilterInfo;
-import freemind.extensions.NodeHook;
-import freemind.extensions.PermanentNodeHook;
-import freemind.main.XMLElement;
-import freemind.modes.attributes.Attribute;
-import freemind.modes.attributes.NodeAttributeTableModel;
-import freemind.view.mindmapview.NodeView;
-import freemind.view.mindmapview.NodeViewVisitor;
+import freebranch.controller.filter.FilterInfo;
+import freebranch.extensions.NodeHook;
+import freebranch.extensions.PermanentNodeHook;
+import freebranch.main.XMLElement;
+import freebranch.modes.attributes.Attribute;
+import freebranch.modes.attributes.NodeAttributeTableModel;
+import freebranch.view.mindmapview.NodeView;
+import freebranch.view.mindmapview.NodeViewVisitor;
 
 public interface MindMapNode extends MutableTreeNode {
 

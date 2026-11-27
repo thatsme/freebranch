@@ -19,7 +19,7 @@
  */
 /*$Id: EditNodeWYSIWYG.java,v 1.1.4.46 2010/05/25 20:09:32 christianfoltin Exp $*/
 
-package freemind.view.mindmapview;
+package freebranch.view.mindmapview;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -43,11 +43,11 @@ import accessories.plugins.NodeNoteRegistration.SimplyHtmlResources;
 import com.inet.jortho.SpellChecker;
 import com.lightdev.app.shtm.SHTMLPanel;
 
-import freemind.main.FreeMindMain;
-import freemind.main.HtmlTools;
-import freemind.main.Resources;
-import freemind.main.Tools;
-import freemind.modes.ModeController;
+import freebranch.main.FreeMindMain;
+import freebranch.main.HtmlTools;
+import freebranch.main.Resources;
+import freebranch.main.Tools;
+import freebranch.modes.ModeController;
 
 /**
  * @author Daniel Polansky
@@ -110,7 +110,7 @@ public class EditNodeWYSIWYG extends EditNodeBase {
 						getBase().getController().getFrame()
 								.openDocument(new URL(pE.getActionCommand()));
 					} catch (Exception e) {
-						freemind.main.Resources.getInstance().logException(e);
+						freebranch.main.Resources.getInstance().logException(e);
 					}
 				}
 			});
@@ -162,7 +162,7 @@ public class EditNodeWYSIWYG extends EditNodeBase {
 		/*
 		 * (non-Javadoc)
 		 * 
-		 * @see freemind.view.mindmapview.EditNodeBase.Dialog#close()
+		 * @see freebranch.view.mindmapview.EditNodeBase.Dialog#close()
 		 */
 		protected void submit() {
 			removeBodyStyle();
@@ -183,7 +183,7 @@ public class EditNodeWYSIWYG extends EditNodeBase {
 		/*
 		 * (non-Javadoc)
 		 * 
-		 * @see freemind.view.mindmapview.EditNodeBase.Dialog#split()
+		 * @see freebranch.view.mindmapview.EditNodeBase.Dialog#split()
 		 */
 		protected void split() {
 			removeBodyStyle();
@@ -197,7 +197,7 @@ public class EditNodeWYSIWYG extends EditNodeBase {
 		/*
 		 * (non-Javadoc)
 		 * 
-		 * @see freemind.view.mindmapview.EditNodeBase.Dialog#close()
+		 * @see freebranch.view.mindmapview.EditNodeBase.Dialog#close()
 		 */
 		protected void cancel() {
 			removeBodyStyle();
@@ -316,7 +316,7 @@ public class EditNodeWYSIWYG extends EditNodeBase {
 			htmlEditorPanel.getMostRecentFocusOwner().requestFocus();
 			htmlEditorWindow.show();
 		} catch (Exception ex) { // Probably class not found exception
-			freemind.main.Resources.getInstance().logException(ex);
+			freebranch.main.Resources.getInstance().logException(ex);
 			System.err
 					.println("Loading of WYSIWYG HTML editor failed. Use the other editors instead.");
 		}

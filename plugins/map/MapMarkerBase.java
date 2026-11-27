@@ -62,7 +62,7 @@ public abstract class MapMarkerBase extends JLabel implements MapMarker {
 		super();
 		mMapDialog = pMapDialog;
 		if (logger == null) {
-			logger = freemind.main.Resources.getInstance().getLogger(
+			logger = freebranch.main.Resources.getInstance().getLogger(
 					this.getClass().getName());
 		}
 	}

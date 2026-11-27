@@ -17,7 +17,7 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.view.mindmapview;
+package freebranch.view.mindmapview;
 
 import java.awt.Component;
 import java.awt.Container;
@@ -26,8 +26,8 @@ import java.awt.Point;
 
 import javax.swing.JComponent;
 
-import freemind.main.Tools;
-import freemind.modes.MindMapNode;
+import freebranch.main.Tools;
+import freebranch.modes.MindMapNode;
 
 /**
  * @author foltin
@@ -47,7 +47,7 @@ abstract public class NodeViewLayoutAdapter implements NodeViewLayout {
 
 	public NodeViewLayoutAdapter() {
 		if (logger == null) {
-			logger = freemind.main.Resources.getInstance().getLogger(
+			logger = freebranch.main.Resources.getInstance().getLogger(
 					this.getClass().getName());
 		}
 	}
@@ -376,7 +376,7 @@ abstract public class NodeViewLayoutAdapter implements NodeViewLayout {
 	}
 
 	/* (non-Javadoc)
-	 * @see freemind.view.mindmapview.NodeViewLayout#layoutNodeFoldingComponent(freemind.view.mindmapview.NodeFoldingListenerView)
+	 * @see freebranch.view.mindmapview.NodeViewLayout#layoutNodeFoldingComponent(freebranch.view.mindmapview.NodeFoldingListenerView)
 	 */
 	public void layoutNodeFoldingComponent(
 			NodeFoldingComponent pFoldingComponent) {

@@ -21,9 +21,9 @@
  * Created on 22.01.2006
  * Copyright (C) 2005 Dimitri Polivaev
  */
-package freemind.modes.attributes;
+package freebranch.modes.attributes;
 
-import freemind.modes.mindmapmode.MindMapNodeModel;
+import freebranch.modes.mindmapmode.MindMapNodeModel;
 
 public interface AttributeController {
 

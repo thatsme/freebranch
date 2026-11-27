@@ -18,22 +18,22 @@
  */
 
 
-package freemind.modes.mindmapmode;
+package freebranch.modes.mindmapmode;
 
 import java.lang.reflect.Constructor;
 import java.util.HashMap;
 import java.util.Vector;
 
-import freemind.main.FreeMindMain;
-import freemind.main.XMLElement;
-import freemind.modes.ArrowLinkAdapter;
-import freemind.modes.ArrowLinkTarget;
-import freemind.modes.CloudAdapter;
-import freemind.modes.EdgeAdapter;
-import freemind.modes.MindMap;
-import freemind.modes.ModeController;
-import freemind.modes.NodeAdapter;
-import freemind.modes.XMLElementAdapter;
+import freebranch.main.FreeMindMain;
+import freebranch.main.XMLElement;
+import freebranch.modes.ArrowLinkAdapter;
+import freebranch.modes.ArrowLinkTarget;
+import freebranch.modes.CloudAdapter;
+import freebranch.modes.EdgeAdapter;
+import freebranch.modes.MindMap;
+import freebranch.modes.ModeController;
+import freebranch.modes.NodeAdapter;
+import freebranch.modes.XMLElementAdapter;
 
 public class MindMapXMLElement extends XMLElementAdapter {
 
@@ -85,7 +85,7 @@ public class MindMapXMLElement extends XMLElementAdapter {
 					.newInstance(constrObjs);
 			return nodeImplementor;
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e,
+			freebranch.main.Resources.getInstance().logException(e,
 					"Error occurred loading node implementor: " + nodeClass);
 			// the best we can do is to return the normal class:
 			NodeAdapter node = new MindMapNodeModel(frame, getMap());

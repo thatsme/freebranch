@@ -18,7 +18,7 @@
  */
 /*$Id: SchemeToolBar.java,v 1.7 2003/11/03 11:00:22 sviles Exp $*/
 
-package freemind.modes.schememode;
+package freebranch.modes.schememode;
 
 import javax.swing.JButton;
 import javax.swing.JToolBar;

@@ -21,15 +21,15 @@
  * Created on 29.01.2006
  * Created by Dimitri Polivaev
  */
-package freemind.modes.mindmapmode.attributeactors;
+package freebranch.modes.mindmapmode.attributeactors;
 
-import freemind.controller.actions.generated.instance.RegistryAttributeElementaryAction;
-import freemind.controller.actions.generated.instance.XmlAction;
-import freemind.modes.attributes.AttributeRegistry;
-import freemind.modes.attributes.AttributeRegistryElement;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.actions.xml.AbstractActorXml;
-import freemind.modes.mindmapmode.actions.xml.ActionPair;
+import freebranch.controller.actions.generated.instance.RegistryAttributeElementaryAction;
+import freebranch.controller.actions.generated.instance.XmlAction;
+import freebranch.modes.attributes.AttributeRegistry;
+import freebranch.modes.attributes.AttributeRegistryElement;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.actions.xml.AbstractActorXml;
+import freebranch.modes.mindmapmode.actions.xml.ActionPair;
 
 public class RegistryAttributeActor extends AbstractActorXml {
 

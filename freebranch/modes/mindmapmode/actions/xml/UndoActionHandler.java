@@ -20,11 +20,11 @@
  * Created on 23.09.2004
  */
 
-package freemind.modes.mindmapmode.actions.xml;
+package freebranch.modes.mindmapmode.actions.xml;
 
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.actions.RedoAction;
-import freemind.modes.mindmapmode.actions.UndoAction;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.actions.RedoAction;
+import freebranch.modes.mindmapmode.actions.UndoAction;
 
 public class UndoActionHandler {
 	private MindMapController controller;

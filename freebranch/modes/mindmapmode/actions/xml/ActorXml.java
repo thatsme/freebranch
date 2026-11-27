@@ -21,9 +21,9 @@
  */
 
 
-package freemind.modes.mindmapmode.actions.xml;
+package freebranch.modes.mindmapmode.actions.xml;
 
-import freemind.controller.actions.generated.instance.XmlAction;
+import freebranch.controller.actions.generated.instance.XmlAction;
 
 /**
  * @author foltin

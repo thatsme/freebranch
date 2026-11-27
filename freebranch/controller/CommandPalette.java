@@ -18,7 +18,7 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.controller;
+package freebranch.controller;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -242,7 +242,7 @@ public class CommandPalette {
 			try {
 				l.menuSelected(opened);
 			} catch (Exception e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			}
 		}
 		Component[] children = menu.getMenuComponents();

@@ -26,8 +26,8 @@ package accessories.plugins;
 import java.text.MessageFormat;
 import java.util.Iterator;
 
-import freemind.modes.MindMapNode;
-import freemind.modes.mindmapmode.hooks.PermanentMindMapNodeHookAdapter;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.mindmapmode.hooks.PermanentMindMapNodeHookAdapter;
 
 /**
  * @author foltin
@@ -86,7 +86,7 @@ public class CreationModificationPlugin extends PermanentMindMapNodeHookAdapter 
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.extensions.PermanentNodeHook#onUpdateChildrenHook(freemind.modes
+	 * freebranch.extensions.PermanentNodeHook#onUpdateChildrenHook(freebranch.modes
 	 * .MindMapNode)
 	 */
 	public void onUpdateChildrenHook(MindMapNode updatedNode) {
@@ -97,7 +97,7 @@ public class CreationModificationPlugin extends PermanentMindMapNodeHookAdapter 
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.extensions.PermanentNodeHook#onUpdateNodeHook()
+	 * @see freebranch.extensions.PermanentNodeHook#onUpdateNodeHook()
 	 */
 	public void onUpdateNodeHook() {
 		super.onUpdateNodeHook();
@@ -107,7 +107,7 @@ public class CreationModificationPlugin extends PermanentMindMapNodeHookAdapter 
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.extensions.NodeHook#invoke(freemind.modes.MindMapNode)
+	 * @see freebranch.extensions.NodeHook#invoke(freebranch.modes.MindMapNode)
 	 */
 	public void invoke(MindMapNode node) {
 		super.invoke(node);

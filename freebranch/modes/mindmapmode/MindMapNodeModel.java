@@ -18,7 +18,7 @@
  */
 /*$Id: MindMapNodeModel.java,v 1.21.14.4.4.11 2008/05/26 19:25:09 christianfoltin Exp $*/
 
-package freemind.modes.mindmapmode;
+package freebranch.modes.mindmapmode;
 
 import java.io.IOException;
 import java.io.Writer;
@@ -27,10 +27,10 @@ import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.ListIterator;
 
-import freemind.main.FreeMindMain;
-import freemind.main.HtmlTools;
-import freemind.modes.MindMap;
-import freemind.modes.NodeAdapter;
+import freebranch.main.FreeMindMain;
+import freebranch.main.HtmlTools;
+import freebranch.modes.MindMap;
+import freebranch.modes.NodeAdapter;
 
 /**
  * This class represents a single Node of a Tree. It contains direct handles to

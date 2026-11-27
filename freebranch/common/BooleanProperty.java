@@ -21,7 +21,7 @@
  * Created on 25.02.2006
  */
 
-package freemind.common;
+package freebranch.common;
 
 import java.awt.event.ItemEvent;
 import java.awt.event.ItemListener;

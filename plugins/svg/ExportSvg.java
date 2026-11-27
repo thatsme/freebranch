@@ -32,7 +32,7 @@ import javax.swing.JOptionPane;
 
 import org.apache.batik.svggen.SVGGraphics2D;
 
-import freemind.view.mindmapview.MapView;
+import freebranch.view.mindmapview.MapView;
 
 /**
  * @author foltin
@@ -63,7 +63,7 @@ public class ExportSvg extends ExportVectorGraphic {
 			bos.flush();
 			bos.close();
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 			JOptionPane.showMessageDialog(getController().getFrame()
 					.getContentPane(), e.getLocalizedMessage(), null,
 					JOptionPane.ERROR_MESSAGE);

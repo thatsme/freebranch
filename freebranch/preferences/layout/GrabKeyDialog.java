@@ -20,7 +20,7 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
  */
 
-package freemind.preferences.layout;
+package freebranch.preferences.layout;
 
 //{{{ Imports
 import java.awt.AWTEvent;
@@ -42,7 +42,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.border.EmptyBorder;
 
-import freemind.main.FreeMindMain;
+import freebranch.main.FreeMindMain;
 
 /**
  * A dialog for getting shortcut keys.

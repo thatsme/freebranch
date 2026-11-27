@@ -21,7 +21,7 @@
  */
 /*$Id: EditNodeDialog.java,v 1.1.4.1.16.20 2009/06/24 20:40:19 christianfoltin Exp $*/
 
-package freemind.view.mindmapview;
+package freebranch.view.mindmapview;
 
 import java.awt.Color;
 import java.awt.Component;
@@ -45,8 +45,8 @@ import javax.swing.JTextArea;
 
 import com.inet.jortho.SpellChecker;
 
-import freemind.main.Tools;
-import freemind.modes.ModeController;
+import freebranch.main.Tools;
+import freebranch.modes.ModeController;
 
 /**
  * @author foltin
@@ -277,7 +277,7 @@ public class EditNodeDialog extends EditNodeBase {
 		/*
 		 * (non-Javadoc)
 		 * 
-		 * @see freemind.view.mindmapview.EditNodeBase.Dialog#cancel()
+		 * @see freebranch.view.mindmapview.EditNodeBase.Dialog#cancel()
 		 */
 		protected void cancel() {
 			getEditControl().cancel();
@@ -287,7 +287,7 @@ public class EditNodeDialog extends EditNodeBase {
 		/*
 		 * (non-Javadoc)
 		 * 
-		 * @see freemind.view.mindmapview.EditNodeBase.Dialog#split()
+		 * @see freebranch.view.mindmapview.EditNodeBase.Dialog#split()
 		 */
 		protected void split() {
 			getEditControl().split(textArea.getText(),
@@ -298,7 +298,7 @@ public class EditNodeDialog extends EditNodeBase {
 		/*
 		 * (non-Javadoc)
 		 * 
-		 * @see freemind.view.mindmapview.EditNodeBase.Dialog#submit()
+		 * @see freebranch.view.mindmapview.EditNodeBase.Dialog#submit()
 		 */
 		protected void submit() {
 			getEditControl().ok(textArea.getText());
@@ -308,7 +308,7 @@ public class EditNodeDialog extends EditNodeBase {
 		/*
 		 * (non-Javadoc)
 		 * 
-		 * @see freemind.view.mindmapview.EditNodeBase.Dialog#isChanged()
+		 * @see freebranch.view.mindmapview.EditNodeBase.Dialog#isChanged()
 		 */
 		protected boolean isChanged() {
 			return !getText().equals(textArea.getText());

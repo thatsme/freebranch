@@ -30,17 +30,17 @@ import java.nio.file.Files;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
-import freemind.controller.Controller;
-import freemind.extensions.ExportHook;
-import freemind.extensions.ModeControllerHookAdapter;
-import freemind.main.FreeMindCommon;
-import freemind.main.FreeMindMain;
+import freebranch.controller.Controller;
+import freebranch.extensions.ExportHook;
+import freebranch.extensions.ModeControllerHookAdapter;
+import freebranch.main.FreeMindCommon;
+import freebranch.main.FreeMindMain;
 
-import freemind.modes.FreeMindFileDialog;
-import freemind.modes.MindMap;
-import freemind.modes.ModeController;
-import freemind.modes.mindmapmode.MarkdownConverter;
-import freemind.modes.mindmapmode.MindMapMapModel;
+import freebranch.modes.FreeMindFileDialog;
+import freebranch.modes.MindMap;
+import freebranch.modes.ModeController;
+import freebranch.modes.mindmapmode.MarkdownConverter;
+import freebranch.modes.mindmapmode.MindMapMapModel;
 
 /**
  * File > Import > Markdown: opens a Markdown file as a new, unsaved map
@@ -64,7 +64,7 @@ public class ImportMarkdown extends ModeControllerHookAdapter {
 			String title = markdown.getName().replaceFirst("\\.[^.]*$", "");
 			importMap(controller.getFrame(), controller, text, title);
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 			JOptionPane.showMessageDialog(controller.getFrame()
 					.getContentPane(), e.getLocalizedMessage(), "FreeMind",
 					JOptionPane.ERROR_MESSAGE);

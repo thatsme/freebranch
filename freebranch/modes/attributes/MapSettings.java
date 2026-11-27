@@ -18,12 +18,12 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.modes.attributes;
+package freebranch.modes.attributes;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-import freemind.modes.MindMap;
+import freebranch.modes.MindMap;
 
 /**
  * Settings of a map (e.g. its report stylesheet), kept in the map file as

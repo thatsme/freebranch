@@ -18,7 +18,7 @@
  */
 
 
-package freemind.modes;
+package freebranch.modes;
 
 import java.io.File;
 import java.net.URL;
@@ -31,8 +31,8 @@ import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.KeyStroke;
 
-import freemind.main.Resources;
-import freemind.main.Tools;
+import freebranch.main.Resources;
+import freebranch.main.Tools;
 
 /**
  * This class represents a MindIcon than can be applied to a node or a whole

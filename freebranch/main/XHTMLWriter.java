@@ -1,4 +1,4 @@
-package freemind.main;
+package freebranch.main;
 
 /*
  * XHTMLWriter -- A simple XHTML document writer
@@ -131,7 +131,7 @@ public class XHTMLWriter extends FixedHTMLWriter {
 			writer.close();
 			reader.close();
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		}
 	}
 

@@ -20,7 +20,7 @@
  * Created on 10.01.2006
  */
 
-package freemind.modes.browsemode;
+package freebranch.modes.browsemode;
 
 import java.io.IOException;
 import java.io.StringReader;
@@ -28,15 +28,15 @@ import java.util.HashMap;
 
 import javax.swing.ImageIcon;
 
-import freemind.main.FreeMindMain;
-import freemind.main.MapEncryption;
-import freemind.main.XMLParseException;
-import freemind.modes.ControllerAdapter;
-import freemind.modes.MapAdapter;
-import freemind.modes.MindIcon;
-import freemind.modes.ModeController;
-import freemind.modes.NodeAdapter;
-import freemind.modes.common.dialogs.EnterPasswordDialog;
+import freebranch.main.FreeMindMain;
+import freebranch.main.MapEncryption;
+import freebranch.main.XMLParseException;
+import freebranch.modes.ControllerAdapter;
+import freebranch.modes.MapAdapter;
+import freebranch.modes.MindIcon;
+import freebranch.modes.ModeController;
+import freebranch.modes.NodeAdapter;
+import freebranch.modes.common.dialogs.EnterPasswordDialog;
 
 /**
  * @author foltin
@@ -129,10 +129,10 @@ public class EncryptedBrowseNode extends BrowseNodeModel {
 				isDecrypted = true;
 				updateIcon();
 			} catch (XMLParseException e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 				return;
 			} catch (IOException e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 				return;
 			}
 		}

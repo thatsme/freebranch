@@ -17,7 +17,7 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 /*$Id: LastOpenedList.java,v 1.8.18.2.2.2 2008/04/11 16:58:31 christianfoltin Exp $*/
-package freemind.controller;
+package freebranch.controller;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -30,9 +30,9 @@ import java.util.ListIterator;
 import java.util.Map;
 import java.util.StringTokenizer;
 
-import freemind.main.Tools;
-import freemind.main.XMLParseException;
-import freemind.view.MapModule;
+import freebranch.main.Tools;
+import freebranch.main.XMLParseException;
+import freebranch.view.MapModule;
 
 /**
  * This class manages a list of the maps that were opened last. It aims to
@@ -57,7 +57,7 @@ public class LastOpenedList {
 			maxEntries = new Integer(c.getFrame().getProperty(
 					"last_opened_list_length")).intValue();
 		} catch (NumberFormatException e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		}
 		load(restored);
 	}

@@ -21,11 +21,11 @@
  * Created on 18.06.2005
  * Copyright (C) 2005 Dimitri Polivaev
  */
-package freemind.view.mindmapview.attributeview;
+package freebranch.view.mindmapview.attributeview;
 
 import javax.swing.event.ChangeEvent;
 
-import freemind.modes.attributes.Attribute;
+import freebranch.modes.attributes.Attribute;
 
 /**
  * @author Dimitri Polivaev 18.06.2005
@@ -108,7 +108,7 @@ class ExtendedAttributeTableModelDecorator extends
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.view.mindmapview.attributeview.AttributeTableModelDecoratorAdapter
+	 * freebranch.view.mindmapview.attributeview.AttributeTableModelDecoratorAdapter
 	 * #areAttributesVisible()
 	 */
 	public boolean areAttributesVisible() {

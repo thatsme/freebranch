@@ -18,11 +18,11 @@
  */
 /*$Id: MindMapEdgeModel.java,v 1.9.18.2 2004/10/28 05:24:54 christianfoltin Exp $*/
 
-package freemind.modes.mindmapmode;
+package freebranch.modes.mindmapmode;
 
-import freemind.main.FreeMindMain;
-import freemind.modes.EdgeAdapter;
-import freemind.modes.MindMapNode;
+import freebranch.main.FreeMindMain;
+import freebranch.modes.EdgeAdapter;
+import freebranch.modes.MindMapNode;
 
 public class MindMapEdgeModel extends EdgeAdapter {
 

@@ -24,9 +24,9 @@ import javax.swing.Action;
 import javax.swing.JMenuItem;
 
 import accessories.plugins.ClonePasteAction.Registration;
-import freemind.controller.MenuItemEnabledListener;
-import freemind.modes.MindMapNode;
-import freemind.modes.mindmapmode.hooks.MindMapNodeHookAdapter;
+import freebranch.controller.MenuItemEnabledListener;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.mindmapmode.hooks.MindMapNodeHookAdapter;
 
 /**
  * @author foltin
@@ -38,7 +38,7 @@ public class DeactivateCloneAction extends MindMapNodeHookAdapter implements Men
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.extensions.NodeHookAdapter#invoke(freemind.modes.MindMapNode)
+	 * freebranch.extensions.NodeHookAdapter#invoke(freebranch.modes.MindMapNode)
 	 */
 	public void invoke(MindMapNode pNode) {
 		super.invoke(pNode);
@@ -54,7 +54,7 @@ public class DeactivateCloneAction extends MindMapNodeHookAdapter implements Men
 	}
 
 	/* (non-Javadoc)
-	 * @see freemind.controller.MenuItemEnabledListener#isEnabled(javax.swing.JMenuItem, javax.swing.Action)
+	 * @see freebranch.controller.MenuItemEnabledListener#isEnabled(javax.swing.JMenuItem, javax.swing.Action)
 	 */
 	public boolean isEnabled(JMenuItem pItem, Action pAction) {
 		return getRegistration().isEnabled(pItem, pAction); 

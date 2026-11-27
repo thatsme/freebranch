@@ -25,21 +25,21 @@
  * christianfoltin Exp $
  */
 
-package freemind.modes.mindmapmode.actions;
+package freebranch.modes.mindmapmode.actions;
 
 import java.awt.event.ActionEvent;
 
-import freemind.controller.actions.generated.instance.AddArrowLinkXmlAction;
-import freemind.controller.actions.generated.instance.RemoveArrowLinkXmlAction;
-import freemind.controller.actions.generated.instance.XmlAction;
-import freemind.main.Tools;
-import freemind.modes.MindMapArrowLink;
-import freemind.modes.MindMapLink;
-import freemind.modes.MindMapLinkRegistry;
-import freemind.modes.mindmapmode.MindMapArrowLinkModel;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.actions.xml.ActionPair;
-import freemind.modes.mindmapmode.actions.xml.ActorXml;
+import freebranch.controller.actions.generated.instance.AddArrowLinkXmlAction;
+import freebranch.controller.actions.generated.instance.RemoveArrowLinkXmlAction;
+import freebranch.controller.actions.generated.instance.XmlAction;
+import freebranch.main.Tools;
+import freebranch.modes.MindMapArrowLink;
+import freebranch.modes.MindMapLink;
+import freebranch.modes.MindMapLinkRegistry;
+import freebranch.modes.mindmapmode.MindMapArrowLinkModel;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.actions.xml.ActionPair;
+import freebranch.modes.mindmapmode.actions.xml.ActorXml;
 
 public class RemoveArrowLinkAction extends FreemindAction implements ActorXml {
 

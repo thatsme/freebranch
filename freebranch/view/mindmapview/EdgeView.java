@@ -18,7 +18,7 @@
  */
 /*$Id: EdgeView.java,v 1.13.14.2.4.9 2008/06/09 21:01:15 dpolivaev Exp $*/
 
-package freemind.view.mindmapview;
+package freebranch.view.mindmapview;
 
 import java.awt.BasicStroke;
 import java.awt.Color;
@@ -26,10 +26,10 @@ import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.Stroke;
 
-import freemind.main.MapStyle;
-import freemind.main.Tools;
-import freemind.modes.EdgeAdapter;
-import freemind.modes.MindMapEdge;
+import freebranch.main.MapStyle;
+import freebranch.main.Tools;
+import freebranch.modes.EdgeAdapter;
+import freebranch.modes.MindMapEdge;
 
 /**
  * This class represents a single Edge of a MindMap.

@@ -38,13 +38,13 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 
-import freemind.common.TextTranslator;
-import freemind.controller.actions.generated.instance.Pattern;
-import freemind.controller.actions.generated.instance.WindowConfigurationStorage;
-import freemind.main.Tools;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.dialogs.StylePatternFrame;
-import freemind.modes.mindmapmode.dialogs.StylePatternFrame.StylePatternFrameType;
+import freebranch.common.TextTranslator;
+import freebranch.controller.actions.generated.instance.Pattern;
+import freebranch.controller.actions.generated.instance.WindowConfigurationStorage;
+import freebranch.main.Tools;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.dialogs.StylePatternFrame;
+import freebranch.modes.mindmapmode.dialogs.StylePatternFrame.StylePatternFrameType;
 
 /** */
 public class ChooseFormatPopupDialog extends JDialog implements TextTranslator,

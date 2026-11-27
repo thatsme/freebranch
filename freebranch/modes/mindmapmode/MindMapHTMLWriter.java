@@ -2,7 +2,7 @@
  * Created on 04.02.2007
  * Copyright (C) 2006 Dimitri Polivaev
  */
-package freemind.modes.mindmapmode;
+package freebranch.modes.mindmapmode;
 
 import java.io.IOException;
 import java.io.Writer;
@@ -10,11 +10,11 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.ListIterator;
 
-import freemind.extensions.PermanentNodeHook;
-import freemind.main.HtmlTools;
-import freemind.main.Resources;
-import freemind.main.Tools;
-import freemind.modes.MindIcon;
+import freebranch.extensions.PermanentNodeHook;
+import freebranch.main.HtmlTools;
+import freebranch.main.Resources;
+import freebranch.main.Tools;
+import freebranch.modes.MindIcon;
 
 class MindMapHTMLWriter {
 	private Writer fileout;
@@ -646,17 +646,17 @@ class MindMapHTMLWriter {
 
 	/** The node's properties (and totals) as a small two-column table. */
 	private void writeProperties(MindMapNodeModel model) throws IOException {
-		java.util.List rows = freemind.modes.attributes.PropertyRows.of(model,
+		java.util.List rows = freebranch.modes.attributes.PropertyRows.of(model,
 				java.util.Locale.getDefault());
 		if (rows.isEmpty()) {
 			return;
 		}
 		fileout.write("<table class=\"props\">" + el);
 		for (int i = 0; i < rows.size(); i++) {
-			freemind.modes.attributes.PropertyRows.Row row = (freemind.modes.attributes.PropertyRows.Row) rows
+			freebranch.modes.attributes.PropertyRows.Row row = (freebranch.modes.attributes.PropertyRows.Row) rows
 					.get(i);
 			String value = saveHTML_escapeUnicodeAndSpecialCharacters(row.value);
-			if (row.type == freemind.modes.attributes.PropertyType.LINK) {
+			if (row.type == freebranch.modes.attributes.PropertyType.LINK) {
 				value = "<a href=\""
 						+ HtmlTools.unicodeToHTMLUnicodeEntity(row.stored, false)
 								.replace("\"", "&quot;") + "\">" + value + "</a>";
@@ -664,7 +664,7 @@ class MindMapHTMLWriter {
 			fileout.write("<tr><td class=\"pn\">"
 					+ saveHTML_escapeUnicodeAndSpecialCharacters(row.name)
 					+ "</td><td class=\""
-					+ (row.type == freemind.modes.attributes.PropertyType.NUMBER ? "pv num"
+					+ (row.type == freebranch.modes.attributes.PropertyType.NUMBER ? "pv num"
 							: "pv") + (row.total ? " total" : "") + "\">"
 					+ value + "</td></tr>" + el);
 		}

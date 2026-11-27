@@ -41,16 +41,16 @@ import java.util.Vector;
 import javax.swing.SwingUtilities;
 
 import plugins.collaboration.database.DatabaseBasics.ResultHandler;
-import freemind.controller.actions.generated.instance.XmlAction;
-import freemind.extensions.PermanentNodeHook;
-import freemind.main.Tools;
-import freemind.modes.MapAdapter;
-import freemind.modes.NodeAdapter;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.MindMapMapModel;
-import freemind.modes.mindmapmode.MindMapNodeModel;
-import freemind.modes.mindmapmode.actions.xml.ActionFilter.FinalActionFilter;
-import freemind.modes.mindmapmode.actions.xml.ActionPair;
+import freebranch.controller.actions.generated.instance.XmlAction;
+import freebranch.extensions.PermanentNodeHook;
+import freebranch.main.Tools;
+import freebranch.modes.MapAdapter;
+import freebranch.modes.NodeAdapter;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.MindMapMapModel;
+import freebranch.modes.mindmapmode.MindMapNodeModel;
+import freebranch.modes.mindmapmode.actions.xml.ActionFilter.FinalActionFilter;
+import freebranch.modes.mindmapmode.actions.xml.ActionPair;
 
 public class UpdateThread extends Thread implements ResultHandler,
 		FinalActionFilter {
@@ -93,7 +93,7 @@ public class UpdateThread extends Thread implements ResultHandler,
 			throws SQLException {
 		super();
 		if (logger == null) {
-			logger = freemind.main.Resources.getInstance().getLogger(
+			logger = freebranch.main.Resources.getInstance().getLogger(
 					this.getClass().getName());
 		}
 		mConnection = pConnection;
@@ -104,7 +104,7 @@ public class UpdateThread extends Thread implements ResultHandler,
 		try {
 			mPrepareStatement = mConnection.prepareStatement(QUERY);
 		} catch (SQLException e1) {
-			freemind.main.Resources.getInstance().logException(e1);
+			freebranch.main.Resources.getInstance().logException(e1);
 			return;
 		}
 		int counter = 1;
@@ -124,7 +124,7 @@ public class UpdateThread extends Thread implements ResultHandler,
 					mController.getController().setTitle();
 				}
 			} catch (Exception e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			}
 		}
 		mIsTerminated = true;
@@ -138,7 +138,7 @@ public class UpdateThread extends Thread implements ResultHandler,
 			try {
 				Thread.sleep(100);
 			} catch (InterruptedException e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			}
 		}
 		if (timeout == 0) {
@@ -157,7 +157,7 @@ public class UpdateThread extends Thread implements ResultHandler,
 			mConnection.close();
 			mConnection = null;
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		}
 	}
 
@@ -190,7 +190,7 @@ public class UpdateThread extends Thread implements ResultHandler,
 			}
 			rs.close();
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		}
 	}
 
@@ -291,7 +291,7 @@ public class UpdateThread extends Thread implements ResultHandler,
 		try {
 			insertIntoActionTable(expression);
 		} catch (SQLException e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		}
 		return pPair;
 	}
@@ -374,7 +374,7 @@ public class UpdateThread extends Thread implements ResultHandler,
 			// and wait until the others should have shut down.
 			Thread.sleep(2000);
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		}
 	}
 
@@ -396,7 +396,7 @@ public class UpdateThread extends Thread implements ResultHandler,
 			}
 			rs.close();
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		}
 		return result;
 	}

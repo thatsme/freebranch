@@ -24,11 +24,11 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.TreeSet;
 
-import freemind.extensions.UndoEventReceiver;
-import freemind.modes.MindIcon;
-import freemind.modes.MindMapNode;
-import freemind.modes.mindmapmode.hooks.PermanentMindMapNodeHookAdapter;
-import freemind.view.mindmapview.MultipleImage;
+import freebranch.extensions.UndoEventReceiver;
+import freebranch.modes.MindIcon;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.mindmapmode.hooks.PermanentMindMapNodeHookAdapter;
+import freebranch.view.mindmapview.MultipleImage;
 
 /** */
 public class HierarchicalIcons extends PermanentMindMapNodeHookAdapter
@@ -127,7 +127,7 @@ public class HierarchicalIcons extends PermanentMindMapNodeHookAdapter
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.extensions.PermanentNodeHook#onAddChild(freemind.modes.MindMapNode
+	 * freebranch.extensions.PermanentNodeHook#onAddChild(freebranch.modes.MindMapNode
 	 * )
 	 */
 	public void onAddChildren(MindMapNode newChildNode) {
@@ -146,7 +146,7 @@ public class HierarchicalIcons extends PermanentMindMapNodeHookAdapter
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.extensions.PermanentNodeHook#onUpdateChildrenHook(freemind.modes
+	 * freebranch.extensions.PermanentNodeHook#onUpdateChildrenHook(freebranch.modes
 	 * .MindMapNode)
 	 */
 	public void onUpdateChildrenHook(MindMapNode updatedNode) {
@@ -157,7 +157,7 @@ public class HierarchicalIcons extends PermanentMindMapNodeHookAdapter
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.extensions.PermanentNodeHook#onUpdateNodeHook()
+	 * @see freebranch.extensions.PermanentNodeHook#onUpdateNodeHook()
 	 */
 	public void onUpdateNodeHook() {
 		super.onUpdateNodeHook();
@@ -167,7 +167,7 @@ public class HierarchicalIcons extends PermanentMindMapNodeHookAdapter
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.extensions.NodeHook#invoke(freemind.modes.MindMapNode)
+	 * @see freebranch.extensions.NodeHook#invoke(freebranch.modes.MindMapNode)
 	 */
 	public void invoke(MindMapNode node) {
 		super.invoke(node);

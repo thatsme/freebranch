@@ -21,13 +21,13 @@
  * Created on 05.05.2005
  * Copyright (C) 2005 Dimitri Polivaev
  */
-package freemind.controller.filter.condition;
+package freebranch.controller.filter.condition;
 
 import javax.swing.JComponent;
 
-import freemind.controller.Controller;
-import freemind.main.XMLElement;
-import freemind.modes.MindMapNode;
+import freebranch.controller.Controller;
+import freebranch.main.XMLElement;
+import freebranch.modes.MindMapNode;
 
 public interface Condition {
 	boolean checkNode(Controller c, MindMapNode node);

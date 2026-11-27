@@ -21,7 +21,7 @@
  */
 /*$Id: EditNodeBase.java,v 1.1.4.2.12.14 2008/12/16 21:57:01 christianfoltin Exp $*/
 
-package freemind.view.mindmapview;
+package freebranch.view.mindmapview;
 
 import java.awt.BorderLayout;
 import java.awt.KeyEventDispatcher;
@@ -44,12 +44,12 @@ import javax.swing.JOptionPane;
 import javax.swing.JPopupMenu;
 import javax.swing.text.JTextComponent;
 
-import freemind.controller.Controller;
-import freemind.main.FreeMindCommon;
-import freemind.main.FreeMindMain;
-import freemind.main.Resources;
-import freemind.main.Tools;
-import freemind.modes.ModeController;
+import freebranch.controller.Controller;
+import freebranch.main.FreeMindCommon;
+import freebranch.main.FreeMindMain;
+import freebranch.main.Resources;
+import freebranch.main.Tools;
+import freebranch.modes.ModeController;
 
 /**
  * @author foltin

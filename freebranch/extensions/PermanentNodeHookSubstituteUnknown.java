@@ -18,11 +18,11 @@
  */
 /*$Id: PermanentNodeHookSubstituteUnknown.java,v 1.1.2.1 2005/02/13 22:39:56 christianfoltin Exp $*/
 
-package freemind.extensions;
+package freebranch.extensions;
 
 import java.util.Iterator;
 
-import freemind.main.XMLElement;
+import freebranch.main.XMLElement;
 
 /**
  * Class saves xml data in case that the corresponding node hook is not present.

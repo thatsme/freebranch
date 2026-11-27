@@ -18,7 +18,7 @@
  */
 /*$Id: MenuBar.java,v 1.24.14.17.2.22 2008/11/12 21:44:33 christianfoltin Exp $*/
 
-package freemind.controller;
+package freebranch.controller;
 
 import java.awt.Color;
 import java.awt.Component;
@@ -40,9 +40,9 @@ import javax.swing.JRadioButtonMenuItem;
 import javax.swing.KeyStroke;
 import javax.swing.SwingUtilities;
 
-import freemind.main.FreeMind;
-import freemind.modes.ModeController;
-import freemind.view.MapModule;
+import freebranch.main.FreeMind;
+import freebranch.modes.ModeController;
+import freebranch.view.MapModule;
 
 /**
  * This is the menu bar for FreeMind. Actions are defined in MenuListener.
@@ -531,7 +531,7 @@ public class MenuBar extends JMenuBar {
 			} catch (Exception ex) {
 				c.errorMessage("An error occured on opening the file: "
 						+ restoreable + ".");
-				freemind.main.Resources.getInstance().logException(ex);
+				freebranch.main.Resources.getInstance().logException(ex);
 			}
 		}
 	}

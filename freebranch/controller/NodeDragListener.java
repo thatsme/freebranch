@@ -17,7 +17,7 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.controller;
+package freebranch.controller;
 
 import java.awt.Cursor;
 import java.awt.datatransfer.Transferable;
@@ -31,10 +31,10 @@ import java.awt.dnd.DragSourceEvent;
 import java.awt.dnd.DragSourceListener;
 import java.awt.event.InputEvent;
 
-import freemind.main.Resources;
-import freemind.main.Tools;
-import freemind.modes.MindMapNode;
-import freemind.view.mindmapview.MainView;
+import freebranch.main.Resources;
+import freebranch.main.Tools;
+import freebranch.modes.MindMapNode;
+import freebranch.view.mindmapview.MainView;
 
 /**
  * The NodeDragListener which belongs to every NodeView

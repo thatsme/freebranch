@@ -18,13 +18,13 @@
  */
 
 
-package freemind.modes.browsemode;
+package freebranch.modes.browsemode;
 
 import java.io.File;
 
-import freemind.controller.Controller;
-import freemind.modes.Mode;
-import freemind.modes.ModeController;
+import freebranch.controller.Controller;
+import freebranch.modes.Mode;
+import freebranch.modes.ModeController;
 
 public class BrowseMode extends Mode {
 
@@ -64,7 +64,7 @@ public class BrowseMode extends Mode {
 		} catch (Exception e) {
 			c.errorMessage("An error occured on opening the file: "
 					+ restoreable + ".");
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		}
 	}
 

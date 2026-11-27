@@ -43,10 +43,10 @@ import org.apache.fop.svg.PDFTranscoder;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 
-import freemind.controller.Controller;
-import freemind.main.Tools;
-import freemind.modes.MindMapNode;
-import freemind.view.mindmapview.MapView;
+import freebranch.controller.Controller;
+import freebranch.main.Tools;
+import freebranch.modes.MindMapNode;
+import freebranch.view.mindmapview.MapView;
 
 /**
  * @author foltin
@@ -84,7 +84,7 @@ public class ExportPdf extends ExportVectorGraphic {
 						transcodingHints);
 				documentsToOpen.add(chosenFile);
 			} catch (Exception e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 				JOptionPane.showMessageDialog(getController().getFrame()
 						.getContentPane(), e.getLocalizedMessage(), null,
 						JOptionPane.ERROR_MESSAGE);
@@ -101,7 +101,7 @@ public class ExportPdf extends ExportVectorGraphic {
 						Tools.fileToUrl(fileToOpen));
 			}
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		}
 	}
 

@@ -21,13 +21,13 @@
  */
 /*$Id: MindMapControllerHookAction.java,v 1.1.2.1 2008/01/13 20:55:35 christianfoltin Exp $*/
 
-package freemind.modes.mindmapmode.actions;
+package freebranch.modes.mindmapmode.actions;
 
 import java.awt.event.ActionEvent;
 
 import javax.swing.AbstractAction;
 
-import freemind.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.MindMapController;
 
 public class MindMapControllerHookAction extends AbstractAction implements
 		HookAction {

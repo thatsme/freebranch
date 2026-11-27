@@ -25,12 +25,12 @@ package accessories.plugins;
 
 import java.awt.Color;
 
-import freemind.controller.actions.generated.instance.EditNodeAction;
-import freemind.controller.actions.generated.instance.XmlAction;
-import freemind.modes.MindMapNode;
-import freemind.modes.NodeAdapter;
-import freemind.modes.mindmapmode.actions.xml.ActionHandler;
-import freemind.modes.mindmapmode.hooks.PermanentMindMapNodeHookAdapter;
+import freebranch.controller.actions.generated.instance.EditNodeAction;
+import freebranch.controller.actions.generated.instance.XmlAction;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.NodeAdapter;
+import freebranch.modes.mindmapmode.actions.xml.ActionHandler;
+import freebranch.modes.mindmapmode.hooks.PermanentMindMapNodeHookAdapter;
 
 /**
  * @author foltin
@@ -53,7 +53,7 @@ public class RevisionPlugin extends PermanentMindMapNodeHookAdapter implements
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.extensions.NodeHook#invoke(freemind.modes.MindMapNode)
+	 * @see freebranch.extensions.NodeHook#invoke(freebranch.modes.MindMapNode)
 	 */
 	public void invoke(MindMapNode node) {
 		super.invoke(node);
@@ -74,7 +74,7 @@ public class RevisionPlugin extends PermanentMindMapNodeHookAdapter implements
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.controller.actions.ActionHandler#executeAction(freemind.controller
+	 * freebranch.controller.actions.ActionHandler#executeAction(freebranch.controller
 	 * .actions.ActionPair)
 	 */
 	public void executeAction(XmlAction action) {
@@ -92,7 +92,7 @@ public class RevisionPlugin extends PermanentMindMapNodeHookAdapter implements
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.controller.actions.ActionHandler#startTransaction(java.lang.
+	 * freebranch.controller.actions.ActionHandler#startTransaction(java.lang.
 	 * String)
 	 */
 	public void startTransaction(String name) {
@@ -102,7 +102,7 @@ public class RevisionPlugin extends PermanentMindMapNodeHookAdapter implements
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.controller.actions.ActionHandler#endTransaction(java.lang.String
+	 * freebranch.controller.actions.ActionHandler#endTransaction(java.lang.String
 	 * )
 	 */
 	public void endTransaction(String name) {

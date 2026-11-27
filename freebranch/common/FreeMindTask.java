@@ -18,7 +18,7 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.common;
+package freebranch.common;
 
 import java.awt.Component;
 import java.awt.EventQueue;
@@ -118,7 +118,7 @@ public abstract class FreeMindTask extends Thread {
 					again = false;
 				}
 			} catch (Exception e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 				again = false;
 			}
 			if (isInterrupted()) {

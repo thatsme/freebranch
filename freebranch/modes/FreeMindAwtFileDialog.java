@@ -18,7 +18,7 @@
 *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 */
 
-package freemind.modes;
+package freebranch.modes;
 
 import java.awt.Component;
 import java.awt.FileDialog;
@@ -158,7 +158,7 @@ public class FreeMindAwtFileDialog extends FileDialog implements
 	public FreeMindAwtFileDialog() {
 		super((Frame) null);
 		if (logger == null) {
-			logger = freemind.main.Resources.getInstance().getLogger(
+			logger = freebranch.main.Resources.getInstance().getLogger(
 					this.getClass().getName());
 		}
 		mFilter = new FreeMindFilenameFilter();
@@ -175,7 +175,7 @@ public class FreeMindAwtFileDialog extends FileDialog implements
 					.setChosenDirectory(getSelectedFile()
 							.getParentFile());
 				} catch (Exception e) {
-					freemind.main.Resources.getInstance().logException(e);
+					freebranch.main.Resources.getInstance().logException(e);
 				}
 			}
 		}
@@ -186,7 +186,7 @@ public class FreeMindAwtFileDialog extends FileDialog implements
 	}
 	
 	/* (non-Javadoc)
-	 * @see freemind.modes.FreeMindFileDialog#showOpenDialog(java.awt.Component)
+	 * @see freebranch.modes.FreeMindFileDialog#showOpenDialog(java.awt.Component)
 	 */
 	public int showOpenDialog(Component pParent) throws HeadlessException {
 		setMode(LOAD);
@@ -196,7 +196,7 @@ public class FreeMindAwtFileDialog extends FileDialog implements
 	}
 
 	/* (non-Javadoc)
-	 * @see freemind.modes.FreeMindFileDialog#showSaveDialog(java.awt.Component)
+	 * @see freebranch.modes.FreeMindFileDialog#showSaveDialog(java.awt.Component)
 	 */
 	public int showSaveDialog(Component pParent) throws HeadlessException {
 		setMode(SAVE);
@@ -206,14 +206,14 @@ public class FreeMindAwtFileDialog extends FileDialog implements
 	}
 
 	/* (non-Javadoc)
-	 * @see freemind.modes.FreeMindFileDialog#setDialogTitle(java.lang.String)
+	 * @see freebranch.modes.FreeMindFileDialog#setDialogTitle(java.lang.String)
 	 */
 	public void setDialogTitle(String pDialogTitle) {
 		setTitle(pDialogTitle);
 	}
 
 	/* (non-Javadoc)
-	 * @see freemind.modes.FreeMindFileDialog#addChoosableFileFilter(javax.swing.filechooser.FileFilter)
+	 * @see freebranch.modes.FreeMindFileDialog#addChoosableFileFilter(javax.swing.filechooser.FileFilter)
 	 */
 	public void addChoosableFileFilter(FileFilter pFilter) {
 		mFilter.setCustomFilter(pFilter);
@@ -222,7 +222,7 @@ public class FreeMindAwtFileDialog extends FileDialog implements
 
 
 	/* (non-Javadoc)
-	 * @see freemind.modes.FreeMindFileDialog#setFileSelectionMode(int)
+	 * @see freebranch.modes.FreeMindFileDialog#setFileSelectionMode(int)
 	 */
 	public void setFileSelectionMode(int pMode) {
 		System.setProperty(APPLE_AWT_FILE_DIALOG_FOR_DIRECTORIES, "false");
@@ -244,7 +244,7 @@ public class FreeMindAwtFileDialog extends FileDialog implements
 	}
 
 	/* (non-Javadoc)
-	 * @see freemind.modes.FreeMindFileDialog#setMultiSelectionEnabled(boolean)
+	 * @see freebranch.modes.FreeMindFileDialog#setMultiSelectionEnabled(boolean)
 	 */
 	public void setMultiSelectionEnabled(boolean pB) {
 		if(pB) {
@@ -253,28 +253,28 @@ public class FreeMindAwtFileDialog extends FileDialog implements
 	}
 
 	/* (non-Javadoc)
-	 * @see freemind.modes.FreeMindFileDialog#isMultiSelectionEnabled()
+	 * @see freebranch.modes.FreeMindFileDialog#isMultiSelectionEnabled()
 	 */
 	public boolean isMultiSelectionEnabled() {
 		return false;
 	}
 
 	/* (non-Javadoc)
-	 * @see freemind.modes.FreeMindFileDialog#getSelectedFiles()
+	 * @see freebranch.modes.FreeMindFileDialog#getSelectedFiles()
 	 */
 	public File[] getSelectedFiles() {
 		throw new IllegalArgumentException("Not implemented yet.");
 	}
 
 	/* (non-Javadoc)
-	 * @see freemind.modes.FreeMindFileDialog#getSelectedFile()
+	 * @see freebranch.modes.FreeMindFileDialog#getSelectedFile()
 	 */
 	public File getSelectedFile() {
 		return new File(getDirectory(), getFile());
 	}
 
 	/* (non-Javadoc)
-	 * @see freemind.modes.FreeMindFileDialog#setCurrentDirectory(java.io.File)
+	 * @see freebranch.modes.FreeMindFileDialog#setCurrentDirectory(java.io.File)
 	 */
 	public void setCurrentDirectory(File pDir) {
 		if(pDir == null) {
@@ -285,14 +285,14 @@ public class FreeMindAwtFileDialog extends FileDialog implements
 	}
 
 	/* (non-Javadoc)
-	 * @see freemind.modes.FreeMindFileDialog#setSelectedFile(java.io.File)
+	 * @see freebranch.modes.FreeMindFileDialog#setSelectedFile(java.io.File)
 	 */
 	public void setSelectedFile(File pFile) {
 		super.setFile(pFile.getName());
 	}
 
 	/* (non-Javadoc)
-	 * @see freemind.modes.FreeMindFileDialog#registerDirectoryResultListener(freemind.modes.FreeMindFileDialog.DirectoryResultListener)
+	 * @see freebranch.modes.FreeMindFileDialog#registerDirectoryResultListener(freebranch.modes.FreeMindFileDialog.DirectoryResultListener)
 	 */
 	public void registerDirectoryResultListener(
 			DirectoryResultListener pDirectoryResultListener) {
@@ -317,7 +317,7 @@ public class FreeMindAwtFileDialog extends FileDialog implements
 	}
 
 	/* (non-Javadoc)
-	 * @see freemind.modes.FreeMindFileDialog#addChoosableFileFilterAsDefault(javax.swing.filechooser.FileFilter)
+	 * @see freebranch.modes.FreeMindFileDialog#addChoosableFileFilterAsDefault(javax.swing.filechooser.FileFilter)
 	 */
 	public void addChoosableFileFilterAsDefault(FileFilter pFilter) {
 		addChoosableFileFilter(pFilter);

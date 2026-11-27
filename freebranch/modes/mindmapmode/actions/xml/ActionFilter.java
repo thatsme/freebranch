@@ -20,7 +20,7 @@
  * Created on 25.08.2004
  */
 
-package freemind.modes.mindmapmode.actions.xml;
+package freebranch.modes.mindmapmode.actions.xml;
 
 /**
  * @author foltin

@@ -18,7 +18,7 @@
  */
 /*$Id: Controller.java,v 1.40.14.21.2.64 2010/02/22 21:18:53 christianfoltin Exp $*/
 
-package freemind.controller;
+package freebranch.controller;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -84,29 +84,29 @@ import javax.swing.WindowConstants;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
-import freemind.common.BooleanProperty;
-import freemind.controller.MapModuleManager.MapModuleChangeObserver;
-import freemind.controller.actions.generated.instance.MindmapLastStateStorage;
-import freemind.controller.filter.FilterController;
-import freemind.controller.printpreview.PreviewDialog;
-import freemind.main.FreeMind;
-import freemind.main.FreeMindCommon;
-import freemind.main.FreeMindMain;
-import freemind.main.IconTheme;
-import freemind.main.Resources;
-import freemind.main.Tools;
-import freemind.modes.MindMap;
-import freemind.modes.Mode;
-import freemind.modes.ModeController;
-import freemind.modes.ModesCreator;
-import freemind.modes.attributes.AttributeRegistry;
-import freemind.modes.attributes.AttributeTableLayoutModel;
-import freemind.modes.browsemode.BrowseMode;
-import freemind.preferences.FreemindPropertyListener;
-import freemind.preferences.layout.OptionPanel;
-import freemind.preferences.layout.OptionPanel.OptionPanelFeedback;
-import freemind.view.MapModule;
-import freemind.view.mindmapview.MapView;
+import freebranch.common.BooleanProperty;
+import freebranch.controller.MapModuleManager.MapModuleChangeObserver;
+import freebranch.controller.actions.generated.instance.MindmapLastStateStorage;
+import freebranch.controller.filter.FilterController;
+import freebranch.controller.printpreview.PreviewDialog;
+import freebranch.main.FreeMind;
+import freebranch.main.FreeMindCommon;
+import freebranch.main.FreeMindMain;
+import freebranch.main.IconTheme;
+import freebranch.main.Resources;
+import freebranch.main.Tools;
+import freebranch.modes.MindMap;
+import freebranch.modes.Mode;
+import freebranch.modes.ModeController;
+import freebranch.modes.ModesCreator;
+import freebranch.modes.attributes.AttributeRegistry;
+import freebranch.modes.attributes.AttributeTableLayoutModel;
+import freebranch.modes.browsemode.BrowseMode;
+import freebranch.preferences.FreemindPropertyListener;
+import freebranch.preferences.layout.OptionPanel;
+import freebranch.preferences.layout.OptionPanel.OptionPanelFeedback;
+import freebranch.view.MapModule;
+import freebranch.view.mindmapview.MapView;
 
 /**
  * Provides the methods to edit/change a Node. Forwards all messages to
@@ -1196,7 +1196,7 @@ public class Controller implements MapModuleChangeObserver {
 					printerJob.print();
 					storePageFormat();
 				} catch (Exception ex) {
-					freemind.main.Resources.getInstance().logException(ex);
+					freebranch.main.Resources.getInstance().logException(ex);
 				} finally {
 					frame.setWaitingCursor(false);
 				}
@@ -1367,14 +1367,14 @@ public class Controller implements MapModuleChangeObserver {
 							createNewMode(BrowseMode.MODENAME);
 							controller.getModeController().load(endUrl);
 						} catch (Exception e1) {
-							freemind.main.Resources.getInstance().logException(
+							freebranch.main.Resources.getInstance().logException(
 									e1);
 						}
 					}
 				});
 			} catch (MalformedURLException e1) {
 				// TODO Auto-generated catch block
-				freemind.main.Resources.getInstance().logException(e1);
+				freebranch.main.Resources.getInstance().logException(e1);
 			}
 		}
 	}
@@ -1404,7 +1404,7 @@ public class Controller implements MapModuleChangeObserver {
 				logger.info("Opening key docs under " + url);
 				controller.getFrame().openDocument(url);
 			} catch (Exception e2) {
-				freemind.main.Resources.getInstance().logException(e2);
+				freebranch.main.Resources.getInstance().logException(e2);
 				return;
 			}
 		}

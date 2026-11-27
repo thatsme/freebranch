@@ -21,14 +21,14 @@
  * Created on 08.10.2005
  * Copyright (C) 2005 Dimitri Polivaev
  */
-package freemind.modes.attributes;
+package freebranch.modes.attributes;
 
 import javax.swing.AbstractListModel;
 import javax.swing.ComboBoxModel;
 import javax.swing.event.TableModelEvent;
 import javax.swing.event.TableModelListener;
 
-import freemind.controller.filter.util.SortedListModel;
+import freebranch.controller.filter.util.SortedListModel;
 
 class AttributeRegistryComboBoxColumnModel extends AbstractListModel implements
 		TableModelListener, ComboBoxModel, SortedListModel {
@@ -98,7 +98,7 @@ class AttributeRegistryComboBoxColumnModel extends AbstractListModel implements
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.controller.filter.util.SortedListModel#clear()
+	 * @see freebranch.controller.filter.util.SortedListModel#clear()
 	 */
 	public void clear() {
 
@@ -108,7 +108,7 @@ class AttributeRegistryComboBoxColumnModel extends AbstractListModel implements
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.controller.filter.util.SortedListModel#contains(java.lang.Object
+	 * freebranch.controller.filter.util.SortedListModel#contains(java.lang.Object
 	 * )
 	 */
 	public boolean contains(Object o) {
@@ -119,7 +119,7 @@ class AttributeRegistryComboBoxColumnModel extends AbstractListModel implements
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.controller.filter.util.SortedListModel#add(java.lang.Object)
+	 * freebranch.controller.filter.util.SortedListModel#add(java.lang.Object)
 	 */
 	public void add(Object o) {
 		String s = o.toString();
@@ -132,7 +132,7 @@ class AttributeRegistryComboBoxColumnModel extends AbstractListModel implements
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.controller.filter.util.SortedListModel#replace(java.lang.Object,
+	 * freebranch.controller.filter.util.SortedListModel#replace(java.lang.Object,
 	 * java.lang.Object)
 	 */
 	public void replace(Object oldO, Object newO) {
@@ -144,7 +144,7 @@ class AttributeRegistryComboBoxColumnModel extends AbstractListModel implements
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.controller.filter.util.SortedListModel#delete(java.lang.Object)
+	 * freebranch.controller.filter.util.SortedListModel#delete(java.lang.Object)
 	 */
 	public void remove(Object o) {
 		model.removeAtribute(o);
@@ -154,7 +154,7 @@ class AttributeRegistryComboBoxColumnModel extends AbstractListModel implements
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.controller.filter.util.SortedListModel#getIndexOf(java.lang.
+	 * freebranch.controller.filter.util.SortedListModel#getIndexOf(java.lang.
 	 * Object)
 	 */
 	public int getIndexOf(Object o) {

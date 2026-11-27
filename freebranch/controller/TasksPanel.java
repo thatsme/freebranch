@@ -18,7 +18,7 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.controller;
+package freebranch.controller;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -59,13 +59,13 @@ import javax.swing.event.TreeModelEvent;
 import javax.swing.event.TreeModelListener;
 import javax.swing.tree.TreeModel;
 
-import freemind.modes.MindMap;
-import freemind.modes.MindMapNode;
-import freemind.modes.attributes.AttributeRegistry;
-import freemind.modes.attributes.AttributeRegistryElement;
-import freemind.modes.attributes.NodeAttributeTableModel;
-import freemind.modes.attributes.PropertyType;
-import freemind.modes.mindmapmode.attributeactors.AttributesListener;
+import freebranch.modes.MindMap;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.attributes.AttributeRegistry;
+import freebranch.modes.attributes.AttributeRegistryElement;
+import freebranch.modes.attributes.NodeAttributeTableModel;
+import freebranch.modes.attributes.PropertyType;
+import freebranch.modes.mindmapmode.attributeactors.AttributesListener;
 
 /**
  * Side bar tab with the tasks of the map: nodes with a due date (a date
@@ -429,8 +429,8 @@ public class TasksPanel extends JPanel implements SideBar.Tab {
 	/** The node's reminder (Tools > Reminder), or null. */
 	private static java.time.LocalDateTime reminderOf(MindMapNode node) {
 		for (Object hook : node.getActivatedHooks()) {
-			if (hook instanceof freemind.modes.common.plugins.ReminderHookBase) {
-				long at = ((freemind.modes.common.plugins.ReminderHookBase) hook)
+			if (hook instanceof freebranch.modes.common.plugins.ReminderHookBase) {
+				long at = ((freebranch.modes.common.plugins.ReminderHookBase) hook)
 						.getRemindUserAt();
 				if (at > 0) {
 					return java.time.LocalDateTime.ofInstant(

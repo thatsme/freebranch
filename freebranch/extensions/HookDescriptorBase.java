@@ -20,7 +20,7 @@
  * Created on 18.08.2006
  */
 /*$Id: HookDescriptorBase.java,v 1.1.2.7 2008/07/09 20:01:00 christianfoltin Exp $*/
-package freemind.extensions;
+package freebranch.extensions;
 
 import java.io.File;
 import java.net.MalformedURLException;
@@ -31,10 +31,10 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Vector;
 
-import freemind.controller.actions.generated.instance.Plugin;
-import freemind.controller.actions.generated.instance.PluginClasspath;
-import freemind.main.FreeMindMain;
-import freemind.main.Tools;
+import freebranch.controller.actions.generated.instance.Plugin;
+import freebranch.controller.actions.generated.instance.PluginClasspath;
+import freebranch.main.FreeMindMain;
+import freebranch.main.Tools;
 
 /**
  * @author foltin
@@ -171,7 +171,7 @@ public class HookDescriptorBase {
 			classLoaderCache.put(key, loader);
 			return loader;
 		} catch (MalformedURLException e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 			return this.getClass().getClassLoader();
 		}
 	}

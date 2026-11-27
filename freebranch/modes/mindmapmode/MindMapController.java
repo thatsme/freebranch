@@ -18,7 +18,7 @@
  */
 
 
-package freemind.modes.mindmapmode;
+package freebranch.modes.mindmapmode;
 
 import java.awt.Color;
 import java.awt.Component;
@@ -77,145 +77,145 @@ import javax.swing.text.html.HTMLEditorKit;
 import org.jibx.runtime.IUnmarshallingContext;
 import org.jibx.runtime.JiBXException;
 
-import freemind.common.OptionalDontShowMeAgainDialog;
-import freemind.common.XmlBindingTools;
-import freemind.controller.MenuBar;
-import freemind.controller.MenuItemEnabledListener;
-import freemind.controller.MindMapNodesSelection;
-import freemind.controller.StructuredMenuHolder;
-import freemind.controller.actions.generated.instance.EditNoteToNodeAction;
-import freemind.controller.actions.generated.instance.MenuActionBase;
-import freemind.controller.actions.generated.instance.MenuCategoryBase;
-import freemind.controller.actions.generated.instance.MenuCheckedAction;
-import freemind.controller.actions.generated.instance.MenuRadioAction;
-import freemind.controller.actions.generated.instance.MenuSeparator;
-import freemind.controller.actions.generated.instance.MenuStructure;
-import freemind.controller.actions.generated.instance.MenuSubmenu;
-import freemind.controller.actions.generated.instance.Pattern;
-import freemind.controller.actions.generated.instance.PatternEdgeColor;
-import freemind.controller.actions.generated.instance.PatternEdgeStyle;
-import freemind.controller.actions.generated.instance.PatternEdgeWidth;
-import freemind.controller.actions.generated.instance.PatternIcon;
-import freemind.controller.actions.generated.instance.PatternNodeBackgroundColor;
-import freemind.controller.actions.generated.instance.PatternNodeColor;
-import freemind.controller.actions.generated.instance.PatternNodeFontBold;
-import freemind.controller.actions.generated.instance.PatternNodeFontItalic;
-import freemind.controller.actions.generated.instance.PatternNodeFontName;
-import freemind.controller.actions.generated.instance.PatternNodeFontSize;
-import freemind.controller.actions.generated.instance.PatternNodeStyle;
-import freemind.controller.actions.generated.instance.PatternNodeText;
-import freemind.controller.actions.generated.instance.WindowConfigurationStorage;
-import freemind.controller.actions.generated.instance.XmlAction;
-import freemind.extensions.HookFactory;
-import freemind.extensions.HookFactory.RegistrationContainer;
-import freemind.extensions.HookRegistration;
-import freemind.extensions.ModeControllerHook;
-import freemind.extensions.NodeHook;
-import freemind.extensions.PermanentNodeHook;
-import freemind.extensions.UndoEventReceiver;
-import freemind.main.ExampleFileFilter;
-import freemind.main.FixedHTMLWriter;
-import freemind.main.FreeMind;
-import freemind.main.FreeMindCommon;
-import freemind.main.HtmlTools;
-import freemind.main.Resources;
-import freemind.main.Tools;
-import freemind.main.XMLElement;
-import freemind.modes.ControllerAdapter;
-import freemind.modes.EdgeAdapter;
-import freemind.modes.FreeMindFileDialog;
-import freemind.modes.MapAdapter;
-import freemind.modes.MindIcon;
-import freemind.modes.MindMap;
-import freemind.modes.MindMap.MapSourceChangedObserver;
-import freemind.modes.MindMapArrowLink;
-import freemind.modes.MindMapLink;
-import freemind.modes.MindMapNode;
-import freemind.modes.Mode;
-import freemind.modes.ModeController;
-import freemind.modes.NodeAdapter;
-import freemind.modes.NodeDownAction;
-import freemind.modes.StylePatternFactory;
-import freemind.modes.attributes.Attribute;
-import freemind.modes.attributes.AttributeController;
-import freemind.modes.attributes.NodeAttributeTableModel;
-import freemind.modes.common.CommonNodeKeyListener;
-import freemind.modes.common.CommonNodeKeyListener.EditHandler;
-import freemind.modes.common.GotoLinkNodeAction;
-import freemind.modes.common.actions.FindAction;
-import freemind.modes.common.actions.FindAction.FindNextAction;
-import freemind.modes.common.actions.NewMapAction;
-import freemind.modes.common.listeners.CommonNodeMouseMotionListener;
-import freemind.modes.mindmapmode.actions.AddArrowLinkAction;
-import freemind.modes.mindmapmode.actions.AddLocalLinkAction;
-import freemind.modes.mindmapmode.actions.ApplyPatternAction;
-import freemind.modes.mindmapmode.actions.BoldAction;
-import freemind.modes.mindmapmode.actions.ChangeArrowLinkEndPoints;
-import freemind.modes.mindmapmode.actions.ChangeArrowsInArrowLinkAction;
-import freemind.modes.mindmapmode.actions.CloudAction;
-import freemind.modes.mindmapmode.actions.ColorArrowLinkAction;
-import freemind.modes.mindmapmode.actions.CompoundActionHandler;
-import freemind.modes.mindmapmode.actions.CopyAction;
-import freemind.modes.mindmapmode.actions.CopySingleAction;
-import freemind.modes.mindmapmode.actions.CutAction;
-import freemind.modes.mindmapmode.actions.DeleteChildAction;
-import freemind.modes.mindmapmode.actions.EdgeColorAction;
-import freemind.modes.mindmapmode.actions.EdgeStyleAction;
-import freemind.modes.mindmapmode.actions.EdgeWidthAction;
-import freemind.modes.mindmapmode.actions.EditAction;
-import freemind.modes.mindmapmode.actions.ExportBranchAction;
-import freemind.modes.mindmapmode.actions.FontFamilyAction;
-import freemind.modes.mindmapmode.actions.FontSizeAction;
-import freemind.modes.mindmapmode.actions.HookAction;
-import freemind.modes.mindmapmode.actions.IconAction;
-import freemind.modes.mindmapmode.actions.ImportFolderStructureAction;
-import freemind.modes.mindmapmode.actions.ItalicAction;
-import freemind.modes.mindmapmode.actions.JoinNodesAction;
-import freemind.modes.mindmapmode.actions.MindMapActions;
-import freemind.modes.mindmapmode.actions.MindMapControllerHookAction;
-import freemind.modes.mindmapmode.actions.ModeControllerActionHandler;
-import freemind.modes.mindmapmode.actions.MoveNodeAction;
-import freemind.modes.mindmapmode.actions.NewChildAction;
-import freemind.modes.mindmapmode.actions.NewPreviousSiblingAction;
-import freemind.modes.mindmapmode.actions.NewSiblingAction;
-import freemind.modes.mindmapmode.actions.NodeBackgroundColorAction;
-import freemind.modes.mindmapmode.actions.NodeBackgroundColorAction.RemoveNodeBackgroundColorAction;
-import freemind.modes.mindmapmode.actions.NodeColorAction;
-import freemind.modes.mindmapmode.actions.NodeColorBlendAction;
-import freemind.modes.mindmapmode.actions.NodeGeneralAction;
-import freemind.modes.mindmapmode.actions.NodeHookAction;
-import freemind.modes.mindmapmode.actions.NodeStyleAction;
-import freemind.modes.mindmapmode.actions.NodeUpAction;
-import freemind.modes.mindmapmode.actions.PasteAction;
-import freemind.modes.mindmapmode.actions.PasteAsPlainTextAction;
-import freemind.modes.mindmapmode.actions.RedoAction;
-import freemind.modes.mindmapmode.actions.RemoveAllIconsAction;
-import freemind.modes.mindmapmode.actions.RemoveArrowLinkAction;
-import freemind.modes.mindmapmode.actions.RemoveIconAction;
-import freemind.modes.mindmapmode.actions.RevertAction;
-import freemind.modes.mindmapmode.actions.SelectAllAction;
-import freemind.modes.mindmapmode.actions.SelectBranchAction;
-import freemind.modes.mindmapmode.actions.SetLinkByTextFieldAction;
-import freemind.modes.mindmapmode.actions.SingleNodeOperation;
-import freemind.modes.mindmapmode.actions.ToggleChildrenFoldedAction;
-import freemind.modes.mindmapmode.actions.ToggleFoldedAction;
-import freemind.modes.mindmapmode.actions.UnderlinedAction;
-import freemind.modes.mindmapmode.actions.UndoAction;
-import freemind.modes.mindmapmode.actions.UsePlainTextAction;
-import freemind.modes.mindmapmode.actions.UseRichFormattingAction;
-import freemind.modes.mindmapmode.actions.xml.ActionFactory;
-import freemind.modes.mindmapmode.actions.xml.ActionPair;
-import freemind.modes.mindmapmode.actions.xml.UndoActionHandler;
-import freemind.modes.mindmapmode.attributeactors.MindMapModeAttributeController;
-import freemind.modes.mindmapmode.hooks.MindMapHookFactory;
-import freemind.modes.mindmapmode.listeners.MindMapMouseMotionManager;
-import freemind.modes.mindmapmode.listeners.MindMapNodeDropListener;
-import freemind.modes.mindmapmode.listeners.MindMapNodeMotionListener;
-import freemind.view.MapModule;
-import freemind.view.mindmapview.MainView;
-import freemind.view.mindmapview.MapView;
-import freemind.view.mindmapview.NodeView;
-import freemind.view.mindmapview.attributeview.AttributePopupMenu;
+import freebranch.common.OptionalDontShowMeAgainDialog;
+import freebranch.common.XmlBindingTools;
+import freebranch.controller.MenuBar;
+import freebranch.controller.MenuItemEnabledListener;
+import freebranch.controller.MindMapNodesSelection;
+import freebranch.controller.StructuredMenuHolder;
+import freebranch.controller.actions.generated.instance.EditNoteToNodeAction;
+import freebranch.controller.actions.generated.instance.MenuActionBase;
+import freebranch.controller.actions.generated.instance.MenuCategoryBase;
+import freebranch.controller.actions.generated.instance.MenuCheckedAction;
+import freebranch.controller.actions.generated.instance.MenuRadioAction;
+import freebranch.controller.actions.generated.instance.MenuSeparator;
+import freebranch.controller.actions.generated.instance.MenuStructure;
+import freebranch.controller.actions.generated.instance.MenuSubmenu;
+import freebranch.controller.actions.generated.instance.Pattern;
+import freebranch.controller.actions.generated.instance.PatternEdgeColor;
+import freebranch.controller.actions.generated.instance.PatternEdgeStyle;
+import freebranch.controller.actions.generated.instance.PatternEdgeWidth;
+import freebranch.controller.actions.generated.instance.PatternIcon;
+import freebranch.controller.actions.generated.instance.PatternNodeBackgroundColor;
+import freebranch.controller.actions.generated.instance.PatternNodeColor;
+import freebranch.controller.actions.generated.instance.PatternNodeFontBold;
+import freebranch.controller.actions.generated.instance.PatternNodeFontItalic;
+import freebranch.controller.actions.generated.instance.PatternNodeFontName;
+import freebranch.controller.actions.generated.instance.PatternNodeFontSize;
+import freebranch.controller.actions.generated.instance.PatternNodeStyle;
+import freebranch.controller.actions.generated.instance.PatternNodeText;
+import freebranch.controller.actions.generated.instance.WindowConfigurationStorage;
+import freebranch.controller.actions.generated.instance.XmlAction;
+import freebranch.extensions.HookFactory;
+import freebranch.extensions.HookFactory.RegistrationContainer;
+import freebranch.extensions.HookRegistration;
+import freebranch.extensions.ModeControllerHook;
+import freebranch.extensions.NodeHook;
+import freebranch.extensions.PermanentNodeHook;
+import freebranch.extensions.UndoEventReceiver;
+import freebranch.main.ExampleFileFilter;
+import freebranch.main.FixedHTMLWriter;
+import freebranch.main.FreeMind;
+import freebranch.main.FreeMindCommon;
+import freebranch.main.HtmlTools;
+import freebranch.main.Resources;
+import freebranch.main.Tools;
+import freebranch.main.XMLElement;
+import freebranch.modes.ControllerAdapter;
+import freebranch.modes.EdgeAdapter;
+import freebranch.modes.FreeMindFileDialog;
+import freebranch.modes.MapAdapter;
+import freebranch.modes.MindIcon;
+import freebranch.modes.MindMap;
+import freebranch.modes.MindMap.MapSourceChangedObserver;
+import freebranch.modes.MindMapArrowLink;
+import freebranch.modes.MindMapLink;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.Mode;
+import freebranch.modes.ModeController;
+import freebranch.modes.NodeAdapter;
+import freebranch.modes.NodeDownAction;
+import freebranch.modes.StylePatternFactory;
+import freebranch.modes.attributes.Attribute;
+import freebranch.modes.attributes.AttributeController;
+import freebranch.modes.attributes.NodeAttributeTableModel;
+import freebranch.modes.common.CommonNodeKeyListener;
+import freebranch.modes.common.CommonNodeKeyListener.EditHandler;
+import freebranch.modes.common.GotoLinkNodeAction;
+import freebranch.modes.common.actions.FindAction;
+import freebranch.modes.common.actions.FindAction.FindNextAction;
+import freebranch.modes.common.actions.NewMapAction;
+import freebranch.modes.common.listeners.CommonNodeMouseMotionListener;
+import freebranch.modes.mindmapmode.actions.AddArrowLinkAction;
+import freebranch.modes.mindmapmode.actions.AddLocalLinkAction;
+import freebranch.modes.mindmapmode.actions.ApplyPatternAction;
+import freebranch.modes.mindmapmode.actions.BoldAction;
+import freebranch.modes.mindmapmode.actions.ChangeArrowLinkEndPoints;
+import freebranch.modes.mindmapmode.actions.ChangeArrowsInArrowLinkAction;
+import freebranch.modes.mindmapmode.actions.CloudAction;
+import freebranch.modes.mindmapmode.actions.ColorArrowLinkAction;
+import freebranch.modes.mindmapmode.actions.CompoundActionHandler;
+import freebranch.modes.mindmapmode.actions.CopyAction;
+import freebranch.modes.mindmapmode.actions.CopySingleAction;
+import freebranch.modes.mindmapmode.actions.CutAction;
+import freebranch.modes.mindmapmode.actions.DeleteChildAction;
+import freebranch.modes.mindmapmode.actions.EdgeColorAction;
+import freebranch.modes.mindmapmode.actions.EdgeStyleAction;
+import freebranch.modes.mindmapmode.actions.EdgeWidthAction;
+import freebranch.modes.mindmapmode.actions.EditAction;
+import freebranch.modes.mindmapmode.actions.ExportBranchAction;
+import freebranch.modes.mindmapmode.actions.FontFamilyAction;
+import freebranch.modes.mindmapmode.actions.FontSizeAction;
+import freebranch.modes.mindmapmode.actions.HookAction;
+import freebranch.modes.mindmapmode.actions.IconAction;
+import freebranch.modes.mindmapmode.actions.ImportFolderStructureAction;
+import freebranch.modes.mindmapmode.actions.ItalicAction;
+import freebranch.modes.mindmapmode.actions.JoinNodesAction;
+import freebranch.modes.mindmapmode.actions.MindMapActions;
+import freebranch.modes.mindmapmode.actions.MindMapControllerHookAction;
+import freebranch.modes.mindmapmode.actions.ModeControllerActionHandler;
+import freebranch.modes.mindmapmode.actions.MoveNodeAction;
+import freebranch.modes.mindmapmode.actions.NewChildAction;
+import freebranch.modes.mindmapmode.actions.NewPreviousSiblingAction;
+import freebranch.modes.mindmapmode.actions.NewSiblingAction;
+import freebranch.modes.mindmapmode.actions.NodeBackgroundColorAction;
+import freebranch.modes.mindmapmode.actions.NodeBackgroundColorAction.RemoveNodeBackgroundColorAction;
+import freebranch.modes.mindmapmode.actions.NodeColorAction;
+import freebranch.modes.mindmapmode.actions.NodeColorBlendAction;
+import freebranch.modes.mindmapmode.actions.NodeGeneralAction;
+import freebranch.modes.mindmapmode.actions.NodeHookAction;
+import freebranch.modes.mindmapmode.actions.NodeStyleAction;
+import freebranch.modes.mindmapmode.actions.NodeUpAction;
+import freebranch.modes.mindmapmode.actions.PasteAction;
+import freebranch.modes.mindmapmode.actions.PasteAsPlainTextAction;
+import freebranch.modes.mindmapmode.actions.RedoAction;
+import freebranch.modes.mindmapmode.actions.RemoveAllIconsAction;
+import freebranch.modes.mindmapmode.actions.RemoveArrowLinkAction;
+import freebranch.modes.mindmapmode.actions.RemoveIconAction;
+import freebranch.modes.mindmapmode.actions.RevertAction;
+import freebranch.modes.mindmapmode.actions.SelectAllAction;
+import freebranch.modes.mindmapmode.actions.SelectBranchAction;
+import freebranch.modes.mindmapmode.actions.SetLinkByTextFieldAction;
+import freebranch.modes.mindmapmode.actions.SingleNodeOperation;
+import freebranch.modes.mindmapmode.actions.ToggleChildrenFoldedAction;
+import freebranch.modes.mindmapmode.actions.ToggleFoldedAction;
+import freebranch.modes.mindmapmode.actions.UnderlinedAction;
+import freebranch.modes.mindmapmode.actions.UndoAction;
+import freebranch.modes.mindmapmode.actions.UsePlainTextAction;
+import freebranch.modes.mindmapmode.actions.UseRichFormattingAction;
+import freebranch.modes.mindmapmode.actions.xml.ActionFactory;
+import freebranch.modes.mindmapmode.actions.xml.ActionPair;
+import freebranch.modes.mindmapmode.actions.xml.UndoActionHandler;
+import freebranch.modes.mindmapmode.attributeactors.MindMapModeAttributeController;
+import freebranch.modes.mindmapmode.hooks.MindMapHookFactory;
+import freebranch.modes.mindmapmode.listeners.MindMapMouseMotionManager;
+import freebranch.modes.mindmapmode.listeners.MindMapNodeDropListener;
+import freebranch.modes.mindmapmode.listeners.MindMapNodeMotionListener;
+import freebranch.view.MapModule;
+import freebranch.view.mindmapview.MainView;
+import freebranch.view.mindmapview.MapView;
+import freebranch.view.mindmapview.NodeView;
+import freebranch.view.mindmapview.attributeview.AttributePopupMenu;
 
 public class MindMapController extends ControllerAdapter implements
 		MindMapActions, MapSourceChangedObserver {
@@ -302,7 +302,7 @@ public class MindMapController extends ControllerAdapter implements
 	public Action exportToHTML = new ExportToHTMLAction(this);
 	public Action exportBranchToHTML = new ExportBranchToHTMLAction(this);
 	/** File > Export > "Report: name" (maps with a report setting). */
-	public Action exportReport = new freemind.modes.mindmapmode.actions.ExportReportAction(this);
+	public Action exportReport = new freebranch.modes.mindmapmode.actions.ExportReportAction(this);
 
 	public Action editLong = new EditLongAction();
 	public Action editAttributes = new EditAttributesAction();
@@ -371,7 +371,7 @@ public class MindMapController extends ControllerAdapter implements
 	public NodeStyleAction fork = null;
 	public NodeStyleAction bubble = null;
 	public CloudAction cloud = null;
-	public freemind.modes.mindmapmode.actions.CloudColorAction cloudColor = null;
+	public freebranch.modes.mindmapmode.actions.CloudColorAction cloudColor = null;
 	public AddArrowLinkAction addArrowLinkAction = null;
 	public RemoveArrowLinkAction removeArrowLinkAction = null;
 	public ColorArrowLinkAction colorArrowLinkAction = null;
@@ -438,7 +438,7 @@ public class MindMapController extends ControllerAdapter implements
 			mMenuStructure = updateMenusFromXml(in);
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		}
 
 		logger.info("MindMapPopupMenu");
@@ -468,7 +468,7 @@ public class MindMapController extends ControllerAdapter implements
 				new UndoActionHandler(this, undo, redo));
 		// debug:
 //		getActionFactory().registerHandler(
-//				new freemind.modes.mindmapmode.actions.xml.PrintActionHandler(
+//				new freebranch.modes.mindmapmode.actions.xml.PrintActionHandler(
 //						this));
 
 		cut = new CutAction(this);
@@ -527,7 +527,7 @@ public class MindMapController extends ControllerAdapter implements
 				EdgeStyle_bezier, EdgeStyle_sharp_linear,
 				EdgeStyle_sharp_bezier };
 		cloud = new CloudAction(this);
-		cloudColor = new freemind.modes.mindmapmode.actions.CloudColorAction(
+		cloudColor = new freebranch.modes.mindmapmode.actions.CloudColorAction(
 				this);
 		addArrowLinkAction = new AddArrowLinkAction(this);
 		removeArrowLinkAction = new RemoveArrowLinkAction(this, null);
@@ -589,7 +589,7 @@ public class MindMapController extends ControllerAdapter implements
 							patternsFile), mPatternsList);
 					success = true;
 				} catch (Exception e) {
-					freemind.main.Resources.getInstance().logException(e);
+					freebranch.main.Resources.getInstance().logException(e);
 				}
 				if (success) {
 					JOptionPane.showMessageDialog(null,
@@ -629,7 +629,7 @@ public class MindMapController extends ControllerAdapter implements
 	public boolean load(String xmlMapContents, String filePrefix) {
 		try {
 			File tempFile = File.createTempFile(filePrefix,
-					freemind.main.FreeMindCommon.FREEMIND_FILE_EXTENSION,
+					freebranch.main.FreeMindCommon.FREEMIND_FILE_EXTENSION,
 					new File(getFrame().getFreemindDirectory()));
 			FileWriter fw = new FileWriter(tempFile);
 			fw.write(xmlMapContents);
@@ -637,7 +637,7 @@ public class MindMapController extends ControllerAdapter implements
 			load(tempFile);
 			return true;
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		}
 		return false;
 	}
@@ -697,7 +697,7 @@ public class MindMapController extends ControllerAdapter implements
 				registrationInstance.register();
 				mRegistrations.add(registrationInstance);
 			} catch (Exception e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			}
 		}
 		invokeHooksRecursively((NodeAdapter) getRootNode(), getMap());
@@ -818,7 +818,7 @@ public class MindMapController extends ControllerAdapter implements
 	}
 
 	/* (non-Javadoc)
-	 * @see freemind.modes.ControllerAdapter#onFocusNode(freemind.view.mindmapview.NodeView)
+	 * @see freebranch.modes.ControllerAdapter#onFocusNode(freebranch.view.mindmapview.NodeView)
 	 */
 	public void onFocusNode(NodeView pNode) {
 		super.onFocusNode(pNode);
@@ -940,7 +940,7 @@ public class MindMapController extends ControllerAdapter implements
 					.unmarshalDocument(in, null);
 			return menus;
 		} catch (JiBXException e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 			throw new IllegalArgumentException(
 					"Menu structure could not be read.");
 		}
@@ -991,7 +991,7 @@ public class MindMapController extends ControllerAdapter implements
 						add(holder, theCategory, theAction, keystroke);
 					}
 				} catch (Exception e1) {
-					freemind.main.Resources.getInstance().logException(e1);
+					freebranch.main.Resources.getInstance().logException(e1);
 				}
 			} else if (obj instanceof MenuSeparator) {
 				holder.addSeparator(categoryCopy);
@@ -1000,7 +1000,7 @@ public class MindMapController extends ControllerAdapter implements
 	}
 
 	public JPopupMenu getPopupMenu() {
-		freemind.main.IconTheme.apply(popupmenu);
+		freebranch.main.IconTheme.apply(popupmenu);
 		return popupmenu;
 	}
 
@@ -1198,7 +1198,7 @@ public class MindMapController extends ControllerAdapter implements
 
 		public void actionPerformed(ActionEvent e) {
 			// ask where to save, like the other exports
-			File file = freemind.extensions.ExportHook.chooseImageFile("html",
+			File file = freebranch.extensions.ExportHook.chooseImageFile("html",
 					"HTML", null, c);
 			if (file == null) {
 				return;
@@ -1208,7 +1208,7 @@ public class MindMapController extends ControllerAdapter implements
 						file);
 				loadURL(file.toString());
 			} catch (IOException ex) {
-				freemind.main.Resources.getInstance().logException(ex);
+				freebranch.main.Resources.getInstance().logException(ex);
 			}
 		}
 	}
@@ -1228,7 +1228,7 @@ public class MindMapController extends ControllerAdapter implements
 			if (branch.length() > 40) {
 				branch = branch.substring(0, 40).trim();
 			}
-			File file = freemind.extensions.ExportHook.chooseImageFile("html",
+			File file = freebranch.extensions.ExportHook.chooseImageFile("html",
 					"HTML", branch.isEmpty() ? null : "-" + branch, c);
 			if (file == null) {
 				return;
@@ -1237,7 +1237,7 @@ public class MindMapController extends ControllerAdapter implements
 				saveHTML((MindMapNodeModel) getSelected(), file);
 				loadURL(file.toString());
 			} catch (IOException ex) {
-				freemind.main.Resources.getInstance().logException(ex);
+				freebranch.main.Resources.getInstance().logException(ex);
 			}
 		}
 	}
@@ -1287,7 +1287,7 @@ public class MindMapController extends ControllerAdapter implements
 			} catch (MalformedURLException ex) {
 				JOptionPane.showMessageDialog(getView(),
 						"Couldn't create valid URL for:" + getMap().getFile());
-				freemind.main.Resources.getInstance().logException(ex);
+				freebranch.main.Resources.getInstance().logException(ex);
 				return;
 			}
 			try {
@@ -1373,9 +1373,9 @@ public class MindMapController extends ControllerAdapter implements
 	 * ________________________________________________________________________
 	 */
 	private class MindMapFilter extends FileFilter implements
-			freemind.modes.FileExtensionFilter {
+			freebranch.modes.FileExtensionFilter {
 		public String[] getExtensions() {
-			return new String[] { freemind.main.FreeMindCommon.FREEMIND_FILE_EXTENSION_WITHOUT_DOT };
+			return new String[] { freebranch.main.FreeMindCommon.FREEMIND_FILE_EXTENSION_WITHOUT_DOT };
 		}
 
 		public boolean accept(File f) {
@@ -1384,7 +1384,7 @@ public class MindMapController extends ControllerAdapter implements
 			String extension = Tools.getExtension(f.getName());
 			if (extension != null) {
 				if (extension
-						.equals(freemind.main.FreeMindCommon.FREEMIND_FILE_EXTENSION_WITHOUT_DOT)) {
+						.equals(freebranch.main.FreeMindCommon.FREEMIND_FILE_EXTENSION_WITHOUT_DOT)) {
 					return true;
 				} else {
 					return false;
@@ -1585,7 +1585,7 @@ public class MindMapController extends ControllerAdapter implements
 	}
 
 	/* (non-Javadoc)
-	 * @see freemind.modes.mindmapmode.actions.MindMapActions#paste(java.awt.datatransfer.Transferable, freemind.modes.MindMapNode, boolean, boolean)
+	 * @see freebranch.modes.mindmapmode.actions.MindMapActions#paste(java.awt.datatransfer.Transferable, freebranch.modes.MindMapNode, boolean, boolean)
 	 */
 	public boolean paste(Transferable t, MindMapNode target, boolean asSibling,
 			boolean isLeft) {
@@ -1844,7 +1844,7 @@ public class MindMapController extends ControllerAdapter implements
 			// and good bye.
 			hook.shutdownMapHook();
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		}
 	}
 
@@ -1950,10 +1950,10 @@ public class MindMapController extends ControllerAdapter implements
 				return strings;
 			} catch (IOException e) {
 				// TODO Auto-generated catch block
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			} catch (BadLocationException e) {
 				// TODO Auto-generated catch block
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			}
 		} else {
 			if (pos >= text.length()) {
@@ -2304,7 +2304,7 @@ public class MindMapController extends ControllerAdapter implements
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.modes.mindmapmode.actions.MindMapActions#createModeControllerHook
+	 * freebranch.modes.mindmapmode.actions.MindMapActions#createModeControllerHook
 	 * (java.lang.String)
 	 */
 	public void createModeControllerHook(String pHookName) {

@@ -19,7 +19,7 @@
  *  License along with this program; if not, write to the Free Software
  *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
-package freemind.controller.printpreview;
+package freebranch.controller.printpreview;
 
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
@@ -37,8 +37,8 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JToolBar;
 
-import freemind.main.Tools;
-import freemind.view.mindmapview.MapView;
+import freebranch.main.Tools;
+import freebranch.view.mindmapview.MapView;
 
 public class PreviewDialog extends JDialog implements ActionListener {
 	private final static double DEFAULT_ZOOM_FACTOR_STEP = 0.1;

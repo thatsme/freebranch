@@ -23,7 +23,7 @@
  * To change the template for this generated file go to
  * Window&gt;Preferences&gt;Java&gt;Code Generation&gt;Code and Comments
  */
-package freemind.modes.mindmapmode.actions;
+package freebranch.modes.mindmapmode.actions;
 
 import java.awt.event.ActionEvent;
 import java.util.ListIterator;
@@ -32,21 +32,21 @@ import java.util.logging.Logger;
 import javax.swing.Action;
 import javax.swing.ImageIcon;
 
-import freemind.controller.actions.generated.instance.CompoundAction;
-import freemind.controller.actions.generated.instance.XmlAction;
-import freemind.main.Tools;
-import freemind.modes.MindMapNode;
-import freemind.modes.NodeAdapter;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.MindMapMapModel;
-import freemind.modes.mindmapmode.MindMapNodeModel;
-import freemind.modes.mindmapmode.actions.xml.AbstractXmlAction;
-import freemind.modes.mindmapmode.actions.xml.ActionPair;
+import freebranch.controller.actions.generated.instance.CompoundAction;
+import freebranch.controller.actions.generated.instance.XmlAction;
+import freebranch.main.Tools;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.NodeAdapter;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.MindMapMapModel;
+import freebranch.modes.mindmapmode.MindMapNodeModel;
+import freebranch.modes.mindmapmode.actions.xml.AbstractXmlAction;
+import freebranch.modes.mindmapmode.actions.xml.ActionPair;
 
 public class NodeGeneralAction extends AbstractXmlAction {
 	protected final MindMapController modeController;
 
-	private freemind.modes.mindmapmode.actions.NodeActorXml actor;
+	private freebranch.modes.mindmapmode.actions.NodeActorXml actor;
 
 	SingleNodeOperation singleNodeOperation;
 
@@ -90,7 +90,7 @@ public class NodeGeneralAction extends AbstractXmlAction {
 
 	public NodeGeneralAction(MindMapController modeController, String textID,
 			String iconPath,
-			freemind.modes.mindmapmode.actions.NodeActorXml actor) {
+			freebranch.modes.mindmapmode.actions.NodeActorXml actor) {
 		this(modeController, textID, iconPath);
 		addActor(actor);
 	}
@@ -152,7 +152,7 @@ public class NodeGeneralAction extends AbstractXmlAction {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.controller.actions.FreeMindAction#act(freemind.controller.actions
+	 * freebranch.controller.actions.FreeMindAction#act(freebranch.controller.actions
 	 * .generated.instance.XmlAction)
 	 */
 	public void act(XmlAction action) {

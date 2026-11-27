@@ -35,11 +35,11 @@ import javax.swing.text.Element;
 import javax.swing.text.html.HTMLDocument;
 import javax.swing.text.html.HTMLEditorKit;
 
-import freemind.main.FixedHTMLWriter;
-import freemind.modes.MindMapNode;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.hooks.MindMapNodeHookAdapter;
-import freemind.view.mindmapview.MapView;
+import freebranch.main.FixedHTMLWriter;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.hooks.MindMapNodeHookAdapter;
+import freebranch.view.mindmapview.MapView;
 
 /**
  * @author Dimitri Polivaev
@@ -57,7 +57,7 @@ public class SplitNode extends MindMapNodeHookAdapter {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.extensions.NodeHook#invoke(freemind.modes.MindMapNode,
+	 * @see freebranch.extensions.NodeHook#invoke(freebranch.modes.MindMapNode,
 	 * java.util.List)
 	 */
 	public void invoke(MindMapNode node) {
@@ -144,9 +144,9 @@ public class SplitNode extends MindMapNodeHookAdapter {
 					return null;
 				}
 			} catch (IOException e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			} catch (BadLocationException e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			}
 			return parts;
 		}

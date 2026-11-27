@@ -20,19 +20,19 @@
  * Created on 09.01.2005
  */
 
-package freemind.modes.mindmapmode.actions;
+package freebranch.modes.mindmapmode.actions;
 
 import java.awt.Point;
 import java.awt.event.ActionEvent;
 
-import freemind.controller.actions.generated.instance.ArrowLinkPointXmlAction;
-import freemind.controller.actions.generated.instance.XmlAction;
-import freemind.main.Tools;
-import freemind.modes.MindMapArrowLink;
-import freemind.modes.MindMapLinkRegistry;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.actions.xml.ActionPair;
-import freemind.modes.mindmapmode.actions.xml.ActorXml;
+import freebranch.controller.actions.generated.instance.ArrowLinkPointXmlAction;
+import freebranch.controller.actions.generated.instance.XmlAction;
+import freebranch.main.Tools;
+import freebranch.modes.MindMapArrowLink;
+import freebranch.modes.MindMapLinkRegistry;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.actions.xml.ActionPair;
+import freebranch.modes.mindmapmode.actions.xml.ActorXml;
 
 /**
  * @author foltin
@@ -69,7 +69,7 @@ public class ChangeArrowLinkEndPoints extends FreemindAction implements
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.controller.actions.ActorXml#act(freemind.controller.actions.
+	 * freebranch.controller.actions.ActorXml#act(freebranch.controller.actions.
 	 * generated.instance.XmlAction)
 	 */
 	public void act(XmlAction action) {
@@ -89,7 +89,7 @@ public class ChangeArrowLinkEndPoints extends FreemindAction implements
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.controller.actions.ActorXml#getDoActionClass()
+	 * @see freebranch.controller.actions.ActorXml#getDoActionClass()
 	 */
 	public Class getDoActionClass() {
 		return ArrowLinkPointXmlAction.class;

@@ -60,16 +60,16 @@ import javax.swing.event.ListSelectionListener;
 
 import com.jgoodies.forms.factories.ButtonBarFactory;
 
-import freemind.common.TextTranslator;
-import freemind.controller.StructuredMenuHolder;
-import freemind.controller.actions.generated.instance.ManageStyleEditorWindowConfigurationStorage;
-import freemind.controller.actions.generated.instance.Pattern;
-import freemind.main.Tools;
-import freemind.modes.MindMapNode;
-import freemind.modes.StylePatternFactory;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.dialogs.StylePatternFrame;
-import freemind.modes.mindmapmode.dialogs.StylePatternFrame.StylePatternFrameType;
+import freebranch.common.TextTranslator;
+import freebranch.controller.StructuredMenuHolder;
+import freebranch.controller.actions.generated.instance.ManageStyleEditorWindowConfigurationStorage;
+import freebranch.controller.actions.generated.instance.Pattern;
+import freebranch.main.Tools;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.StylePatternFactory;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.dialogs.StylePatternFrame;
+import freebranch.modes.mindmapmode.dialogs.StylePatternFrame.StylePatternFrameType;
 
 /** */
 public class ManagePatternsPopupDialog extends JDialog implements
@@ -247,7 +247,7 @@ public class ManagePatternsPopupDialog extends JDialog implements
 			patternList = StylePatternFactory.loadPatterns(controller
 					.getPatternReader());
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 			JOptionPane.showMessageDialog(this, getDialogTitle(), controller
 					.getText("accessories/plugins/ManagePatterns.not_found"),
 					JOptionPane.ERROR_MESSAGE);

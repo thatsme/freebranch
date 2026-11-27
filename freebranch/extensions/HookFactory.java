@@ -20,13 +20,13 @@
  * Created on 31.12.2005
  */
 /*$Id: HookFactory.java,v 1.1.4.9.2.1 2006/07/25 20:28:20 christianfoltin Exp $*/
-package freemind.extensions;
+package freebranch.extensions;
 
 import java.util.List;
 import java.util.Vector;
 
-import freemind.controller.actions.generated.instance.Plugin;
-import freemind.modes.MindMapNode;
+import freebranch.controller.actions.generated.instance.Plugin;
+import freebranch.modes.MindMapNode;
 
 public interface HookFactory {
 

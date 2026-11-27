@@ -20,7 +20,7 @@
  * Created on 25.02.2006
  */
 /*$Id: StringProperty.java,v 1.1.2.4.2.2 2009/02/04 19:31:21 christianfoltin Exp $*/
-package freemind.common;
+package freebranch.common;
 
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;

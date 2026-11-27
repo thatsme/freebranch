@@ -21,7 +21,7 @@
  * Created on 05.05.2005
  * Copyright (C) 2005 Dimitri Polivaev
  */
-package freemind.controller.filter;
+package freebranch.controller.filter;
 
 import java.awt.Color;
 import java.awt.Dimension;
@@ -43,14 +43,14 @@ import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 
-import freemind.controller.Controller;
-import freemind.controller.FreeMindToolBar;
-import freemind.controller.filter.condition.Condition;
-import freemind.controller.filter.condition.NoFilteringCondition;
-import freemind.controller.filter.condition.SelectedViewCondition;
-import freemind.main.Resources;
-import freemind.modes.MindMap;
-import freemind.modes.MindMapNode;
+import freebranch.controller.Controller;
+import freebranch.controller.FreeMindToolBar;
+import freebranch.controller.filter.condition.Condition;
+import freebranch.controller.filter.condition.NoFilteringCondition;
+import freebranch.controller.filter.condition.SelectedViewCondition;
+import freebranch.main.Resources;
+import freebranch.modes.MindMap;
+import freebranch.modes.MindMapNode;
 
 class FilterToolbar extends FreeMindToolBar {
 	private FilterController fc;

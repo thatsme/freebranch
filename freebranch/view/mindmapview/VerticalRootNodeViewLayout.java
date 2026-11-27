@@ -21,13 +21,13 @@
  * Created on 05.06.2005
  *
  */
-package freemind.view.mindmapview;
+package freebranch.view.mindmapview;
 
 import java.awt.Dimension;
 import java.awt.Point;
 
-import freemind.main.Resources;
-import freemind.main.Tools;
+import freebranch.main.Resources;
+import freebranch.main.Tools;
 
 /**
  * Root layout.

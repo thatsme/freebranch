@@ -20,16 +20,16 @@
  * Created on 24.04.2004
  */
 
-package freemind.modes.mindmapmode.actions.xml;
+package freebranch.modes.mindmapmode.actions.xml;
 
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Vector;
 
-import freemind.controller.Controller;
-import freemind.controller.actions.generated.instance.XmlAction;
-import freemind.modes.mindmapmode.actions.xml.ActionFilter.FinalActionFilter;
-import freemind.modes.mindmapmode.actions.xml.ActionFilter.FirstActionFilter;
+import freebranch.controller.Controller;
+import freebranch.controller.actions.generated.instance.XmlAction;
+import freebranch.modes.mindmapmode.actions.xml.ActionFilter.FinalActionFilter;
+import freebranch.modes.mindmapmode.actions.xml.ActionFilter.FirstActionFilter;
 
 /**
  * @author foltin
@@ -57,7 +57,7 @@ public class ActionFactory {
 		super();
 		this.controller = c;
 		if (logger == null) {
-			logger = freemind.main.Resources.getInstance().getLogger(
+			logger = freebranch.main.Resources.getInstance().getLogger(
 					this.getClass().getName());
 		}
 		registeredHandler = new Vector();
@@ -152,7 +152,7 @@ public class ActionFactory {
 			try {
 				undoActionHandler.executeAction(pair);
 			} catch (Exception e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 				returnValue = false;
 			}
 		}
@@ -170,7 +170,7 @@ public class ActionFactory {
 			try {
 				handler.executeAction(filteredPair.getDoAction());
 			} catch (Exception e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 				returnValue = false;
 				// to break or not to break. this is the question here...
 			}

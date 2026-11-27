@@ -18,7 +18,7 @@
  */
 /*$Id: MindMapToolBar.java,v 1.12.18.1.12.5 2009/07/04 20:38:27 christianfoltin Exp $*/
 
-package freemind.modes.mindmapmode;
+package freebranch.modes.mindmapmode;
 
 import java.awt.Component;
 import java.awt.event.ItemEvent;
@@ -29,11 +29,11 @@ import javax.swing.Action;
 import javax.swing.JComboBox;
 import javax.swing.JToolBar;
 
-import freemind.controller.Controller;
-import freemind.controller.FreeMindToolBar;
-import freemind.controller.StructuredMenuHolder;
-import freemind.controller.ZoomListener;
-import freemind.main.Tools;
+import freebranch.controller.Controller;
+import freebranch.controller.FreeMindToolBar;
+import freebranch.controller.StructuredMenuHolder;
+import freebranch.controller.ZoomListener;
+import freebranch.main.Tools;
 
 public class MindMapToolBar extends FreeMindToolBar implements ZoomListener {
 
@@ -76,7 +76,7 @@ public class MindMapToolBar extends FreeMindToolBar implements ZoomListener {
 		super();
 		this.c = controller;
 		if (logger == null) {
-			logger = freemind.main.Resources.getInstance().getLogger(
+			logger = freebranch.main.Resources.getInstance().getLogger(
 					this.getClass().getName());
 		}
 		this.setRollover(true);
@@ -233,7 +233,7 @@ public class MindMapToolBar extends FreeMindToolBar implements ZoomListener {
 	}
 
 	/* (non-Javadoc)
-	 * @see freemind.controller.ZoomListener#setZoom(float)
+	 * @see freebranch.controller.ZoomListener#setZoom(float)
 	 */
 	public void setZoom(float f) {
 		logger.fine("setZoomComboBox is called with " + f + ".");

@@ -21,7 +21,7 @@
  */
 /*$Id: BlindIcon.java,v 1.1.4.1.16.1 2010/09/30 22:38:47 christianfoltin Exp $*/
 
-package freemind.controller;
+package freebranch.controller;
 
 import java.awt.Component;
 import java.awt.Graphics;

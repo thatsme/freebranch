@@ -17,22 +17,22 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.modes;
+package freebranch.modes;
 
 import java.awt.Font;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Vector;
 
-import freemind.extensions.PermanentNodeHook;
-import freemind.extensions.PermanentNodeHookSubstituteUnknown;
-import freemind.main.FreeMindMain;
-import freemind.main.Tools;
-import freemind.main.XMLElement;
-import freemind.modes.attributes.Attribute;
-import freemind.modes.attributes.AttributeRegistry;
-import freemind.modes.attributes.AttributeTableLayoutModel;
-import freemind.modes.attributes.PropertyType;
+import freebranch.extensions.PermanentNodeHook;
+import freebranch.extensions.PermanentNodeHookSubstituteUnknown;
+import freebranch.main.FreeMindMain;
+import freebranch.main.Tools;
+import freebranch.main.XMLElement;
+import freebranch.modes.attributes.Attribute;
+import freebranch.modes.attributes.AttributeRegistry;
+import freebranch.modes.attributes.AttributeTableLayoutModel;
+import freebranch.modes.attributes.PropertyType;
 
 public abstract class XMLElementAdapter extends XMLElement {
 
@@ -262,7 +262,7 @@ public abstract class XMLElementAdapter extends XMLElement {
 					// you know exactly what you are doing.
 					hook.setNode(node);
 				} catch (Exception e) {
-					freemind.main.Resources.getInstance().logException(e);
+					freebranch.main.Resources.getInstance().logException(e);
 					hook = new PermanentNodeHookSubstituteUnknown(loadName);
 				}
 				hook.loadFrom(xml);

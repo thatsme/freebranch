@@ -17,7 +17,7 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 /*$Id: NodeMotionListenerView.java,v 1.1.4.4.4.9 2009/03/29 19:37:23 christianfoltin Exp $*/
-package freemind.view.mindmapview;
+package freebranch.view.mindmapview;
 
 import java.awt.BasicStroke;
 import java.awt.Color;
@@ -28,9 +28,9 @@ import java.awt.Stroke;
 
 import javax.swing.JComponent;
 
-import freemind.controller.Controller;
-import freemind.main.Resources;
-import freemind.main.Tools;
+import freebranch.controller.Controller;
+import freebranch.main.Resources;
+import freebranch.main.Tools;
 
 /**
  * 
@@ -44,7 +44,7 @@ public class NodeMotionListenerView extends JComponent {
 	public NodeMotionListenerView(NodeView view) {
 		super();
 		if (logger == null) {
-			logger = freemind.main.Resources.getInstance().getLogger(
+			logger = freebranch.main.Resources.getInstance().getLogger(
 					this.getClass().getName());
 		}
 		this.movedView = view;

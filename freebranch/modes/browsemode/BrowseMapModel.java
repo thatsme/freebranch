@@ -18,7 +18,7 @@
  */
 
 
-package freemind.modes.browsemode;
+package freebranch.modes.browsemode;
 
 import java.io.File;
 import java.io.IOException;
@@ -28,10 +28,10 @@ import java.net.URL;
 import java.security.AccessControlException;
 import java.util.HashMap;
 
-import freemind.main.FreeMindMain;
-import freemind.modes.MapAdapter;
-import freemind.modes.MindMapLinkRegistry;
-import freemind.modes.ModeController;
+import freebranch.main.FreeMindMain;
+import freebranch.modes.MapAdapter;
+import freebranch.modes.MindMapLinkRegistry;
+import freebranch.modes.ModeController;
 
 public class BrowseMapModel extends MapAdapter {
 
@@ -135,7 +135,7 @@ public class BrowseMapModel extends MapAdapter {
 			getFrame().getController().errorMessage(
 					"Could not open URL " + url.toString() + ".");
 			System.err.println(ex);
-			// freemind.main.Resources.getInstance().logExecption(ex);
+			// freebranch.main.Resources.getInstance().logExecption(ex);
 			return null;
 		}
 
@@ -154,7 +154,7 @@ public class BrowseMapModel extends MapAdapter {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.modes.MindMap#setLinkInclinationChanged()
+	 * @see freebranch.modes.MindMap#setLinkInclinationChanged()
 	 */
 	public void setLinkInclinationChanged() {
 	}
@@ -162,7 +162,7 @@ public class BrowseMapModel extends MapAdapter {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.modes.MindMap#getXml(java.io.Writer)
+	 * @see freebranch.modes.MindMap#getXml(java.io.Writer)
 	 */
 	public void getXml(Writer fileout) throws IOException {
 		// nothing.
@@ -173,7 +173,7 @@ public class BrowseMapModel extends MapAdapter {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.modes.MindMap#getFilteredXml(java.io.Writer)
+	 * @see freebranch.modes.MindMap#getFilteredXml(java.io.Writer)
 	 */
 	public void getFilteredXml(Writer fileout) throws IOException {
 		// nothing.

@@ -18,7 +18,7 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.modes.mindmapmode;
+package freebranch.modes.mindmapmode;
 
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
@@ -42,12 +42,12 @@ import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-import freemind.controller.Controller;
-import freemind.main.FreeMindCommon;
-import freemind.main.FreeMindMain;
-import freemind.main.Resources;
-import freemind.modes.MindMap;
-import freemind.modes.ModeController;
+import freebranch.controller.Controller;
+import freebranch.main.FreeMindCommon;
+import freebranch.main.FreeMindMain;
+import freebranch.main.Resources;
+import freebranch.modes.MindMap;
+import freebranch.modes.ModeController;
 
 /**
  * Offers, at startup, to restore maps from automatic saves that a previous

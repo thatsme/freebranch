@@ -21,7 +21,7 @@
  */
 
 
-package freemind.modes.mindmapmode.actions;
+package freebranch.modes.mindmapmode.actions;
 
 import java.awt.event.ActionEvent;
 import java.util.ListIterator;
@@ -30,17 +30,17 @@ import javax.swing.Action;
 import javax.swing.ImageIcon;
 import javax.swing.KeyStroke;
 
-import freemind.controller.actions.generated.instance.AddIconAction;
-import freemind.controller.actions.generated.instance.XmlAction;
-import freemind.controller.filter.condition.IconContainedCondition;
-import freemind.main.Tools;
-import freemind.modes.IconInformation;
-import freemind.modes.MindIcon;
-import freemind.modes.MindMapNode;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.MindMapNodeModel;
-import freemind.modes.mindmapmode.actions.xml.ActionPair;
-import freemind.modes.mindmapmode.actions.xml.ActorXml;
+import freebranch.controller.actions.generated.instance.AddIconAction;
+import freebranch.controller.actions.generated.instance.XmlAction;
+import freebranch.controller.filter.condition.IconContainedCondition;
+import freebranch.main.Tools;
+import freebranch.modes.IconInformation;
+import freebranch.modes.MindIcon;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.MindMapNodeModel;
+import freebranch.modes.mindmapmode.actions.xml.ActionPair;
+import freebranch.modes.mindmapmode.actions.xml.ActorXml;
 
 public class IconAction extends FreemindAction implements ActorXml,
 		IconInformation {

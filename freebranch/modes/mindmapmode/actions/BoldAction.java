@@ -23,19 +23,19 @@
  * To change the template for this generated file go to
  * Window&gt;Preferences&gt;Java&gt;Code Generation&gt;Code and Comments
  */
-package freemind.modes.mindmapmode.actions;
+package freebranch.modes.mindmapmode.actions;
 
 import javax.swing.Action;
 import javax.swing.JMenuItem;
 
-import freemind.controller.MenuItemSelectedListener;
-import freemind.controller.actions.generated.instance.BoldNodeAction;
-import freemind.controller.actions.generated.instance.XmlAction;
-import freemind.modes.MindMap;
-import freemind.modes.MindMapNode;
-import freemind.modes.NodeAdapter;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.actions.xml.ActionPair;
+import freebranch.controller.MenuItemSelectedListener;
+import freebranch.controller.actions.generated.instance.BoldNodeAction;
+import freebranch.controller.actions.generated.instance.XmlAction;
+import freebranch.modes.MindMap;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.NodeAdapter;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.actions.xml.ActionPair;
 
 public class BoldAction extends NodeGeneralAction implements NodeActorXml,
 		MenuItemSelectedListener {

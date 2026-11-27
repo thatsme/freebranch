@@ -18,7 +18,7 @@
  */
 /*$Id: SchemePopupMenu.java,v 1.2 2001/03/24 22:45:46 ponder Exp $*/
 
-package freemind.modes.schememode;
+package freebranch.modes.schememode;
 
 import javax.swing.JPopupMenu;
 

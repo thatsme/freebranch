@@ -20,7 +20,7 @@
  * Created on 26.07.2004
  */
 
-package freemind.modes.mindmapmode.actions;
+package freebranch.modes.mindmapmode.actions;
 
 import java.awt.event.ActionEvent;
 import java.util.Collection;
@@ -35,24 +35,24 @@ import javax.swing.Action;
 import javax.swing.ImageIcon;
 import javax.swing.JMenuItem;
 
-import freemind.controller.MenuItemEnabledListener;
-import freemind.controller.MenuItemSelectedListener;
-import freemind.controller.actions.generated.instance.CompoundAction;
-import freemind.controller.actions.generated.instance.HookNodeAction;
-import freemind.controller.actions.generated.instance.NodeChildParameter;
-import freemind.controller.actions.generated.instance.NodeListMember;
-import freemind.controller.actions.generated.instance.XmlAction;
-import freemind.extensions.HookFactory;
-import freemind.extensions.HookInstanciationMethod;
-import freemind.extensions.NodeHook;
-import freemind.extensions.PermanentNodeHook;
-import freemind.extensions.PermanentNodeHookAdapter;
-import freemind.main.Tools;
-import freemind.main.XMLElement;
-import freemind.modes.MindMapNode;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.actions.xml.ActionPair;
-import freemind.modes.mindmapmode.actions.xml.ActorXml;
+import freebranch.controller.MenuItemEnabledListener;
+import freebranch.controller.MenuItemSelectedListener;
+import freebranch.controller.actions.generated.instance.CompoundAction;
+import freebranch.controller.actions.generated.instance.HookNodeAction;
+import freebranch.controller.actions.generated.instance.NodeChildParameter;
+import freebranch.controller.actions.generated.instance.NodeListMember;
+import freebranch.controller.actions.generated.instance.XmlAction;
+import freebranch.extensions.HookFactory;
+import freebranch.extensions.HookInstanciationMethod;
+import freebranch.extensions.NodeHook;
+import freebranch.extensions.PermanentNodeHook;
+import freebranch.extensions.PermanentNodeHookAdapter;
+import freebranch.main.Tools;
+import freebranch.main.XMLElement;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.actions.xml.ActionPair;
+import freebranch.modes.mindmapmode.actions.xml.ActorXml;
 
 public class NodeHookAction extends FreemindAction implements HookAction,
 		ActorXml, MenuItemEnabledListener, MenuItemSelectedListener {
@@ -278,7 +278,7 @@ public class NodeHookAction extends FreemindAction implements HookAction,
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.controller.MenuItemEnabledListener#isEnabled(javax.swing.JMenuItem
+	 * freebranch.controller.MenuItemEnabledListener#isEnabled(javax.swing.JMenuItem
 	 * , javax.swing.Action)
 	 */
 	public boolean isEnabled(JMenuItem item, Action action) {

@@ -18,12 +18,12 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.modes.mindmapmode.dialogs;
+package freebranch.modes.mindmapmode.dialogs;
 
 import java.util.Iterator;
 import java.util.Vector;
 
-import freemind.common.ComboProperty;
+import freebranch.common.ComboProperty;
 
 /**
  * Adjusts string values of integers to the nearest integer as string.
@@ -47,7 +47,7 @@ public class IntegerComboProperty extends ComboProperty {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.common.ComboProperty#setValue(java.lang.String)
+	 * @see freebranch.common.ComboProperty#setValue(java.lang.String)
 	 */
 	public void setValue(String pValue) {
 		String lastMatchedValue = null;
@@ -68,7 +68,7 @@ public class IntegerComboProperty extends ComboProperty {
 					lastMatchedValue = stringValue;
 				}
 			} catch (NumberFormatException e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			}
 		}
 		super.setValue(pValue);

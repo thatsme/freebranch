@@ -18,18 +18,18 @@
  */
 /*$Id: CloudAdapter.java,v 1.1.16.3.4.3 2007/08/21 19:54:05 christianfoltin Exp $*/
 
-package freemind.modes;
+package freebranch.modes;
 
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Stroke;
 
-import freemind.controller.Controller;
-import freemind.main.FreeMind;
-import freemind.main.FreeMindMain;
-import freemind.main.Tools;
-import freemind.main.XMLElement;
-import freemind.preferences.FreemindPropertyListener;
+import freebranch.controller.Controller;
+import freebranch.main.FreeMind;
+import freebranch.main.FreeMindMain;
+import freebranch.main.Tools;
+import freebranch.main.XMLElement;
+import freebranch.preferences.FreemindPropertyListener;
 
 public abstract class CloudAdapter extends LineAdapter implements MindMapCloud {
 

@@ -41,8 +41,8 @@ import javax.xml.transform.stream.StreamResult;
 import javax.xml.transform.stream.StreamSource;
 
 import accessories.plugins.ExportWithXSLT;
-import freemind.modes.MindMap;
-import freemind.modes.attributes.NodeAttributeTableModel;
+import freebranch.modes.MindMap;
+import freebranch.modes.attributes.NodeAttributeTableModel;
 
 /**
  * Runs a user's stylesheet on a map (File > Export > Using XSLT). The
@@ -130,7 +130,7 @@ public class XmlExporter {
 			// e.g. a template that calls itself without end
 			return "The stylesheet recursed too deeply (a template that never stops calling itself?).";
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 			return first[0] != null ? first[0] : e.toString();
 		}
 	}

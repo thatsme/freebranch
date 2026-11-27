@@ -18,7 +18,7 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.controller;
+package freebranch.controller;
 
 import java.awt.BorderLayout;
 import java.awt.Component;
@@ -74,18 +74,18 @@ import javax.swing.table.TableColumn;
 import javax.swing.table.TableRowSorter;
 import javax.swing.tree.TreeModel;
 
-import freemind.modes.MindMap;
-import freemind.modes.MindMapNode;
-import freemind.modes.ModeController;
-import freemind.modes.attributes.AttributeRegistry;
-import freemind.modes.attributes.AttributeRegistryElement;
-import freemind.modes.attributes.NodeAttributeTableModel;
-import freemind.modes.attributes.MapSettings;
-import freemind.modes.attributes.PropertyTotals;
-import freemind.modes.attributes.PropertyType;
-import freemind.modes.mindmapmode.attributeactors.AttributesListener;
-import freemind.view.MapModule;
-import freemind.view.mindmapview.NodeView;
+import freebranch.modes.MindMap;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.ModeController;
+import freebranch.modes.attributes.AttributeRegistry;
+import freebranch.modes.attributes.AttributeRegistryElement;
+import freebranch.modes.attributes.NodeAttributeTableModel;
+import freebranch.modes.attributes.MapSettings;
+import freebranch.modes.attributes.PropertyTotals;
+import freebranch.modes.attributes.PropertyType;
+import freebranch.modes.mindmapmode.attributeactors.AttributesListener;
+import freebranch.view.MapModule;
+import freebranch.view.mindmapview.NodeView;
 
 /**
  * Window with the properties of all nodes of the current map as a table: one
@@ -308,29 +308,29 @@ public class PropertyTable extends JDialog {
 				new MapModuleManager.MapModuleChangeObserver() {
 					public boolean isMapModuleChangeAllowed(
 							MapModule oldMapModule,
-							freemind.modes.Mode oldMode,
+							freebranch.modes.Mode oldMode,
 							MapModule newMapModule,
-							freemind.modes.Mode newMode) {
+							freebranch.modes.Mode newMode) {
 						return true;
 					}
 
 					public void beforeMapModuleChange(MapModule oldMapModule,
-							freemind.modes.Mode oldMode,
+							freebranch.modes.Mode oldMode,
 							MapModule newMapModule,
-							freemind.modes.Mode newMode) {
+							freebranch.modes.Mode newMode) {
 					}
 
 					public void afterMapClose(MapModule oldMapModule,
-							freemind.modes.Mode oldMode) {
+							freebranch.modes.Mode oldMode) {
 						if (isVisible()) {
 							attach();
 						}
 					}
 
 					public void afterMapModuleChange(MapModule oldMapModule,
-							freemind.modes.Mode oldMode,
+							freebranch.modes.Mode oldMode,
 							MapModule newMapModule,
-							freemind.modes.Mode newMode) {
+							freebranch.modes.Mode newMode) {
 						if (isVisible()) {
 							attach();
 						}

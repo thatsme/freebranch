@@ -27,9 +27,9 @@ import java.util.List;
 
 import javax.swing.SwingUtilities;
 
-import freemind.controller.Controller;
-import freemind.modes.MindMap;
-import freemind.modes.mindmapmode.MindMapController;
+import freebranch.controller.Controller;
+import freebranch.modes.MindMap;
+import freebranch.modes.mindmapmode.MindMapController;
 
 /**
  * A guest of a shared map. Own edits are applied at once and sent to the
@@ -97,7 +97,7 @@ public final class LanGuest extends LanSession {
 			Base64.Decoder b64 = Base64.getDecoder();
 			c.setCrypto(new LanCrypto(password, b64.decode(hello.get("salt"))));
 			c.sendNow(new LanMessage(LanMessage.JOIN).put("name", myName).put(
-					"id", freemind.main.InstanceId.get()).put("challenge",
+					"id", freebranch.main.InstanceId.get()).put("challenge",
 					hello.get("challenge")), true);
 			welcome = c.readNow(true);
 			if (LanMessage.DENIED.equals(welcome.type)) {
@@ -228,7 +228,7 @@ public final class LanGuest extends LanSession {
 			mPending = 0;
 			mMain.getFrame().out(mMain.getResourceString("lan_resynced"));
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		} finally {
 			mReplacing = false;
 		}

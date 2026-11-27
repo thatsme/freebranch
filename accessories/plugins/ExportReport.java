@@ -27,10 +27,10 @@ import javax.swing.JOptionPane;
 
 import accessories.plugins.util.xslt.StylesheetExportDialog;
 import accessories.plugins.util.xslt.XmlExporter;
-import freemind.extensions.ExportHook;
-import freemind.main.Tools;
-import freemind.modes.MindMap;
-import freemind.modes.mindmapmode.actions.ExportReportAction;
+import freebranch.extensions.ExportHook;
+import freebranch.main.Tools;
+import freebranch.modes.MindMap;
+import freebranch.modes.mindmapmode.actions.ExportReportAction;
 
 /**
  * Exports the map with its report stylesheet (root property Report): asks
@@ -71,7 +71,7 @@ public class ExportReport extends ExportHook {
 			try {
 				getController().getFrame().openDocument(Tools.fileToUrl(target));
 			} catch (Exception e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			}
 		}
 	}

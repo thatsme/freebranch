@@ -34,11 +34,11 @@ import com.apple.eawt.Application;
 import com.apple.eawt.ApplicationAdapter;
 import com.apple.eawt.ApplicationEvent;
 
-import freemind.controller.Controller;
-import freemind.controller.Controller.LocalLinkConverter;
-import freemind.main.FreeMindCommon;
-import freemind.main.FreeMindMain;
-import freemind.main.Tools;
+import freebranch.controller.Controller;
+import freebranch.controller.Controller.LocalLinkConverter;
+import freebranch.main.FreeMindCommon;
+import freebranch.main.FreeMindMain;
+import freebranch.main.Tools;
 
 /**
  * This plugin changes some things for mac users.
@@ -72,7 +72,7 @@ public class MacChanges extends ApplicationAdapter {
 					return Tools.fileToUrl(new File(Tools.getFreeMindBasePath()
 							+ File.separator + link));
 				} catch (UnsupportedEncodingException e) {
-					freemind.main.Resources.getInstance().logException(e);
+					freebranch.main.Resources.getInstance().logException(e);
 					return null;
 				}
 			}
@@ -123,7 +123,7 @@ public class MacChanges extends ApplicationAdapter {
 			}
 			event.setHandled(true);
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		}
 	}
 

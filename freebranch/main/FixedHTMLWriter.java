@@ -1,4 +1,4 @@
-package freemind.main;
+package freebranch.main;
 
 /*
  * XHTMLWriter -- A simple XHTML document writer

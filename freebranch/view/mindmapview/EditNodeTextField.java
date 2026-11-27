@@ -21,7 +21,7 @@
  */
 /*$Id: EditNodeTextField.java,v 1.1.4.3.10.25 2010/02/22 21:18:53 christianfoltin Exp $*/
 
-package freemind.view.mindmapview;
+package freebranch.view.mindmapview;
 
 import java.awt.Color;
 import java.awt.EventQueue;
@@ -50,11 +50,11 @@ import javax.swing.undo.UndoManager;
 
 import com.inet.jortho.SpellChecker;
 
-import freemind.main.FreeMindCommon;
-import freemind.main.Resources;
-import freemind.main.Tools;
-import freemind.modes.MindMapNode;
-import freemind.modes.ModeController;
+import freebranch.main.FreeMindCommon;
+import freebranch.main.Resources;
+import freebranch.main.Tools;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.ModeController;
 
 /**
  * @author foltin
@@ -98,7 +98,7 @@ public class EditNodeTextField extends EditNodeBase {
 		mParent = pParent;
 		mFocusListener = pFocusListener;
 		if (logger == null) {
-			logger = freemind.main.Resources.getInstance().getLogger(
+			logger = freebranch.main.Resources.getInstance().getLogger(
 					this.getClass().getName());
 		}
 	}

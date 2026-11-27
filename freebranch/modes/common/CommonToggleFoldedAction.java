@@ -20,7 +20,7 @@
  * Created on 09.11.2005
  */
 
-package freemind.modes.common;
+package freebranch.modes.common;
 
 import java.awt.event.ActionEvent;
 import java.util.Iterator;
@@ -29,9 +29,9 @@ import java.util.logging.Logger;
 
 import javax.swing.AbstractAction;
 
-import freemind.main.Tools;
-import freemind.modes.ControllerAdapter;
-import freemind.modes.MindMapNode;
+import freebranch.main.Tools;
+import freebranch.modes.ControllerAdapter;
+import freebranch.modes.MindMapNode;
 
 /**
  * @author foltin

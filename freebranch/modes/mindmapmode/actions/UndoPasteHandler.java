@@ -18,14 +18,14 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.modes.mindmapmode.actions;
+package freebranch.modes.mindmapmode.actions;
 
-import freemind.controller.actions.generated.instance.UndoPasteNodeAction;
-import freemind.controller.actions.generated.instance.XmlAction;
-import freemind.modes.MindMapNode;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.actions.PasteAction.NodeCoordinate;
-import freemind.modes.mindmapmode.actions.xml.ActorXml;
+import freebranch.controller.actions.generated.instance.UndoPasteNodeAction;
+import freebranch.controller.actions.generated.instance.XmlAction;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.actions.PasteAction.NodeCoordinate;
+import freebranch.modes.mindmapmode.actions.xml.ActorXml;
 
 /**
  * @author foltin
@@ -43,7 +43,7 @@ public class UndoPasteHandler implements ActorXml {
 	public UndoPasteHandler(MindMapController pMindMapController) {
 		mMindMapController = pMindMapController;
 		if (logger == null) {
-			logger = freemind.main.Resources.getInstance().getLogger(
+			logger = freebranch.main.Resources.getInstance().getLogger(
 					this.getClass().getName());
 		}
 	}
@@ -52,7 +52,7 @@ public class UndoPasteHandler implements ActorXml {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.modes.mindmapmode.actions.xml.ActorXml#act(freemind.controller
+	 * freebranch.modes.mindmapmode.actions.xml.ActorXml#act(freebranch.controller
 	 * .actions.generated.instance.XmlAction)
 	 */
 	public void act(XmlAction pAction) {
@@ -74,7 +74,7 @@ public class UndoPasteHandler implements ActorXml {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.modes.mindmapmode.actions.xml.ActorXml#getDoActionClass()
+	 * @see freebranch.modes.mindmapmode.actions.xml.ActorXml#getDoActionClass()
 	 */
 	public Class getDoActionClass() {
 		return UndoPasteNodeAction.class;

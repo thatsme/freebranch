@@ -1,6 +1,6 @@
 <project name="freemind" default="dist" basedir=".">
     <!-- read version number from java source:  -->
-    <loadfile property="ver" srcfile="freemind/main/FreeMind.java">
+    <loadfile property="ver" srcfile="freebranch/main/FreeMind.java">
       <filterchain>
         <tokenfilter>
           <filetokenizer/>
@@ -316,7 +316,7 @@
 			<arg value="--description" /><arg value="FreeMind - free mind mapping software" />
 			<arg value="--input" /><arg file="${package}/input" />
 			<arg value="--main-jar" /><arg value="lib/freemind.jar" />
-			<arg value="--main-class" /><arg value="freemind.main.FreeMindStarter" />
+			<arg value="--main-class" /><arg value="freebranch.main.FreeMindStarter" />
 			<arg value="--icon" /><arg file="${src}/images/FreeMind.ico" />
 			<arg value="--java-options" /><arg value="-Djava.security.manager=allow" />
 			<arg value="--java-options" /><arg value="-Xmx1024m" />
@@ -355,8 +355,8 @@
 					shortversion="${ver} (build: ${build.number})"
 					copyright="FreeMind ${ver} (build: ${build.number}) application (c) ${freemind.installer_year}"
                     icon="${src}/images/FreeMindWindowIcon${icns_extension}.icns"
-		            identifier="freemind.main.FreeMind"
-		            mainclassname="freemind.main.FreeMindStarter"
+		            identifier="freebranch.main.FreeMind"
+		            mainclassname="freebranch.main.FreeMindStarter"
 			>
 			<runtime dir="${env.JAVA_HOME}"/>
 			<classpath dir="${dist}">
@@ -446,7 +446,7 @@
 		<tar tarfile="${post}/freemind-src.tar"
 			longfile="gnu"
 			basedir="${src_base_for_post}"
-			includes="freemind/**" excludes="freemind/bin/**" />
+			includes="freebranch/**" excludes="freebranch/bin/**" />
 		<gzip src="${post}/freemind-src.tar"
 			zipfile="${post}/freemind-src-${ver}.tar.gz" />
 		<delete>
@@ -461,7 +461,7 @@
 			excludes="doc/javadoc/" />
 	<!--	<zip destfile="${post}/freemind-src-${ver}.zip"
 			basedir="${src_base_for_post}"
-			includes="freemind/**,.classpath,.project" /> -->
+			includes="freebranch/**,.classpath,.project" /> -->
 		<ant antfile="plugins/build.xml" target="post"/>
 		<antcall target="post_macos">
 		</antcall>
@@ -525,7 +525,7 @@
 			<attribute name="Built-By" value="${user.name}" />
 			<attribute name="Built-Number" value="${build.number}" />
 			<attribute name="Created-By" value="Joerg Mueller, Daniel Polansky, Christian Foltin, Dimitry Polivaev, and others." />
-			<attribute name="Main-Class" value="freemind.main.FreeMindStarter" />
+			<attribute name="Main-Class" value="freebranch.main.FreeMindStarter" />
 			<attribute name="Class-Path" value="freemind.jar .. flatlaf-3.8.jar flatlaf-extras-3.8.jar jsvg-2.2.0.jar commons-lang-2.0.jar forms-1.0.5.jar jibx/jibx-run.jar jibx/xpp3.jar jibx-run.jar xpp3.jar bindings.jar jortho.jar xalan.jar serializer.jar xml-apis.jar xercesImpl.jar SimplyHTML/gnu-regexp-1.1.4.jar gnu-regexp-1.1.4.jar SimplyHTML/SimplyHTML.jar SimplyHTML.jar"/>
 		</manifest>
 		<jar jarfile="${FM.jar}"
@@ -588,7 +588,7 @@
 	<target name="_run">
 		<!-- failonerror is false here, as we want to
 		     make runWithoutPreferences safe. -->
-		<java classname="freemind.main.FreeMindStarter"
+		<java classname="freebranch.main.FreeMindStarter"
           fork="yes"
           dir="${dist}" spawn="${spawn}" failonerror="false">
 			<!--    <jvmarg value="-Djava.util.logging.config.file=logging.properties" /> -->

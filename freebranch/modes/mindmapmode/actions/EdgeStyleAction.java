@@ -22,21 +22,21 @@
  */
 
 
-package freemind.modes.mindmapmode.actions;
+package freebranch.modes.mindmapmode.actions;
 
 import javax.swing.Action;
 import javax.swing.JMenuItem;
 
-import freemind.controller.MenuItemSelectedListener;
-import freemind.controller.actions.generated.instance.EdgeStyleFormatAction;
-import freemind.controller.actions.generated.instance.XmlAction;
-import freemind.main.Tools;
-import freemind.modes.EdgeAdapter;
-import freemind.modes.MindMap;
-import freemind.modes.MindMapEdge;
-import freemind.modes.MindMapNode;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.actions.xml.ActionPair;
+import freebranch.controller.MenuItemSelectedListener;
+import freebranch.controller.actions.generated.instance.EdgeStyleFormatAction;
+import freebranch.controller.actions.generated.instance.XmlAction;
+import freebranch.main.Tools;
+import freebranch.modes.EdgeAdapter;
+import freebranch.modes.MindMap;
+import freebranch.modes.MindMapEdge;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.actions.xml.ActionPair;
 
 public class EdgeStyleAction extends NodeGeneralAction implements NodeActorXml, MenuItemSelectedListener {
 	private String mStyle;
@@ -105,7 +105,7 @@ public class EdgeStyleAction extends NodeGeneralAction implements NodeActorXml, 
 	}
 
 	/* (non-Javadoc)
-	 * @see freemind.controller.MenuItemSelectedListener#isSelected(javax.swing.JMenuItem, javax.swing.Action)
+	 * @see freebranch.controller.MenuItemSelectedListener#isSelected(javax.swing.JMenuItem, javax.swing.Action)
 	 */
 	public boolean isSelected(JMenuItem pCheckItem, Action pAction) {
 		String style = getMindMapController().getSelected().getEdge().getStyle();

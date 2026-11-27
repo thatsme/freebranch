@@ -18,7 +18,7 @@
  */
 
 
-package freemind.modes.schememode;
+package freebranch.modes.schememode;
 
 import java.awt.event.ActionEvent;
 import java.io.File;
@@ -30,17 +30,17 @@ import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.JPopupMenu;
 
-import freemind.controller.MenuBar;
-import freemind.controller.StructuredMenuHolder;
-import freemind.extensions.HookFactory;
-import freemind.modes.FreeMindFileDialog;
-import freemind.modes.MapAdapter;
-import freemind.modes.MindMap;
-import freemind.modes.MindMapNode;
-import freemind.modes.Mode;
-import freemind.modes.ModeController;
-import freemind.modes.common.actions.NewMapAction;
-import freemind.modes.viewmodes.ViewControllerAdapter;
+import freebranch.controller.MenuBar;
+import freebranch.controller.StructuredMenuHolder;
+import freebranch.extensions.HookFactory;
+import freebranch.modes.FreeMindFileDialog;
+import freebranch.modes.MapAdapter;
+import freebranch.modes.MindMap;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.Mode;
+import freebranch.modes.ModeController;
+import freebranch.modes.common.actions.NewMapAction;
+import freebranch.modes.viewmodes.ViewControllerAdapter;
 
 public class SchemeController extends ViewControllerAdapter {
 
@@ -76,10 +76,10 @@ public class SchemeController extends ViewControllerAdapter {
 			File f = chooser.getSelectedFile();
 			// Force the extension to be .mm
 			// String ext = Tools.getExtension(f.getName());
-			// if(!ext.equals(freemind.main.FreeMindCommon.FREEMIND_FILE_EXTENSION_WITHOUT_DOT))
+			// if(!ext.equals(freebranch.main.FreeMindCommon.FREEMIND_FILE_EXTENSION_WITHOUT_DOT))
 			// {
 			// f = new
-			// File(f.getParent(),f.getName()+freemind.main.FreeMindCommon.FREEMIND_FILE_EXTENSION);
+			// File(f.getParent(),f.getName()+freebranch.main.FreeMindCommon.FREEMIND_FILE_EXTENSION);
 			// }
 			save(f);
 			// Update the name of the map
@@ -113,7 +113,7 @@ public class SchemeController extends ViewControllerAdapter {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.modes.ModeController#updateMenus(freemind.controller.
+	 * @see freebranch.modes.ModeController#updateMenus(freebranch.controller.
 	 * StructuredMenuHolder)
 	 */
 	public void updateMenus(StructuredMenuHolder holder) {

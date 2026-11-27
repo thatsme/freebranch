@@ -17,7 +17,7 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.modes;
+package freebranch.modes;
 
 import java.awt.Color;
 import java.awt.Component;
@@ -72,28 +72,28 @@ import javax.swing.event.PopupMenuEvent;
 import javax.swing.event.PopupMenuListener;
 import javax.swing.filechooser.FileFilter;
 
-import freemind.controller.Controller;
-import freemind.controller.LastStateStorageManagement;
-import freemind.controller.MapModuleManager;
-import freemind.controller.MindMapNodesSelection;
-import freemind.controller.StructuredMenuHolder;
-import freemind.controller.actions.generated.instance.MindmapLastStateStorage;
-import freemind.controller.actions.generated.instance.NodeListMember;
-import freemind.extensions.PermanentNodeHook;
-import freemind.main.FreeMindCommon;
-import freemind.main.FreeMindMain;
-import freemind.main.Resources;
-import freemind.main.Tools;
-import freemind.main.XMLElement;
-import freemind.main.XMLParseException;
-import freemind.modes.FreeMindFileDialog.DirectoryResultListener;
-import freemind.modes.attributes.AttributeController;
-import freemind.modes.common.listeners.MindMapMouseWheelEventHandler;
-import freemind.view.MapModule;
-import freemind.view.mindmapview.MapView;
-import freemind.view.mindmapview.NodeView;
-import freemind.view.mindmapview.attributeview.AttributeTable;
-import freemind.view.mindmapview.attributeview.AttributeView;
+import freebranch.controller.Controller;
+import freebranch.controller.LastStateStorageManagement;
+import freebranch.controller.MapModuleManager;
+import freebranch.controller.MindMapNodesSelection;
+import freebranch.controller.StructuredMenuHolder;
+import freebranch.controller.actions.generated.instance.MindmapLastStateStorage;
+import freebranch.controller.actions.generated.instance.NodeListMember;
+import freebranch.extensions.PermanentNodeHook;
+import freebranch.main.FreeMindCommon;
+import freebranch.main.FreeMindMain;
+import freebranch.main.Resources;
+import freebranch.main.Tools;
+import freebranch.main.XMLElement;
+import freebranch.main.XMLParseException;
+import freebranch.modes.FreeMindFileDialog.DirectoryResultListener;
+import freebranch.modes.attributes.AttributeController;
+import freebranch.modes.common.listeners.MindMapMouseWheelEventHandler;
+import freebranch.view.MapModule;
+import freebranch.view.mindmapview.MapView;
+import freebranch.view.mindmapview.NodeView;
+import freebranch.view.mindmapview.attributeview.AttributeTable;
+import freebranch.view.mindmapview.attributeview.AttributeView;
 
 /**
  * Derive from this class to implement the Controller for your mode. Overload
@@ -308,7 +308,7 @@ public abstract class ControllerAdapter implements ModeController,
 			try {
 				listener.onFocusNode(getSelectedView());
 			} catch (Exception e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			}
 			for (Iterator it = getView().getSelecteds().iterator(); it
 					.hasNext();) {
@@ -316,7 +316,7 @@ public abstract class ControllerAdapter implements ModeController,
 				try {
 					listener.onSelectionChange(view, true);
 				} catch (Exception e) {
-					freemind.main.Resources.getInstance().logException(e);
+					freebranch.main.Resources.getInstance().logException(e);
 				}
 			}
 		}
@@ -438,10 +438,10 @@ public abstract class ControllerAdapter implements ModeController,
 		try {
 			return load(Tools.fileToUrl(file));
 		} catch (XMLParseException e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 			throw new RuntimeException(e);
 		} catch (URISyntaxException e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 			throw new RuntimeException(e);
 		}
 	}
@@ -474,7 +474,7 @@ public abstract class ControllerAdapter implements ModeController,
 				}
 				modeController.select(sel, selected);
 			} catch (Exception e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 				newModeController.getView().moveToRoot();
 			}
 		} else {
@@ -524,7 +524,7 @@ public abstract class ControllerAdapter implements ModeController,
 				try {
 					centerNode(getNodeFromID(target));
 				} catch (Exception e) {
-					freemind.main.Resources.getInstance().logException(e);
+					freebranch.main.Resources.getInstance().logException(e);
 					// give "not found" message
 					getFrame().out(
 							Tools.expandPlaceholders(getText("link_not_found"),
@@ -549,7 +549,7 @@ public abstract class ControllerAdapter implements ModeController,
 			String extension = Tools.getExtension(absolute.toString());
 			if ((extension != null)
 					&& extension
-							.equals(freemind.main.FreeMindCommon.FREEMIND_FILE_EXTENSION_WITHOUT_DOT)) { // ----
+							.equals(freebranch.main.FreeMindCommon.FREEMIND_FILE_EXTENSION_WITHOUT_DOT)) { // ----
 																											// Open
 																											// Mind
 																											// Map
@@ -577,7 +577,7 @@ public abstract class ControllerAdapter implements ModeController,
 						newModeController.centerNode(newModeController
 								.getNodeFromID(ref));
 					} catch (Exception e) {
-						freemind.main.Resources.getInstance().logException(e);
+						freebranch.main.Resources.getInstance().logException(e);
 						getFrame().out(
 								Tools.expandPlaceholders(
 										getText("link_not_found"), ref));
@@ -589,11 +589,11 @@ public abstract class ControllerAdapter implements ModeController,
 				getFrame().openDocument(originalURL);
 			}
 		} catch (MalformedURLException ex) {
-			freemind.main.Resources.getInstance().logException(ex);
+			freebranch.main.Resources.getInstance().logException(ex);
 			getController().errorMessage(getText("url_error") + "\n" + ex);
 			return;
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		} finally {
 			getFrame().setWaitingCursor(false);
 		}
@@ -836,7 +836,7 @@ public abstract class ControllerAdapter implements ModeController,
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.modes.FreeMindFileDialog.DirectoryResultListener#setChosenDirectory
+	 * freebranch.modes.FreeMindFileDialog.DirectoryResultListener#setChosenDirectory
 	 * (java.io.File)
 	 */
 	public void setChosenDirectory(File pDir) {
@@ -886,7 +886,7 @@ public abstract class ControllerAdapter implements ModeController,
 
 	public void handleLoadingException(Exception ex) {
 		String exceptionType = ex.getClass().getName();
-		if (exceptionType.equals("freemind.main.XMLParseException")) {
+		if (exceptionType.equals("freebranch.main.XMLParseException")) {
 			int showDetail = JOptionPane.showConfirmDialog(getView(),
 					getText("map_corrupted"), "FreeMind",
 					JOptionPane.YES_NO_OPTION, JOptionPane.ERROR_MESSAGE);
@@ -896,7 +896,7 @@ public abstract class ControllerAdapter implements ModeController,
 		} else if (exceptionType.equals("java.io.FileNotFoundException")) {
 			getController().errorMessage(ex.getMessage());
 		} else {
-			freemind.main.Resources.getInstance().logException(ex);
+			freebranch.main.Resources.getInstance().logException(ex);
 			getController().errorMessage(ex);
 		}
 	}
@@ -909,7 +909,7 @@ public abstract class ControllerAdapter implements ModeController,
 		FreeMindFileDialog chooser = getFileChooser();
 		if (getMapsParentFile() == null) {
 			chooser.setSelectedFile(new File(getFileNameProposal()
-					+ freemind.main.FreeMindCommon.FREEMIND_FILE_EXTENSION));
+					+ freebranch.main.FreeMindCommon.FREEMIND_FILE_EXTENSION));
 		}
 		chooser.setDialogTitle(getText("save_as"));
 		boolean repeatSaveAsQuestion;
@@ -925,9 +925,9 @@ public abstract class ControllerAdapter implements ModeController,
 			lastCurrentDir = f.getParentFile();
 			// Force the extension to be .mm
 			String ext = Tools.getExtension(f.getName());
-			if (!ext.equals(freemind.main.FreeMindCommon.FREEMIND_FILE_EXTENSION_WITHOUT_DOT)) {
+			if (!ext.equals(freebranch.main.FreeMindCommon.FREEMIND_FILE_EXTENSION_WITHOUT_DOT)) {
 				f = new File(f.getParent(), f.getName()
-						+ freemind.main.FreeMindCommon.FREEMIND_FILE_EXTENSION);
+						+ freebranch.main.FreeMindCommon.FREEMIND_FILE_EXTENSION);
 			}
 
 			if (f.exists()) { // If file exists, ask before overwriting.
@@ -1045,7 +1045,7 @@ public abstract class ControllerAdapter implements ModeController,
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.modes.ModeController#setVisible(boolean)
+	 * @see freebranch.modes.ModeController#setVisible(boolean)
 	 */
 	public void setVisible(boolean visible) {
 		NodeView node = getSelectedView();
@@ -1414,9 +1414,9 @@ public abstract class ControllerAdapter implements ModeController,
 		}
 
 		catch (UnsupportedFlavorException ex) {
-			freemind.main.Resources.getInstance().logException(ex);
+			freebranch.main.Resources.getInstance().logException(ex);
 		} catch (IOException ex) {
-			freemind.main.Resources.getInstance().logException(ex);
+			freebranch.main.Resources.getInstance().logException(ex);
 		}
 		return null;
 	}
@@ -1460,7 +1460,7 @@ public abstract class ControllerAdapter implements ModeController,
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.modes.ModeController#updatePopupMenu(freemind.controller.
+	 * @see freebranch.modes.ModeController#updatePopupMenu(freebranch.controller.
 	 * StructuredMenuHolder)
 	 */
 	public void updatePopupMenu(StructuredMenuHolder holder) {
@@ -1587,7 +1587,7 @@ public abstract class ControllerAdapter implements ModeController,
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freemind.modes.MindMap#insertNodeInto(javax.swing.tree.MutableTreeNode,
+	 * freebranch.modes.MindMap#insertNodeInto(javax.swing.tree.MutableTreeNode,
 	 * javax.swing.tree.MutableTreeNode)
 	 */
 	public void insertNodeInto(MindMapNode newChild, MindMapNode parent) {

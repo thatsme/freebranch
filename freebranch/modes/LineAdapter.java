@@ -18,12 +18,12 @@
  */
 /*$Id: LineAdapter.java,v 1.2.18.2.4.4 2007/08/21 19:54:06 christianfoltin Exp $*/
 
-package freemind.modes;
+package freebranch.modes;
 
 import java.awt.Color;
 
-import freemind.main.FreeMindMain;
-import freemind.main.Tools;
+import freebranch.main.FreeMindMain;
+import freebranch.main.Tools;
 
 public abstract class LineAdapter implements MindMapLine {
 

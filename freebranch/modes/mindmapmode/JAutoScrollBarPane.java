@@ -21,7 +21,7 @@
  * Created on 15.11.2005
  * Copyright (C) 2005 Dimitri Polivaev
  */
-package freemind.modes.mindmapmode;
+package freebranch.modes.mindmapmode;
 
 import java.awt.Component;
 import java.awt.Dimension;

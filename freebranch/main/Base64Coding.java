@@ -35,7 +35,7 @@ this exception to your version of the library, but you are not
 obligated to do so.  If you do not wish to do so, delete this
 exception statement from your version. */
 
-package freemind.main;
+package freebranch.main;
 
 import java.io.ByteArrayOutputStream;
 
@@ -51,7 +51,7 @@ import java.io.ByteArrayOutputStream;
 public class Base64Coding {
 	private static java.util.logging.Logger logger = null;
 	static {
-		logger = freemind.main.Resources.getInstance()
+		logger = freebranch.main.Resources.getInstance()
 				.getLogger("Base64Coding");
 	}
 

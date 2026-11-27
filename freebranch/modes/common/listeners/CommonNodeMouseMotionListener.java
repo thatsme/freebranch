@@ -18,7 +18,7 @@
  */
 
 
-package freemind.modes.common.listeners;
+package freebranch.modes.common.listeners;
 
 import java.awt.Rectangle;
 import java.awt.event.MouseEvent;
@@ -29,11 +29,11 @@ import java.util.TimerTask;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 
-import freemind.controller.NodeMouseMotionListener.NodeMouseMotionObserver;
-import freemind.main.Tools;
-import freemind.modes.ModeController;
-import freemind.view.mindmapview.MainView;
-import freemind.view.mindmapview.NodeView;
+import freebranch.controller.NodeMouseMotionListener.NodeMouseMotionObserver;
+import freebranch.main.Tools;
+import freebranch.modes.ModeController;
+import freebranch.view.mindmapview.MainView;
+import freebranch.view.mindmapview.NodeView;
 
 /**
  * The MouseMotionListener which belongs to every NodeView.

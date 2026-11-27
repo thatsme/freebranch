@@ -20,14 +20,14 @@
  * Created on 21.08.2004
  */
 
-package freemind.modes;
+package freebranch.modes;
 
 import java.awt.event.ActionEvent;
 import java.util.List;
 
 import javax.swing.AbstractAction;
 
-import freemind.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.MindMapController;
 
 public class NodeDownAction extends AbstractAction {
 	private final MindMapController modeController;

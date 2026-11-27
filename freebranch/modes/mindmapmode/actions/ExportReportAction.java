@@ -18,7 +18,7 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.modes.mindmapmode.actions;
+package freebranch.modes.mindmapmode.actions;
 
 import java.awt.event.ActionEvent;
 import java.text.MessageFormat;
@@ -27,10 +27,10 @@ import javax.swing.AbstractAction;
 import javax.swing.Action;
 import javax.swing.JMenuItem;
 
-import freemind.controller.MenuItemEnabledListener;
-import freemind.modes.MindMap;
-import freemind.modes.attributes.MapSettings;
-import freemind.modes.mindmapmode.MindMapController;
+import freebranch.controller.MenuItemEnabledListener;
+import freebranch.modes.MindMap;
+import freebranch.modes.attributes.MapSettings;
+import freebranch.modes.mindmapmode.MindMapController;
 
 /**
  * File > Export > "Report: name": only shown for a map with the map

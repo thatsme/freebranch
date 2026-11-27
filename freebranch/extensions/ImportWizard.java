@@ -25,7 +25,7 @@
 // and related changes.
 // commented out: // For Java 2! ...
 
-package freemind.extensions;
+package freebranch.extensions;
 
 import java.io.File;
 import java.io.IOException;
@@ -37,7 +37,7 @@ import java.util.logging.Logger;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 
-import freemind.main.FreeMindMain;
+import freebranch.main.FreeMindMain;
 
 /**
  * Converts an unqualified class name to import statements by scanning through
@@ -92,7 +92,7 @@ public class ImportWizard {
 				foundPlugins.add(key);
 			} catch (IOException e) {
 				// TODO Auto-generated catch block
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			}
 			if (classPathFile.exists()) {
 				String lowerCaseFileName = classPathEntry.toLowerCase();
@@ -136,7 +136,7 @@ public class ImportWizard {
 				}
 			}
 		} catch (Exception ex) {
-			freemind.main.Resources.getInstance().logException(ex,
+			freebranch.main.Resources.getInstance().logException(ex,
 					"Problem opening " + classPathFile + " with zip.");
 		}
 	}

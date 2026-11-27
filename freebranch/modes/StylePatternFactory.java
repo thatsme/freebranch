@@ -18,7 +18,7 @@
  */
 /*$Id: StylePatternFactory.java,v 1.1.2.3.2.5 2007/09/13 20:33:07 christianfoltin Exp $*/
 
-package freemind.modes;
+package freebranch.modes;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -29,25 +29,25 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 
-import freemind.common.TextTranslator;
-import freemind.common.XmlBindingTools;
-import freemind.controller.actions.generated.instance.Pattern;
-import freemind.controller.actions.generated.instance.PatternChild;
-import freemind.controller.actions.generated.instance.PatternEdgeColor;
-import freemind.controller.actions.generated.instance.PatternEdgeStyle;
-import freemind.controller.actions.generated.instance.PatternEdgeWidth;
-import freemind.controller.actions.generated.instance.PatternIcon;
-import freemind.controller.actions.generated.instance.PatternNodeBackgroundColor;
-import freemind.controller.actions.generated.instance.PatternNodeColor;
-import freemind.controller.actions.generated.instance.PatternNodeFontBold;
-import freemind.controller.actions.generated.instance.PatternNodeFontItalic;
-import freemind.controller.actions.generated.instance.PatternNodeFontName;
-import freemind.controller.actions.generated.instance.PatternNodeFontSize;
-import freemind.controller.actions.generated.instance.PatternNodeStyle;
-import freemind.controller.actions.generated.instance.PatternPropertyBase;
-import freemind.controller.actions.generated.instance.Patterns;
-import freemind.main.Resources;
-import freemind.main.Tools;
+import freebranch.common.TextTranslator;
+import freebranch.common.XmlBindingTools;
+import freebranch.controller.actions.generated.instance.Pattern;
+import freebranch.controller.actions.generated.instance.PatternChild;
+import freebranch.controller.actions.generated.instance.PatternEdgeColor;
+import freebranch.controller.actions.generated.instance.PatternEdgeStyle;
+import freebranch.controller.actions.generated.instance.PatternEdgeWidth;
+import freebranch.controller.actions.generated.instance.PatternIcon;
+import freebranch.controller.actions.generated.instance.PatternNodeBackgroundColor;
+import freebranch.controller.actions.generated.instance.PatternNodeColor;
+import freebranch.controller.actions.generated.instance.PatternNodeFontBold;
+import freebranch.controller.actions.generated.instance.PatternNodeFontItalic;
+import freebranch.controller.actions.generated.instance.PatternNodeFontName;
+import freebranch.controller.actions.generated.instance.PatternNodeFontSize;
+import freebranch.controller.actions.generated.instance.PatternNodeStyle;
+import freebranch.controller.actions.generated.instance.PatternPropertyBase;
+import freebranch.controller.actions.generated.instance.Patterns;
+import freebranch.main.Resources;
+import freebranch.main.Tools;
 
 /**
  * This class constructs patterns from files or from nodes and saves them back.

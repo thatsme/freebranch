@@ -28,7 +28,7 @@ import java.net.InetAddress;
 import java.security.Permission;
 import java.util.HashSet;
 
-import freemind.main.Resources;
+import freebranch.main.Resources;
 
 /**
  * @author foltin
@@ -59,7 +59,7 @@ public class ScriptingSecurityManager extends SecurityManager {
 	public ScriptingSecurityManager(boolean pWithoutFileRestriction,
 			boolean pWithoutNetworkRestriction, boolean pWithoutExecRestriction) {
 		if (logger == null) {
-			logger = freemind.main.Resources.getInstance().getLogger(
+			logger = freebranch.main.Resources.getInstance().getLogger(
 					this.getClass().getName());
 		}
 		mWithoutFileRestriction = pWithoutFileRestriction;

@@ -18,7 +18,7 @@
  * Place - Suite 330, Boston, MA 02111-1307, USA.
  */
 
-package freemind.main;
+package freebranch.main;
 
 //maybe move this class to another package like tools or something...
 
@@ -106,12 +106,12 @@ import javax.xml.transform.TransformerFactory;
 import javax.xml.transform.stream.StreamResult;
 import javax.xml.transform.stream.StreamSource;
 
-import freemind.common.XmlBindingTools;
-import freemind.controller.actions.generated.instance.CompoundAction;
-import freemind.controller.actions.generated.instance.XmlAction;
-import freemind.modes.MindMapNode;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.view.mindmapview.NodeView;
+import freebranch.common.XmlBindingTools;
+import freebranch.controller.actions.generated.instance.CompoundAction;
+import freebranch.controller.actions.generated.instance.XmlAction;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.view.mindmapview.NodeView;
 
 /**
  * @author foltin
@@ -125,7 +125,7 @@ public class Tools {
 
 	private static java.util.logging.Logger logger = null;
 	static {
-		logger = freemind.main.Resources.getInstance().getLogger("Tools");
+		logger = freebranch.main.Resources.getInstance().getLogger("Tools");
 	}
 
 	public static final String CONTENTS_JAVA_FREEMIND_JAR = "Contents/Java/freemind.jar";
@@ -303,7 +303,7 @@ public class Tools {
 	/**
 	 * Returns the lowercase of the extension of a file. Example:
 	 * getExtension("fork.pork.MM") ==
-	 * freemind.main.FreeMindCommon.FREEMIND_FILE_EXTENSION_WITHOUT_DOT
+	 * freebranch.main.FreeMindCommon.FREEMIND_FILE_EXTENSION_WITHOUT_DOT
 	 */
 	public static String getExtension(File f) {
 		return getExtension(f.toString());
@@ -312,7 +312,7 @@ public class Tools {
 	/**
 	 * Returns the lowercase of the extension of a file name. Example:
 	 * getExtension("fork.pork.MM") ==
-	 * freemind.main.FreeMindCommon.FREEMIND_FILE_EXTENSION_WITHOUT_DOT
+	 * freebranch.main.FreeMindCommon.FREEMIND_FILE_EXTENSION_WITHOUT_DOT
 	 */
 	public static String getExtension(String s) {
 		int i = s.lastIndexOf('.');
@@ -479,7 +479,7 @@ public class Tools {
 			}
 			return relative;
 		} catch (MalformedURLException ex) {
-			freemind.main.Resources.getInstance().logException(ex);
+			freebranch.main.Resources.getInstance().logException(ex);
 		}
 		return input.getAbsolutePath();
 	}
@@ -550,7 +550,7 @@ public class Tools {
 					timeOut--;
 				}
 			} catch (Exception e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			}
 		}
 	}
@@ -1068,7 +1068,7 @@ public class Tools {
 						trans.transform(sr, result);
 						successful = true;
 					} catch (Exception ex) {
-						freemind.main.Resources.getInstance().logException(ex);
+						freebranch.main.Resources.getInstance().logException(ex);
 						errorMessage = ex.toString();
 					}
 				}
@@ -1140,7 +1140,7 @@ public class Tools {
 		try {
 			return getFile(getReaderFromFile(pInputFile));
 		} catch (FileNotFoundException e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 			return null;
 		}
 	}
@@ -1162,12 +1162,12 @@ public class Tools {
 			}
 			bufferedReader.close();
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 			if (bufferedReader != null) {
 				try {
 					bufferedReader.close();
 				} catch (Exception ex) {
-					freemind.main.Resources.getInstance().logException(ex);
+					freebranch.main.Resources.getInstance().logException(ex);
 				}
 			}
 			return null;
@@ -1329,7 +1329,7 @@ public class Tools {
 		/*
 		 * (non-Javadoc)
 		 * 
-		 * @see freemind.main.Tools.IAbstractButton#getText()
+		 * @see freebranch.main.Tools.IAbstractButton#getText()
 		 */
 		public String getText() {
 			return btn.getText();
@@ -1339,7 +1339,7 @@ public class Tools {
 		 * (non-Javadoc)
 		 * 
 		 * @see
-		 * freemind.main.Tools.IAbstractButton#setDisplayedMnemonicIndex(int)
+		 * freebranch.main.Tools.IAbstractButton#setDisplayedMnemonicIndex(int)
 		 */
 		public void setDisplayedMnemonicIndex(int mnemoSignIndex) {
 			btn.setDisplayedMnemonicIndex(mnemoSignIndex);
@@ -1348,7 +1348,7 @@ public class Tools {
 		/*
 		 * (non-Javadoc)
 		 * 
-		 * @see freemind.main.Tools.IAbstractButton#setMnemonic(char)
+		 * @see freebranch.main.Tools.IAbstractButton#setMnemonic(char)
 		 */
 		public void setMnemonic(char charAfterMnemoSign) {
 			btn.setMnemonic(charAfterMnemoSign);
@@ -1357,7 +1357,7 @@ public class Tools {
 		/*
 		 * (non-Javadoc)
 		 * 
-		 * @see freemind.main.Tools.IAbstractButton#setText(java.lang.String)
+		 * @see freebranch.main.Tools.IAbstractButton#setText(java.lang.String)
 		 */
 		public void setText(String text) {
 			btn.setText(text);
@@ -1376,7 +1376,7 @@ public class Tools {
 		/*
 		 * (non-Javadoc)
 		 * 
-		 * @see freemind.main.Tools.IAbstractButton#getText()
+		 * @see freebranch.main.Tools.IAbstractButton#getText()
 		 */
 		public String getText() {
 			return action.getValue(Action.NAME).toString();
@@ -1386,7 +1386,7 @@ public class Tools {
 		 * (non-Javadoc)
 		 * 
 		 * @see
-		 * freemind.main.Tools.IAbstractButton#setDisplayedMnemonicIndex(int)
+		 * freebranch.main.Tools.IAbstractButton#setDisplayedMnemonicIndex(int)
 		 */
 		public void setDisplayedMnemonicIndex(int mnemoSignIndex) {
 		}
@@ -1394,7 +1394,7 @@ public class Tools {
 		/*
 		 * (non-Javadoc)
 		 * 
-		 * @see freemind.main.Tools.IAbstractButton#setMnemonic(char)
+		 * @see freebranch.main.Tools.IAbstractButton#setMnemonic(char)
 		 */
 		public void setMnemonic(char charAfterMnemoSign) {
 			int vk = (int) charAfterMnemoSign;
@@ -1406,7 +1406,7 @@ public class Tools {
 		/*
 		 * (non-Javadoc)
 		 * 
-		 * @see freemind.main.Tools.IAbstractButton#setText(java.lang.String)
+		 * @see freebranch.main.Tools.IAbstractButton#setText(java.lang.String)
 		 */
 		public void setText(String text) {
 			action.putValue(Action.NAME, text);
@@ -1558,7 +1558,7 @@ public class Tools {
 				logger.warning("Can't wait for event queue, if I'm inside this queue!");
 			}
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		}
 	}
 
@@ -1566,7 +1566,7 @@ public class Tools {
 	 * Logs the stacktrace via a dummy exception.
 	 */
 	public static void printStackTrace() {
-		freemind.main.Resources.getInstance().logException(
+		freebranch.main.Resources.getInstance().logException(
 				new IllegalArgumentException("HERE"));
 	}
 
@@ -1754,7 +1754,7 @@ public class Tools {
 				b.append(fileToUrl(new File(fileName)));
 				b.append('\n');
 			} catch (MalformedURLException e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			}
 		}
 		return b.toString();
@@ -1768,7 +1768,7 @@ public class Tools {
 			try {
 				ret.add(new URL(url));
 			} catch (MalformedURLException e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			}
 		}
 		return ret;
@@ -1890,7 +1890,7 @@ public class Tools {
 			pPaper.setImageableArea(nt(tokenizer), nt(tokenizer),
 					nt(tokenizer), nt(tokenizer));
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		}
 	}
 
@@ -1903,7 +1903,7 @@ public class Tools {
 		try {
 			return Double.parseDouble(nextToken);
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		}
 		return 0;
 	}
@@ -1926,7 +1926,7 @@ public class Tools {
 		try {
 			return InetAddress.getLocalHost().getHostAddress();
 		} catch (UnknownHostException e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		}
 		return null;
 	}

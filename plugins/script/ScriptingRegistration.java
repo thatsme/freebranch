@@ -12,26 +12,26 @@ import java.util.Vector;
 import plugins.script.ScriptEditorPanel.ScriptHolder;
 import plugins.script.ScriptEditorPanel.ScriptModel;
 import plugins.script.ScriptingEngine.ErrorHandler;
-import freemind.common.BooleanProperty;
-import freemind.common.ScriptEditorProperty;
-import freemind.common.SeparatorProperty;
-import freemind.common.StringProperty;
-import freemind.common.TextTranslator;
-import freemind.controller.actions.generated.instance.Pattern;
-import freemind.controller.actions.generated.instance.ScriptEditorWindowConfigurationStorage;
-import freemind.extensions.HookRegistration;
-import freemind.main.FreeMind;
-import freemind.main.FreeMindMain.StartupDoneListener;
-import freemind.main.HtmlTools;
-import freemind.main.Tools;
-import freemind.main.Tools.BooleanHolder;
-import freemind.modes.MindMap;
-import freemind.modes.MindMapNode;
-import freemind.modes.ModeController;
-import freemind.modes.mindmapmode.MindMapController;
-import freemind.modes.mindmapmode.actions.ApplyPatternAction.ExternalPatternAction;
-import freemind.preferences.FreemindPropertyContributor;
-import freemind.preferences.layout.OptionPanel;
+import freebranch.common.BooleanProperty;
+import freebranch.common.ScriptEditorProperty;
+import freebranch.common.SeparatorProperty;
+import freebranch.common.StringProperty;
+import freebranch.common.TextTranslator;
+import freebranch.controller.actions.generated.instance.Pattern;
+import freebranch.controller.actions.generated.instance.ScriptEditorWindowConfigurationStorage;
+import freebranch.extensions.HookRegistration;
+import freebranch.main.FreeMind;
+import freebranch.main.FreeMindMain.StartupDoneListener;
+import freebranch.main.HtmlTools;
+import freebranch.main.Tools;
+import freebranch.main.Tools.BooleanHolder;
+import freebranch.modes.MindMap;
+import freebranch.modes.MindMapNode;
+import freebranch.modes.ModeController;
+import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.modes.mindmapmode.actions.ApplyPatternAction.ExternalPatternAction;
+import freebranch.preferences.FreemindPropertyContributor;
+import freebranch.preferences.layout.OptionPanel;
 
 public class ScriptingRegistration implements HookRegistration,
 		ExternalPatternAction, StartupDoneListener {
@@ -212,7 +212,7 @@ public class ScriptingRegistration implements HookRegistration,
 				try {
 					executeScript(controller.getRootNode(), scriptString);
 				} catch (Exception e) {
-					freemind.main.Resources.getInstance().logException(e);
+					freebranch.main.Resources.getInstance().logException(e);
 				}
 			} else {
 				ScriptingEngine.logger.warning("Starting script not found!");

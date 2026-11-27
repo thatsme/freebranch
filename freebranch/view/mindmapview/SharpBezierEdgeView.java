@@ -18,7 +18,7 @@
  */
 /*$Id: SharpBezierEdgeView.java,v 1.5.34.6 2007/10/25 15:32:59 dpolivaev Exp $*/
 
-package freemind.view.mindmapview;
+package freebranch.view.mindmapview;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
@@ -26,7 +26,7 @@ import java.awt.geom.CubicCurve2D;
 import java.awt.geom.GeneralPath;
 import java.awt.geom.Point2D;
 
-import freemind.main.Tools;
+import freebranch.main.Tools;
 
 /**
  * This class represents a sharp Edge of a MindMap.

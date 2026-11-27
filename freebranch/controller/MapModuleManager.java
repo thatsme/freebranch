@@ -21,7 +21,7 @@
  */
 /*$Id: MapModuleManager.java,v 1.1.4.4.2.14 2008/05/31 10:55:04 dpolivaev Exp $*/
 
-package freemind.controller;
+package freebranch.controller;
 
 import java.io.File;
 import java.net.MalformedURLException;
@@ -36,12 +36,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Vector;
 
-import freemind.main.Tools;
-import freemind.modes.MindMap;
-import freemind.modes.Mode;
-import freemind.modes.ModeController;
-import freemind.view.MapModule;
-import freemind.view.mindmapview.MapView;
+import freebranch.main.Tools;
+import freebranch.modes.MindMap;
+import freebranch.modes.Mode;
+import freebranch.modes.ModeController;
+import freebranch.view.MapModule;
+import freebranch.view.mindmapview.MapView;
 
 /**
  * Manages the list of MapModules. As this task is very complex, I exported it

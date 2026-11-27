@@ -18,7 +18,7 @@
  */
 /*$Id: FreeMind.java,v 1.32.14.28.2.147 2011/01/09 21:03:13 christianfoltin Exp $*/
 
-package freemind.main;
+package freebranch.main;
 
 import java.awt.AWTEvent;
 import java.awt.BorderLayout;
@@ -84,15 +84,15 @@ import javax.swing.UIManager;
 
 import com.inet.jortho.SpellChecker;
 
-import freemind.controller.Controller;
-import freemind.controller.LastStateStorageManagement;
-import freemind.controller.MenuBar;
-import freemind.controller.actions.generated.instance.MindmapLastStateStorage;
-import freemind.main.FreeMindStarter.ProxyAuthenticator;
-import freemind.modes.ModeController;
-import freemind.preferences.FreemindPropertyListener;
-import freemind.view.MapModule;
-import freemind.view.mindmapview.MapView;
+import freebranch.controller.Controller;
+import freebranch.controller.LastStateStorageManagement;
+import freebranch.controller.MenuBar;
+import freebranch.controller.actions.generated.instance.MindmapLastStateStorage;
+import freebranch.main.FreeMindStarter.ProxyAuthenticator;
+import freebranch.modes.ModeController;
+import freebranch.preferences.FreemindPropertyListener;
+import freebranch.view.MapModule;
+import freebranch.view.mindmapview.MapView;
 
 public class FreeMind extends JFrame implements FreeMindMain {
 
@@ -893,7 +893,7 @@ public class FreeMind extends JFrame implements FreeMindMain {
 				e.printStackTrace();
 				mFileHandlerError = true;
 				// to avoid infinite recursion.
-				// freemind.main.Resources.getInstance().logExecption(e);
+				// freebranch.main.Resources.getInstance().logExecption(e);
 			}
 	        if (false) {
 				// Obtain a reference to the logger
@@ -985,7 +985,7 @@ public class FreeMind extends JFrame implements FreeMindMain {
 		// automatic saves left by a crashed session: offer to restore them
 		SwingUtilities.invokeLater(new Runnable() {
 			public void run() {
-				freemind.modes.mindmapmode.AutosaveRecovery.offer(frame);
+				freebranch.modes.mindmapmode.AutosaveRecovery.offer(frame);
 			}
 		});
 	}
@@ -1008,9 +1008,9 @@ public class FreeMind extends JFrame implements FreeMindMain {
 				}
 				SpellChecker.registerDictionaries(url, Locale.getDefault().getLanguage());
 			} catch (MalformedURLException e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 			} catch (UnsupportedEncodingException e) {
-				freemind.main.Resources.getInstance().logException(e);
+				freebranch.main.Resources.getInstance().logException(e);
 				
 			}
 		}
@@ -1245,7 +1245,7 @@ public class FreeMind extends JFrame implements FreeMindMain {
 			// with a modeController.
 			macClass.getConstructors()[0].newInstance(new Object[] { this });
 		} catch (Exception e1) {
-			// freemind.main.Resources.getInstance().logExecption(e1);
+			// freebranch.main.Resources.getInstance().logExecption(e1);
 		}
 		return ctrl;
 	}
@@ -1277,7 +1277,7 @@ public class FreeMind extends JFrame implements FreeMindMain {
 					}
 					fileLoaded = true;
 				} catch (Exception e) {
-					freemind.main.Resources.getInstance().logException(e);
+					freebranch.main.Resources.getInstance().logException(e);
 				}
 				index++;
 			}
@@ -1291,7 +1291,7 @@ public class FreeMind extends JFrame implements FreeMindMain {
 			pFeedBack.increase(FREE_MIND_PROGRESS_LOAD_MAPS_NAME,
 					new Object[] { fileArgument.replaceAll(".*/", "") });
 			if (fileArgument.toLowerCase().endsWith(
-					freemind.main.FreeMindCommon.FREEMIND_FILE_EXTENSION)) {
+					freebranch.main.FreeMindCommon.FREEMIND_FILE_EXTENSION)) {
 
 				if (!Tools.isAbsolutePath(fileArgument)) {
 					fileArgument = System.getProperty("user.dir")
@@ -1324,7 +1324,7 @@ public class FreeMind extends JFrame implements FreeMindMain {
 					controller.getModeController().getView().moveToRoot();
 					fileLoaded = true;
 				} catch (Exception e) {
-					freemind.main.Resources.getInstance().logException(e);
+					freebranch.main.Resources.getInstance().logException(e);
 					out("An error occured on opening the file: " + restoreable
 							+ ".");
 				}
@@ -1393,7 +1393,7 @@ public class FreeMind extends JFrame implements FreeMindMain {
 			getProperties().remove(propertyKey);
 			return true;
 		} catch (Exception e) {
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 			out("An error occured on opening the file: " + filename + ".");
 			return false;
 		}
@@ -1402,7 +1402,7 @@ public class FreeMind extends JFrame implements FreeMindMain {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see freemind.main.FreeMindMain#getJFrame()
+	 * @see freebranch.main.FreeMindMain#getJFrame()
 	 */
 	public JFrame getJFrame() {
 		return this;

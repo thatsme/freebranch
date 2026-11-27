@@ -18,14 +18,14 @@
  *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package freemind.modes.attributes;
+package freebranch.modes.attributes;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-import freemind.modes.MindMapNode;
+import freebranch.modes.MindMapNode;
 
 /**
  * A node's properties as shown in documents (HTML, Writer, Word...): name

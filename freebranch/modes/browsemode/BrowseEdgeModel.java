@@ -18,14 +18,14 @@
  */
 /*$Id: BrowseEdgeModel.java,v 1.6 2003/11/03 11:00:13 sviles Exp $*/
 
-package freemind.modes.browsemode;
+package freebranch.modes.browsemode;
 
 import java.awt.Color;
 
-import freemind.main.FreeMindMain;
-import freemind.main.XMLElement;
-import freemind.modes.EdgeAdapter;
-import freemind.modes.MindMapNode;
+import freebranch.main.FreeMindMain;
+import freebranch.main.XMLElement;
+import freebranch.modes.EdgeAdapter;
+import freebranch.modes.MindMapNode;
 
 public class BrowseEdgeModel extends EdgeAdapter {
 

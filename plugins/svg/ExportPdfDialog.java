@@ -42,8 +42,8 @@ import javax.swing.JPanel;
 import javax.swing.JToggleButton;
 import javax.swing.UIManager;
 
-import freemind.controller.Controller;
-import freemind.main.Tools;
+import freebranch.controller.Controller;
+import freebranch.main.Tools;
 
 /**
  * Settings for File > Export > As PDF: the paper (or one page the size of

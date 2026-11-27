@@ -49,10 +49,10 @@ import org.apache.batik.util.SVGConstants;
 import org.w3c.dom.DOMImplementation;
 import org.w3c.dom.Document;
 
-import freemind.extensions.ExportHook;
-import freemind.modes.MindMapNode;
-import freemind.view.mindmapview.MapView;
-import freemind.view.mindmapview.NodeView;
+import freebranch.extensions.ExportHook;
+import freebranch.modes.MindMapNode;
+import freebranch.view.mindmapview.MapView;
+import freebranch.view.mindmapview.NodeView;
 
 /**
  * @author foltin
@@ -164,7 +164,7 @@ public class ExportVectorGraphic extends ExportHook {
 			trans.transform(xmlSource, result);
 		} catch (Exception e) {
 			// System.err.println("error applying the xslt file "+e);
-			freemind.main.Resources.getInstance().logException(e);
+			freebranch.main.Resources.getInstance().logException(e);
 		}
 		;
 		return;
