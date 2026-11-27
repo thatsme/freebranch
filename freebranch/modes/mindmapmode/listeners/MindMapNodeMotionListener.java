@@ -76,6 +76,7 @@ public class MindMapNodeMotionListener extends NodeMotionAdapter {
 					JScrollPane.class);
 			if (!isActive()) {
 				setDragStartingPoint(point, node);
+				motionListenerView.setMoving(true);
 			} else {
 				Point dragNextPoint = point;
 				if ((e.getModifiersEx() & InputEvent.CTRL_DOWN_MASK) == 0) {
@@ -199,6 +200,7 @@ public class MindMapNodeMotionListener extends NodeMotionAdapter {
 	public void mouseReleased(MouseEvent e) {
 		logger.fine("Event: mouseReleased");
 		NodeMotionListenerView v = (NodeMotionListenerView) e.getSource();
+		v.setMoving(false);
 		if (!v.contains(e.getX(), e.getY()))
 			v.setMouseExited();
 		if (!isActive())

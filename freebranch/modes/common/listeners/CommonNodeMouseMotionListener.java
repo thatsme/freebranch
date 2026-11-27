@@ -172,7 +172,9 @@ public class CommonNodeMouseMotionListener implements NodeMouseMotionObserver {
 			return;
 		}
 
-		if (e.getModifiers() == MouseEvent.BUTTON1_MASK) {
+		// a press and release with the mouse moved in between is a drag
+		// (it may have moved the node), not a click that edits or folds
+		if (e.getModifiers() == MouseEvent.BUTTON1_MASK && !isMoved(e)) {
 			// FIXME Dimitry: Double Click comes after Plain Click combining
 			// (un)folding with editing
 			// if (e.getClickCount() % 2 == 0) {
@@ -182,6 +184,19 @@ public class CommonNodeMouseMotionListener implements NodeMouseMotionObserver {
 			// }
 			e.consume();
 		}
+	}
+
+	/** pixels the mouse may move between press and release of a click */
+	private static final int CLICK_TOLERANCE = 4;
+
+	/** True when the mouse moved since it was pressed on the node. */
+	private boolean isMoved(MouseEvent pRelease) {
+		if (mMousePressedEvent == null
+				|| mMousePressedEvent.getComponent() != pRelease.getComponent()) {
+			return false;
+		}
+		return Math.abs(pRelease.getX() - mMousePressedEvent.getX()) > CLICK_TOLERANCE
+				|| Math.abs(pRelease.getY() - mMousePressedEvent.getY()) > CLICK_TOLERANCE;
 	}
 
 	protected void handlePopupMenu(MouseEvent e) {

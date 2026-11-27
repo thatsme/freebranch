@@ -69,6 +69,9 @@ User interface
   parent, vertical, horizontal into the child, with rounded corners.
   Saved as STYLE="horizontal", Freeplane's name for it.
 * Branch edges join the underline of fork nodes without a step.
+* The handle at the start of a node shows an open hand cursor (a closed
+  one while the node is moved); a press and release with the mouse moved
+  in between no longer counts as a click that edits or folds the node.
 * Edit > Copy Link to Node puts a link to the selected node on the
   clipboard. Entered with Insert > Hyperlink (Text Field), it is stored
   as "#ID" in the same map and relative to the map otherwise (for

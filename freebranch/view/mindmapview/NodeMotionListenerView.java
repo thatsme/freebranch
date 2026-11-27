@@ -21,7 +21,6 @@ package freebranch.view.mindmapview;
 
 import java.awt.BasicStroke;
 import java.awt.Color;
-import java.awt.Cursor;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Stroke;
@@ -51,8 +50,8 @@ public class NodeMotionListenerView extends JComponent {
 		MapView map = view.getMap();
 		addMouseListener(map.getNodeMotionListener());
 		addMouseMotionListener(map.getNodeMotionListener());
-		// fc, 16.6.2005: to emphasis the possible movement.
-		this.setCursor(new Cursor(Cursor.MOVE_CURSOR));
+		// an open hand: the node can be moved (a closed one while moving)
+		this.setCursor(HandCursors.open());
 		final String helpMsg = Resources.getInstance().getResourceString(
 				"node_location_help");
 		this.setToolTipText(helpMsg);
@@ -63,6 +62,11 @@ public class NodeMotionListenerView extends JComponent {
 
 	public NodeView getMovedView() {
 		return movedView;
+	}
+
+	/** Shows the closed hand while the node is moved, the open hand after. */
+	public void setMoving(boolean pMoving) {
+		setCursor(pMoving ? HandCursors.closed() : HandCursors.open());
 	}
 
 	public void paintComponent(Graphics g) {
