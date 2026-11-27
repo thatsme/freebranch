@@ -206,7 +206,6 @@ import freemind.modes.mindmapmode.actions.UseRichFormattingAction;
 import freemind.modes.mindmapmode.actions.xml.ActionFactory;
 import freemind.modes.mindmapmode.actions.xml.ActionPair;
 import freemind.modes.mindmapmode.actions.xml.UndoActionHandler;
-import freemind.modes.mindmapmode.attributeactors.AssignAttributeDialog;
 import freemind.modes.mindmapmode.attributeactors.MindMapModeAttributeController;
 import freemind.modes.mindmapmode.hooks.MindMapHookFactory;
 import freemind.modes.mindmapmode.listeners.MindMapMouseMotionManager;
@@ -266,19 +265,6 @@ public class MindMapController extends ControllerAdapter implements
 		}
 	}
 
-	protected class AssignAttributesAction extends AbstractAction {
-		public AssignAttributesAction() {
-			super(getText("attributes_assign_dialog"));
-		}
-
-		public void actionPerformed(ActionEvent e) {
-			if (assignAttributeDialog == null) {
-				assignAttributeDialog = new AssignAttributeDialog(getView());
-			}
-			assignAttributeDialog.show();
-		}
-	}
-
 	public interface MindMapControllerPlugin {
 
 	}
@@ -320,8 +306,6 @@ public class MindMapController extends ControllerAdapter implements
 
 	public Action editLong = new EditLongAction();
 	public Action editAttributes = new EditAttributesAction();
-	protected AssignAttributeDialog assignAttributeDialog = null;
-	public Action assignAttributes = new AssignAttributesAction();
 	public Action newSibling = new NewSiblingAction(this);
 	public Action newPreviousSibling = new NewPreviousSiblingAction(this);
 	public Action setLinkByFileChooser = new SetLinkByFileChooserAction();
@@ -1196,7 +1180,6 @@ public class MindMapController extends ControllerAdapter implements
 		useRichFormatting.setEnabled(enabled);
 		usePlainText.setEnabled(enabled);
 		editAttributes.setEnabled(enabled);
-		assignAttributes.setEnabled(enabled);
 	}
 
 	//

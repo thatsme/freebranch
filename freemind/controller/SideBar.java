@@ -178,6 +178,16 @@ public class SideBar extends JPanel {
 		show(name);
 	}
 
+	/**
+	 * Edit > Find next: the next result of the Search tab, or the Search tab
+	 * itself when nothing has been searched yet.
+	 */
+	public void findNext() {
+		if (getParent() == null || !mSearch.next()) {
+			show(SEARCH);
+		}
+	}
+
 	/** Shows the Search tab with its replace row. */
 	public void showReplace() {
 		show(SEARCH);

@@ -1128,7 +1128,6 @@ public class OptionPanel implements TextTranslator {
 				"keystroke_hide_all_attributes")); // control
 		controls.add(new KeyProperty(frame, null,
 				"keystroke_show_attribute_manager")); // control
-		controls.add(new KeyProperty(frame, null, "keystroke_assign_attributes")); // control
 		controls.add(new KeyProperty(frame, null,
 				"keystroke_plugins/ScriptingEngine.keystroke.evaluate"));
 

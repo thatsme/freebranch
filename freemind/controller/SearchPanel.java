@@ -405,6 +405,26 @@ public class SearchPanel extends JPanel implements SideBar.Tab {
 		goTo((Result) mModel.get(index), true);
 	}
 
+	/**
+	 * Edit > Find next: shows the next result (after the last one, the
+	 * first) and leaves the focus on the map.
+	 *
+	 * @return false when there are no results.
+	 */
+	boolean next() {
+		int size = mModel.getSize();
+		if (size == 0 || mQuery.getText().trim().isEmpty()) {
+			return false;
+		}
+		int index = (mList.getSelectedIndex() + 1) % size;
+		mList.setSelectedIndex(index);
+		mList.ensureIndexIsVisible(index);
+		goTo((Result) mModel.get(index), false);
+		NodeNavigator.keepUnfolded();
+		mController.obtainFocusForSelected();
+		return true;
+	}
+
 	/** Unfolds the path to the node, selects it and scrolls to it. */
 	private void goTo(Result result, boolean keepFocusHere) {
 		if (result == null || !NodeNavigator.reveal(mController, result.node)) {
