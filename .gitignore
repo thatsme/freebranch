@@ -3,3 +3,5 @@ post/
 junit*.properties
 manifest[0-9]*
 recovered-*.mm
+.claude
+CLAUDE.md

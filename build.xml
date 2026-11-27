@@ -182,7 +182,6 @@
 		>
 			<classpath refid="jars.path"></classpath>
 			<exclude name="${gen.dir}/**" />
-			<exclude name="plugins/collaboration/jabber/**" />
 			<exclude name="bin/**" />
 		</javac>
 		<copy todir="${testbuild}" file="${src}/freemind.properties"/>
@@ -222,6 +221,7 @@
 		<copy todir="${dist}">
 			<fileset dir="${src}">
 				  <include name="license"/>
+				  <include name="THIRD-PARTY-LICENSES.md"/>
 				  <include name="patterns.xml"/>
 			</fileset>
 		</copy>

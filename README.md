@@ -101,4 +101,8 @@ Bundled third-party components keep their own licenses, among them:
 FlatLaf (Apache License 2.0), JSVG (MIT), Lucide icons (ISC,
 `images/svg/LICENSE-lucide.txt`), Apache Groovy (Apache License 2.0),
 Apache Batik and FOP (Apache License 2.0), Apache Xalan and Xerces (Apache
-License 2.0), JOrtho (GPL).
+License 2.0), JOrtho (GPL). The complete list is in
+[THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md).
+
+The map viewer shows map tiles from OpenStreetMap,
+© OpenStreetMap contributors.

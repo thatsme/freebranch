@@ -76,7 +76,6 @@ import org.openstreetmap.gui.jmapviewer.JMapController;
 import org.openstreetmap.gui.jmapviewer.JMapViewer;
 import org.openstreetmap.gui.jmapviewer.OsmMercator;
 import org.openstreetmap.gui.jmapviewer.interfaces.TileSource;
-import org.openstreetmap.gui.jmapviewer.tilesources.AbstractOsmTileSource;
 import org.openstreetmap.gui.jmapviewer.tilesources.OsmTileSource;
 
 import freebranch.common.FreeMindTask;
@@ -216,84 +215,68 @@ public class FreeMindMapController extends JMapController implements
 	public static class TileSourceStore {
 		TileSource mTileSource;
 		String mLayerName;
+		/** Name stored in maps and used for the menu text. */
+		String mId;
 
-		public TileSourceStore(TileSource pTileSource, String pLayerName) {
+		public TileSourceStore(TileSource pTileSource, String pLayerName,
+				String pId) {
 			super();
 			mTileSource = pTileSource;
 			mLayerName = pLayerName;
+			mId = pId;
 		}
 
 	}
 
-	public static class TransportMap extends AbstractOsmTileSource {
+	/**
+	 * The standard OpenStreetMap tiles. The tile server only answers https
+	 * (http is redirected, and such a redirect is not followed by
+	 * HttpURLConnection), and the attribution follows the current
+	 * OpenStreetMap license (ODbL).
+	 */
+	public static class OpenStreetMapTiles extends OsmTileSource.Mapnik {
 
-		// http://b.tile2.opencyclemap.org/transport/14/8800/5373.png
-		private static final String PATTERN = "http://%s.tile2.opencyclemap.org/transport";
+		private static final String BASE_URL = "https://tile.openstreetmap.org";
 
-		private static final String[] SERVER = { "a", "b", "c" };
-
-		private int SERVER_NUM = 0;
-
-		public TransportMap() {
-			super("OSM Transport Map", PATTERN);
-		}
+		private static final String COPYRIGHT_URL = "https://www.openstreetmap.org/copyright";
 
 		public String getBaseUrl() {
-			String url = String.format(this.baseUrl,
-					new Object[] { SERVER[SERVER_NUM] });
-			SERVER_NUM = (SERVER_NUM + 1) % SERVER.length;
-			return url;
+			return BASE_URL;
 		}
 
 		public int getMaxZoom() {
-			return 18;
+			return 19;
 		}
 
-		public TileUpdate getTileUpdate() {
-			return TileUpdate.LastModified;
-		}
-	}
-
-	public static class MapQuestOpenMap extends AbstractOsmTileSource {
-
-		// http://otile1.mqcdn.com/tiles/1.0.0/osm/14/8800/5374.png
-		private static final String PATTERN = "http://otile%s.mqcdn.com/tiles/1.0.0/osm";
-
-		private static final String[] SERVER = { "1", "2", "3", "4" };
-
-		private int SERVER_NUM = 0;
-
-		public MapQuestOpenMap() {
-			super("OSM MapQuest.Open Map", PATTERN);
+		public String getAttributionText(int zoom, Coordinate topLeft,
+				Coordinate botRight) {
+			return "© OpenStreetMap contributors";
 		}
 
-		public String getBaseUrl() {
-			String url = String.format(this.baseUrl,
-					new Object[] { SERVER[SERVER_NUM] });
-			SERVER_NUM = (SERVER_NUM + 1) % SERVER.length;
-			return url;
+		public String getAttributionLinkURL() {
+			return COPYRIGHT_URL;
 		}
 
-		public int getMaxZoom() {
-			return 18;
-		}
-
-		public TileUpdate getTileUpdate() {
-			return TileUpdate.LastModified;
+		public String getTermsOfUseURL() {
+			return COPYRIGHT_URL;
 		}
 	}
 
-	private static TileSourceStore[] sTileSources = new TileSourceStore[] {
-			new TileSourceStore(new OsmTileSource.Mapnik(),
-					MapNodePositionHolderBase.SHORT_MAPNIK),
-			new TileSourceStore(new OsmTileSource.CycleMap(),
-					MapNodePositionHolderBase.SHORT_CYCLE_MAP),
-			new TileSourceStore(new TransportMap(),
-					MapNodePositionHolderBase.SHORT_TRANSPORT_MAP),
-			new TileSourceStore(new MapQuestOpenMap(),
-					MapNodePositionHolderBase.SHORT_MAP_QUEST_OPEN_MAP)
-	/* , new BingAerialTileSource() license problems.... */
-	};
+	private static TileSourceStore[] sTileSources = new TileSourceStore[] { new TileSourceStore(
+			new OpenStreetMapTiles(), MapNodePositionHolderBase.SHORT_MAPNIK,
+			MapNodePositionHolderBase.TILE_SOURCE_MAPNIK) };
+
+	/**
+	 * Tile sources of earlier versions whose servers are gone (MapQuest) or
+	 * require an API key now (OpenCycleMap); maps naming them are shown with
+	 * the OpenStreetMap tiles.
+	 */
+	private static final String[] RETIRED_TILE_SOURCES = new String[] {
+			MapNodePositionHolderBase.TILE_SOURCE_CYCLE_MAP,
+			MapNodePositionHolderBase.TILE_SOURCE_TRANSPORT_MAP,
+			MapNodePositionHolderBase.TILE_SOURCE_MAP_QUEST_OPEN_MAP,
+			"plugins.map.FreeMindMapController$TransportMap",
+			"plugins.map.FreeMindMapController$MapQuestOpenMap" };
 
 	private final class MapEditTextFieldControl implements
 			EditNodeBase.EditControl {
@@ -1562,16 +1545,25 @@ public class FreeMindMapController extends JMapController implements
 	public static TileSourceStore getTileSourceByName(String sourceName) {
 		for (int i = 0; i < sTileSources.length; i++) {
 			TileSourceStore source = sTileSources[i];
-			if (Tools.safeEquals(getTileSourceName(source.mTileSource),
-					sourceName)) {
+			if (Tools.safeEquals(source.mId, sourceName)) {
 				logger.fine("Found  tile source " + source);
 				return source;
+			}
+		}
+		for (int i = 0; i < RETIRED_TILE_SOURCES.length; i++) {
+			if (RETIRED_TILE_SOURCES[i].equals(sourceName)) {
+				return sTileSources[0];
 			}
 		}
 		return null;
 	}
 
 	public static String getTileSourceName(TileSource source) {
+		for (int i = 0; i < sTileSources.length; i++) {
+			if (sTileSources[i].mTileSource == source) {
+				return sTileSources[i].mId;
+			}
+		}
 		return source.getClass().getName();
 	}
 
@@ -2187,7 +2179,7 @@ public class FreeMindMapController extends JMapController implements
 
 	public Reversegeocode getReverseLookup(Coordinate pCoordinate, int pZoom) {
 		StringBuilder b = new StringBuilder();
-		b.append("http://nominatim.openstreetmap.org/reverse?format=xml&email=christianfoltin%40users.sourceforge.net&addressdetails=0"); //$NON-NLS-1$
+		b.append("https://nominatim.openstreetmap.org/reverse?format=xml&addressdetails=0"); //$NON-NLS-1$
 		b.append("&accept-language=").append(Locale.getDefault().getLanguage()); //$NON-NLS-1$
 		b.append("&lat=");
 		b.append(pCoordinate.getLat());
@@ -2217,7 +2209,7 @@ public class FreeMindMapController extends JMapController implements
 		boolean limitSearchToRegion = mMapHook.isLimitSearchToRegion();
 		try {
 			if (true) {
-				b.append("http://nominatim.openstreetmap.org/search/?email=christianfoltin%40users.sourceforge.net&q="); //$NON-NLS-1$
+				b.append("https://nominatim.openstreetmap.org/search?q="); //$NON-NLS-1$
 				b.append(URLEncoder.encode(pText, "UTF-8"));
 				b.append("&format=xml&limit=30&accept-language=").append(Locale.getDefault().getLanguage()); //$NON-NLS-1$
 				if (limitSearchToRegion) {
@@ -2404,6 +2396,9 @@ public class FreeMindMapController extends JMapController implements
 			logger.fine("Searching for " + b.toString());
 			URL url = new URL(b.toString());
 			URLConnection urlConnection = url.openConnection();
+			// the Nominatim usage policy asks for an identifying user agent
+			urlConnection.setRequestProperty("User-Agent", "FreeBranch "
+					+ mMindMapController.getFrame().getFreemindVersion());
 			if (Tools.isAboveJava4()) {
 				urlConnection.setConnectTimeout(Resources.getInstance()
 						.getIntProperty(OSM_NOMINATIM_CONNECT_TIMEOUT_IN_MS,
