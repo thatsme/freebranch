@@ -187,6 +187,69 @@ public class PropertyExportTests extends FreeMindTestBase {
 		assertTrue(text, text.indexOf("\n1.2 Development\n") >= 0);
 	}
 
+	public void testImpressSlidesListProperties() throws Exception {
+		String odp = transform("mm2ooimpress.xsl", exportXml());
+		assertAll("Impress", odp);
+		assertTrue(odp, odp.indexOf("Owner: Anna") >= 0);
+		parseXml(odp);
+	}
+
+	public void testOpmlKeepsPropertiesBothWays() throws Exception {
+		String opml = transform("mm2opml.xsl", exportXml());
+		assertTrue(opml, opml.indexOf("Owner=\"Anna\"") >= 0);
+		assertTrue(opml, opml.indexOf("Due=\"2026-12-10\"") >= 0);
+		// names that are not XML names: characters replaced
+		String odd = transform("mm2opml.xsl", "<map><node TEXT=\"x\">"
+				+ "<attribute NAME=\"Unit price\" VALUE=\"3\"/>"
+				+ "<attribute NAME=\"2nd\" VALUE=\"b\"/>"
+				+ "<attribute NAME=\"text\" VALUE=\"ignored\"/></node></map>");
+		assertTrue(odd, odd.indexOf("Unit_price=\"3\"") >= 0);
+		assertTrue(odd, odd.indexOf("_2nd=\"b\"") >= 0);
+		assertTrue(odd, odd.indexOf("ignored") < 0);
+		String back = transform("opml2mm.xsl", opml);
+		assertTrue(back, hasAttribute(back, "Owner", "Anna"));
+		assertTrue(back, hasAttribute(back, "Budget", "6500"));
+	}
+
+	public void testLatexHasEscapedPropertyTables() throws Exception {
+		for (String xsl : new String[] { "mm2latex.xsl", "mm2latexartcl.xsl",
+				"mm2latexbook.xsl" }) {
+			String tex = transform(xsl, "<map><node TEXT=\"Root\"><node TEXT=\"A\">"
+					+ "<attribute NAME=\"Cost_center\" VALUE=\"R&amp;D 50%\"/>"
+					+ "<attribute NAME=\"NoHeading\" VALUE=\"x\"/>"
+					+ "<node TEXT=\"B\"/></node></node></map>");
+			assertTrue(xsl + tex, tex.indexOf("\\begin{tabular}{ll}") >= 0);
+			assertTrue(xsl + tex, tex.indexOf("Cost\\_center & R\\&D 50\\% \\\\") >= 0);
+			assertTrue(xsl + tex, tex.indexOf("NoHeading &") < 0);
+		}
+		String tex = transform("mm2latex.xsl", exportXml());
+		assertTrue(tex, tex.indexOf("\\emph{$\\Sigma$ 10,500}") >= 0
+				|| tex.indexOf("\\emph{$\\Sigma$ 10.500}") >= 0);
+	}
+
+	public void testMsProjectUsesCommonProperties() throws Exception {
+		String xml = transform("mm2msp_utf8.xsl", exportXml());
+		assertTrue(xml, xml.indexOf("<Finish>2026-12-10T17:00:00</Finish>") >= 0);
+		// Design is done
+		assertTrue(xml, xml.indexOf("<PercentComplete>100</PercentComplete>") >= 0);
+		assertTrue(xml, xml.indexOf("Owner: Anna") >= 0);
+		parseXml(xml);
+	}
+
+	/** An &lt;attribute&gt; element with this name and value (any order). */
+	static boolean hasAttribute(String xml, String name, String value) {
+		return xml.indexOf("<attribute NAME=\"" + name + "\" VALUE=\"" + value
+				+ "\"/>") >= 0
+				|| xml.indexOf("<attribute VALUE=\"" + value + "\" NAME=\""
+						+ name + "\"/>") >= 0;
+	}
+
+	static void parseXml(String xml) throws Exception {
+		javax.xml.parsers.DocumentBuilderFactory.newInstance()
+				.newDocumentBuilder().parse(
+						new java.io.ByteArrayInputStream(xml.getBytes("UTF-8")));
+	}
+
 	public void testWriterDocumentHasPropertyTables() throws Exception {
 		String odt = transform("mm2oowriter.xsl", exportXml());
 		assertAll("Writer", odt);

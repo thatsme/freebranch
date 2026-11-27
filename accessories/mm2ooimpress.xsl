@@ -286,8 +286,38 @@
 				<xsl:call-template name="output-nodecontent">
 					<xsl:with-param name="style">P1</xsl:with-param>
 				</xsl:call-template>
+				<xsl:if test="attribute|total">
+					<text:list>
+						<xsl:for-each select="attribute|total">
+							<text:list-item>
+								<text:p text:style-name="P2"><xsl:call-template name="property-line"/></text:p>
+							</text:list-item>
+						</xsl:for-each>
+					</text:list>
+				</xsl:if>
 			</text:list-item>
 		</text:list>
+	</xsl:template>
+
+	<!-- the node's own properties as bullets of its slide -->
+	<xsl:template name="property-items">
+		<xsl:for-each select="attribute|total">
+			<text:list text:style-name="L2">
+				<text:list-item>
+					<text:p text:style-name="P1"><xsl:call-template name="property-line"/></text:p>
+				</text:list-item>
+			</text:list>
+		</xsl:for-each>
+	</xsl:template>
+
+	<!-- "Name: value" (formatted value and totals when exported by FreeMind) -->
+	<xsl:template name="property-line">
+		<xsl:value-of select="@NAME"/>
+		<xsl:text>: </xsl:text>
+		<xsl:choose>
+			<xsl:when test="@DISPLAY"><xsl:value-of select="@DISPLAY"/></xsl:when>
+			<xsl:otherwise><xsl:value-of select="@VALUE"/></xsl:otherwise>
+		</xsl:choose>
 	</xsl:template>
 
 	<xsl:template name="depthMeasurement">
@@ -376,11 +406,13 @@
 							<xsl:when test="$completeOut">
 								<!-- Give the complete sub nodes out. -->
 								<draw:text-box>
+									<xsl:call-template name="property-items"/>
 									<xsl:apply-templates select="node" />
 								</draw:text-box>
 							</xsl:when>
 							<xsl:otherwise>
 								<draw:text-box>
+									<xsl:call-template name="property-items"/>
 									<xsl:apply-templates select="node" mode="contentout" />
 								</draw:text-box>
 							</xsl:otherwise>
@@ -426,6 +458,19 @@
 				</xsl:call-template>
 			</text:list-item>
 		</text:list>
+		<xsl:for-each select="attribute|total">
+			<xsl:variable name="line">
+				<text:p><xsl:attribute name="text:style-name">P<xsl:value-of select="$depth+2"/></xsl:attribute><xsl:call-template name="property-line"/></text:p>
+			</xsl:variable>
+			<text:list text:style-name="L2">
+				<text:list-item>
+					<xsl:call-template name="insertList">
+						<xsl:with-param name="text" select="$line"/>
+						<xsl:with-param name="depth" select="$depth+1"/>
+					</xsl:call-template>
+				</text:list-item>
+			</text:list>
+		</xsl:for-each>
 		<xsl:apply-templates select="node" >
 			<xsl:with-param name="depth" select="$depth+1"></xsl:with-param>
 		</xsl:apply-templates>

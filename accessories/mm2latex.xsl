@@ -50,7 +50,7 @@
 	xmlns:xsd="http://www.w3.org/2001/XMLSchema"
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 -->
-	<xsl:output method="xml" version="1.0" indent="no" encoding="Latin1" omit-xml-declaration="yes"/>
+	<xsl:output method="text" encoding="UTF-8"/>
 	<xsl:strip-space elements="*"/>
 
 	<!-- the variable to be used to determine the maximum level of headings,
@@ -132,6 +132,7 @@
 		<xsl:if test="@ID != ''">
 		  <xsl:text>\label{</xsl:text><xsl:value-of select="@ID"/><xsl:text>}</xsl:text>
 		</xsl:if>
+	<xsl:call-template name="property-table"/>
 	<xsl:call-template name="output-notecontent" />
 	<xsl:apply-templates select="hook|@LINK"/>
 
@@ -237,6 +238,7 @@
 		</xsl:call-template>
 		<xsl:text>\par
 		</xsl:text> <!-- Absatz endet immer nach einer node -->
+		<xsl:call-template name="property-table"/>
 
 
 		<xsl:apply-templates select="node"/>
@@ -567,4 +569,70 @@
 -->
 	
 	
+
+	<!-- Node properties as a small table (formatted values and totals when
+	     exported by FreeMind). NoHeading and LastHeading control the layout
+	     and are not shown. -->
+	<xsl:template name="property-table">
+		<xsl:variable name="props" select="attribute[not(@NAME = 'NoHeading' or @NAME = 'LastHeading')]|total"/>
+		<xsl:if test="$props">
+			<xsl:text>
+\par\begin{tabular}{ll}
+</xsl:text>
+			<xsl:for-each select="$props">
+				<xsl:call-template name="latex-escape">
+					<xsl:with-param name="s" select="string(@NAME)"/>
+				</xsl:call-template>
+				<xsl:text> &amp; </xsl:text>
+				<xsl:choose>
+					<xsl:when test="self::total">
+						<xsl:text>\emph{$\Sigma$ </xsl:text>
+						<xsl:call-template name="latex-escape">
+							<xsl:with-param name="s" select="substring-after(string(@DISPLAY), ' ')"/>
+						</xsl:call-template>
+						<xsl:text>}</xsl:text>
+					</xsl:when>
+					<xsl:when test="@DISPLAY and not(@TYPE = 'checkbox')">
+						<xsl:call-template name="latex-escape">
+							<xsl:with-param name="s" select="string(@DISPLAY)"/>
+						</xsl:call-template>
+					</xsl:when>
+					<xsl:otherwise>
+						<xsl:call-template name="latex-escape">
+							<xsl:with-param name="s" select="string(@VALUE)"/>
+						</xsl:call-template>
+					</xsl:otherwise>
+				</xsl:choose>
+				<xsl:text> \\
+</xsl:text>
+			</xsl:for-each>
+			<xsl:text>\end{tabular}\par
+</xsl:text>
+		</xsl:if>
+	</xsl:template>
+
+	<!-- text with the characters LaTeX reserves escaped -->
+	<xsl:template name="latex-escape">
+		<xsl:param name="s"/>
+		<xsl:if test="$s != ''">
+			<xsl:variable name="c" select="substring($s, 1, 1)"/>
+			<xsl:choose>
+				<xsl:when test="$c = '\'"><xsl:text>\textbackslash{}</xsl:text></xsl:when>
+				<xsl:when test="$c = '{'"><xsl:text>\{</xsl:text></xsl:when>
+				<xsl:when test="$c = '}'"><xsl:text>\}</xsl:text></xsl:when>
+				<xsl:when test="$c = '&amp;'"><xsl:text>\&amp;</xsl:text></xsl:when>
+				<xsl:when test="$c = '%'"><xsl:text>\%</xsl:text></xsl:when>
+				<xsl:when test="$c = '$'"><xsl:text>\$</xsl:text></xsl:when>
+				<xsl:when test="$c = '#'"><xsl:text>\#</xsl:text></xsl:when>
+				<xsl:when test="$c = '_'"><xsl:text>\_</xsl:text></xsl:when>
+				<xsl:when test="$c = '~'"><xsl:text>\textasciitilde{}</xsl:text></xsl:when>
+				<xsl:when test="$c = '^'"><xsl:text>\textasciicircum{}</xsl:text></xsl:when>
+				<xsl:otherwise><xsl:value-of select="$c"/></xsl:otherwise>
+			</xsl:choose>
+			<xsl:call-template name="latex-escape">
+				<xsl:with-param name="s" select="substring($s, 2)"/>
+			</xsl:call-template>
+		</xsl:if>
+	</xsl:template>
+
 </xsl:stylesheet>

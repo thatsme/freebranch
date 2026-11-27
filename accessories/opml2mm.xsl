@@ -65,6 +65,10 @@
 			<xsl:if test="outline and count(ancestor::outline) &gt;= 2">
 				<xsl:attribute name="FOLDED">true</xsl:attribute>
 			</xsl:if>
+			<!-- other outline attributes become properties -->
+			<xsl:for-each select="@*[not(name() = 'text' or name() = 'type' or name() = 'url' or name() = '_note' or name() = 'created' or name() = 'isComment' or name() = 'isBreakpoint' or name() = 'htmlUrl' or name() = 'xmlUrl' or name() = 'description' or name() = 'title' or name() = 'language' or name() = 'version')]">
+				<attribute NAME="{name()}" VALUE="{.}"/>
+			</xsl:for-each>
 			<xsl:if test="normalize-space(@_note)">
 				<richcontent TYPE="NOTE">
 					<html>

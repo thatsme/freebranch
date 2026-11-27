@@ -3,7 +3,9 @@
   FreeMind map to OPML 2.0.
   The root node becomes the title and the single top-level outline. Formatted
   (HTML) node text is exported as plain text, links as url (type="link"),
-  notes as the _note attribute used by common outliners.
+  notes as the _note attribute used by common outliners, properties as
+  further outline attributes (stored values; characters not allowed in
+  attribute names become "_"), which outliners show as columns.
 -->
 <xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 	<xsl:output method="xml" encoding="UTF-8" indent="yes"/>
@@ -48,6 +50,19 @@
 					<xsl:value-of select="normalize-space(richcontent[@TYPE='NOTE'])"/>
 				</xsl:attribute>
 			</xsl:if>
+			<xsl:for-each select="attribute[normalize-space(@NAME) != '']">
+				<xsl:variable name="clean" select="translate(normalize-space(@NAME), ' !#$%()*+,/:;=?@[]^{|}~&amp;&lt;&gt;', '__________________________')"/>
+				<xsl:variable name="name">
+					<xsl:if test="contains('0123456789-.', substring($clean, 1, 1))">_</xsl:if>
+					<xsl:value-of select="$clean"/>
+				</xsl:variable>
+				<!-- the reserved OPML attributes keep their meaning -->
+				<xsl:if test="not($name = 'text' or $name = 'type' or $name = 'url' or $name = '_note' or $name = 'created' or $name = 'isComment' or $name = 'isBreakpoint')">
+					<xsl:attribute name="{$name}">
+						<xsl:value-of select="@VALUE"/>
+					</xsl:attribute>
+				</xsl:if>
+			</xsl:for-each>
 			<xsl:apply-templates select="node"/>
 		</outline>
 	</xsl:template>
