@@ -48,19 +48,16 @@ class ForkMainView extends MainView {
 
 		int edgeWidth = getEdgeWidth();
 		Color oldColor = g.getColor();
-		int y = getHeight() - edgeWidth / 2 - 1;
+		int y = getLineY();
 		int x0 = 0;
 		int x1 = getWidth();
-		if (MapStyle.isModern()
-				&& model.getEdge().getWidth() == EdgeAdapter.WIDTH_THIN) {
+		float w = getTaperedWidth();
+		if (w > 0) {
 			// Underline continues the tapered edge in the branch color.
-			float w = Math.max(1f, MapStyle.edgeWidth(model.getNodeLevel())
-					* nodeView.getMap().getZoom());
 			g.setStroke(new BasicStroke(w, BasicStroke.CAP_ROUND,
 					BasicStroke.JOIN_ROUND));
 			// keep the whole stroke, including round caps, inside the view
 			int half = (int) Math.ceil(w / 2);
-			y = getHeight() - half - 1;
 			x0 = half;
 			x1 = getWidth() - half - 1;
 			g.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
@@ -116,10 +113,34 @@ class ForkMainView extends MainView {
 		return NodeView.ALIGN_BOTTOM;
 	}
 
+	/**
+	 * The width of the underline in the modern map style (tapered edges, the
+	 * width of the edge into this node), or 0 in the classic style.
+	 */
+	private float getTaperedWidth() {
+		MindMapNode model = getNodeView().getModel();
+		if (!MapStyle.isModern()
+				|| model.getEdge().getWidth() != EdgeAdapter.WIDTH_THIN) {
+			return 0;
+		}
+		return Math.max(1f, MapStyle.edgeWidth(model.getNodeLevel())
+				* getNodeView().getMap().getZoom());
+	}
+
+	/**
+	 * The y of the underline. Edges start and end on it, so that they join
+	 * the underline without a step.
+	 */
+	private int getLineY() {
+		float w = getTaperedWidth();
+		if (w > 0) {
+			return getHeight() - (int) Math.ceil(w / 2) - 1;
+		}
+		return getHeight() - getEdgeWidth() / 2 - 1;
+	}
+
 	Point getLeftPoint() {
-		int edgeWidth = getEdgeWidth();
-		Point in = new Point(0, getHeight() - edgeWidth / 2 - 1);
-		return in;
+		return new Point(0, getLineY());
 	}
 
 	protected int getEdgeWidth() {
@@ -149,9 +170,7 @@ class ForkMainView extends MainView {
 	}
 
 	Point getRightPoint() {
-		int edgeWidth = getEdgeWidth();
-		Point in = new Point(getWidth() - 1, getHeight() - edgeWidth / 2 - 1);
-		return in;
+		return new Point(getWidth() - 1, getLineY());
 	}
 
 }
