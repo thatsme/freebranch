@@ -23,6 +23,13 @@ Platform
   the same XML as JiBX did (tested against JiBX's output). Changes to the
   schema, such as new undoable actions, take effect with the next build.
   lib/bindings.jar and the JiBX and XPP3 libraries are gone.
+* macOS: maps opened from the Finder while FreeBranch starts are opened
+  after the maps of the last session; before, both were loaded at the
+  same time, which raised errors, and such a map could be dropped. A map
+  that is open already is brought to the front instead of opened twice.
+* Restoring the last session no longer reports an error when the last
+  selected node is not in the map (its ID was never saved); the root is
+  shown instead.
 * Removed parts of FreeMind 1.0.1 that FreeBranch does not use: the File
   mode (file system shown as a map), the JavaHelp manual from FreeMind
   0.x (the FreeBranch manual opens with Help > Documentation), the

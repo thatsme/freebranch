@@ -209,7 +209,6 @@ public class FreeMindCommon {
 	 * group_id=7118&atid=107118
 	 * </ul>
 	 */
-	public static final String LOAD_EVENT_DURING_STARTUP = "loadEventDuringStartup";
 
 	public static final String MINDMAP_LAST_STATE_MAP_STORAGE = "mindmap_last_state_map_storage";
 

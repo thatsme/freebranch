@@ -11,7 +11,9 @@
 #   - a map passed at launch is opened (Finder "open" during startup),
 #   - a map opened while running is loaded (Finder "open" while running),
 #   - the application menu's Quit ends the program,
-#   - the log contains no SEVERE entries.
+#   - a second start restores the session and opens a map from the Finder
+#     at the same time (the map is shown once, not loaded twice),
+#   - the logs contain no SEVERE entries.
 # Needs a logged-in GUI session (a desktop Mac or a GitHub macOS runner).
 set -eu
 cd "$(dirname "$0")/.."
@@ -116,7 +118,7 @@ wait_for "main window on screen" '[ "$(main_windows "$PID")" -ge 1 ]'
 
 # Opening a second map with the running app goes through the open-file handler.
 open -a "$APP" "$WORK/smoke-b.mm" || fail "opening smoke-b.mm failed"
-wait_for "map opened while running loaded" 'log_has "Direct loading" && log_has "smoke-b.mm"'
+wait_for "map opened while running loaded" 'log_has "Opening $WORK/smoke-b.mm"'
 sleep 2
 kill -0 "$PID" 2>/dev/null || fail "FreeBranch exited unexpectedly"
 
@@ -127,8 +129,21 @@ osascript -e 'with timeout of 20 seconds' -e "tell application id \"$BUNDLE_ID\"
 wait_for "FreeBranch quit" '! kill -0 "$PID" 2>/dev/null'
 PID=
 
-if grep -q '^SEVERE' "$LOG"; then
-	fail "log contains SEVERE entries"
-fi
+grep -q '^SEVERE' "$LOG" && fail "log of the first start contains SEVERE entries"
 ok "no SEVERE log entries"
+
+# Second start: the maps of the last session are restored while the Finder
+# opens smoke-a.mm, one of them.
+mv "$LOG" "$LOG.first"
+open -n --env "JAVA_TOOL_OPTIONS=-Duser.home=$FMHOME" -a "$APP" "$WORK/smoke-a.mm" || fail "second start failed"
+wait_for "second start" 'PID=$(pgrep -f "$EXE" | head -n 1); [ -n "$PID" ]'
+wait_for "map from the Finder handled after startup" 'log_has "Showing $WORK/smoke-a.mm" || log_has "Opening $WORK/smoke-a.mm"'
+wait_for "main window on screen again" '[ "$(main_windows "$PID")" -ge 1 ]'
+[ "$(grep -c "Loading file.*smoke-a.mm" "$LOG")" -le 1 ] || fail "smoke-a.mm loaded twice"
+ok "smoke-a.mm loaded once"
+osascript -e 'with timeout of 20 seconds' -e "tell application id \"$BUNDLE_ID\" to quit" -e 'end timeout' >/dev/null 2>&1 || true
+wait_for "FreeBranch quit again" '! kill -0 "$PID" 2>/dev/null'
+PID=
+grep -q '^SEVERE' "$LOG" && fail "log of the second start contains SEVERE entries"
+ok "no SEVERE log entries in the second start"
 echo "Smoke test passed."

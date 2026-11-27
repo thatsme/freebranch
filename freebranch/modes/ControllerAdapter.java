@@ -459,27 +459,49 @@ public abstract class ControllerAdapter implements ModeController,
 			ModeController modeController = newModeController;
 			// Zoom must be set on combo box, too.
 			getController().setZoom(store.getLastZoom());
-			MindMapNode sel = null;
-			try {
-				// Selected:
-				sel = modeController.getNodeFromID(store.getLastSelected());
-				modeController.centerNode(sel);
-				List selected = new Vector();
-				for (Iterator iter = store.getListNodeListMemberList()
-						.iterator(); iter.hasNext();) {
-					NodeListMember member = (NodeListMember) iter.next();
-					NodeAdapter selNode = modeController.getNodeFromID(member
-							.getNode());
-					selected.add(selNode);
-				}
-				modeController.select(sel, selected);
-			} catch (Exception e) {
-				freebranch.main.Resources.getInstance().logException(e);
-				newModeController.getView().moveToRoot();
-			}
+			restoreSelection(modeController, store);
 		} else {
 			newModeController.getView().moveToRoot();
 		}
+	}
+
+	/**
+	 * Selects the nodes that were selected when the map was closed. Their
+	 * IDs are only in the file when the map was saved after they got one, so
+	 * a node that is not found is left out; without the last selected node,
+	 * the root is shown.
+	 */
+	private void restoreSelection(ModeController pModeController,
+			MindmapLastStateStorage pStore) {
+		MindMapNode sel = findNode(pModeController, pStore.getLastSelected());
+		if (sel == null) {
+			logger.info("Last selected node of "
+					+ pModeController.getMap().getFile()
+					+ " not in the map, showing the root.");
+			pModeController.getView().moveToRoot();
+			return;
+		}
+		pModeController.centerNode(sel);
+		List selected = new Vector();
+		for (Iterator iter = pStore.getListNodeListMemberList().iterator(); iter
+				.hasNext();) {
+			MindMapNode node = findNode(pModeController,
+					((NodeListMember) iter.next()).getNode());
+			if (node != null) {
+				selected.add(node);
+			}
+		}
+		pModeController.select(sel, selected);
+	}
+
+	/** The node with the ID, or null (also for a null ID). */
+	private static MindMapNode findNode(ModeController pModeController,
+			String pId) {
+		if (pId == null) {
+			return null;
+		}
+		return (MindMapNode) pModeController.getMap().getLinkRegistry()
+				.getTargetForId(pId);
 	}
 
 	public boolean save() {
@@ -1050,7 +1072,10 @@ public abstract class ControllerAdapter implements ModeController,
 	public void setVisible(boolean visible) {
 		NodeView node = getSelectedView();
 		if (visible) {
-			onFocusNode(node);
+			// a map being opened has no selected node yet
+			if (node != null) {
+				onFocusNode(node);
+			}
 		} else {
 			// bug fix, fc 18.5.2004. This should not be here.
 			if (node != null) {

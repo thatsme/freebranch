@@ -36,14 +36,17 @@ import java.io.File;
 import java.io.UnsupportedEncodingException;
 import java.net.MalformedURLException;
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.logging.Logger;
 
 import javax.swing.SwingUtilities;
 
 import freebranch.controller.Controller;
 import freebranch.controller.Controller.LocalLinkConverter;
-import freebranch.main.FreeMindCommon;
+import freebranch.controller.MapModuleManager;
 import freebranch.main.FreeMindMain;
+import freebranch.main.FreeMindMain.StartupDoneListener;
 import freebranch.main.Tools;
 
 /**
@@ -54,7 +57,7 @@ import freebranch.main.Tools;
  * @author foltin
  */
 public class MacChanges implements AboutHandler, PreferencesHandler,
-		QuitHandler, OpenFilesHandler {
+		QuitHandler, OpenFilesHandler, StartupDoneListener {
 
 	private Logger logger;
 
@@ -62,9 +65,13 @@ public class MacChanges implements AboutHandler, PreferencesHandler,
 
 	private final FreeMindMain mFrame;
 
-	private boolean mIsStartupPhase = false;
+	/**
+	 * Maps opened from the Finder before FreeBranch has finished starting
+	 * (while it restores the maps of the last session): opened afterwards.
+	 */
+	private final List<File> mPendingFiles = new ArrayList<>();
 
-	private int loadEventsDuringStartup = 0;
+	private boolean mStartupDone = false;
 
 	public MacChanges(FreeMindMain pFrame) {
 		mFrame = pFrame;
@@ -87,9 +94,7 @@ public class MacChanges implements AboutHandler, PreferencesHandler,
 			}
 		};
 		if (!handlersInstalled && Desktop.isDesktopSupported()) {
-			// files opened before FreeBranch is started are delivered while
-			// the handler is set: they are loaded later with the other maps.
-			mIsStartupPhase = true;
+			pFrame.registerStartupDoneListener(this);
 			logger.info("Adding application handlers.");
 			Desktop desktop = Desktop.getDesktop();
 			setHandler(desktop, Desktop.Action.APP_ABOUT,
@@ -101,7 +106,6 @@ public class MacChanges implements AboutHandler, PreferencesHandler,
 			setHandler(desktop, Desktop.Action.APP_OPEN_FILE,
 					() -> desktop.setOpenFileHandler(this));
 			handlersInstalled = true;
-			mIsStartupPhase = false;
 		}
 		logger.info("Performed Mac Changes.");
 	}
@@ -128,23 +132,58 @@ public class MacChanges implements AboutHandler, PreferencesHandler,
 		mFrame.getController().about.actionPerformed(null);
 	}
 
+	/**
+	 * Maps opened from the Finder (also the ones FreeBranch was started
+	 * with). During startup they wait until the maps of the last session are
+	 * loaded, as both would otherwise be loaded at the same time.
+	 */
 	public void openFiles(OpenFilesEvent pEvent) {
-		for (File file : pEvent.getFiles()) {
-			openFile(file);
+		List<File> files = new ArrayList<>(pEvent.getFiles());
+		synchronized (mPendingFiles) {
+			if (!mStartupDone) {
+				logger.info("Opening after startup: " + files);
+				mPendingFiles.addAll(files);
+				return;
+			}
 		}
+		openLater(files);
 	}
 
+	public void startupDone() {
+		List<File> files;
+		synchronized (mPendingFiles) {
+			mStartupDone = true;
+			files = new ArrayList<>(mPendingFiles);
+			mPendingFiles.clear();
+		}
+		openLater(files);
+	}
+
+	private void openLater(final List<File> pFiles) {
+		if (pFiles.isEmpty()) {
+			return;
+		}
+		SwingUtilities.invokeLater(new Runnable() {
+			public void run() {
+				for (File file : pFiles) {
+					openFile(file);
+				}
+			}
+		});
+	}
+
+	/** Opens a map, or shows it when it is open already. */
 	private void openFile(File pFile) {
 		try {
-			if (mIsStartupPhase) {
-				logger.info("Later loading " + pFile);
-				mFrame.setProperty(FreeMindCommon.LOAD_EVENT_DURING_STARTUP
-						+ loadEventsDuringStartup, pFile.getPath());
-				++loadEventsDuringStartup;
+			URL url = Tools.fileToUrl(pFile);
+			MapModuleManager maps = mFrame.getController().getMapModuleManager();
+			String open = maps.checkIfFileIsAlreadyOpened(url);
+			if (open != null) {
+				logger.info("Showing " + pFile);
+				maps.tryToChangeToMapModule(open);
 			} else {
-				logger.info("Direct loading " + pFile);
-				mFrame.getController().getModeController()
-						.load(Tools.fileToUrl(pFile));
+				logger.info("Opening " + pFile);
+				mFrame.getController().getModeController().load(url);
 			}
 		} catch (Exception e) {
 			freebranch.main.Resources.getInstance().logException(e);
