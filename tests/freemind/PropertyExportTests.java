@@ -92,6 +92,21 @@ public class PropertyExportTests extends FreeMindTestBase {
 		}
 	}
 
+	/** Exports that must keep every property. */
+	public void testFixedExportsKeepProperties() throws Exception {
+		assertAll("Markdown", markdown());
+		String html = html();
+		assertAll("HTML", html);
+		// documents show the total of the nodes below
+		assertTrue(html, has(html, "Σ 10,500|Σ 10.500|&#931; 10,500|&#931; 10.500"));
+	}
+
+	static void assertAll(String export, String out) {
+		for (String[] c : CHECKS) {
+			assertTrue(export + " lacks " + c[0] + ":\n" + out, has(out, c[1]));
+		}
+	}
+
 	static String row(String name, String out) {
 		StringBuilder b = new StringBuilder(String.format("%-24s", name));
 		for (String[] c : CHECKS) {

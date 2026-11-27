@@ -413,6 +413,16 @@ class MindMapHTMLWriter {
 				+ el
 				+ "    a.mapnode:hover {text-decoration: none; color: black; background: #eeeee0; }"
 				+ el
+				+ "    table.props { border-collapse: collapse; margin: 2px 0 6px 0; font-size: 90%; }"
+				+ el
+				+ "    table.props td { border: 1px solid #d0d0d0; padding: 1px 8px; }"
+				+ el
+				+ "    td.pn { color: #666666; }"
+				+ el
+				+ "    td.num { text-align: right; }"
+				+ el
+				+ "    td.total { color: #666666; font-style: italic; }"
+				+ el
 				+ ""
 				+ el
 				+ "</style>"
@@ -492,6 +502,7 @@ class MindMapHTMLWriter {
 		if (heading) {
 			fileout.write("</h" + depth + ">" + el);
 		}
+		writeProperties(model);
 
 		// Are the children to be treated as paragraphs?
 
@@ -631,6 +642,33 @@ class MindMapHTMLWriter {
 		// output = HtmlTools.extractHtmlBody(output);
 		// fileout.write(HtmlTools.unicodeToHTMLUnicodeEntity(output));
 		// }
+	}
+
+	/** The node's properties (and totals) as a small two-column table. */
+	private void writeProperties(MindMapNodeModel model) throws IOException {
+		java.util.List rows = freemind.modes.attributes.PropertyRows.of(model,
+				java.util.Locale.getDefault());
+		if (rows.isEmpty()) {
+			return;
+		}
+		fileout.write("<table class=\"props\">" + el);
+		for (int i = 0; i < rows.size(); i++) {
+			freemind.modes.attributes.PropertyRows.Row row = (freemind.modes.attributes.PropertyRows.Row) rows
+					.get(i);
+			String value = saveHTML_escapeUnicodeAndSpecialCharacters(row.value);
+			if (row.type == freemind.modes.attributes.PropertyType.LINK) {
+				value = "<a href=\""
+						+ HtmlTools.unicodeToHTMLUnicodeEntity(row.stored, false)
+								.replace("\"", "&quot;") + "\">" + value + "</a>";
+			}
+			fileout.write("<tr><td class=\"pn\">"
+					+ saveHTML_escapeUnicodeAndSpecialCharacters(row.name)
+					+ "</td><td class=\""
+					+ (row.type == freemind.modes.attributes.PropertyType.NUMBER ? "pv num"
+							: "pv") + (row.total ? " total" : "") + "\">"
+					+ value + "</td></tr>" + el);
+		}
+		fileout.write("</table>" + el);
 	}
 
 	private void writeIcons(MindMapNodeModel model) throws IOException {
