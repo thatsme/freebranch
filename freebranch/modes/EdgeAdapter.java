@@ -25,7 +25,7 @@ import java.awt.Color;
 import freebranch.controller.Controller;
 import freebranch.main.FreeMind;
 import freebranch.main.FreeMindMain;
-import freebranch.main.MapStyle;
+import freebranch.main.MapTheme;
 import freebranch.main.Tools;
 import freebranch.main.XMLElement;
 import freebranch.preferences.FreemindPropertyListener;
@@ -74,12 +74,12 @@ public abstract class EdgeAdapter extends LineAdapter implements MindMapEdge {
 				return getStandardColor();
 			}
 			MindMapNode source = getSource();
-			if (source.isRoot() && MapStyle.isModern()
+			MapTheme theme = MapTheme.of(source);
+			if (source.isRoot() && theme.isModern()
 					&& source.getEdge() instanceof EdgeAdapter
 					&& ((EdgeAdapter) source.getEdge()).getRealColor() == null) {
 				// Each main branch gets its own color.
-				return MapStyle.branchColor(source
-						.getChildPosition(getTarget()));
+				return theme.branchColor(source.getChildPosition(getTarget()));
 			}
 			return source.getEdge().getColor();
 		}
@@ -111,7 +111,10 @@ public abstract class EdgeAdapter extends LineAdapter implements MindMapEdge {
 	public String getStyle() {
 		if (style == null) {
 			if (getTarget().isRoot()) {
-				return getFrame().getProperty(getStandardStylePropertyString());
+				// the map's theme can give the edge style of the whole map
+				String themed = MapTheme.of(getTarget()).edgeStyle();
+				return themed != null ? themed : getFrame().getProperty(
+						getStandardStylePropertyString());
 			}
 			return getSource().getEdge().getStyle();
 		}

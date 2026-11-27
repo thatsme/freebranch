@@ -68,6 +68,7 @@ import freebranch.controller.NodeMotionListener;
 import freebranch.controller.NodeMouseMotionListener;
 import freebranch.main.FreeMind;
 import freebranch.main.MapStyle;
+import freebranch.main.MapTheme;
 import freebranch.main.Resources;
 import freebranch.main.Tools;
 import freebranch.main.Tools.Pair;
@@ -385,7 +386,8 @@ public class MapView extends JPanel implements Printable, Autoscroll {
 
 		initRoot();
 
-		setBackground(standardMapBackgroundColor);
+		mTheme = MapTheme.of(getModel());
+		setBackground(themeBackground());
 		addMouseListener(controller.getMapMouseMotionListener());
 		addMouseMotionListener(controller.getMapMouseMotionListener());
 		addMouseWheelListener(controller.getMapMouseWheelListener());
@@ -448,8 +450,8 @@ public class MapView extends JPanel implements Printable, Autoscroll {
 				} else if (propertyName
 						.equals(FreeMind.RESOURCES_BACKGROUND_COLOR)) {
 					standardMapBackgroundColor = Tools.xmlToColor(newValue);
-					controller.getMapModule().getView()
-							.setBackground(standardMapBackgroundColor);
+					MapView view = controller.getMapModule().getView();
+					view.setBackground(view.themeBackground());
 				} else if (propertyName
 						.equals(FreeMind.RESOURCES_SELECTED_NODE_COLOR)) {
 					standardSelectColor = Tools.xmlToColor(newValue);
@@ -470,6 +472,31 @@ public class MapView extends JPanel implements Printable, Autoscroll {
 			}
 		};
 		Controller.addPropertyChangeListener(propertyChangeListener);
+	}
+
+	/** the theme the node views were made with */
+	private MapTheme mTheme;
+
+	/** The map's background: the theme's, else the standard one. */
+	Color themeBackground() {
+		Color themed = mTheme == null ? null : mTheme.background();
+		return themed != null ? themed : standardMapBackgroundColor;
+	}
+
+	/**
+	 * Applies the map's theme when it changed (also by undo, redo or a
+	 * shared map): shapes, fonts and colors of all node views follow.
+	 */
+	void updateTheme() {
+		MapTheme theme = MapTheme.of(getModel());
+		if (theme == mTheme) {
+			return;
+		}
+		mTheme = theme;
+		setBackground(themeBackground());
+		getRoot().updateAll();
+		revalidate();
+		repaint();
 	}
 
 	public void initRoot() {

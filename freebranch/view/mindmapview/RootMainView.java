@@ -29,7 +29,7 @@ import java.awt.Point;
 import java.awt.RenderingHints;
 
 import freebranch.main.FreeMind;
-import freebranch.main.MapStyle;
+import freebranch.main.MapTheme;
 import freebranch.main.Resources;
 import freebranch.main.Tools;
 
@@ -53,7 +53,7 @@ class RootMainView extends MainView {
 		if (getNodeView().getModel() == null)
 			return;
 
-		if (MapStyle.isModern()) {
+		if (MapTheme.of(getNodeView().getModel()).isModern()) {
 			paintModern(g);
 			super.paint(g);
 			return;
@@ -81,11 +81,12 @@ class RootMainView extends MainView {
 		int inset = getNodeView().getMap().getZoomed(2);
 		int w = getWidth() - 2 * inset - 1;
 		int h = getHeight() - 2 * inset - 1;
-		g.setColor(background != null ? background : MapStyle.rootFill());
+		MapTheme theme = MapTheme.of(getNodeView().getModel());
+		g.setColor(background != null ? background : theme.rootFill());
 		g.fillRoundRect(inset, inset, w, h, h, h);
 		if (getNodeView().isSelected() && !getNodeView().getMap()
 				.isCurrentlyPrinting()) {
-			g.setColor(MapStyle.branchColor(0));
+			g.setColor(theme.branchColor(0));
 			g.setStroke(new BasicStroke(Math.max(1.5f, 2.5f * getNodeView()
 					.getMap().getZoom())));
 			g.drawRoundRect(inset, inset, w, h, h, h);

@@ -39,7 +39,7 @@ import javax.swing.SwingUtilities;
 import freebranch.controller.Controller;
 import freebranch.controller.MenuBar;
 import freebranch.main.HtmlTools;
-import freebranch.main.MapStyle;
+import freebranch.main.MapTheme;
 import freebranch.main.Tools;
 import freebranch.modes.MindMapNode;
 
@@ -170,7 +170,7 @@ public abstract class MainView extends JLabel {
 
 	protected void paintBackground(Graphics2D graphics, Color color) {
 		graphics.setColor(color);
-		if (MapStyle.isModern()) {
+		if (MapTheme.of(getNodeView().getModel()).isModern()) {
 			Object oldAntialias = graphics
 					.getRenderingHint(RenderingHints.KEY_ANTIALIASING);
 			graphics.setRenderingHint(RenderingHints.KEY_ANTIALIASING,

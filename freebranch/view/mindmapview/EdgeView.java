@@ -26,7 +26,7 @@ import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.Stroke;
 
-import freebranch.main.MapStyle;
+import freebranch.main.MapTheme;
 import freebranch.main.Tools;
 import freebranch.modes.EdgeAdapter;
 import freebranch.modes.MindMapEdge;
@@ -81,9 +81,10 @@ public abstract class EdgeView {
 	public Stroke getStroke() {
 		int width = getWidth();
 		if (width == EdgeAdapter.WIDTH_THIN) {
-			if (MapStyle.isModern()) {
+			MapTheme theme = MapTheme.of(getTarget().getModel());
+			if (theme.isModern()) {
 				// Tapered: thick near the root, thinner further out.
-				float w = MapStyle.edgeWidth(getTarget().getModel()
+				float w = theme.edgeWidth(getTarget().getModel()
 						.getNodeLevel()) * getMap().getZoom();
 				return new BasicStroke(Math.max(1f, w), BasicStroke.CAP_ROUND,
 						BasicStroke.JOIN_ROUND);

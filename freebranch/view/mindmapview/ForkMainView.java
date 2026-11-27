@@ -27,7 +27,7 @@ import java.awt.Point;
 import java.awt.RenderingHints;
 import java.util.Iterator;
 
-import freebranch.main.MapStyle;
+import freebranch.main.MapTheme;
 import freebranch.main.Tools;
 import freebranch.modes.EdgeAdapter;
 import freebranch.modes.MindMapEdge;
@@ -119,11 +119,12 @@ class ForkMainView extends MainView {
 	 */
 	private float getTaperedWidth() {
 		MindMapNode model = getNodeView().getModel();
-		if (!MapStyle.isModern()
+		MapTheme theme = MapTheme.of(model);
+		if (!theme.isModern()
 				|| model.getEdge().getWidth() != EdgeAdapter.WIDTH_THIN) {
 			return 0;
 		}
-		return Math.max(1f, MapStyle.edgeWidth(model.getNodeLevel())
+		return Math.max(1f, theme.edgeWidth(model.getNodeLevel())
 				* getNodeView().getMap().getZoom());
 	}
 

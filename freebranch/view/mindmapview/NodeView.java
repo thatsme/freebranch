@@ -56,6 +56,7 @@ import freebranch.main.FreeMind;
 import freebranch.main.FreeMindMain;
 import freebranch.main.HtmlTools;
 import freebranch.main.MapStyle;
+import freebranch.main.MapTheme;
 import freebranch.main.Resources;
 import freebranch.main.Tools;
 import freebranch.modes.MindIcon;
@@ -839,6 +840,10 @@ public class NodeView extends JComponent implements TreeModelListener {
 	}
 
 	void update() {
+		if (isRoot() && map.getRoot() == this) {
+			// the theme is a setting on the root: a change shows up here
+			map.updateTheme();
+		}
 		updateStyle();
 		if (!isContentVisible()) {
 			// not visible at all
@@ -977,7 +982,10 @@ public class NodeView extends JComponent implements TreeModelListener {
 
 	private void updateFont() {
 		Font font = getModel().getFont();
-		font = font == null ? getController().getDefaultFont() : font;
+		// without a font of its own, the node gets the theme's for its level
+		font = font == null ? MapTheme.of(getModel()).font(
+				getModel().getNodeLevel(), getController().getDefaultFont())
+				: font;
 		if (font != null) {
 			mainView.setFont(font);
 		} else {
@@ -1051,7 +1059,8 @@ public class NodeView extends JComponent implements TreeModelListener {
 
 	void updateStyle() {
 		if (mainView != null
-				&& (mainView.getStyle().equals(model.getStyle()) || model
+				&& (mainView.getStyle().equals(
+						NodeViewFactory.getInstance().styleOf(model)) || model
 						.isRoot())) {
 			return;
 		}
@@ -1226,18 +1235,33 @@ public class NodeView extends JComponent implements TreeModelListener {
 
 	public Color getTextColor() {
 		Color color = getModel().getColor();
-		if (!MapStyle.isModern()) {
+		MapTheme theme = MapTheme.of(getModel());
+		if (!theme.isModern()) {
 			return color != null ? color : MapView.standardNodeTextColor;
 		}
 		boolean filledRoot = isRoot() && getModel().getBackgroundColor() == null;
+		Color solid = solidFill(theme);
 		if (color == null) {
-			return filledRoot ? MapStyle.rootText()
+			if (filledRoot) {
+				return theme.rootText();
+			}
+			if (solid != null) {
+				return MapStyle.ensureContrast(Color.WHITE, solid);
+			}
+			return theme.text() != null ? theme.text()
 					: MapView.standardNodeTextColor;
 		}
 		// Stored colors were chosen for some background; keep them readable.
-		Color background = filledRoot ? MapStyle.rootFill()
+		Color background = filledRoot ? theme.rootFill() : solid != null ? solid
 				: backgroundBehindText();
 		return MapStyle.ensureContrast(color, background);
+	}
+
+	/** The fill of a main branch the theme fills with its color, or null. */
+	private Color solidFill(MapTheme pTheme) {
+		return mainView instanceof BubbleMainView
+				&& BubbleMainView.isSolid(getModel(), pTheme) ? getModel()
+				.getEdge().getColor() : null;
 	}
 
 	/** Like getTextBackground(), but safe while the view is not attached. */
@@ -1601,11 +1625,13 @@ public class NodeView extends JComponent implements TreeModelListener {
 	 * on the map.
 	 */
 	public Color getEditorBackground() {
-		if (MapStyle.isModern() && isRoot()
+		MapTheme theme = MapTheme.of(getModel());
+		if (theme.isModern() && isRoot()
 				&& getModel().getBackgroundColor() == null) {
-			return MapStyle.rootFill();
+			return theme.rootFill();
 		}
-		return getTextBackground();
+		Color solid = theme.isModern() ? solidFill(theme) : null;
+		return solid != null ? solid : getTextBackground();
 	}
 
 	/** Text color for editors, readable on getEditorBackground(). */

@@ -68,6 +68,12 @@ User interface
 * New edge style "Elbow" (Format > Edge Styles): horizontal out of the
   parent, vertical, horizontal into the child, with rounded corners.
   Saved as STYLE="horizontal", Freeplane's name for it.
+* Format > Map Theme: the look of a whole map in one click. Modern (the
+  default look), Classic (FreeMind's), Bold (main branches as solid
+  coloured bubbles), Notebook (paper background, serif headings),
+  Blueprint (dark blue, monospaced headings, elbow lines) and Pastel (soft
+  bubbles). New nodes follow the theme; formatting set on a node wins. The
+  theme is saved in the map (map:theme), undoable and shared.
 * macOS: the shortcuts use Cmd instead of Ctrl (Cmd+Z, Cmd+C,
   Cmd+Shift+P...), redo is Cmd+Shift+Z. Combinations macOS uses itself
   stay with Ctrl (Cmd+Q, Cmd+H, Cmd+Space, Cmd+Option+M, Cmd+F-keys).

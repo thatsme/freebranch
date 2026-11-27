@@ -29,6 +29,7 @@ import java.awt.RenderingHints;
 import java.awt.Stroke;
 
 import freebranch.main.MapStyle;
+import freebranch.main.MapTheme;
 import freebranch.main.Tools;
 import freebranch.modes.MindMapNode;
 
@@ -56,7 +57,7 @@ class BubbleMainView extends MainView {
 		if (model == null)
 			return;
 
-		if (MapStyle.isModern()) {
+		if (MapTheme.of(model).isModern()) {
 			paintModern(g, nodeView, model);
 			super.paint(g);
 			return;
@@ -88,11 +89,12 @@ class BubbleMainView extends MainView {
 				RenderingHints.VALUE_ANTIALIAS_ON);
 		Color edgeColor = model.getEdge().getColor();
 		Color fill = model.getBackgroundColor();
+		MapTheme theme = MapTheme.of(model);
 		if (nodeView.useSelectionColors()) {
 			fill = nodeView.getSelectedColor();
 		} else if (fill == null) {
-			fill = MapStyle.tint(edgeColor, nodeView.getMap().getBackground(),
-					MapStyle.isDark() ? 0.22f : 0.12f);
+			fill = isSolid(model, theme) ? edgeColor : MapStyle.tint(edgeColor,
+					nodeView.getMap().getBackground(), theme.bubbleTint());
 		}
 		int arc = nodeView.getMap().getZoomed(14);
 		g.setColor(fill);
@@ -103,6 +105,12 @@ class BubbleMainView extends MainView {
 				.getZoom())));
 		g.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1, arc, arc);
 		g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, oldAntialias);
+	}
+
+	/** A main branch filled with its own color (themes like "Bold"). */
+	static boolean isSolid(MindMapNode pModel, MapTheme pTheme) {
+		return pTheme.isSolidLevelOne() && pModel.getNodeLevel() == 1
+				&& pModel.getBackgroundColor() == null;
 	}
 
 	public void paintSelected(Graphics2D graphics) {

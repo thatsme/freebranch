@@ -95,10 +95,13 @@ public final class MapSettings {
 	 * attribute controller, so it can be undone.
 	 */
 	public static void set(MindMap map, String key, String value) {
-		NodeAttributeTableModel attributes = rootAttributes(map);
-		if (attributes == null) {
+		if (map == null || map.getRootNode() == null) {
 			return;
 		}
+		// a root without properties has only a shared empty table: create
+		// its own before adding the first setting
+		map.getRootNode().createAttributeTableModel();
+		NodeAttributeTableModel attributes = rootAttributes(map);
 		int row = row(attributes, key);
 		boolean empty = value == null || value.trim().isEmpty();
 		if (row >= 0) {

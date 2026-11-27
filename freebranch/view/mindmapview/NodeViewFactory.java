@@ -19,6 +19,8 @@
 
 package freebranch.view.mindmapview;
 
+import freebranch.main.MapTheme;
+
 import java.awt.Component;
 import java.awt.Container;
 import java.awt.Dimension;
@@ -190,13 +192,28 @@ class NodeViewFactory {
 		return newView;
 	}
 
+	/**
+	 * The style a node is drawn with: its own, else the map theme's for its
+	 * level, else the inherited or default one.
+	 */
+	String styleOf(MindMapNode model) {
+		if (!model.hasStyle()) {
+			String themed = MapTheme.of(model).nodeStyle(model.getNodeLevel());
+			if (themed != null) {
+				return themed;
+			}
+		}
+		return model.getStyle();
+	}
+
 	MainView newMainView(MindMapNode model) {
 		if (model.isRoot()) {
 			return new RootMainView();
 		}
-		if (model.getStyle().equals(MindMapNode.STYLE_FORK)) {
+		String style = styleOf(model);
+		if (style.equals(MindMapNode.STYLE_FORK)) {
 			return new ForkMainView();
-		} else if (model.getStyle().equals(MindMapNode.STYLE_BUBBLE)) {
+		} else if (style.equals(MindMapNode.STYLE_BUBBLE)) {
 			return new BubbleMainView();
 		} else {
 			System.err.println("Tried to create a NodeView of unknown Style.");
