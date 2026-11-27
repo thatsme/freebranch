@@ -104,7 +104,8 @@ public class ExportHook extends ModeControllerHookAdapter {
 		return chosenFile;
 	}
 
-	public static class ImageFilter extends FileFilter {
+	public static class ImageFilter extends FileFilter implements
+			freemind.modes.FileExtensionFilter {
 		private String type;
 		private final String description;
 
@@ -123,6 +124,10 @@ public class ExportHook extends ModeControllerHookAdapter {
 
 		public String getDescription() {
 			return description == null ? type : description;
+		}
+
+		public String[] getExtensions() {
+			return new String[] { type };
 		}
 	}
 

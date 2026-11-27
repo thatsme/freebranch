@@ -49,15 +49,6 @@ public class TransformTest extends FreeMindTestBase {
 	public TransformTest() throws IOException {
 	}
 
-	public void testExportHtml() throws Exception {
-		String mapFileToBeExported = TESTMAP_MM;
-		String destinationFileName = "/tmp/test1.html";
-		Properties properties = getProperties(EXPORT_WITH_XSLT_XML,
-				"accessories/plugins/ExportWithXSLT_HTML.properties");
-		doExportWithExportPlugin(mapFileToBeExported, destinationFileName,
-				properties);
-	}
-
 	public void testExportHtmlWithImage() throws Exception {
 		String mapFileToBeExported = TESTMAP_MM;
 		String destinationFileName = "/tmp/test2.html";

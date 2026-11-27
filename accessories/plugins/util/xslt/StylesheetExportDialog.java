@@ -101,7 +101,10 @@ public class StylesheetExportDialog extends JDialog {
 	private final MindMap mMap;
 	private final File mFolder;
 	private final JComboBox<Entry> mStylesheets = new JComboBox<>();
+	/** The file name only; the folder is mTargetDir (no paths on screen). */
 	private final JTextField mTarget = new JTextField(32);
+	private File mTargetDir;
+	private final JLabel mFolderLabel = new JLabel(" ");
 	private final JButton mCopy;
 	/** True while the target name follows the chosen stylesheet. */
 	private boolean mTargetSuggested = true;
@@ -191,16 +194,21 @@ public class StylesheetExportDialog extends JDialog {
 		c.weightx = 0;
 		c.insets = new Insets(4, 0, 4, 0);
 		form.add(browseTarget, c);
+		mFolderLabel.setForeground(UIManager.getColor("Label.disabledForeground"));
+		c.gridx = 1;
+		c.gridy = 3;
+		c.insets = new Insets(0, 2, 0, 0);
+		form.add(mFolderLabel, c);
 
+		// no paths shown: they contain the user's name
 		JLabel hint = new JLabel("<html><body style='width:430px'>"
-				+ MessageFormat.format(text("stylesheet_export_hint"),
-						escape(mFolder.getPath())) + "</body></html>");
+				+ text("stylesheet_export_hint") + "</body></html>");
 		hint.setForeground(UIManager.getColor("Label.disabledForeground"));
 		hint.setFont(hint.getFont().deriveFont(hint.getFont().getSize2D() - 1f));
 		c.gridx = 0;
-		c.gridy = 3;
+		c.gridy = 4;
 		c.gridwidth = 3;
-		c.insets = new Insets(8, 0, 0, 0);
+		c.insets = new Insets(10, 0, 0, 0);
 		form.add(hint, c);
 
 		JButton export = new JButton(text("stylesheet_export_export"));
@@ -320,10 +328,37 @@ public class StylesheetExportDialog extends JDialog {
 						.getParentFile() : new File(System.getProperty("user.home"));
 		String base = mMap != null && mMap.getFile() != null ? mMap.getFile()
 				.getName().replaceFirst("\\.mm$", "") : "map";
+		mTargetDir = folder;
 		mSettingTarget = true;
-		mTarget.setText(new File(folder, base + "." + extension(e)).getPath());
+		mTarget.setText(base + "." + extension(e));
 		mSettingTarget = false;
 		mTargetSuggested = true;
+		updateFolderLabel();
+	}
+
+	/** "in folder: <name>": only the folder's own name, never the path. */
+	private void updateFolderLabel() {
+		String name;
+		if (mTargetDir == null) {
+			name = "";
+		} else if (mTargetDir.equals(new File(System.getProperty("user.home")))) {
+			name = text("stylesheet_export_home");
+		} else {
+			name = mTargetDir.getName().isEmpty() ? mTargetDir.getPath()
+					: mTargetDir.getName();
+		}
+		mFolderLabel.setText(MessageFormat.format(text("stylesheet_export_in"),
+				name));
+	}
+
+	/** The file to write: the typed name in the chosen folder. */
+	private File target() {
+		String name = mTarget.getText().trim();
+		File typed = new File(name);
+		if (typed.isAbsolute() || mTargetDir == null) {
+			return typed;
+		}
+		return new File(mTargetDir, name);
 	}
 
 	private static final Pattern OUTPUT_METHOD = Pattern
@@ -359,9 +394,10 @@ public class StylesheetExportDialog extends JDialog {
 	}
 
 	private void browseStylesheet() {
-		JFileChooser chooser = new JFileChooser(mFolder);
-		chooser.setFileFilter(new FileNameExtensionFilter("XSLT (*.xsl, *.xslt)",
-				"xsl", "xslt"));
+		freemind.modes.FreeMindFileDialog chooser = mController
+				.getFileChooser(new freemind.main.ExampleFileFilter(
+						new String[] { "xsl", "xslt" }, "XSLT"));
+		chooser.setCurrentDirectory(mFolder);
 		if (chooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
 			File f = chooser.getSelectedFile();
 			for (int i = 0; i < mStylesheets.getItemCount(); i++) {
@@ -379,12 +415,21 @@ public class StylesheetExportDialog extends JDialog {
 	}
 
 	private void browseTarget() {
-		File current = new File(mTarget.getText().trim());
-		JFileChooser chooser = new JFileChooser(current.getParentFile());
+		File current = target();
+		freemind.modes.FreeMindFileDialog chooser = mController
+				.getFileChooser(null);
+		if (current.getParentFile() != null) {
+			chooser.setCurrentDirectory(current.getParentFile());
+		}
 		chooser.setSelectedFile(current);
 		if (chooser.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
-			mTarget.setText(chooser.getSelectedFile().getPath());
+			File chosen = chooser.getSelectedFile();
+			mTargetDir = chosen.getParentFile();
+			mSettingTarget = true;
+			mTarget.setText(chosen.getName());
+			mSettingTarget = false;
 			mTargetSuggested = false;
+			updateFolderLabel();
 		}
 	}
 
@@ -392,8 +437,7 @@ public class StylesheetExportDialog extends JDialog {
 		try {
 			Desktop.getDesktop().open(mFolder);
 		} catch (Exception e) {
-			JOptionPane.showMessageDialog(this, mFolder.getPath(), getTitle(),
-					JOptionPane.INFORMATION_MESSAGE);
+			freemind.main.Resources.getInstance().logException(e);
 		}
 	}
 
@@ -417,18 +461,17 @@ public class StylesheetExportDialog extends JDialog {
 		}
 		fill(copy.getAbsolutePath());
 		JOptionPane.showMessageDialog(this, MessageFormat.format(
-				text("stylesheet_export_copied"), copy.getPath()), getTitle(),
+				text("stylesheet_export_copied"), copy.getName()), getTitle(),
 				JOptionPane.INFORMATION_MESSAGE);
 		openFolder();
 	}
 
 	private void export() {
 		Entry e = selected();
-		String path = mTarget.getText().trim();
-		if (e == null || path.isEmpty()) {
+		if (e == null || mTarget.getText().trim().isEmpty()) {
 			return;
 		}
-		File target = new File(path);
+		File target = target();
 		if (target.exists()
 				&& JOptionPane.showConfirmDialog(this, MessageFormat.format(
 						text("stylesheet_export_overwrite"), target.getName()),

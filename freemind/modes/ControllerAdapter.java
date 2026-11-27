@@ -848,7 +848,10 @@ public abstract class ControllerAdapter implements ModeController,
 	 */
 	public FreeMindFileDialog getFileChooser(FileFilter filter) {
 		FreeMindFileDialog chooser;
-		if (!Tools.isMacOsX()) {
+		if (!"false".equals(getFrame().getProperty("native_file_dialog"))) {
+			// the system's own Open/Save dialogs (Windows, macOS, Linux)
+			chooser = new FreeMindSystemFileDialog();
+		} else if (!Tools.isMacOsX()) {
 			chooser = new FreeMindJFileDialog();
 		} else {
 			// only for mac

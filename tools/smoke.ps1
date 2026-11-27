@@ -118,7 +118,10 @@ if ($Capture) {
   $hwnd = [IntPtr]::Zero
   foreach ($id in @(Get-OwnJavaIds)) {
     foreach ($h in [W]::Visible([uint32]$id)) {
-      if ([W]::Title($h) -like $Capture) { $hwnd = $h }
+      $t = [W]::Title($h)
+      if ($t) { "window: $t" }
+      # windows come topmost first: take the first match
+      if ($hwnd -eq [IntPtr]::Zero -and $t -like $Capture) { $hwnd = $h }
     }
   }
   if ($hwnd -eq [IntPtr]::Zero) { Stop-OwnJava; throw "No window like '$Capture'" }

@@ -5,19 +5,6 @@
 		<plugin_menu location="menu_bar/file/export/other/exportXslt"/>
 		<plugin_property name="file_type" value="user"/>
 	</plugin_action>
-	<plugin_action documentation="%accessories/plugins/ExportWithXSLT_HTML.properties_documentation" name="%accessories/plugins/ExportWithXSLT_HTML.properties_name" base="freemind.extensions.ModeControllerHookAdapter" label="accessories/plugins/ExportWithXSLT_HTML.properties" class_name="accessories.plugins.ExportWithXSLT">
-		<plugin_mode class_name="freemind.modes.mindmapmode"/>
-		<plugin_menu location="menu_bar/file/export/html/exportHTML_II"/>
-		<plugin_property name="file_type" value="html"/>
-		<plugin_property name="file_description" value="%accessories/plugins/ExportWithXSLT_Applet.properties_webpage"/>
-		<plugin_property name="xslt_file" value="accessories/toxhtml.xsl"/>
-		<plugin_property name="create_dir" value="true"/>
-		<plugin_property name="files_to_copy" value="marktree.js,minus.png,plus.png,ilink.png,treestyles.css,map_location.png"/>
-		<plugin_property name="file_prefix" value="accessories/"/>
-		<plugin_property name="copy_icons" value="true"/>
-		<plugin_property name="load_file" value="true"/>
-		<plugin_property name="create_html_linked_image" value="false"/>
-	</plugin_action>
 	<plugin_action documentation="%accessories/plugins/ExportWithXSLT_HTML3.properties_documentation" name="%accessories/plugins/ExportWithXSLT_HTML3.properties_name" base="freemind.extensions.ModeControllerHookAdapter" label="accessories/plugins/ExportWithXSLT_HTML3.properties" class_name="accessories.plugins.ExportWithXSLT">
 		<plugin_mode class_name="freemind.modes.mindmapmode"/>
 		<plugin_menu location="menu_bar/file/export/html/exportHTML_III"/>
@@ -40,6 +27,26 @@
 		<plugin_property name="xslt_file" value="accessories/ticket-report.xsl"/>
 		<plugin_property name="embed_images" value="true"/>
 		<plugin_property name="load_file" value="true"/>
+		<plugin_property name="create_dir" value="false"/>
+		<plugin_property name="create_html_linked_image" value="false"/>
+	</plugin_action>
+	<plugin_action documentation="%accessories/plugins/ExportCsv.properties_documentation" name="%accessories/plugins/ExportCsv.properties_name" base="freemind.extensions.ModeControllerHookAdapter" label="accessories/plugins/ExportCsv.properties" class_name="accessories.plugins.ExportWithXSLT">
+		<plugin_mode class_name="freemind.modes.mindmapmode"/>
+		<plugin_menu location="menu_bar/file/export/other/exportCsv"/>
+		<plugin_property name="file_type" value="csv"/>
+		<plugin_property name="file_description" value="CSV (*.csv)"/>
+		<plugin_property name="xslt_file" value="accessories/mm2csv.xsl"/>
+		<plugin_property name="load_file" value="false"/>
+		<plugin_property name="create_dir" value="false"/>
+		<plugin_property name="create_html_linked_image" value="false"/>
+	</plugin_action>
+	<plugin_action documentation="%accessories/plugins/ExportOpml.properties_documentation" name="%accessories/plugins/ExportOpml.properties_name" base="freemind.extensions.ModeControllerHookAdapter" label="accessories/plugins/ExportOpml.properties" class_name="accessories.plugins.ExportWithXSLT">
+		<plugin_mode class_name="freemind.modes.mindmapmode"/>
+		<plugin_menu location="menu_bar/file/export/other/exportOpml"/>
+		<plugin_property name="file_type" value="opml"/>
+		<plugin_property name="file_description" value="OPML (*.opml)"/>
+		<plugin_property name="xslt_file" value="accessories/mm2opml.xsl"/>
+		<plugin_property name="load_file" value="false"/>
 		<plugin_property name="create_dir" value="false"/>
 		<plugin_property name="create_html_linked_image" value="false"/>
 	</plugin_action>

@@ -51,7 +51,7 @@ public class PropertyExportTests extends FreeMindTestBase {
 	static final File MAP = new File("tests/freemind/properties.mm");
 
 	/** Stylesheet exports, as in File > Export and Export with XSLT. */
-	static final String[] XSLT = { "toxhtml.xsl", "freemind2html.xsl",
+	static final String[] XSLT = { "freemind2html.xsl",
 			"mm2oowriter.xsl", "mm2ooimpress.xsl",
 			"mm2csv.xsl", "mm2text.xsl", "mm2opml.xsl",
 			"mm2latex.xsl", "mm2latexartcl.xsl", "mm2latexbook.xsl",

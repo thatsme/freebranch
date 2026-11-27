@@ -81,7 +81,14 @@ import javax.swing.filechooser.FileFilter;
  * @version 1.14 01/23/03
  * @author Jeff Dinkins
  */
-public class ExampleFileFilter extends FileFilter {
+public class ExampleFileFilter extends FileFilter implements
+		freemind.modes.FileExtensionFilter {
+
+	/** The accepted extensions (for native file dialogs). */
+	public String[] getExtensions() {
+		return (String[]) filters.keySet().toArray(new String[0]);
+	}
+
 
 	private static String TYPE_UNKNOWN = "Type Unknown";
 	private static String HIDDEN_FILE = "Hidden File";

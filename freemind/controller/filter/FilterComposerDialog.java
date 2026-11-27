@@ -329,7 +329,12 @@ public class FilterComposerDialog extends JDialog {
 		}
 	}
 
-	static private class MindMapFilterFileFilter extends FileFilter {
+	static private class MindMapFilterFileFilter extends FileFilter implements
+			freemind.modes.FileExtensionFilter {
+		public String[] getExtensions() {
+			return new String[] { FilterController.FREEMIND_FILTER_EXTENSION_WITHOUT_DOT };
+		}
+
 		static FileFilter filter = new MindMapFilterFileFilter();
 
 		public boolean accept(File f) {

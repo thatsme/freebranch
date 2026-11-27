@@ -1216,16 +1216,13 @@ public class MindMapController extends ControllerAdapter implements
 		}
 
 		public void actionPerformed(ActionEvent e) {
-			// from
-			// https://sourceforge.net/tracker2/?func=detail&atid=307118&aid=1789765&group_id=7118
-			if (getMap().getFile() == null) {
-				JOptionPane.showMessageDialog(getFrame().getContentPane(),
-						getText("map_not_saved"), "FreeMind",
-						JOptionPane.WARNING_MESSAGE);
+			// ask where to save, like the other exports
+			File file = freemind.extensions.ExportHook.chooseImageFile("html",
+					"HTML", null, c);
+			if (file == null) {
 				return;
 			}
 			try {
-				File file = new File(c.getMindMapMapModel().getFile() + ".html");
 				saveHTML((MindMapNodeModel) c.getMindMapMapModel().getRoot(),
 						file);
 				loadURL(file.toString());
@@ -1244,21 +1241,22 @@ public class MindMapController extends ControllerAdapter implements
 		}
 
 		public void actionPerformed(ActionEvent e) {
-			File mindmapFile = getMap().getFile();
-			if (mindmapFile == null) {
-				JOptionPane.showMessageDialog(getFrame().getContentPane(),
-						getText("map_not_saved"), "FreeMind",
-						JOptionPane.WARNING_MESSAGE);
+			// ask where to save; the branch name is proposed
+			String branch = getSelected().getPlainTextContent()
+					.replaceAll("[\\\\/:*?\"<>|\\s]+", " ").trim();
+			if (branch.length() > 40) {
+				branch = branch.substring(0, 40).trim();
+			}
+			File file = freemind.extensions.ExportHook.chooseImageFile("html",
+					"HTML", branch.isEmpty() ? null : "-" + branch, c);
+			if (file == null) {
 				return;
 			}
 			try {
-				File file = File.createTempFile(
-						mindmapFile.getName().replace(
-								FreeMindCommon.FREEMIND_FILE_EXTENSION, "_"),
-						".html", mindmapFile.getParentFile());
 				saveHTML((MindMapNodeModel) getSelected(), file);
 				loadURL(file.toString());
 			} catch (IOException ex) {
+				freemind.main.Resources.getInstance().logException(ex);
 			}
 		}
 	}
@@ -1393,7 +1391,12 @@ public class MindMapController extends ControllerAdapter implements
 	 * // Nonaction classes //
 	 * ________________________________________________________________________
 	 */
-	private class MindMapFilter extends FileFilter {
+	private class MindMapFilter extends FileFilter implements
+			freemind.modes.FileExtensionFilter {
+		public String[] getExtensions() {
+			return new String[] { freemind.main.FreeMindCommon.FREEMIND_FILE_EXTENSION_WITHOUT_DOT };
+		}
+
 		public boolean accept(File f) {
 			if (f.isDirectory())
 				return true;
