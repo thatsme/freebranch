@@ -106,6 +106,18 @@ Features
   File > Export then shows "Report: name" for that map only. The Using
   XSLT dialog sets it ("Use as this map's report"). The fixed Service
   ticket report menu entry is gone; the example map names its report.
+* Shared maps on the local network (Tools > Collaboration): "Share this
+  map on the network" (name and password) and "Join a shared map" (shares
+  found on the network, or an invitation code, e.g. over a VPN). Edits
+  appear live on every copy; the host puts them in one order and copies
+  that drift (two people changing the same node at the same moment) are
+  refreshed from the host. Each participant's selected node shows a dot
+  in their color; the tab says "shared (n people)". Everything sent is
+  encrypted (AES-256-GCM, key from the password); the password itself is
+  never sent. Replaces the old socket collaboration plugin.
+* Each running FreeMind has its own unique id (a random UUID made at
+  start), used to tell participants apart.
+* Unsaved maps keep their name (they were renumbered on every update).
 * Fixed: CSV export did not quote text with commas; text export lost
   characters outside Latin-1; LaTeX exports wrote &amp; for &.
 * Retired exports: TaskCoach, XBEL bookmarks, TWiki and two duplicate

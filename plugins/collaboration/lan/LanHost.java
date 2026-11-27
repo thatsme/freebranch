@@ -1,0 +1,330 @@
+/*FreeMind - A Program for creating and viewing Mindmaps
+ *Copyright (C) 2000-2026  Joerg Mueller, Daniel Polansky, Christian Foltin and others.
+ *
+ *See COPYING for Details
+ *
+ *This program is free software; you can redistribute it and/or
+ *modify it under the terms of the GNU General Public License
+ *as published by the Free Software Foundation; either version 2
+ *of the License, or (at your option) any later version.
+ *
+ *This program is distributed in the hope that it will be useful,
+ *but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *GNU General Public License for more details.
+ *
+ *You should have received a copy of the GNU General Public License
+ *along with this program; if not, write to the Free Software
+ *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+package plugins.collaboration.lan;
+
+import java.io.IOException;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.util.Arrays;
+import java.util.Base64;
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
+
+import javax.swing.SwingUtilities;
+import javax.swing.Timer;
+
+import freemind.controller.Controller;
+import freemind.modes.mindmapmode.MindMapController;
+
+/**
+ * The host of a shared map: accepts guests (who must know the password),
+ * puts every edit in one order (a sequence number) and sends it to all,
+ * announces the share on the local network and regularly sends a
+ * fingerprint of the map so guests can tell when their copy drifted.
+ */
+public final class LanHost extends LanSession {
+
+	public static final int FIRST_PORT = 47701;
+	static final String PROTOCOL = "1";
+
+	private final ServerSocket mServer;
+	private final byte[] mSalt = LanCrypto.random(LanCrypto.SALT_LENGTH);
+	private final LanCrypto mCrypto;
+	private final String mShareId = Long.toHexString(new java.util.Random()
+			.nextLong());
+	private final String mTitle;
+	private final List<LanConnection> mGuests = new CopyOnWriteArrayList<>();
+	private Runnable mStopAnnouncing;
+	private final Timer mCheck;
+	private long mSeq;
+	private int mNextColor = 1;
+	private volatile boolean mStopped;
+
+	/** Starts sharing the controller's map (EDT). */
+	public LanHost(MindMapController controller, String myName,
+			char[] password, String title) throws Exception {
+		super(controller.getController(), freemind.main.InstanceId.get(),
+				myName);
+		mTitle = title;
+		mCrypto = new LanCrypto(password, mSalt);
+		mServer = openServer();
+		mPeople.put(mMyId, new Person(mMyId, myName, LanSession.COLORS[0]
+				.getRGB(), true));
+		bind(controller);
+		mStopAnnouncing = LanDiscovery.announce(mShareId, title, myName,
+				getPort());
+		Thread.ofVirtual().name("lan-accept").start(this::acceptLoop);
+		mCheck = new Timer(5000, e -> sendCheck());
+		mCheck.start();
+	}
+
+	/**
+	 * The listening socket on the first free port from FIRST_PORT. The
+	 * system property freemind.lan.bind limits it to one address (tests use
+	 * 127.0.0.1: no firewall question, no other computer).
+	 */
+	private static ServerSocket openServer() throws IOException {
+		String bind = System.getProperty("freemind.lan.bind");
+		java.net.InetAddress address = bind == null ? null
+				: java.net.InetAddress.getByName(bind);
+		for (int port = FIRST_PORT; port < FIRST_PORT + 20; port++) {
+			try {
+				return new ServerSocket(port, 50, address);
+			} catch (IOException e) {
+				// in use: try the next
+			}
+		}
+		return new ServerSocket(0, 50, address);
+	}
+
+	public int getPort() {
+		return mServer.getLocalPort();
+	}
+
+	public String invitationCode() {
+		return LanDiscovery.invitationCode(getPort());
+	}
+
+	public boolean isHost() {
+		return true;
+	}
+
+	// ------------------------------------------------------------------
+	// guests joining (accept thread, one virtual thread per guest)
+
+	private void acceptLoop() {
+		while (!mStopped) {
+			try {
+				Socket socket = mServer.accept();
+				Thread.ofVirtual().name("lan-join").start(() -> handshake(
+						socket));
+			} catch (IOException e) {
+				if (!mStopped) {
+					freemind.main.Resources.getInstance().logException(e);
+				}
+				return;
+			}
+		}
+	}
+
+	private void handshake(Socket socket) {
+		LanConnection c = null;
+		try {
+			socket.setSoTimeout(20000);
+			c = new LanConnection(socket);
+			byte[] challenge = LanCrypto.random(16);
+			Base64.Encoder b64 = Base64.getEncoder();
+			c.sendNow(new LanMessage(LanMessage.HELLO).put("protocol",
+					PROTOCOL).put("salt", b64.encodeToString(mSalt)).put(
+					"challenge", b64.encodeToString(challenge)).put("title",
+					mTitle), false);
+			c.setCrypto(mCrypto);
+			LanMessage join;
+			try {
+				join = c.readNow(false);
+			} catch (java.security.GeneralSecurityException wrongPassword) {
+				c.setCrypto(null);
+				c.sendNow(new LanMessage(LanMessage.DENIED), false);
+				c.close(null);
+				return;
+			}
+			if (!LanMessage.JOIN.equals(join.type)
+					|| !Arrays.equals(challenge, Base64.getDecoder().decode(
+							join.get("challenge")))) {
+				c.close(null);
+				return;
+			}
+			socket.setSoTimeout(0);
+			final LanConnection connection = c;
+			final String name = join.get("name").isEmpty() ? "?" : join
+					.get("name");
+			final String instance = join.get("id");
+			// the snapshot and the order of edits belong to the Swing thread
+			SwingUtilities.invokeAndWait(() -> welcome(connection, name,
+					instance));
+		} catch (Exception e) {
+			if (c != null) {
+				c.close(e);
+			}
+		}
+	}
+
+	/** Adds a guest and sends the map (EDT). */
+	private void welcome(LanConnection c, String name, String instance) {
+		if (mStopped || mMap == null) {
+			c.close(null);
+			return;
+		}
+		// the guest's own FreeMind instance id (unique per running FreeMind)
+		String id = instance == null || instance.isEmpty() ? java.util.UUID
+				.randomUUID().toString() : instance;
+		if (mPeople.containsKey(id)) {
+			// the same FreeMind joining twice
+			id = id + "-" + Long.toHexString(System.nanoTime());
+		}
+		int color = LanSession.COLORS[mNextColor++ % LanSession.COLORS.length]
+				.getRGB();
+		Person person = new Person(id, name, color, false);
+		c.attachment = person;
+		mPeople.put(id, person);
+		try {
+			// queued: written by the connection's own thread, in order
+			// before any edit that follows
+			c.send(new LanMessage(LanMessage.WELCOME).put("id", id).put(
+					"seq", mSeq).put("title", mTitle).put("map", mapXml())
+					.put("people", encodePeople(mPeople.values())));
+		} catch (Exception e) {
+			mPeople.remove(id);
+			c.close(e);
+			return;
+		}
+		mGuests.add(c);
+		c.start(new LanConnection.Listener() {
+			public void received(LanConnection connection, LanMessage message) {
+				SwingUtilities.invokeLater(() -> fromGuest(connection, message));
+			}
+
+			public void closed(LanConnection connection, Exception cause) {
+				SwingUtilities.invokeLater(() -> guestLeft(connection));
+			}
+		});
+		peopleChanged();
+		mMain.getFrame().out(java.text.MessageFormat.format(mMain
+				.getResourceString("lan_joined"), name));
+	}
+
+	// ------------------------------------------------------------------
+	// messages (EDT)
+
+	private void fromGuest(LanConnection c, LanMessage m) {
+		Person who = (Person) c.attachment;
+		if (who == null || mStopped) {
+			return;
+		}
+		switch (m.type) {
+		case LanMessage.EDIT:
+			if (apply(m.get("do"), m.get("undo"))) {
+				broadcast(new LanMessage(LanMessage.ACTION).put("seq", ++mSeq)
+						.put("author", who.id).put("do", m.get("do")).put(
+								"undo", m.get("undo")), null);
+			}
+			break;
+		case LanMessage.PRESENCE:
+			showPresence(who.id, m.get("node"));
+			broadcast(new LanMessage(LanMessage.PRESENCE).put("id", who.id)
+					.put("node", m.get("node")), c);
+			break;
+		case LanMessage.RESYNC:
+			try {
+				c.send(new LanMessage(LanMessage.SNAPSHOT).put("seq", mSeq)
+						.put("map", mapXml()));
+			} catch (Exception e) {
+				freemind.main.Resources.getInstance().logException(e);
+			}
+			break;
+		case LanMessage.BYE:
+			c.close(null);
+			break;
+		default:
+		}
+	}
+
+	private void guestLeft(LanConnection c) {
+		if (!mGuests.remove(c)) {
+			return;
+		}
+		Person who = (Person) c.attachment;
+		if (who != null && !mStopped) {
+			showPresence(who.id, null);
+			mPeople.remove(who.id);
+			peopleChanged();
+			mMain.getFrame().out(java.text.MessageFormat.format(mMain
+					.getResourceString("lan_left"), who.name));
+		}
+	}
+
+	private void peopleChanged() {
+		broadcast(new LanMessage(LanMessage.PEOPLE).put("people",
+				encodePeople(mPeople.values())), null);
+		updateTitle();
+	}
+
+	private void broadcast(LanMessage m, LanConnection except) {
+		for (LanConnection c : mGuests) {
+			if (c != except) {
+				c.send(m);
+			}
+		}
+	}
+
+	protected void localEdit(String doXml, String undoXml) {
+		broadcast(new LanMessage(LanMessage.ACTION).put("seq", ++mSeq).put(
+				"author", mMyId).put("do", doXml).put("undo", undoXml), null);
+	}
+
+	protected void selected(String nodeId) {
+		broadcast(new LanMessage(LanMessage.PRESENCE).put("id", mMyId).put(
+				"node", nodeId), null);
+	}
+
+	private void sendCheck() {
+		if (mMap != null && !mGuests.isEmpty()) {
+			broadcast(new LanMessage(LanMessage.CHECK).put("seq", mSeq).put(
+					"hash", fingerprint()), null);
+		}
+	}
+
+	// ------------------------------------------------------------------
+	// ending
+
+	public void leave() {
+		if (mStopped) {
+			return;
+		}
+		mStopped = true;
+		markEnded();
+		mCheck.stop();
+		if (mStopAnnouncing != null) {
+			mStopAnnouncing.run();
+		}
+		for (LanConnection c : mGuests) {
+			c.send(new LanMessage(LanMessage.BYE));
+			c.closeAfterSending();
+		}
+		mGuests.clear();
+		try {
+			mServer.close();
+		} catch (IOException e) {
+			// closed
+		}
+		mPeople.clear();
+		unbind();
+	}
+
+	/** For tests and the dialog: how many guests are connected. */
+	public int guestCount() {
+		return mGuests.size();
+	}
+
+	Controller controller() {
+		return mMain;
+	}
+}

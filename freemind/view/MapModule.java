@@ -62,7 +62,8 @@ public class MapModule {
 	public void rename() {
 		if (getModel().toString() != null) {
 			name = getModel().toString();
-		} else {
+		} else if (name == null) {
+			// an unsaved map keeps its name (was renumbered on every update)
 			name = mode.getController().getFrame().getResourceString("mindmap")
 					+ unnamedMapsNumber++;
 		}

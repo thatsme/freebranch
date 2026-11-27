@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- Shared maps on the local network (Tools > Collaboration). -->
+<plugin label="/collaboration/lan/lan">
+	<plugin_classpath jar="collaboration/lan/lan_plugin.jar"/>
+	<plugin_registration class_name="plugins.collaboration.lan.LanRegistration" isPluginBase="true">
+		<plugin_mode class_name="freemind.modes.mindmapmode"/>
+	</plugin_registration>
+	<plugin_action
+		documentation="%plugins/collaboration/lan/share.description"
+		name="%plugins/collaboration/lan/share.name"
+		base="freemind.extensions.ModeControllerHookAdapter"
+		label="plugins/collaboration/lan/share"
+		class_name="plugins.collaboration.lan.LanCollaboration">
+		<plugin_mode class_name="freemind.modes.mindmapmode"/>
+		<plugin_menu location="menu_bar/extras/first/collaboration/lan_share"/>
+		<plugin_property name="command" value="share"/>
+	</plugin_action>
+	<plugin_action
+		documentation="%plugins/collaboration/lan/join.description"
+		name="%plugins/collaboration/lan/join.name"
+		base="freemind.extensions.ModeControllerHookAdapter"
+		label="plugins/collaboration/lan/join"
+		class_name="plugins.collaboration.lan.LanCollaboration">
+		<plugin_mode class_name="freemind.modes.mindmapmode"/>
+		<plugin_menu location="menu_bar/extras/first/collaboration/lan_join"/>
+		<plugin_property name="command" value="join"/>
+	</plugin_action>
+</plugin>

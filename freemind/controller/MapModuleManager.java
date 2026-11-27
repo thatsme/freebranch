@@ -31,6 +31,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedList;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Vector;
@@ -419,7 +420,13 @@ public class MapModuleManager {
 		// check, if already present:
 		String extension = "";
 		int count = 1;
-		List mapKeys = getMapKeys();
+		// names of the other maps (its own current name is no conflict)
+		List mapKeys = new ArrayList();
+		for (Object o : mapModuleVector) {
+			if (o != newOrChangedMapModule) {
+				mapKeys.add(((MapModule) o).getDisplayName());
+			}
+		}
 		while (mapKeys.contains(key + extension)) {
 			extension = "<" + (++count) + ">";
 		}

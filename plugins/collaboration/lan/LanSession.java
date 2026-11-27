@@ -1,0 +1,486 @@
+/*FreeMind - A Program for creating and viewing Mindmaps
+ *Copyright (C) 2000-2026  Joerg Mueller, Daniel Polansky, Christian Foltin and others.
+ *
+ *See COPYING for Details
+ *
+ *This program is free software; you can redistribute it and/or
+ *modify it under the terms of the GNU General Public License
+ *as published by the Free Software Foundation; either version 2
+ *of the License, or (at your option) any later version.
+ *
+ *This program is distributed in the hope that it will be useful,
+ *but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *GNU General Public License for more details.
+ *
+ *You should have received a copy of the GNU General Public License
+ *along with this program; if not, write to the Free Software
+ *Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+package plugins.collaboration.lan;
+
+import java.awt.Color;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.OutputStreamWriter;
+import java.io.StringWriter;
+import java.io.Writer;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.text.MessageFormat;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.Map;
+
+import javax.swing.ImageIcon;
+import javax.swing.SwingUtilities;
+
+import freemind.controller.Controller;
+import freemind.controller.MapModuleManager;
+import freemind.controller.MapModuleManager.MapModuleChangeObserver;
+import freemind.controller.MapModuleManager.MapTitleContributor;
+import freemind.modes.MindIcon;
+import freemind.modes.MindMap;
+import freemind.modes.MindMapNode;
+import freemind.modes.Mode;
+import freemind.modes.ModeController;
+import freemind.modes.attributes.NodeAttributeTableModel;
+import freemind.modes.mindmapmode.MindMapController;
+import freemind.modes.mindmapmode.MindMapMapModel;
+import freemind.modes.mindmapmode.actions.xml.ActionFilter;
+import freemind.modes.mindmapmode.actions.xml.ActionPair;
+import freemind.view.MapModule;
+import freemind.view.mindmapview.NodeView;
+
+/**
+ * A shared map: the host's or a guest's side. Catches every local edit (an
+ * action filter that sees the final do/undo pair), applies remote edits
+ * without sending them again, shows who is where (a colored dot next to
+ * each participant's selected node) and adds "shared (n)" to the tab title.
+ * Everything touching the map runs on the Swing thread.
+ */
+public abstract class LanSession implements ActionFilter.FinalActionFilter,
+		MapTitleContributor, MapModuleChangeObserver {
+
+	/** Colors given to participants in turn. */
+	static final Color[] COLORS = { new Color(0x2563eb), new Color(0xdc2626),
+			new Color(0x16a34a), new Color(0xd97706), new Color(0x9333ea),
+			new Color(0x0891b2), new Color(0xdb2777), new Color(0x65a30d) };
+
+	/** A participant as everyone sees them. */
+	static final class Person {
+		/** The participant's FreeMind instance id. */
+		final String id;
+		final String name;
+		final int color;
+		final boolean host;
+
+		Person(String id, String name, int color, boolean host) {
+			this.id = id;
+			this.name = name;
+			this.color = color;
+			this.host = host;
+		}
+	}
+
+	private static final Map<MindMap, LanSession> SESSIONS = new HashMap<>();
+
+	protected MindMapController mController;
+	protected MindMap mMap;
+	protected final Controller mMain;
+	protected final String mMyId;
+	protected final String mMyName;
+	/** True while a remote edit is applied (not sent again). */
+	private boolean mApplying;
+	/** True while the map is replaced (closing the old one is no leave). */
+	protected boolean mReplacing;
+	protected final Map<String, Person> mPeople = new LinkedHashMap<>();
+	/** Selected node id of each other participant. */
+	private final Map<String, String> mPresence = new HashMap<>();
+	private boolean mEnded;
+
+	private final ModeController.NodeSelectionListener mSelection = new ModeController.NodeSelectionListener() {
+		public void onUpdateNodeHook(MindMapNode node) {
+		}
+
+		public void onFocusNode(NodeView node) {
+			if (node != null) {
+				selected(idOf(node.getModel()));
+			}
+		}
+
+		public void onLostFocusNode(NodeView node) {
+		}
+
+		public void onSaveNode(MindMapNode node) {
+		}
+
+		public void onSelectionChange(NodeView node, boolean selected) {
+		}
+	};
+
+	protected LanSession(Controller main, String myId, String myName) {
+		mMain = main;
+		mMyId = myId;
+		mMyName = myName;
+	}
+
+	/** The session of a map, or null. */
+	public static synchronized LanSession of(MindMap map) {
+		return SESSIONS.get(map);
+	}
+
+	// ------------------------------------------------------------------
+	// binding to a map (EDT)
+
+	protected void bind(MindMapController controller) {
+		mController = controller;
+		mMap = controller.getMap();
+		synchronized (LanSession.class) {
+			SESSIONS.put(mMap, this);
+		}
+		giveEveryNodeAnId();
+		controller.getActionFactory().registerFilter(this);
+		controller.registerNodeSelectionListener(mSelection, false);
+		mMain.registerMapTitleContributor(this);
+		mMain.getMapModuleManager().addListener(this);
+		updateTitle();
+	}
+
+	protected void unbind() {
+		if (mController == null) {
+			return;
+		}
+		clearPresence();
+		mController.getActionFactory().deregisterFilter(this);
+		mController.deregisterNodeSelectionListener(mSelection);
+		mMain.deregisterMapTitleContributor(this);
+		mMain.getMapModuleManager().removeListener(this);
+		synchronized (LanSession.class) {
+			SESSIONS.remove(mMap);
+		}
+		MindMap map = mMap;
+		mController = null;
+		mMap = null;
+		if (map != null) {
+			mMain.getMapModuleManager().updateMapModuleName();
+		}
+	}
+
+	/** Every node gets a fixed id, so all copies name nodes alike. */
+	private void giveEveryNodeAnId() {
+		register(mMap.getRootNode());
+	}
+
+	private void register(MindMapNode node) {
+		mMap.getLinkRegistry().registerLinkTarget(node);
+		for (ListIterator it = node.childrenUnfolded(); it.hasNext();) {
+			register((MindMapNode) it.next());
+		}
+	}
+
+	protected String idOf(MindMapNode node) {
+		return mMap == null ? "" : mMap.getLinkRegistry().registerLinkTarget(
+				node);
+	}
+
+	/** The map as XML with every node's id (EDT). */
+	protected String mapXml() throws Exception {
+		giveEveryNodeAnId();
+		StringWriter w = new StringWriter();
+		((MindMapMapModel) mMap).getXml(w);
+		return w.toString();
+	}
+
+	// ------------------------------------------------------------------
+	// edits
+
+	public ActionPair filterAction(ActionPair pair) {
+		if (!mApplying && pair != null && mController != null) {
+			try {
+				localEdit(mController.marshall(pair.getDoAction()), mController
+						.marshall(pair.getUndoAction()));
+			} catch (Exception e) {
+				freemind.main.Resources.getInstance().logException(e);
+			}
+		}
+		return pair;
+	}
+
+	/** A local edit to send (EDT). */
+	protected abstract void localEdit(String doXml, String undoXml);
+
+	/** Applies a remote edit without sending it again (EDT). */
+	protected boolean apply(String doXml, String undoXml) {
+		if (mController == null) {
+			return false;
+		}
+		mApplying = true;
+		try {
+			ActionPair pair = new ActionPair(mController.unMarshall(doXml),
+					mController.unMarshall(undoXml));
+			return mController.doTransaction("collaboration", pair);
+		} catch (Exception e) {
+			freemind.main.Resources.getInstance().logException(e);
+			return false;
+		} finally {
+			mApplying = false;
+		}
+	}
+
+	// ------------------------------------------------------------------
+	// fingerprint: same map content gives the same hash on every copy
+
+	protected String fingerprint() {
+		try {
+			MessageDigest md = MessageDigest.getInstance("SHA-256");
+			StringBuilder b = new StringBuilder();
+			describe(mMap.getRootNode(), b);
+			byte[] h = md.digest(b.toString().getBytes(StandardCharsets.UTF_8));
+			StringBuilder hex = new StringBuilder();
+			for (int i = 0; i < 12; i++) {
+				hex.append(String.format("%02x", h[i]));
+			}
+			return hex.toString();
+		} catch (Exception e) {
+			return "";
+		}
+	}
+
+	private void describe(MindMapNode n, StringBuilder b) {
+		b.append('{').append(idOf(n)).append('\u0001').append(n.getText())
+				.append('\u0001').append(n.getNoteText()).append('\u0001')
+				.append(n.getLink());
+		NodeAttributeTableModel a = n.getAttributes();
+		for (int i = 0; a != null && i < a.getRowCount(); i++) {
+			b.append('\u0002').append(a.getName(i)).append('=').append(
+					a.getValue(i));
+		}
+		for (Object icon : n.getIcons()) {
+			b.append('\u0003').append(((MindIcon) icon).getName());
+		}
+		for (ListIterator it = n.childrenUnfolded(); it.hasNext();) {
+			describe((MindMapNode) it.next(), b);
+		}
+		b.append('}');
+	}
+
+	// ------------------------------------------------------------------
+	// people and presence
+
+	/** "id|color|host|name" lines. */
+	protected static String encodePeople(Iterable<Person> people) {
+		StringBuilder b = new StringBuilder();
+		for (Person p : people) {
+			b.append(p.id).append('|').append(p.color).append('|').append(
+					p.host ? "1" : "0").append('|').append(
+					p.name.replace('\n', ' ')).append('\n');
+		}
+		return b.toString();
+	}
+
+	protected void setPeople(String encoded) {
+		mPeople.clear();
+		for (String line : encoded.split("\n")) {
+			String[] p = line.split("\\|", 4);
+			if (p.length == 4) {
+				try {
+					mPeople.put(p[0], new Person(p[0], p[3], Integer
+							.parseInt(p[1]), "1".equals(p[2])));
+				} catch (NumberFormatException e) {
+					// skip
+				}
+			}
+		}
+		// drop the dots of people who left
+		for (String id : new ArrayList<>(mPresence.keySet())) {
+			if (!mPeople.containsKey(id)) {
+				showPresence(id, null);
+			}
+		}
+		updateTitle();
+	}
+
+	public List<Person> people() {
+		return new ArrayList<>(mPeople.values());
+	}
+
+	/** The local selection changed (EDT). */
+	protected abstract void selected(String nodeId);
+
+	/** Shows where someone is (null: nowhere) (EDT). */
+	protected void showPresence(String personId, String nodeId) {
+		if (mMap == null || mMyId.equals(personId)) {
+			return;
+		}
+		String key = "lan-" + personId;
+		String old = mPresence.remove(personId);
+		if (old != null) {
+			MindMapNode n = mMap.getLinkRegistry().getTargetForId(old);
+			if (n != null) {
+				n.setStateIcon(key, null);
+				mController.nodeRefresh(n);
+			}
+		}
+		Person person = mPeople.get(personId);
+		if (nodeId == null || person == null) {
+			return;
+		}
+		MindMapNode n = mMap.getLinkRegistry().getTargetForId(nodeId);
+		if (n != null) {
+			mPresence.put(personId, nodeId);
+			n.setStateIcon(key, dot(person.color));
+			mController.nodeRefresh(n);
+		}
+	}
+
+	private void clearPresence() {
+		for (String id : new ArrayList<>(mPresence.keySet())) {
+			showPresence(id, null);
+		}
+	}
+
+	static ImageIcon dot(int rgb) {
+		int s = 12;
+		BufferedImage img = new BufferedImage(s, s, BufferedImage.TYPE_INT_ARGB);
+		Graphics2D g = img.createGraphics();
+		g.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+				RenderingHints.VALUE_ANTIALIAS_ON);
+		g.setColor(new Color(rgb));
+		g.fillOval(1, 1, s - 2, s - 2);
+		g.setColor(Color.WHITE);
+		g.drawOval(1, 1, s - 3, s - 3);
+		g.dispose();
+		return new ImageIcon(img);
+	}
+
+	// ------------------------------------------------------------------
+	// title and closing
+
+	protected void updateTitle() {
+		mMain.getMapModuleManager().updateMapModuleName();
+	}
+
+	public String getMapTitle(String pOldTitle, MapModule pMapModule,
+			MindMap pModel) {
+		if (pModel == null || pModel != mMap) {
+			return pOldTitle;
+		}
+		return pOldTitle
+				+ "  · "
+				+ MessageFormat.format(mMain.getResourceString(isHost() ? "lan_title_host"
+						: "lan_title_guest"), Integer.valueOf(Math.max(1,
+						mPeople.size())));
+	}
+
+	public abstract boolean isHost();
+
+	/** Ends the session from this side (EDT). */
+	public abstract void leave();
+
+	/** Shows a message without blocking the caller. */
+	protected void tell(final String key, final Object... args) {
+		SwingUtilities.invokeLater(() -> javax.swing.JOptionPane
+				.showMessageDialog(mMain.getFrame().getJFrame(), MessageFormat
+						.format(mMain.getResourceString(key), args), mMain
+						.getResourceString("lan_menu"),
+						javax.swing.JOptionPane.INFORMATION_MESSAGE));
+	}
+
+	protected boolean ended() {
+		return mEnded;
+	}
+
+	protected void markEnded() {
+		mEnded = true;
+	}
+
+	public boolean isMapModuleChangeAllowed(MapModule oldMapModule,
+			Mode oldMode, MapModule newMapModule, Mode newMode) {
+		return true;
+	}
+
+	public void beforeMapModuleChange(MapModule oldMapModule, Mode oldMode,
+			MapModule newMapModule, Mode newMode) {
+	}
+
+	public void afterMapClose(MapModule oldMapModule, Mode oldMode) {
+		if (!mReplacing && mMap != null && oldMapModule != null
+				&& oldMapModule.getModel() == mMap) {
+			// the shared map was closed
+			leave();
+		}
+	}
+
+	public void afterMapModuleChange(MapModule oldMapModule, Mode oldMode,
+			MapModule newMapModule, Mode newMode) {
+	}
+
+	public void numberOfOpenMapInformation(int number, int pIndex) {
+	}
+
+	// ------------------------------------------------------------------
+	// opening a map received from the host (EDT)
+
+	/** Opens map XML as a new, unsaved map and returns its controller. */
+	protected MindMapController openMap(String xml, String title)
+			throws Exception {
+		File dir = new File(mMain.getFrame().getFreemindDirectory());
+		String safe = title.replaceAll("[\\\\/:*?\"<>|]+", " ").trim();
+		File temp = new File(dir, (safe.isEmpty() ? "shared" : safe)
+				+ ".mm");
+		for (int i = 2; temp.exists(); i++) {
+			temp = new File(dir, (safe.isEmpty() ? "shared" : safe) + " " + i
+					+ ".mm");
+		}
+		try {
+			try (Writer out = new OutputStreamWriter(new FileOutputStream(temp),
+					StandardCharsets.UTF_8)) {
+				out.write(xml);
+			}
+			MindMapController current = (MindMapController) mMain
+					.getModeController();
+			ModeController loaded = current.load(temp);
+			MindMap map = loaded.getMap();
+			String entry = map.getRestorable();
+			if (map instanceof MindMapMapModel) {
+				// not the temporary file: Save asks where to put it
+				((MindMapMapModel) map).restoreFromBackup(null);
+			}
+			// the tab shows the host's map name
+			MapModule module = mMain.getMapModuleManager().getMapModule();
+			if (module != null && module.getModel() == map && !safe.isEmpty()) {
+				module.setName(safe);
+			}
+			mMain.getMapModuleManager().updateMapModuleName();
+			mMain.getLastOpenedList().remove(entry);
+			return (MindMapController) loaded;
+		} finally {
+			temp.delete();
+		}
+	}
+
+	/** Closes the module showing the given map (EDT). */
+	protected void closeMap(MindMap map) {
+		MapModuleManager manager = mMain.getMapModuleManager();
+		MapModule current = manager.getMapModule();
+		for (Object o : manager.getMapModuleVector()) {
+			MapModule module = (MapModule) o;
+			if (module.getModel() == map) {
+				manager.changeToMapModule(module);
+				mMain.close(true);
+				break;
+			}
+		}
+		if (current != null && current.getModel() != map) {
+			manager.changeToMapModule(current);
+		}
+	}
+}
