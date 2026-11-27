@@ -44,6 +44,17 @@ public interface FreeMindMain {
 		void startupDone();
 	}
 
+	/**
+	 * Opens maps that the system handed over while FreeBranch was starting
+	 * (macOS: from the Finder). Called on the startup thread after the maps
+	 * of the last session and of the command line are loaded, before
+	 * {@link StartupDoneListener#startupDone()}.
+	 */
+	public interface StartupFileOpener {
+		/** @return true when at least one map was opened */
+		boolean openStartupFiles();
+	}
+
 	public JFrame getJFrame();
 
 	public boolean isApplet();

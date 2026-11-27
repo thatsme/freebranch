@@ -46,7 +46,7 @@ import freebranch.controller.Controller;
 import freebranch.controller.Controller.LocalLinkConverter;
 import freebranch.controller.MapModuleManager;
 import freebranch.main.FreeMindMain;
-import freebranch.main.FreeMindMain.StartupDoneListener;
+import freebranch.main.FreeMindMain.StartupFileOpener;
 import freebranch.main.Tools;
 
 /**
@@ -57,7 +57,7 @@ import freebranch.main.Tools;
  * @author foltin
  */
 public class MacChanges implements AboutHandler, PreferencesHandler,
-		QuitHandler, OpenFilesHandler, StartupDoneListener {
+		QuitHandler, OpenFilesHandler, StartupFileOpener {
 
 	private Logger logger;
 
@@ -66,12 +66,12 @@ public class MacChanges implements AboutHandler, PreferencesHandler,
 	private final FreeMindMain mFrame;
 
 	/**
-	 * Maps opened from the Finder before FreeBranch has finished starting
-	 * (while it restores the maps of the last session): opened afterwards.
+	 * Maps opened from the Finder while FreeBranch starts: opened by the
+	 * startup after the maps of the last session ({@link #openStartupFiles}).
 	 */
 	private final List<File> mPendingFiles = new ArrayList<>();
 
-	private boolean mStartupDone = false;
+	private boolean mStartupFilesOpened = false;
 
 	public MacChanges(FreeMindMain pFrame) {
 		mFrame = pFrame;
@@ -94,7 +94,6 @@ public class MacChanges implements AboutHandler, PreferencesHandler,
 			}
 		};
 		if (!handlersInstalled && Desktop.isDesktopSupported()) {
-			pFrame.registerStartupDoneListener(this);
 			logger.info("Adding application handlers.");
 			Desktop desktop = Desktop.getDesktop();
 			setHandler(desktop, Desktop.Action.APP_ABOUT,
@@ -134,14 +133,15 @@ public class MacChanges implements AboutHandler, PreferencesHandler,
 
 	/**
 	 * Maps opened from the Finder (also the ones FreeBranch was started
-	 * with). During startup they wait until the maps of the last session are
-	 * loaded, as both would otherwise be loaded at the same time.
+	 * with). The event comes on the event thread; during startup the maps
+	 * wait until the startup has loaded the maps of the last session, as
+	 * both would otherwise be loaded at the same time.
 	 */
 	public void openFiles(OpenFilesEvent pEvent) {
 		List<File> files = new ArrayList<>(pEvent.getFiles());
 		synchronized (mPendingFiles) {
-			if (!mStartupDone) {
-				logger.info("Opening after startup: " + files);
+			if (!mStartupFilesOpened) {
+				logger.info("Opening during startup: " + files);
 				mPendingFiles.addAll(files);
 				return;
 			}
@@ -149,14 +149,18 @@ public class MacChanges implements AboutHandler, PreferencesHandler,
 		openLater(files);
 	}
 
-	public void startupDone() {
+	public boolean openStartupFiles() {
 		List<File> files;
 		synchronized (mPendingFiles) {
-			mStartupDone = true;
+			mStartupFilesOpened = true;
 			files = new ArrayList<>(mPendingFiles);
 			mPendingFiles.clear();
 		}
-		openLater(files);
+		// on the startup thread, like the other maps of the start
+		for (File file : files) {
+			openFile(file);
+		}
+		return !files.isEmpty();
 	}
 
 	private void openLater(final List<File> pFiles) {

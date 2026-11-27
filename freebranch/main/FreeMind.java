@@ -1245,12 +1245,15 @@ public class FreeMind extends JFrame implements FreeMindMain {
 	 */
 	private void installMacChanges() {
 		try {
-			Class.forName("accessories.plugins.MacChanges")
+			mStartupFileOpener = Class.forName("accessories.plugins.MacChanges")
 					.getConstructor(FreeMindMain.class).newInstance(this);
 		} catch (Exception e) {
 			freebranch.main.Resources.getInstance().logException(e);
 		}
 	}
+
+	/** MacChanges on macOS, null elsewhere */
+	private Object mStartupFileOpener;
 
 	private int getMaximumNumberOfMapsToLoad(String[] args) {
 		LastStateStorageManagement management = getLastStateStorageManagement();
@@ -1310,6 +1313,10 @@ public class FreeMind extends JFrame implements FreeMindMain {
 							+ " not found error");
 				}
 			}
+		}
+		if (mStartupFileOpener instanceof StartupFileOpener
+				&& ((StartupFileOpener) mStartupFileOpener).openStartupFiles()) {
+			fileLoaded = true;
 		}
 		if (!fileLoaded) {
 			String restoreable = getProperty(FreeMindCommon.ON_START_IF_NOT_SPECIFIED);

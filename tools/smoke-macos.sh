@@ -85,6 +85,13 @@ function run(argv) {
 EOF
 }
 
+# Quit is sent to FreeBranch's bundle ID: another running FreeBranch would
+# get it (and the test instance would not quit).
+if pgrep -f "FreeBranch.app/Contents/MacOS/FreeBranch" >/dev/null; then
+	echo "Another FreeBranch is running; quit it before the smoke test." >&2
+	exit 1
+fi
+
 echo "Disk image: $DMG"
 hdiutil attach -quiet -nobrowse -readonly -mountpoint "$MNT" "$DMG" || fail "cannot mount $DMG"
 [ -d "$MNT/FreeBranch.app" ] || fail "FreeBranch.app missing in the disk image"
