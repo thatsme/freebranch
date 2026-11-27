@@ -1358,6 +1358,9 @@ public abstract class ControllerAdapter implements ModeController,
 		}
 
 		public void drop(DropTargetDropEvent dtde) {
+			if (dropNodesOnMap(dtde)) {
+				return;
+			}
 			if (!isDropAcceptable(dtde)) {
 				dtde.rejectDrop();
 				return;
@@ -1392,6 +1395,10 @@ public abstract class ControllerAdapter implements ModeController,
 		}
 
 		public void dragEnter(DropTargetDragEvent dtde) {
+			if (acceptsNodesOnMap(dtde)) {
+				dtde.acceptDrag(DnDConstants.ACTION_MOVE);
+				return;
+			}
 			if (!isDragAcceptable(dtde)) {
 				dtde.rejectDrag();
 				return;
@@ -1409,6 +1416,22 @@ public abstract class ControllerAdapter implements ModeController,
 
 		public void dropActionChanged(DropTargetDragEvent e) {
 		}
+	}
+
+	/**
+	 * True when nodes dragged within the map may be dropped on its empty
+	 * space (see {@link #dropNodesOnMap}).
+	 */
+	protected boolean acceptsNodesOnMap(DropTargetDragEvent pEvent) {
+		return false;
+	}
+
+	/**
+	 * Handles nodes dragged within the map and dropped on its empty space;
+	 * false when the drop is something else (for example files).
+	 */
+	protected boolean dropNodesOnMap(DropTargetDropEvent pEvent) {
+		return false;
 	}
 
 	public Transferable copy(MindMapNode node, boolean saveInvisible) {

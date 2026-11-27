@@ -53,6 +53,11 @@ Security
   such classes or calls (and reflection, class loading, compile-time
   code) are refused before running.
 User interface
+* A node dragged onto empty space of the map moves there (with its
+  branch, and with the other selected nodes); dropped onto another node it
+  still becomes its child. The move keeps the node's place in the tree:
+  it is stored as its offset (as with the drag handle) and undone in one
+  step; Format > Reset Position restores the automatic position.
 * Arrow links can have a label in their middle (context menu of the link:
   "Arrow Link Label..."), undoable and shared in shared maps. It is saved
   as MIDDLE_LABEL, the attribute Freeplane uses for the same purpose.

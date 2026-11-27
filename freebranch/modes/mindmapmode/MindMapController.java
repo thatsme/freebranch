@@ -26,6 +26,9 @@ import java.awt.Point;
 import java.awt.Toolkit;
 import java.awt.datatransfer.Clipboard;
 import java.awt.datatransfer.Transferable;
+import java.awt.dnd.DnDConstants;
+import java.awt.dnd.DropTargetDragEvent;
+import java.awt.dnd.DropTargetDropEvent;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
@@ -81,6 +84,7 @@ import freebranch.common.XmlBindingTools;
 import freebranch.controller.MenuBar;
 import freebranch.controller.MenuItemEnabledListener;
 import freebranch.controller.MindMapNodesSelection;
+import freebranch.controller.NodeDragListener;
 import freebranch.controller.StructuredMenuHolder;
 import freebranch.controller.actions.generated.instance.EditNoteToNodeAction;
 import freebranch.controller.actions.generated.instance.MenuActionBase;
@@ -1790,6 +1794,74 @@ public class MindMapController extends ControllerAdapter implements
 	public void moveNodePosition(MindMapNode node, int parentVGap, int hGap,
 			int shiftY) {
 		moveNodeAction.moveNodeTo(node, parentVGap, hGap, shiftY);
+	}
+
+	/**
+	 * Moves the nodes of a node drag so that the dragged node lands at
+	 * pDrop (map coordinates) with the point where it was grabbed under the
+	 * mouse; the other selected nodes move by the same distance. The nodes
+	 * keep their automatic place in the tree: the move is stored as their
+	 * offsets (h_gap, shift_y), children move with them, and it is undone in
+	 * one step.
+	 *
+	 * @return false when no node drag of this map is running
+	 */
+	public boolean repositionDraggedNodes(Point pDrop) {
+		MainView dragged = NodeDragListener.getDraggedMainView();
+		Point origin = NodeDragListener.getDragOrigin();
+		if (dragged == null || origin == null
+				|| dragged.getNodeView().getMap() != getView()) {
+			return false;
+		}
+		Point current = Tools.convertPointToAncestor(dragged, new Point(0, 0),
+				getView());
+		double zoom = getView().getZoom();
+		int dx = (int) Math.round((pDrop.x - origin.x - current.x) / zoom);
+		int dy = (int) Math.round((pDrop.y - origin.y - current.y) / zoom);
+		if (dx == 0 && dy == 0) {
+			return true;
+		}
+		for (Iterator it = getSelecteds().iterator(); it.hasNext();) {
+			MindMapNode node = (MindMapNode) it.next();
+			if (node.isRoot()) {
+				continue;
+			}
+			int hGap = node.getHGap() + (node.isLeft() ? -dx : dx);
+			moveNodePosition(node, node.getParentNode().getVGap(), hGap,
+					node.getShiftY() + dy);
+		}
+		return true;
+	}
+
+	/** A node of this map dragged with the plain (move) gesture. */
+	public boolean isNodeMove(int pDropAction, Transferable pTransferable) {
+		if (pDropAction != DnDConstants.ACTION_MOVE
+				|| NodeDragListener.getDraggedMainView() == null
+				|| pTransferable == null
+				|| !pTransferable
+						.isDataFlavorSupported(MindMapNodesSelection.dropActionFlavor)) {
+			return false;
+		}
+		try {
+			return "MOVE".equals(pTransferable
+					.getTransferData(MindMapNodesSelection.dropActionFlavor));
+		} catch (Exception e) {
+			return false;
+		}
+	}
+
+	protected boolean acceptsNodesOnMap(DropTargetDragEvent pEvent) {
+		return isNodeMove(pEvent.getDropAction(), pEvent.getTransferable());
+	}
+
+	protected boolean dropNodesOnMap(DropTargetDropEvent pEvent) {
+		if (!pEvent.isLocalTransfer()
+				|| !isNodeMove(pEvent.getDropAction(), pEvent.getTransferable())) {
+			return false;
+		}
+		pEvent.acceptDrop(DnDConstants.ACTION_MOVE);
+		pEvent.dropComplete(repositionDraggedNodes(pEvent.getLocation()));
+		return true;
 	}
 
 	// ///////////////////////////////////////////////////////////

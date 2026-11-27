@@ -29,6 +29,7 @@ import java.awt.dnd.DragSourceDragEvent;
 import java.awt.dnd.DragSourceDropEvent;
 import java.awt.dnd.DragSourceEvent;
 import java.awt.dnd.DragSourceListener;
+import java.awt.Point;
 import java.awt.event.InputEvent;
 
 import freebranch.main.Resources;
@@ -42,6 +43,20 @@ import freebranch.view.mindmapview.MainView;
 public class NodeDragListener implements DragGestureListener {
 
 	private final Controller c;
+
+	/** the node of the running drag and where it was grabbed (in its view) */
+	private static MainView sDraggedMainView;
+	private static Point sDragOrigin;
+
+	/** The node being dragged, or null when no node drag is running. */
+	public static MainView getDraggedMainView() {
+		return sDraggedMainView;
+	}
+
+	/** Where the dragged node was grabbed, relative to its main view. */
+	public static Point getDragOrigin() {
+		return sDragOrigin == null ? null : new Point(sDragOrigin);
+	}
 
 	public NodeDragListener(Controller controller) {
 		c = controller;
@@ -97,9 +112,12 @@ public class NodeDragListener implements DragGestureListener {
 		// starts the dragging
 		// DragSource dragSource = DragSource.getDefaultDragSource();
 
+		sDraggedMainView = (MainView) e.getComponent();
+		sDragOrigin = e.getDragOrigin();
 		e.startDrag(cursor, t, new DragSourceListener() {
 			public void dragDropEnd(DragSourceDropEvent dsde) {
-
+				sDraggedMainView = null;
+				sDragOrigin = null;
 			}
 
 			public void dragEnter(DragSourceDragEvent e) {

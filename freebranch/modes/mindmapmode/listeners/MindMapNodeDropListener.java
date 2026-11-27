@@ -19,6 +19,7 @@
 
 package freebranch.modes.mindmapmode.listeners;
 
+import java.awt.Point;
 import java.awt.datatransfer.DataFlavor;
 import java.awt.datatransfer.Transferable;
 import java.awt.dnd.DnDConstants;
@@ -32,6 +33,8 @@ import java.util.ListIterator;
 import javax.swing.JOptionPane;
 
 import freebranch.controller.MindMapNodesSelection;
+import freebranch.controller.NodeDragListener;
+import freebranch.main.Tools;
 import freebranch.modes.MindMapNode;
 import freebranch.modes.mindmapmode.MindMapController;
 import freebranch.modes.mindmapmode.MindMapMapModel;
@@ -73,6 +76,9 @@ public class MindMapNodeDropListener implements DropTargetListener {
 	}
 
 	public void drop(DropTargetDropEvent dtde) {
+		if (dropOnDraggedNode(dtde)) {
+			return;
+		}
 		try {
 			int dropAction = dtde.getDropAction();
 			Transferable t = dtde.getTransferable();
@@ -259,6 +265,10 @@ public class MindMapNodeDropListener implements DropTargetListener {
 	public void dragOver(DropTargetDragEvent e) {
 		MainView draggedNode = (MainView) e.getDropTargetContext()
 				.getComponent();
+		if (draggedNode == NodeDragListener.getDraggedMainView()) {
+			// over itself the drop moves the node: no "drop here" marks
+			return;
+		}
 		int oldDraggedOver = draggedNode.getDraggedOver();
 		// let the node decide, which dragged over type it is:
 		draggedNode.setDraggedOver(e.getLocation());
@@ -267,6 +277,28 @@ public class MindMapNodeDropListener implements DropTargetListener {
 		if (repaint) {
 			draggedNode.repaint();
 		}
+	}
+
+	/**
+	 * A node dropped onto itself was moved only a little: it is moved there
+	 * like a node dropped on the map's empty space.
+	 */
+	private boolean dropOnDraggedNode(DropTargetDropEvent pEvent) {
+		MainView dragged = NodeDragListener.getDraggedMainView();
+		if (dragged == null
+				|| pEvent.getDropTargetContext().getComponent() != dragged
+				|| !pEvent.isLocalTransfer()
+				|| !mMindMapController.isNodeMove(pEvent.getDropAction(),
+						pEvent.getTransferable())) {
+			return false;
+		}
+		dragged.setDraggedOver(NodeView.DRAGGED_OVER_NO);
+		dragged.repaint();
+		Point drop = Tools.convertPointToAncestor(dragged, pEvent.getLocation(),
+				mMindMapController.getView());
+		pEvent.acceptDrop(DnDConstants.ACTION_MOVE);
+		pEvent.dropComplete(mMindMapController.repositionDraggedNodes(drop));
+		return true;
 	}
 
 	public void dragExit(DropTargetEvent e) {
