@@ -1,5 +1,5 @@
 <map version="1.0.1">
-<!-- Example map: a service ticket. File > Export > Service ticket report (HTML) turns it into a printable report. -->
+<!-- Example map: a service ticket. File > Export > Report: ticket-report turns it into a printable report (map setting map:report). -->
 <attribute_registry>
 <attribute_name NAME="Status" TYPE="choice"><attribute_value VALUE="open"/><attribute_value VALUE="in progress"/><attribute_value VALUE="closed"/></attribute_name>
 <attribute_name NAME="Priority" TYPE="choice"><attribute_value VALUE="low"/><attribute_value VALUE="normal"/><attribute_value VALUE="high"/></attribute_name>
@@ -24,6 +24,7 @@
 <attribute NAME="Hourly rate" VALUE="55"/>
 <attribute NAME="VAT %" VALUE="22"/>
 <attribute NAME="Currency" VALUE="EUR"/>
+<attribute NAME="map:report" VALUE="ticket-report.xsl"/>
 <node TEXT="Problem reported" POSITION="right">
 <richcontent TYPE="NOTE"><html><head/><body><p>The wall-mounted gas boiler in the bakery shows error E10 (low water pressure) and does not heat water since the early morning. The customer topped up the pressure twice; it dropped again within an hour. Water was seen under the boiler.</p></body></html></richcontent>
 </node>

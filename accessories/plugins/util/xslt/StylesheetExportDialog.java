@@ -78,11 +78,11 @@ public class StylesheetExportDialog extends JDialog {
 			"mm2tjiresources.xsl" };
 
 	/** A stylesheet in the list. */
-	static final class Entry {
-		final String name;
-		final URL url;
-		final boolean builtIn;
-		final File file;
+	public static final class Entry {
+		public final String name;
+		public final URL url;
+		public final boolean builtIn;
+		public final File file;
 
 		Entry(String name, URL url, boolean builtIn, File file) {
 			this.name = name;
@@ -106,6 +106,7 @@ public class StylesheetExportDialog extends JDialog {
 	private File mTargetDir;
 	private final JLabel mFolderLabel = new JLabel(" ");
 	private final JButton mCopy;
+	private final javax.swing.JCheckBox mUseAsReport;
 	/** True while the target name follows the chosen stylesheet. */
 	private boolean mTargetSuggested = true;
 
@@ -201,12 +202,19 @@ public class StylesheetExportDialog extends JDialog {
 		form.add(mFolderLabel, c);
 
 		// no paths shown: they contain the user's name
+		mUseAsReport = new javax.swing.JCheckBox(text("stylesheet_export_use_as_report"));
+		mUseAsReport.setToolTipText(text("stylesheet_export_use_as_report_tip"));
+		c.gridx = 1;
+		c.gridy = 4;
+		c.insets = new Insets(6, 0, 0, 0);
+		form.add(mUseAsReport, c);
+
 		JLabel hint = new JLabel("<html><body style='width:430px'>"
 				+ text("stylesheet_export_hint") + "</body></html>");
 		hint.setForeground(UIManager.getColor("Label.disabledForeground"));
 		hint.setFont(hint.getFont().deriveFont(hint.getFont().getSize2D() - 1f));
 		c.gridx = 0;
-		c.gridy = 4;
+		c.gridy = 5;
 		c.gridwidth = 3;
 		c.insets = new Insets(10, 0, 0, 0);
 		form.add(hint, c);
@@ -236,6 +244,54 @@ public class StylesheetExportDialog extends JDialog {
 
 	private static String escape(String s) {
 		return s.replace("&", "&amp;").replace("<", "&lt;");
+	}
+
+	/**
+	 * The name a map keeps for a stylesheet: built-in and own ones by name,
+	 * others relative to the map when possible (no absolute paths in maps).
+	 */
+	String reportName(Entry e) {
+		if (e.builtIn || mFolder.equals(e.file.getParentFile())) {
+			return e.name;
+		}
+		if (mMap != null && mMap.getFile() != null) {
+			try {
+				return mMap.getFile().getParentFile().toPath().relativize(
+						e.file.toPath()).toString().replace(File.separatorChar, '/');
+			} catch (Exception ex) {
+				// another drive: keep the name only
+			}
+		}
+		return e.name;
+	}
+
+	/**
+	 * The stylesheet a map names (map setting "report"): from the user's
+	 * stylesheets folder, else built-in, else next to the map; or null.
+	 */
+	public static Entry resolve(String name, File mapFile, FreeMindMain frame) {
+		File own = new File(userFolder(frame), name);
+		try {
+			if (own.isFile()) {
+				return new Entry(own.getName(), own.toURI().toURL(), false, own);
+			}
+			for (String builtIn : BUILT_IN) {
+				if (builtIn.equals(name)) {
+					URL url = frame.getResource("accessories/" + name);
+					return url == null ? null : new Entry(name, url, true, null);
+				}
+			}
+			if (mapFile != null) {
+				File near = new File(mapFile.getParentFile(), name);
+				if (near.isFile()) {
+					return new Entry(near.getName(), near.toURI().toURL(), false,
+							near);
+				}
+			}
+		} catch (Exception e) {
+			// not found
+		}
+		return null;
 	}
 
 	/** The folder for the user's stylesheets (created when missing). */
@@ -307,6 +363,11 @@ public class StylesheetExportDialog extends JDialog {
 	private void stylesheetChanged() {
 		Entry e = selected();
 		mCopy.setEnabled(e != null && e.builtIn);
+		if (mUseAsReport != null) {
+			String report = freemind.modes.attributes.MapSettings.get(mMap,
+					freemind.modes.attributes.MapSettings.REPORT);
+			mUseAsReport.setSelected(e != null && reportName(e).equals(report));
+		}
 		if (e != null && (mTargetSuggested || mTarget.getText().trim().isEmpty())) {
 			suggestTarget(e);
 		}
@@ -365,7 +426,7 @@ public class StylesheetExportDialog extends JDialog {
 			.compile("<xsl:output[^>]*\\smethod\\s*=\\s*[\"'](\\w+)[\"']");
 
 	/** File extension for the result of a stylesheet. */
-	static String extension(Entry e) {
+	public static String extension(Entry e) {
 		String n = e.name.toLowerCase(Locale.ROOT);
 		if (n.contains("csv")) {
 			return "csv";
@@ -486,6 +547,11 @@ public class StylesheetExportDialog extends JDialog {
 			return;
 		}
 		mFrame.setProperty(STORE_XSLT, e.key());
+		if (mUseAsReport.isSelected()) {
+			// File > Export > "Report: name" for this map from now on
+			freemind.modes.attributes.MapSettings.set(mMap,
+					freemind.modes.attributes.MapSettings.REPORT, reportName(e));
+		}
 		if (target.getParentFile() != null) {
 			mFrame.setProperty(STORE_DIR, target.getParentFile().getPath());
 		}

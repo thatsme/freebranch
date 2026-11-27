@@ -80,6 +80,7 @@ import freemind.modes.ModeController;
 import freemind.modes.attributes.AttributeRegistry;
 import freemind.modes.attributes.AttributeRegistryElement;
 import freemind.modes.attributes.NodeAttributeTableModel;
+import freemind.modes.attributes.MapSettings;
 import freemind.modes.attributes.PropertyTotals;
 import freemind.modes.attributes.PropertyType;
 import freemind.modes.mindmapmode.attributeactors.AttributesListener;
@@ -451,7 +452,9 @@ public class PropertyTable extends JDialog {
 			// properties known in the map without values yet come last
 			AttributeRegistry registry = registry();
 			for (int i = 0; i < registry.size(); i++) {
-				names.add(registry.getKey(i).toString());
+				if (!MapSettings.isSetting(registry.getKey(i))) {
+					names.add(registry.getKey(i).toString());
+				}
 			}
 		}
 		List<String> columns = new ArrayList<>(names);
@@ -509,10 +512,15 @@ public class PropertyTable extends JDialog {
 		if (attributes != null) {
 			attributes.addTableModelListener(mNodeListener);
 			mObserved.add(attributes);
+			int shown = 0;
 			for (int row = 0; row < attributes.getRowCount(); row++) {
-				names.add(String.valueOf(attributes.getName(row)));
+				String name = String.valueOf(attributes.getName(row));
+				if (!MapSettings.isSetting(name)) {
+					names.add(name);
+					shown++;
+				}
 			}
-			if (attributes.getRowCount() > 0 || mAllNodes.isSelected()) {
+			if (shown > 0 || mAllNodes.isSelected()) {
 				nodes.add(node);
 			}
 		}

@@ -67,6 +67,9 @@ public final class PropertyRows {
 		if (attributes != null) {
 			for (int i = 0; i < attributes.getRowCount(); i++) {
 				String name = String.valueOf(attributes.getName(i));
+				if (MapSettings.isSetting(name)) {
+					continue; // settings of the map, not content
+				}
 				Object v = attributes.getValue(i);
 				String value = v == null ? "" : v.toString().trim();
 				if (value.isEmpty()) {
@@ -80,7 +83,7 @@ public final class PropertyRows {
 		if (registry != null) {
 			for (int i = 0; i < registry.size(); i++) {
 				String name = registry.getKey(i).toString();
-				if (!PropertyTotals.sums(registry.getElement(i))
+				if (MapSettings.isSetting(name) || !PropertyTotals.sums(registry.getElement(i))
 						|| PropertyTotals.own(node, name) != null) {
 					continue;
 				}

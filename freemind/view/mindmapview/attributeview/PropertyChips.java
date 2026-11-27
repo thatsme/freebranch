@@ -107,6 +107,9 @@ class PropertyChips extends JComponent {
 		Locale locale = Locale.getDefault();
 		for (int row = 0; row < model.getRowCount(); row++) {
 			String name = String.valueOf(model.getValueAt(row, 0));
+			if (freemind.modes.attributes.MapSettings.isSetting(name)) {
+				continue; // settings of the map, not shown on it
+			}
 			Object v = model.getValueAt(row, 1);
 			String value = v == null ? "" : v.toString();
 			AttributeRegistryElement element = mView.getAttributeRegistry()

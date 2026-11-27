@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<!-- Started by File > Export > "Report: name" (ExportReportAction), which
+     is only shown for maps whose root has the property Report. -->
+<plugin label="accessories/plugins/ExportReport">
+	<plugin_action documentation="" name="ExportReport"
+		base="freemind.extensions.ModeControllerHookAdapter"
+		label="accessories/plugins/ExportReport.properties"
+		class_name="accessories.plugins.ExportReport">
+		<plugin_mode class_name="freemind.modes.mindmapmode"/>
+	</plugin_action>
+</plugin>

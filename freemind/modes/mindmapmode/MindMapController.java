@@ -315,6 +315,8 @@ public class MindMapController extends ControllerAdapter implements
 	public Action saveAs = new SaveAsAction(this);
 	public Action exportToHTML = new ExportToHTMLAction(this);
 	public Action exportBranchToHTML = new ExportBranchToHTMLAction(this);
+	/** File > Export > "Report: name" (maps with a report setting). */
+	public Action exportReport = new freemind.modes.mindmapmode.actions.ExportReportAction(this);
 
 	public Action editLong = new EditLongAction();
 	public Action editAttributes = new EditAttributesAction();

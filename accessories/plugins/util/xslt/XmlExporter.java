@@ -135,7 +135,7 @@ public class XmlExporter {
 		}
 	}
 
-	static boolean isHtml(File file) {
+	public static boolean isHtml(File file) {
 		String name = file.getName().toLowerCase(Locale.ROOT);
 		return name.endsWith(".html") || name.endsWith(".htm");
 	}

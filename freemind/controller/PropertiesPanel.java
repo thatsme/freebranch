@@ -43,6 +43,7 @@ import javax.swing.JComboBox;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JPopupMenu;
 import javax.swing.JRadioButtonMenuItem;
@@ -59,6 +60,7 @@ import freemind.modes.ModeController;
 import freemind.modes.attributes.AttributeRegistry;
 import freemind.modes.attributes.AttributeRegistryElement;
 import freemind.modes.attributes.NodeAttributeTableModel;
+import freemind.modes.attributes.MapSettings;
 import freemind.modes.attributes.PropertyType;
 import freemind.view.mindmapview.NodeView;
 
@@ -189,8 +191,13 @@ public class PropertiesPanel extends JPanel implements SideBar.Tab {
 		c.gridy = 0;
 		c.insets = new Insets(3, 0, 3, 6);
 		c.anchor = GridBagConstraints.WEST;
+		int shown = 0;
 		for (int row = 0; row < mModel.getRowCount(); row++) {
 			String name = (String) mModel.getName(row);
+			if (MapSettings.isSetting(name)) {
+				continue; // in the "Map settings" section below
+			}
+			shown++;
 			String value = String.valueOf(mModel.getValue(row));
 			AttributeRegistryElement element = registry().getElement(name);
 			PropertyType type = element != null ? element.getType()
@@ -217,24 +224,113 @@ public class PropertiesPanel extends JPanel implements SideBar.Tab {
 			mRows.add(remove, c);
 			c.gridy++;
 		}
-		if (mModel.getRowCount() == 0) {
+		if (shown == 0) {
 			JLabel empty = new JLabel(mController
 					.getResourceString("properties_none"));
 			empty.setForeground(UIManager.getColor("Label.disabledForeground"));
 			c.gridx = 0;
 			c.gridwidth = 3;
 			mRows.add(empty, c);
+			c.gridwidth = 1;
+			c.gridy++;
 		}
+		mapSettings(c);
 		// names known in this map as suggestions for new properties
 		Object typed = mNewName.getEditor().getItem();
 		mNewName.removeAllItems();
 		for (int i = 0; i < registry().size(); i++) {
-			mNewName.addItem(registry().getKey(i));
+			if (!MapSettings.isSetting(registry().getKey(i))) {
+				mNewName.addItem(registry().getKey(i));
+			}
 		}
 		mNewName.setSelectedItem(null);
 		mNewName.getEditor().setItem(typed == null ? "" : typed);
 		revalidate();
 		repaint();
+	}
+
+	/**
+	 * The "Map settings" section: settings of the whole map (e.g. its report
+	 * stylesheet), kept as "map:" properties of the root node.
+	 */
+	private void mapSettings(GridBagConstraints c) {
+		final MindMap map = mNode.getMap();
+		JLabel header = new JLabel(mController
+				.getResourceString("map_settings"));
+		header.setFont(header.getFont().deriveFont(Font.BOLD));
+		header.setBorder(BorderFactory.createCompoundBorder(BorderFactory
+				.createMatteBorder(1, 0, 0, 0, UIManager
+						.getColor("Component.borderColor")), BorderFactory
+				.createEmptyBorder(10, 0, 2, 0)));
+		c.gridx = 0;
+		c.gridwidth = 3;
+		c.weightx = 1;
+		c.fill = GridBagConstraints.HORIZONTAL;
+		c.insets = new Insets(14, 0, 3, 6);
+		mRows.add(header, c);
+		c.gridy++;
+		c.insets = new Insets(3, 0, 3, 6);
+		c.gridwidth = 1;
+		java.util.Map<String, String> settings = MapSettings.all(map);
+		for (final java.util.Map.Entry<String, String> s : settings.entrySet()) {
+			c.gridx = 0;
+			c.weightx = 0;
+			c.fill = GridBagConstraints.NONE;
+			JLabel name = new JLabel(s.getKey());
+			name.setToolTipText(MapSettings.PREFIX + s.getKey());
+			mRows.add(name, c);
+			c.gridx = 1;
+			c.weightx = 1;
+			c.fill = GridBagConstraints.HORIZONTAL;
+			final JTextField field = new ShortcutSafeTextField();
+			field.setText(s.getValue());
+			Runnable commit = () -> {
+				if (!field.getText().equals(s.getValue())) {
+					change(() -> MapSettings.set(map, s.getKey(), field
+							.getText()));
+				}
+			};
+			field.addActionListener(e -> commit.run());
+			field.addFocusListener(new FocusAdapter() {
+				public void focusLost(FocusEvent e) {
+					if (!e.isTemporary()) {
+						commit.run();
+					}
+				}
+			});
+			mRows.add(field, c);
+			c.gridx = 2;
+			c.weightx = 0;
+			c.fill = GridBagConstraints.NONE;
+			JButton remove = smallButton("✕",
+					mController.getResourceString("properties_remove"));
+			remove.addActionListener(e -> change(() -> MapSettings.set(map, s
+					.getKey(), null)));
+			mRows.add(remove, c);
+			c.gridy++;
+		}
+		JButton add = new JButton(mController
+				.getResourceString("map_settings_add"));
+		add.putClientProperty("JButton.buttonType", "borderless");
+		add.setFocusable(false);
+		add.setToolTipText(mController.getResourceString("map_settings_tip"));
+		add.addActionListener(e -> {
+			String key = JOptionPane.showInputDialog(this, mController
+					.getResourceString("map_settings_name"));
+			if (key == null || key.trim().isEmpty()) {
+				return;
+			}
+			String value = JOptionPane.showInputDialog(this, mController
+					.getResourceString("map_settings_value"));
+			if (value != null && !value.trim().isEmpty()) {
+				change(() -> MapSettings.set(map, key.trim(), value.trim()));
+			}
+		});
+		c.gridx = 0;
+		c.gridwidth = 3;
+		mRows.add(add, c);
+		c.gridwidth = 1;
+		c.gridy++;
 	}
 
 	/** Property name; click to choose its type. */

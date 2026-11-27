@@ -142,7 +142,9 @@ public final class MarkdownConverter {
 		for (int i = 0; i < attributes.getRowCount(); i++) {
 			Object v = attributes.getValue(i);
 			String value = v == null ? "" : oneLine(v.toString());
-			if (value.length() > 0) {
+			if (value.length() > 0
+					&& !freemind.modes.attributes.MapSettings
+							.isSetting(attributes.getName(i))) {
 				result.add(new String[] {
 						oneLine(String.valueOf(attributes.getName(i))), value });
 			}

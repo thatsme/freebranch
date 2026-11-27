@@ -148,6 +148,30 @@ public class TicketReportTests extends FreeMindTestBase {
 		assertNotNull(error);
 	}
 
+	/** Map settings: the report stylesheet, never shown as content. */
+	public void testMapSettingsAreHidden() throws Exception {
+		MindMap map = loadMap();
+		assertEquals("ticket-report.xsl", freemind.modes.attributes.MapSettings
+				.get(map, freemind.modes.attributes.MapSettings.REPORT));
+		assertEquals("ticket-report.xsl",
+				freemind.modes.mindmapmode.actions.ExportReportAction
+						.reportOf(map));
+		for (Object row : freemind.modes.attributes.PropertyRows.of(
+				map.getRootNode(), java.util.Locale.ENGLISH)) {
+			assertFalse(((freemind.modes.attributes.PropertyRows.Row) row).name
+					.startsWith("map:"));
+		}
+		String md = freemind.modes.mindmapmode.MarkdownConverter
+				.toMarkdown(map.getRootNode());
+		assertTrue(md, md.indexOf("map:") < 0);
+		assertTrue(md, md.indexOf("| Customer | Rossi Bakery |") >= 0);
+		assertTrue(report(".", ",").indexOf("map:report") < 0);
+		ByteArrayOutputStream xlsx = new ByteArrayOutputStream();
+		freemind.modes.mindmapmode.XlsxWriter.write(map.getRootNode(), xlsx);
+		assertTrue(new String(xlsx.toByteArray(), "ISO-8859-1")
+				.indexOf("map:report") < 0);
+	}
+
 	public void testEmbedImagesKeepsWebAndMissingPictures() {
 		String html = "<img src=\"https://example.org/a.png\"><img src=\"nope.png\">";
 		assertEquals(html, ExportWithXSLT.embedImages(html, new File(".")));

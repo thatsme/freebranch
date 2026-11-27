@@ -235,6 +235,16 @@ public class CommandPalette {
 	}
 
 	private void collect(JMenu menu, String path) {
+		// as when the menu opens: entries update their enabled state,
+		// visibility and text (e.g. File > Export > Report)
+		javax.swing.event.MenuEvent opened = new javax.swing.event.MenuEvent(menu);
+		for (javax.swing.event.MenuListener l : menu.getMenuListeners()) {
+			try {
+				l.menuSelected(opened);
+			} catch (Exception e) {
+				freemind.main.Resources.getInstance().logException(e);
+			}
+		}
 		Component[] children = menu.getMenuComponents();
 		for (int i = 0; i < children.length; i++) {
 			if (children[i] instanceof JMenu) {

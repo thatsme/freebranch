@@ -75,7 +75,10 @@ public final class XlsxWriter {
 		NodeAttributeTableModel attributes = node.getAttributes();
 		if (attributes != null) {
 			for (int i = 0; i < attributes.getRowCount(); i++) {
-				mNames.add(String.valueOf(attributes.getName(i)));
+				String name = String.valueOf(attributes.getName(i));
+				if (!freemind.modes.attributes.MapSettings.isSetting(name)) {
+					mNames.add(name);
+				}
 			}
 		}
 		for (ListIterator it = node.childrenUnfolded(); it.hasNext();) {

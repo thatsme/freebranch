@@ -99,6 +99,13 @@ Features
 * Export menu: As HTML asks where to save; new As CSV and As OPML; the
   JavaScript XHTML export is removed. Import menu: new OPML import (notes
   and properties kept); Explorer Favorites and MindManager X5 removed.
+* Map settings: properties of the root node named "map:..." are settings
+  of the whole map, hidden from labels, the property table, the Tasks tab
+  and exports; the Properties tab edits them in its Map settings section.
+* A map can name its report (map setting report, e.g. ticket-report.xsl):
+  File > Export then shows "Report: name" for that map only. The Using
+  XSLT dialog sets it ("Use as this map's report"). The fixed Service
+  ticket report menu entry is gone; the example map names its report.
 * Fixed: CSV export did not quote text with commas; text export lost
   characters outside Latin-1; LaTeX exports wrote &amp; for &.
 * Retired exports: TaskCoach, XBEL bookmarks, TWiki and two duplicate

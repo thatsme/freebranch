@@ -19,17 +19,6 @@
 		<plugin_property name="create_html_linked_image" value="true"/>
 		<plugin_property name="link_replacement_regexp" value="FM$1FM"/>
 	</plugin_action>
-	<plugin_action documentation="%accessories/plugins/ExportTicketReport.properties_documentation" name="%accessories/plugins/ExportTicketReport.properties_name" base="freemind.extensions.ModeControllerHookAdapter" label="accessories/plugins/ExportTicketReport.properties" class_name="accessories.plugins.ExportWithXSLT">
-		<plugin_mode class_name="freemind.modes.mindmapmode"/>
-		<plugin_menu location="menu_bar/file/export/html/exportTicketReport"/>
-		<plugin_property name="file_type" value="html"/>
-		<plugin_property name="file_description" value="%accessories/plugins/ExportWithXSLT_Applet.properties_webpage"/>
-		<plugin_property name="xslt_file" value="accessories/ticket-report.xsl"/>
-		<plugin_property name="embed_images" value="true"/>
-		<plugin_property name="load_file" value="true"/>
-		<plugin_property name="create_dir" value="false"/>
-		<plugin_property name="create_html_linked_image" value="false"/>
-	</plugin_action>
 	<plugin_action documentation="%accessories/plugins/ExportCsv.properties_documentation" name="%accessories/plugins/ExportCsv.properties_name" base="freemind.extensions.ModeControllerHookAdapter" label="accessories/plugins/ExportCsv.properties" class_name="accessories.plugins.ExportWithXSLT">
 		<plugin_mode class_name="freemind.modes.mindmapmode"/>
 		<plugin_menu location="menu_bar/file/export/other/exportCsv"/>
