@@ -37,6 +37,7 @@ import freebranch.modes.MindMapNode;
 import freebranch.modes.ModeController;
 import freebranch.modes.common.dialogs.EnterPasswordDialog;
 import freebranch.modes.mindmapmode.EncryptedMindMapNode;
+import freebranch.modes.mindmapmode.EncryptedNodes;
 import freebranch.modes.mindmapmode.MindMapController;
 import freebranch.modes.mindmapmode.MindMapController.NewNodeCreator;
 import freebranch.modes.mindmapmode.MindMapMapModel;
@@ -94,6 +95,12 @@ public class EncryptNode extends MindMapNodeHookAdapter {
 			// }
 			if (!enabled)
 				return false;
+			if (EncryptedNodes.isShared(mMap)
+					&& !hookName
+							.equals("accessories/plugins/NewEncryptedMap.properties")) {
+				// all copies must keep the same unlocked nodes
+				return false;
+			}
 			boolean isEncryptedNode = false;
 			boolean isOpened = false;
 			if (controller.getSelected() != null
@@ -125,6 +132,14 @@ public class EncryptNode extends MindMapNodeHookAdapter {
 	public void invoke(MindMapNode node) {
 		super.invoke(node);
 		String actionType = getResourceString("action");
+		if (!actionType.equals("encrypted_map")
+				&& EncryptedNodes.isShared(getMindMapController().getMap())) {
+			JOptionPane.showMessageDialog(getMindMapController().getFrame()
+					.getContentPane(), getMindMapController().getText(
+					"accessories/plugins/EncryptNode.properties_not_while_shared"),
+					"FreeBranch", JOptionPane.INFORMATION_MESSAGE);
+			return;
+		}
 		if (actionType.equals("encrypt")) {
 			encrypt(node);
 			getController().nodeRefresh(node);

@@ -34,6 +34,7 @@ import freebranch.main.FreeMind;
 import freebranch.main.Tools;
 import freebranch.modes.MindMapNode;
 import freebranch.modes.mindmapmode.EncryptedMindMapNode;
+import freebranch.modes.mindmapmode.EncryptedNodes;
 import freebranch.modes.mindmapmode.MindMapMapModel;
 import freebranch.view.mindmapview.IndependantMapViewCreator;
 import freebranch.view.mindmapview.MapView;
@@ -78,6 +79,81 @@ public class EncryptedMapTests extends FreeMindTestBase {
 				.getModel().getRootNode(), 0);
 		assertTrue(vault2.decrypt(new StringBuffer("s3cret")));
 		assertEquals(HIDDEN, child(vault2, 0).getPlainTextContent());
+	}
+
+	/**
+	 * A shared encrypted map: the host sends it as it saves it (locked), the
+	 * guest unlocks every encrypted node with the map password, and both
+	 * copies name their nodes alike (the node ids survive).
+	 */
+	public void testEncryptedMapUnlocksWholeAndKeepsNodeIds() throws Exception {
+		File dir = new File("bin/test-encrypted-map");
+		dir.mkdirs();
+		File map = new File(dir, "whole.mm");
+		File sent = new File(dir, "whole-sent.mm");
+		StringBuffer pw = new StringBuffer("m4p-secret");
+
+		// inside the nested encrypted node
+		String nested = MindMapMapModel.MAP_INITIAL_START + "1.0.1\">"
+				+ "<node TEXT=\"Nested\"><node ID=\"ID_deep\" TEXT=\"" + HIDDEN
+				+ "\"/></node></map>";
+		// inside the encrypted root: a plain child and the nested node
+		String inner = MindMapMapModel.MAP_INITIAL_START + "1.0.1\">"
+				+ "<node TEXT=\"Root\"><node ID=\"ID_plain\" TEXT=\"Plain\"/>"
+				+ "<node ID=\"ID_nested\" TEXT=\"Nested\" ENCRYPTED_CONTENT=\""
+				+ new freebranch.main.MapEncryption(pw).encrypt(nested)
+				+ "\"/></node></map>";
+		write(map, "<map version=\"1.0.1\"><node TEXT=\"Root\" ENCRYPTED_CONTENT=\""
+				+ new freebranch.main.MapEncryption(pw).encrypt(inner)
+				+ "\"/></map>");
+
+		MapView view = open(map);
+		MindMapNode root = view.getModel().getRootNode();
+		assertTrue(root instanceof EncryptedMindMapNode);
+		assertTrue(EncryptedNodes.anyLocked(root));
+		assertFalse("wrong password must fail", EncryptedNodes.unlockAll(null,
+				root, new StringBuffer("nope")));
+		assertTrue(EncryptedNodes.anyLocked(root));
+		assertTrue(EncryptedNodes.unlockAll(null, root, pw));
+		assertFalse("nested nodes are unlocked too", EncryptedNodes
+				.anyLocked(root));
+		assertEquals(2, EncryptedNodes.find(root).size());
+		assertTrue(EncryptedNodes.allAccept(root, pw));
+		assertFalse(EncryptedNodes.allAccept(root, new StringBuffer("nope")));
+		assertEquals(HIDDEN, view.getModel().getLinkRegistry().getTargetForId(
+				"ID_deep").getPlainTextContent());
+
+		// what the host sends: the map as saved, encrypted
+		java.io.StringWriter xml = new java.io.StringWriter();
+		((MindMapMapModel) view.getModel()).getXml(xml);
+		assertTrue("hidden text sent in clear", xml.toString().indexOf(HIDDEN) < 0);
+		write(sent, xml.toString());
+
+		// the guest's copy
+		MapView guest = open(sent);
+		MindMapNode guestRoot = guest.getModel().getRootNode();
+		assertTrue(EncryptedNodes.anyLocked(guestRoot));
+		assertTrue(EncryptedNodes.unlockAll(null, guestRoot, pw));
+		for (String id : new String[] { "ID_plain", "ID_nested", "ID_deep" }) {
+			assertNotNull("node id " + id + " on the guest", guest.getModel()
+					.getLinkRegistry().getTargetForId(id));
+		}
+		assertEquals(HIDDEN, guest.getModel().getLinkRegistry()
+				.getTargetForId("ID_deep").getPlainTextContent());
+	}
+
+	public void testSharedFlag() throws Exception {
+		File dir = new File("bin/test-encrypted-map");
+		dir.mkdirs();
+		File map = new File(dir, "plain.mm");
+		write(map, "<map version=\"1.0.1\"><node TEXT=\"Root\"/></map>");
+		freebranch.modes.MindMap m = open(map).getModel();
+		assertFalse(EncryptedNodes.isShared(m));
+		EncryptedNodes.setShared(m, true);
+		assertTrue(EncryptedNodes.isShared(m));
+		EncryptedNodes.setShared(m, false);
+		assertFalse(EncryptedNodes.isShared(m));
+		assertTrue(EncryptedNodes.find(m.getRootNode()).isEmpty());
 	}
 
 	private MapView open(File file) throws Exception {

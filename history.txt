@@ -117,6 +117,13 @@ Features
   in their color; the tab says "shared (n people)". Everything sent is
   encrypted (AES-256-GCM, key from the password); the password itself is
   never sent. Replaces the old socket collaboration plugin.
+* Encrypted maps can be shared: the host unlocks the map and enters its
+  password when sharing; guests enter it when joining. The map is sent
+  encrypted and opens unlocked on every copy, and the session key comes
+  from both passwords, so the room password alone does not reveal the
+  map. While a map is shared, encrypted nodes cannot be locked or added.
+  Before, guests got a locked copy, edits inside it failed and their copy
+  was replaced from the host over and over.
 * Each running FreeMind has its own unique id (a random UUID made at
   start), used to tell participants apart.
 * Unsaved maps keep their name (they were renumbered on every update).

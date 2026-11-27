@@ -63,6 +63,33 @@ public class LanCollaborationTests extends TestCase {
 				.seal(new byte[3])));
 	}
 
+	public void testEncryptedMapNeedsTheMapPasswordToo() throws Exception {
+		char[] room = "room".toCharArray();
+		char[] plain = LanCrypto.secret(room, null);
+		assertTrue(java.util.Arrays.equals(room, plain));
+		assertNotSame(room, plain);
+		LanCrypto host = new LanCrypto(LanCrypto.secret(room, "map"
+				.toCharArray()), SALT);
+		LanCrypto guest = new LanCrypto(LanCrypto.secret(room, "map"
+				.toCharArray()), SALT);
+		LanCrypto roomOnly = new LanCrypto(plain, SALT);
+		LanCrypto wrongMap = new LanCrypto(LanCrypto.secret(room, "Map"
+				.toCharArray()), SALT);
+		byte[] sealed = host.seal("edit".getBytes("UTF-8"));
+		assertEquals("edit", new String(guest.open(sealed), "UTF-8"));
+		for (LanCrypto other : new LanCrypto[] { roomOnly, wrongMap }) {
+			try {
+				other.open(sealed);
+				fail("the room password alone must not open an encrypted map's session");
+			} catch (java.security.GeneralSecurityException expected) {
+			}
+		}
+		// the separator keeps "ab"+"c" and "a"+"bc" apart
+		assertFalse(java.util.Arrays.equals(LanCrypto.secret("ab"
+				.toCharArray(), "c".toCharArray()), LanCrypto.secret("a"
+				.toCharArray(), "bc".toCharArray())));
+	}
+
 	public void testMessagesKeepTheirFields() throws Exception {
 		StringBuilder big = new StringBuilder();
 		for (int i = 0; i < 20000; i++) {

@@ -57,6 +57,23 @@ public final class LanCrypto {
 		}
 	}
 
+	/**
+	 * The secret a session key is derived from: the room password, and for an
+	 * encrypted map also the map password, so that knowing the room password
+	 * alone does not open the edits of an encrypted map.
+	 */
+	public static char[] secret(char[] roomPassword, char[] mapPassword) {
+		if (mapPassword == null) {
+			return roomPassword.clone();
+		}
+		char[] s = new char[roomPassword.length + 1 + mapPassword.length];
+		System.arraycopy(roomPassword, 0, s, 0, roomPassword.length);
+		s[roomPassword.length] = '\u0000';
+		System.arraycopy(mapPassword, 0, s, roomPassword.length + 1,
+				mapPassword.length);
+		return s;
+	}
+
 	public static byte[] random(int length) {
 		byte[] b = new byte[length];
 		RANDOM.nextBytes(b);

@@ -51,6 +51,7 @@ import javax.swing.UIManager;
 
 import freebranch.controller.Controller;
 import freebranch.main.Tools;
+import freebranch.modes.mindmapmode.EncryptedNodes;
 import freebranch.modes.mindmapmode.MindMapController;
 import freebranch.modes.mindmapmode.hooks.MindMapHookAdapter;
 
@@ -72,6 +73,10 @@ public class LanCollaboration extends MindMapHookAdapter {
 		LanSession session = LanSession.of(mc.getMap());
 		if (session != null) {
 			new SessionDialog(mc, session).setVisible(true);
+		} else if (EncryptedNodes.anyLocked(mc.getMap().getRootNode())) {
+			// every copy must have the same nodes: nothing may stay locked
+			error(mc.getFrame().getJFrame(), mc.getController(),
+					"lan_error_locked");
 		} else {
 			new ShareDialog(mc).setVisible(true);
 		}
@@ -145,10 +150,21 @@ public class LanCollaboration extends MindMapHookAdapter {
 			mDialog = dialog(mc, "lan_share_title");
 			final JTextField name = new JTextField(storedName(mc), 22);
 			final JPasswordField password = new JPasswordField(22);
+			// a map with encrypted nodes: their password is needed too
+			final boolean encrypted = !EncryptedNodes.find(
+					mc.getMap().getRootNode()).isEmpty();
+			final JPasswordField mapPassword = new JPasswordField(22);
 			JPanel form = form();
-			row(form, 0, text(c, "lan_your_name"), name);
-			row(form, 1, text(c, "lan_password"), password);
-			row(form, 2, null, hint(text(c, "lan_share_hint")));
+			int y = 0;
+			row(form, y++, text(c, "lan_your_name"), name);
+			row(form, y++, text(c, "lan_password"), password);
+			if (encrypted) {
+				row(form, y++, text(c, "lan_map_password"), mapPassword);
+			}
+			row(form, y++, null, hint(text(c, "lan_share_hint")));
+			if (encrypted) {
+				row(form, y++, null, hint(text(c, "lan_share_hint_encrypted")));
+			}
 			JButton start = new JButton(text(c, "lan_start"));
 			JButton cancel = new JButton(text(c, "lan_cancel"));
 			cancel.addActionListener(e -> mDialog.dispose());
@@ -158,10 +174,21 @@ public class LanCollaboration extends MindMapHookAdapter {
 					error(mDialog, c, "lan_error_fields");
 					return;
 				}
+				char[] mapPw = null;
+				if (encrypted) {
+					mapPw = mapPassword.getPassword();
+					if (EncryptedNodes.anyLocked(mc.getMap().getRootNode())
+							|| !EncryptedNodes.allAccept(mc.getMap()
+									.getRootNode(), new StringBuffer(
+									mapPw.length).append(mapPw))) {
+						error(mDialog, c, "lan_error_map_password");
+						return;
+					}
+				}
 				mc.getFrame().setProperty(NAME_PROPERTY, name.getText().trim());
 				try {
 					LanHost host = new LanHost(mc, name.getText().trim(),
-							password.getPassword(), mapTitle(mc));
+							password.getPassword(), mapPw, mapTitle(mc));
 					mDialog.dispose();
 					new SessionDialog(mc, host).setVisible(true);
 				} catch (Exception ex) {
@@ -344,7 +371,8 @@ public class LanCollaboration extends MindMapHookAdapter {
 				final char[] pw = password.getPassword();
 				Thread.ofVirtual().start(() -> {
 					try {
-						LanGuest.join(c, target, myName, pw);
+						LanGuest.join(c, target, myName, pw,
+								title -> askMapPassword(c, title));
 						SwingUtilities.invokeLater(this::close);
 					} catch (LanGuest.JoinException ex) {
 						freebranch.main.Resources.getInstance().logException(ex);
@@ -369,6 +397,41 @@ public class LanCollaboration extends MindMapHookAdapter {
 			});
 			mDialog.pack();
 			mDialog.setLocationRelativeTo(mc.getFrame().getJFrame());
+		}
+
+		/**
+		 * Asks for the password of an encrypted shared map, on the Swing
+		 * thread (called from the joining thread). Null: cancelled.
+		 */
+		private char[] askMapPassword(Controller c, String title) {
+			final char[][] result = new char[1][];
+			try {
+				SwingUtilities.invokeAndWait(() -> {
+					JPasswordField field = new JPasswordField(22);
+					JPanel p = new JPanel(new BorderLayout(0, 6));
+					p.add(new JLabel(MessageFormat.format(text(c,
+							"lan_ask_map_password"), title)), BorderLayout.NORTH);
+					p.add(field, BorderLayout.CENTER);
+					javax.swing.JOptionPane pane = new javax.swing.JOptionPane(p,
+							javax.swing.JOptionPane.QUESTION_MESSAGE,
+							javax.swing.JOptionPane.OK_CANCEL_OPTION);
+					JDialog d = pane.createDialog(mDialog, text(c, "lan_menu"));
+					d.addWindowFocusListener(new java.awt.event.WindowAdapter() {
+						public void windowGainedFocus(java.awt.event.WindowEvent e) {
+							field.requestFocusInWindow();
+						}
+					});
+					d.setVisible(true);
+					d.dispose();
+					if (Integer.valueOf(javax.swing.JOptionPane.OK_OPTION).equals(
+							pane.getValue())) {
+						result[0] = field.getPassword();
+					}
+				});
+			} catch (Exception e) {
+				return null;
+			}
+			return result[0];
 		}
 
 		private void close() {

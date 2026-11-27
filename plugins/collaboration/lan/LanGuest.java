@@ -31,6 +31,7 @@ import javax.swing.SwingUtilities;
 
 import freebranch.controller.Controller;
 import freebranch.modes.MindMap;
+import freebranch.modes.mindmapmode.EncryptedNodes;
 import freebranch.modes.mindmapmode.MindMapController;
 import freebranch.view.MapModule;
 
@@ -59,6 +60,13 @@ public final class LanGuest extends LanSession {
 	private int mPending;
 	private int mMismatches;
 	private String mTitle;
+	/** Password of an encrypted map (null: not encrypted). */
+	private char[] mMapPassword;
+
+	/** Asks for the map password of an encrypted map (null: cancelled). */
+	public interface MapPasswordPrompt {
+		char[] ask(String title);
+	}
 
 	private LanGuest(Controller main, String myId, String myName) {
 		super(main, myId, myName);
@@ -70,7 +78,8 @@ public final class LanGuest extends LanSession {
 	 * a text key for the user.
 	 */
 	public static LanGuest join(Controller main, List<InetSocketAddress> to,
-			String myName, char[] password) throws JoinException {
+			String myName, char[] password, MapPasswordPrompt mapPasswordPrompt)
+			throws JoinException {
 		Socket socket = null;
 		Exception last = null;
 		for (InetSocketAddress a : to) {
@@ -86,8 +95,10 @@ public final class LanGuest extends LanSession {
 		if (socket == null) {
 			throw new JoinException("lan_error_connect", last);
 		}
-		LanConnection c;
+		LanConnection c = null;
 		LanMessage welcome;
+		char[] mapPassword = null;
+		String wrongPassword = "lan_error_password";
 		try {
 			socket.setSoTimeout(60000);
 			c = new LanConnection(socket);
@@ -97,15 +108,31 @@ public final class LanGuest extends LanSession {
 				c.close(null);
 				throw new JoinException("lan_error_protocol", null);
 			}
+			if ("1".equals(hello.get("encrypted"))) {
+				// an encrypted map: its password is part of the session key
+				mapPassword = mapPasswordPrompt == null ? null
+						: mapPasswordPrompt.ask(hello.get("title"));
+				if (mapPassword == null || mapPassword.length == 0) {
+					c.close(null);
+					throw new JoinException("lan_error_map_password_needed",
+							null);
+				}
+				wrongPassword = "lan_error_password_map";
+			}
 			Base64.Decoder b64 = Base64.getDecoder();
-			c.setCrypto(new LanCrypto(password, b64.decode(hello.get("salt"))));
+			char[] secret = LanCrypto.secret(password, mapPassword);
+			try {
+				c.setCrypto(new LanCrypto(secret, b64.decode(hello.get("salt"))));
+			} finally {
+				java.util.Arrays.fill(secret, '\u0000');
+			}
 			c.sendNow(new LanMessage(LanMessage.JOIN).put("name", myName).put(
 					"id", freebranch.main.InstanceId.get()).put("challenge",
 					hello.get("challenge")), true);
 			welcome = c.readNow(true);
 			if (LanMessage.DENIED.equals(welcome.type)) {
 				c.close(null);
-				throw new JoinException("lan_error_password", null);
+				throw new JoinException(wrongPassword, null);
 			}
 			if (!LanMessage.WELCOME.equals(welcome.type)) {
 				c.close(null);
@@ -116,7 +143,7 @@ public final class LanGuest extends LanSession {
 			throw e;
 		} catch (java.io.EOFException e) {
 			// the host closed: most likely the password
-			throw new JoinException("lan_error_password", e);
+			throw new JoinException(wrongPassword, e);
 		} catch (Exception e) {
 			throw new JoinException("lan_error_connect", e);
 		}
@@ -124,13 +151,14 @@ public final class LanGuest extends LanSession {
 		guest.mConnection = c;
 		guest.mSeq = welcome.getLong("seq");
 		guest.mTitle = welcome.get("title");
+		guest.mMapPassword = mapPassword;
 		final LanMessage w = welcome;
 		final Exception[] failed = new Exception[1];
 		try {
 			SwingUtilities.invokeAndWait(() -> {
 				try {
-					MindMapController controller = guest.openMap(guest
-							.incoming(w.get("map"), w), guest.mTitle);
+					MindMapController controller = guest.openUnlocked(guest
+							.incoming(w.get("map"), w));
 					guest.setPeople(w.get("people"));
 					guest.bind(controller);
 				} catch (Exception e) {
@@ -266,7 +294,7 @@ public final class LanGuest extends LanSession {
 		mReplacing = true;
 		try {
 			unbind();
-			MindMapController controller = openMap(xml, mTitle);
+			MindMapController controller = openUnlocked(xml);
 			closeMap(old);
 			bind(controller);
 			mSeq = seq;
@@ -277,6 +305,26 @@ public final class LanGuest extends LanSession {
 		} finally {
 			mReplacing = false;
 		}
+	}
+
+	/**
+	 * Opens the host's map. An encrypted map arrives locked, as the host
+	 * saves it; it is unlocked here with the map password, so that all copies
+	 * have the same nodes (EDT).
+	 */
+	private MindMapController openUnlocked(String xml) throws Exception {
+		MindMapController controller = openMap(xml, mTitle);
+		if (mMapPassword != null) {
+			StringBuffer pw = new StringBuffer(mMapPassword.length).append(
+					mMapPassword);
+			if (!EncryptedNodes.unlockAll(controller, controller.getMap()
+					.getRootNode(), pw)) {
+				closeMap(controller.getMap());
+				throw new java.io.IOException(
+						"The shared map does not open with the map password.");
+			}
+		}
+		return controller;
 	}
 
 	/** Keeps the map open as an ordinary unsaved map (EDT). */

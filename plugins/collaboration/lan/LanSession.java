@@ -52,6 +52,7 @@ import freebranch.modes.MindMapNode;
 import freebranch.modes.Mode;
 import freebranch.modes.ModeController;
 import freebranch.modes.attributes.NodeAttributeTableModel;
+import freebranch.modes.mindmapmode.EncryptedNodes;
 import freebranch.modes.mindmapmode.MindMapController;
 import freebranch.modes.mindmapmode.MindMapMapModel;
 import freebranch.modes.mindmapmode.actions.xml.ActionFilter;
@@ -146,6 +147,7 @@ public abstract class LanSession implements ActionFilter.FinalActionFilter,
 		synchronized (LanSession.class) {
 			SESSIONS.put(mMap, this);
 		}
+		EncryptedNodes.setShared(mMap, true);
 		giveEveryNodeAnId();
 		controller.getActionFactory().registerFilter(this);
 		controller.registerNodeSelectionListener(mSelection, false);
@@ -166,6 +168,7 @@ public abstract class LanSession implements ActionFilter.FinalActionFilter,
 		synchronized (LanSession.class) {
 			SESSIONS.remove(mMap);
 		}
+		EncryptedNodes.setShared(mMap, false);
 		mController = null;
 		mMap = null;
 		updateTitle();

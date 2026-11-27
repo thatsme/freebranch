@@ -35,7 +35,9 @@ import freebranch.modes.mindmapmode.MindMapController;
  * Plugin registration. For automatic tests, system properties start a
  * session without dialogs: freemind.lan.share=password (share the first
  * map) and freemind.lan.join=password (join the first share found, or the
- * address in freemind.lan.address, e.g. 127.0.0.1:47701).
+ * address in freemind.lan.address, e.g. 127.0.0.1:47701). For an encrypted
+ * map, freemind.lan.mappassword is its password (the host unlocks the map
+ * with it first).
  */
 public class LanRegistration implements HookRegistration {
 
@@ -91,8 +93,13 @@ public class LanRegistration implements HookRegistration {
 		String share = System.getProperty("freemind.lan.share");
 		if (share != null) {
 			try {
-				new LanHost(mc, "Host", share.toCharArray(), LanCollaboration
-						.mapTitle(mc));
+				if (mapPassword() != null) {
+					freebranch.modes.mindmapmode.EncryptedNodes.unlockAll(mc, mc
+							.getMap().getRootNode(), new StringBuffer()
+							.append(mapPassword()));
+				}
+				new LanHost(mc, "Host", share.toCharArray(), mapPassword(),
+						LanCollaboration.mapTitle(mc));
 			} catch (Exception e) {
 				freebranch.main.Resources.getInstance().logException(e);
 			}
@@ -105,7 +112,7 @@ public class LanRegistration implements HookRegistration {
 				try {
 					LanGuest.join(mc.getController(), LanDiscovery
 							.parseCode(address), "Guest", password
-							.toCharArray());
+							.toCharArray(), title -> mapPassword());
 				} catch (Exception e) {
 					freebranch.main.Resources.getInstance().logException(e);
 				}
@@ -126,11 +133,17 @@ public class LanRegistration implements HookRegistration {
 			try {
 				LanGuest.join(mc.getController(), Collections
 						.singletonList(new InetSocketAddress(s.address, s.port)),
-						"Guest", password.toCharArray());
+						"Guest", password.toCharArray(), title -> mapPassword());
 			} catch (Exception e) {
 				freebranch.main.Resources.getInstance().logException(e);
 			}
 		});
+	}
+
+	/** Tests: the password of an encrypted map, or null. */
+	private static char[] mapPassword() {
+		String pw = System.getProperty("freemind.lan.mappassword");
+		return pw == null ? null : pw.toCharArray();
 	}
 
 	public void deRegister() {

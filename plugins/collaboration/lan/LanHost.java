@@ -58,13 +58,26 @@ public final class LanHost extends LanSession {
 	private int mNextColor = 1;
 	private volatile boolean mStopped;
 
-	/** Starts sharing the controller's map (EDT). */
+	/** True if the map has encrypted nodes (guests need the map password). */
+	private final boolean mEncrypted;
+
+	/**
+	 * Starts sharing the controller's map (EDT). For a map with encrypted
+	 * nodes, mapPassword is their password; they must all be unlocked. It
+	 * is part of the session key, and guests unlock their copy with it.
+	 */
 	public LanHost(MindMapController controller, String myName,
-			char[] password, String title) throws Exception {
+			char[] password, char[] mapPassword, String title) throws Exception {
 		super(controller.getController(), freebranch.main.InstanceId.get(),
 				myName);
 		mTitle = title;
-		mCrypto = new LanCrypto(password, mSalt);
+		mEncrypted = mapPassword != null;
+		char[] secret = LanCrypto.secret(password, mapPassword);
+		try {
+			mCrypto = new LanCrypto(secret, mSalt);
+		} finally {
+			Arrays.fill(secret, '\u0000');
+		}
 		mServer = openServer();
 		mPeople.put(mMyId, new Person(mMyId, myName, LanSession.COLORS[0]
 				.getRGB(), true));
@@ -133,14 +146,15 @@ public final class LanHost extends LanSession {
 	private void handshake(Socket socket) {
 		LanConnection c = null;
 		try {
-			socket.setSoTimeout(20000);
+			// the guest of an encrypted map types the map password first
+			socket.setSoTimeout(mEncrypted ? 180000 : 20000);
 			c = new LanConnection(socket);
 			byte[] challenge = LanCrypto.random(16);
 			Base64.Encoder b64 = Base64.getEncoder();
 			c.sendNow(new LanMessage(LanMessage.HELLO).put("protocol",
 					PROTOCOL).put("salt", b64.encodeToString(mSalt)).put(
 					"challenge", b64.encodeToString(challenge)).put("title",
-					mTitle), false);
+					mTitle).put("encrypted", mEncrypted ? "1" : "0"), false);
 			c.setCrypto(mCrypto);
 			LanMessage join;
 			try {
