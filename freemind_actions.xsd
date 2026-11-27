@@ -45,6 +45,7 @@
 					<xs:element ref="arrow_link_color_xml_action"/>
 					<xs:element ref="arrow_link_arrow_xml_action"/>
 					<xs:element ref="arrow_link_point_xml_action"/>
+					<xs:element ref="arrow_link_label_xml_action"/>
 
 					<xs:element ref="set_attribute_name_elementary_action"/>
 					<xs:element ref="set_attribute_value_elementary_action"/>
@@ -336,6 +337,19 @@
 	  </xs:complexType>
 	</xs:element>
 
+	<!-- Arrow Link Label Action (the text in the middle of a connector;
+	     no label removes it) -->
+	<xs:element name="arrow_link_label_xml_action">
+	  <xs:complexType>
+		<xs:complexContent>
+			<xs:extension base="xml_action">
+				<xs:attribute name="id" use="required" type="xs:string"/>
+				<xs:attribute name="label" use="optional" type="xs:string"/>
+			</xs:extension>
+		</xs:complexContent>
+	  </xs:complexType>
+	</xs:element>
+
 	<!-- Arrow Link Point Action -->
 	<xs:element name="arrow_link_point_xml_action">
 	  <xs:complexType>
@@ -496,7 +510,8 @@
 			<xs:extension base="node_action">
 				<xs:sequence>
 					<xs:element name="text" type="xs:string" maxOccurs="1" minOccurs="0"></xs:element>
-				</xs:sequence>			</xs:extension>
+				</xs:sequence>
+			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
 
@@ -854,7 +869,8 @@
 	  			<xs:sequence>
 	  				<xs:element name="value" type="xs:string" maxOccurs="1" minOccurs="0"></xs:element>
 	  			</xs:sequence>
-	  			<xs:attribute name="name" use="optional" type="xs:string" />	  		</xs:extension>
+	  			<xs:attribute name="name" use="optional" type="xs:string" />
+	  		</xs:extension>
 	  	</xs:complexContent>
 	  </xs:complexType>
 	</xs:element>

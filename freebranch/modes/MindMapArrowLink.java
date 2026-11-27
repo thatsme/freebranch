@@ -51,6 +51,9 @@ public interface MindMapArrowLink extends MindMapLink {
 	/** the type of the end arrow: currently "None" and "Default". */
 	public String getEndArrow();
 
+	/** The text shown in the middle of the link, or null. */
+	public String getMiddleLabel();
+
 	/**
 	 * @param map
 	 *            TODO

@@ -35,6 +35,8 @@ public abstract class ArrowLinkAdapter extends LinkAdapter implements
 	protected Point endInclination;
 	protected String startArrow;
 	protected String endArrow;
+	/** text in the middle of the link (Freeplane: MIDDLE_LABEL), or null */
+	protected String middleLabel;
 	protected boolean showControlPointsFlag;
 
 	public ArrowLinkAdapter(MindMapNode source, MindMapNode target,
@@ -62,6 +64,15 @@ public abstract class ArrowLinkAdapter extends LinkAdapter implements
 
 	public String getEndArrow() {
 		return endArrow;
+	}
+
+	public String getMiddleLabel() {
+		return middleLabel;
+	}
+
+	/** Sets the text in the middle of the link; null or blank removes it. */
+	public void setMiddleLabel(String pLabel) {
+		middleLabel = pLabel == null || pLabel.trim().isEmpty() ? null : pLabel;
 	}
 
 	public void setStartInclination(Point startInclination) {
@@ -148,6 +159,8 @@ public abstract class ArrowLinkAdapter extends LinkAdapter implements
 			arrowLink.setAttribute("STARTARROW", (getStartArrow()));
 		if (getEndArrow() != null)
 			arrowLink.setAttribute("ENDARROW", (getEndArrow()));
+		if (getMiddleLabel() != null)
+			arrowLink.setAttribute("MIDDLE_LABEL", getMiddleLabel());
 		return arrowLink;
 	}
 	
@@ -167,6 +180,7 @@ public abstract class ArrowLinkAdapter extends LinkAdapter implements
 		linkTarget.setReferenceText(getReferenceText());
 		linkTarget.setStartArrow(getStartArrow());
 		linkTarget.setStartInclination(getStartInclination());
+		linkTarget.setMiddleLabel(getMiddleLabel());
 		linkTarget.setStyle(getStyle());
 		linkTarget.setTarget(getTarget());
 		linkTarget.setWidth(getWidth());

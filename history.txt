@@ -53,6 +53,10 @@ Security
   such classes or calls (and reflection, class loading, compile-time
   code) are refused before running.
 User interface
+* Arrow links can have a label in their middle (context menu of the link:
+  "Arrow Link Label..."), undoable and shared in shared maps. It is saved
+  as MIDDLE_LABEL, the attribute Freeplane uses for the same purpose.
+* Branch edges join the underline of fork nodes without a step.
 * Edit > Copy Link to Node puts a link to the selected node on the
   clipboard. Entered with Insert > Hyperlink (Text Field), it is stored
   as "#ID" in the same map and relative to the map otherwise (for

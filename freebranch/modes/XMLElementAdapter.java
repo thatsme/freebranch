@@ -349,6 +349,8 @@ public abstract class XMLElementAdapter extends XMLElement {
 				arrowLink.setStartArrow(sValue);
 			} else if (name.equals("ENDARROW")) {
 				arrowLink.setEndArrow(sValue);
+			} else if (name.equals("MIDDLE_LABEL")) {
+				arrowLink.setMiddleLabel(sValue);
 			} else if (name.equals("WIDTH")) {
 				arrowLink.setWidth(Integer.parseInt(sValue));
 			}

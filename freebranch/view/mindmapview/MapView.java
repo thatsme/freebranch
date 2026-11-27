@@ -1524,6 +1524,9 @@ public class MapView extends JPanel implements Printable, Autoscroll {
 			if (arrowLinkCurve == null) {
 				continue;
 			}
+			if (arrowView.labelBounds != null) {
+				innerBounds.add(arrowView.labelBounds);
+			}
 			Rectangle arrowViewBigBounds = arrowLinkCurve.getBounds();
 			if (!innerBounds.contains(arrowViewBigBounds)) {
 				Rectangle arrowViewBounds = PathBBox.getBBox(arrowLinkCurve)

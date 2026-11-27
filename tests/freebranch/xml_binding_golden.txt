@@ -570,3 +570,7 @@ probe	missing base attribute	REFUSED
 probe	text content	<?xml version="1.0" encoding="UTF-8"?><result_base lat="1.0" lon="2.0" osm_id="3" osm_type="w" place_id="4">  hello  </result_base>
 probe	nested menus	<?xml version="1.0" encoding="UTF-8"?><menu_structure><menu_category name="a"><menu_category name="b"><menu_action field="f"/><menu_separator/></menu_category><menu_submenu name="s" name_ref="r"/></menu_category></menu_structure>
 probe	doctype refused	REFUSED
+sample	arrow_link_label_xml_action.full	<?xml version="1.0" encoding="UTF-8"?><arrow_link_label_xml_action id="v0" label="v1"/>
+sample	arrow_link_label_xml_action.zero	REFUSED
+sample	arrow_link_label_xml_action.special	<?xml version="1.0" encoding="UTF-8"?><arrow_link_label_xml_action id=" a&amp;b &lt;c> &quot;d&quot; 'e' \\f é中\ud83d\ude00\u0001\u000a\u0009g 0" label=" a&amp;b &lt;c> &quot;d&quot; 'e' \\f é中\ud83d\ude00\u0001\u000a\u0009g 1"/>
+sample	arrow_link_label_xml_action.empty	<?xml version="1.0" encoding="UTF-8"?><arrow_link_label_xml_action id="" label=""/>

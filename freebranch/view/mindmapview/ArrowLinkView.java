@@ -22,11 +22,14 @@ package freebranch.view.mindmapview;
 
 import java.awt.BasicStroke;
 import java.awt.Color;
+import java.awt.Font;
+import java.awt.FontMetrics;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.Polygon;
 import java.awt.Rectangle;
+import java.awt.RenderingHints;
 import java.awt.Stroke;
 import java.awt.geom.CubicCurve2D;
 import java.awt.geom.FlatteningPathIterator;
@@ -46,6 +49,8 @@ public class ArrowLinkView {
 	protected NodeView source, target;
 	protected int iterativeLevel;
 	protected CubicCurve2D arrowLinkCurve;
+	/** where the middle label was painted, or null */
+	protected Rectangle labelBounds;
 	static final Stroke DEF_STROKE = new BasicStroke(1);
 
 	/* Note, that source and target are nodeviews and not nodemodels!. */
@@ -59,7 +64,11 @@ public class ArrowLinkView {
 	public Rectangle getBounds() {
 		if (arrowLinkCurve == null)
 			return new Rectangle();
-		return arrowLinkCurve.getBounds();
+		Rectangle bounds = arrowLinkCurve.getBounds();
+		if (labelBounds != null) {
+			bounds.add(labelBounds);
+		}
+		return bounds;
 	}
 
 	/**
@@ -133,10 +142,11 @@ public class ArrowLinkView {
 			}
 		}
 
+		labelBounds = null;
 		if (p1 != null && p2 != null) {
 			arrowLinkCurve.setCurve(p1, p3, p4, p2);
 			g.draw(arrowLinkCurve);
-			// arrow source:
+			paintMiddleLabel(g, p1, p3, p4, p2);
 		}
 		if (isSourceVisible() && !arrowLinkModel.getStartArrow().equals("None")) {
 			paintArrow(p1, p3, g);
@@ -157,6 +167,60 @@ public class ArrowLinkView {
 				g.drawLine(p2.x, p2.y, p4.x, p4.y);
 			}
 		}
+	}
+
+	/**
+	 * The label in the middle of the curve (its point at t = 0.5), on the
+	 * map's background so that it stays readable over the line.
+	 */
+	private void paintMiddleLabel(Graphics2D g, Point p1, Point p3, Point p4,
+			Point p2) {
+		String label = arrowLinkModel.getMiddleLabel();
+		if (label == null) {
+			return;
+		}
+		g.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+				RenderingHints.VALUE_ANTIALIAS_ON);
+		g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING,
+				RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+		g.setFont(getMap().getFont().deriveFont(Font.PLAIN,
+				(float) (12 * getZoom())));
+		FontMetrics fm = g.getFontMetrics();
+		int padX = (int) Math.round(4 * getZoom());
+		int padY = (int) Math.round(1 * getZoom());
+		int w = fm.stringWidth(label) + 2 * padX;
+		int h = fm.getHeight() + 2 * padY;
+		int x = (p1.x + 3 * p3.x + 3 * p4.x + p2.x) / 8 - w / 2;
+		int y = (p1.y + 3 * p3.y + 3 * p4.y + p2.y) / 8 - h / 2;
+		labelBounds = new Rectangle(x, y, w, h);
+		Color background = getMap().getBackground();
+		g.setColor(new Color(background.getRed(), background.getGreen(),
+				background.getBlue(), 230));
+		g.fillRoundRect(x, y, w, h, h / 2, h / 2);
+		g.setColor(readable(getColor(), background));
+		g.drawString(label, x + padX, y + padY + fm.getAscent());
+	}
+
+	/**
+	 * The link's color moved towards black on a light background (white on a
+	 * dark one), so that light link colors give readable text.
+	 */
+	private static Color readable(Color pColor, Color pBackground) {
+		boolean light = luminance(pBackground) > 0.5;
+		int target = light ? 0 : 255;
+		double keep = 0.4;
+		return new Color(mix(pColor.getRed(), target, keep), mix(
+				pColor.getGreen(), target, keep), mix(pColor.getBlue(), target,
+				keep));
+	}
+
+	private static int mix(int pValue, int pTarget, double pKeep) {
+		return (int) Math.round(pValue * pKeep + pTarget * (1 - pKeep));
+	}
+
+	private static double luminance(Color pColor) {
+		return (0.2126 * pColor.getRed() + 0.7152 * pColor.getGreen() + 0.0722 * pColor
+				.getBlue()) / 255;
 	}
 
 	/**
@@ -223,6 +287,8 @@ public class ArrowLinkView {
 	public boolean detectCollision(Point p) {
 		if (arrowLinkCurve == null)
 			return false;
+		if (labelBounds != null && labelBounds.contains(p))
+			return true;
 		Rectangle2D rec = getControlPoint(p);
 		// flatten the curve and test for intersection (bug fix, fc, 16.1.2004).
 		FlatteningPathIterator pi = new FlatteningPathIterator(

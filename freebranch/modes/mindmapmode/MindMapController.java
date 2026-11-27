@@ -150,6 +150,7 @@ import freebranch.modes.mindmapmode.actions.AddLocalLinkAction;
 import freebranch.modes.mindmapmode.actions.ApplyPatternAction;
 import freebranch.modes.mindmapmode.actions.BoldAction;
 import freebranch.modes.mindmapmode.actions.ChangeArrowLinkEndPoints;
+import freebranch.modes.mindmapmode.actions.ArrowLinkLabelAction;
 import freebranch.modes.mindmapmode.actions.ChangeArrowsInArrowLinkAction;
 import freebranch.modes.mindmapmode.actions.CloudAction;
 import freebranch.modes.mindmapmode.actions.ColorArrowLinkAction;
@@ -376,6 +377,7 @@ public class MindMapController extends ControllerAdapter implements
 	public AddArrowLinkAction addArrowLinkAction = null;
 	public RemoveArrowLinkAction removeArrowLinkAction = null;
 	public ColorArrowLinkAction colorArrowLinkAction = null;
+	public ArrowLinkLabelAction arrowLinkLabelAction = null;
 	public ChangeArrowsInArrowLinkAction changeArrowsInArrowLinkAction = null;
 	public NodeBackgroundColorAction nodeBackgroundColor = null;
 	public RemoveNodeBackgroundColorAction removeNodeBackgroundColor = null;
@@ -535,6 +537,7 @@ public class MindMapController extends ControllerAdapter implements
 		removeArrowLinkAction = new RemoveArrowLinkAction(this, null);
 		addArrowLinkAction.setRemoveAction(removeArrowLinkAction);
 		colorArrowLinkAction = new ColorArrowLinkAction(this, null);
+		arrowLinkLabelAction = new ArrowLinkLabelAction(this, null);
 		changeArrowsInArrowLinkAction = new ChangeArrowsInArrowLinkAction(this,
 				"none", null, null, true, true);
 		nodeBackgroundColor = new NodeBackgroundColorAction(this);
@@ -1017,6 +1020,7 @@ public class MindMapController extends ControllerAdapter implements
 			removeArrowLinkAction.setArrowLink(link);
 			arrowLinkPopup.add(new RemoveArrowLinkAction(this, link));
 			arrowLinkPopup.add(new ColorArrowLinkAction(this, link));
+			arrowLinkPopup.add(new ArrowLinkLabelAction(this, link));
 			arrowLinkPopup.addSeparator();
 			/* The arrow state as radio buttons: */
 			JRadioButtonMenuItem itemnn = new JRadioButtonMenuItem(
@@ -1500,6 +1504,11 @@ public class MindMapController extends ControllerAdapter implements
 
 	public void removeReference(MindMapLink arrowLink) {
 		removeArrowLinkAction.removeReference(arrowLink);
+	}
+
+	/** The text in the middle of a connector; null or blank removes it. */
+	public void setArrowLinkLabel(MindMapArrowLink arrowLink, String label) {
+		arrowLinkLabelAction.setLabel(arrowLink, label);
 	}
 
 	public void setArrowLinkColor(MindMapLink arrowLink, Color color) {
