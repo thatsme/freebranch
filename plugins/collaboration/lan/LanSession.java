@@ -166,12 +166,9 @@ public abstract class LanSession implements ActionFilter.FinalActionFilter,
 		synchronized (LanSession.class) {
 			SESSIONS.remove(mMap);
 		}
-		MindMap map = mMap;
 		mController = null;
 		mMap = null;
-		if (map != null) {
-			mMain.getMapModuleManager().updateMapModuleName();
-		}
+		updateTitle();
 	}
 
 	/** Every node gets a fixed id, so all copies name nodes alike. */
@@ -236,6 +233,149 @@ public abstract class LanSession implements ActionFilter.FinalActionFilter,
 	}
 
 	// ------------------------------------------------------------------
+	// pictures: sent with the map and with edits, under neutral names
+	// ("fmshared:<content hash>.png"), never with local paths
+
+	private static final String TOKEN = "fmshared:";
+	/** <img src="..."> in map XML (pictures in node text). */
+	private static final java.util.regex.Pattern IMG = java.util.regex.Pattern
+			.compile("(<img\\b[^>]*?\\bsrc\\s*=\\s*\")([^\"]+)(\")",
+					java.util.regex.Pattern.CASE_INSENSITIVE);
+	/** The same, escaped inside an action's XML attribute. */
+	private static final java.util.regex.Pattern IMG_ESCAPED = java.util.regex.Pattern
+			.compile("(&lt;img\\b.*?\\bsrc\\s*=\\s*&quot;)(.*?)(&quot;)",
+					java.util.regex.Pattern.CASE_INSENSITIVE);
+	private File mCache;
+
+	/**
+	 * XML to send: local pictures replaced by neutral names, their bytes
+	 * added to files (name to content).
+	 */
+	protected String outgoing(String xml, Map<String, byte[]> files) {
+		File base = mMap != null && mMap.getFile() != null ? mMap.getFile()
+				.getParentFile() : null;
+		return replaceSources(replaceSources(xml, IMG, false, base, files),
+				IMG_ESCAPED, true, base, files);
+	}
+
+	private static String replaceSources(String xml,
+			java.util.regex.Pattern pattern, boolean escaped, File base,
+			Map<String, byte[]> files) {
+		java.util.regex.Matcher m = pattern.matcher(xml);
+		StringBuffer out = new StringBuffer();
+		while (m.find()) {
+			String src = m.group(2);
+			String token = token(escaped ? src.replace("&amp;", "&") : src,
+					base, files);
+			m.appendReplacement(out, java.util.regex.Matcher
+					.quoteReplacement(m.group(1)
+							+ (token != null ? token : src) + m.group(3)));
+		}
+		m.appendTail(out);
+		return out.toString();
+	}
+
+	/** The neutral name of a local picture (bytes added), or null. */
+	private static String token(String src, File base,
+			Map<String, byte[]> files) {
+		try {
+			String lower = src.toLowerCase(java.util.Locale.ROOT);
+			File file;
+			if (lower.startsWith(TOKEN) || lower.startsWith("data:")
+					|| lower.startsWith("http:") || lower.startsWith("https:")) {
+				return null;
+			} else if (lower.startsWith("file:")) {
+				file = new File(new java.net.URI(src));
+			} else {
+				String path = java.net.URLDecoder.decode(src.replace("+",
+						"%2B"), "UTF-8");
+				file = base != null ? new File(base, path) : new File(path);
+			}
+			if (!file.isFile() || file.length() > 20 * 1024 * 1024) {
+				return null;
+			}
+			byte[] bytes = java.nio.file.Files.readAllBytes(file.toPath());
+			byte[] h = MessageDigest.getInstance("SHA-256").digest(bytes);
+			StringBuilder name = new StringBuilder(TOKEN);
+			for (int i = 0; i < 16; i++) {
+				name.append(String.format("%02x", h[i]));
+			}
+			String n = file.getName();
+			int dot = n.lastIndexOf('.');
+			if (dot > 0 && n.length() - dot <= 6) {
+				name.append(n.substring(dot).toLowerCase(java.util.Locale.ROOT));
+			}
+			files.put(name.toString(), bytes);
+			return name.toString();
+		} catch (Exception e) {
+			return null;
+		}
+	}
+
+	/** Adds pictures to a message. */
+	protected static LanMessage attach(LanMessage m, Map<String, byte[]> files) {
+		int i = 0;
+		for (Map.Entry<String, byte[]> f : files.entrySet()) {
+			m.put("file" + i, f.getKey()).put("data" + i, java.util.Base64
+					.getEncoder().encodeToString(f.getValue()));
+			i++;
+		}
+		return m.put("files", i);
+	}
+
+	/** Copies the pictures of one message to another. */
+	protected static LanMessage copyFiles(LanMessage from, LanMessage to) {
+		long n = Math.max(0, from.getLong("files"));
+		for (int i = 0; i < n; i++) {
+			to.put("file" + i, from.get("file" + i)).put("data" + i, from
+					.get("data" + i));
+		}
+		return to.put("files", n);
+	}
+
+	/**
+	 * Received XML for this copy: the message's pictures saved in a private
+	 * folder and their neutral names replaced by these files.
+	 */
+	protected String incoming(String xml, LanMessage m) {
+		long n = Math.max(0, m.getLong("files"));
+		for (int i = 0; i < n; i++) {
+			String token = m.get("file" + i);
+			if (!token.startsWith(TOKEN)
+					|| !token.substring(TOKEN.length()).matches(
+							"[0-9a-f]{32}(\\.[a-z0-9]{1,5})?")) {
+				continue; // only names made by FreeMind
+			}
+			try {
+				File file = new File(cache(), token.substring(TOKEN.length()));
+				if (!file.exists()) {
+					java.nio.file.Files.write(file.toPath(), java.util.Base64
+							.getDecoder().decode(m.get("data" + i)));
+				}
+				xml = xml.replace(token, file.toURI().toString());
+			} catch (Exception e) {
+				freemind.main.Resources.getInstance().logException(e);
+			}
+		}
+		return xml;
+	}
+
+	/** The folder for received pictures of this session. */
+	private File cache() {
+		if (mCache == null) {
+			mCache = new File(new File(mMain.getFrame().getFreemindDirectory(),
+					"shared"), mMyId.replaceAll("[^A-Za-z0-9-]", ""));
+			mCache.mkdirs();
+		}
+		return mCache;
+	}
+
+	/** Node text without picture locations (they differ per copy). */
+	private static String withoutSources(String text) {
+		return text == null ? "" : IMG.matcher(text).replaceAll("$1$3");
+	}
+
+	// ------------------------------------------------------------------
 	// fingerprint: same map content gives the same hash on every copy
 
 	protected String fingerprint() {
@@ -255,7 +395,8 @@ public abstract class LanSession implements ActionFilter.FinalActionFilter,
 	}
 
 	private void describe(MindMapNode n, StringBuilder b) {
-		b.append('{').append(idOf(n)).append('\u0001').append(n.getText())
+		b.append('{').append(idOf(n)).append('\u0001').append(
+				withoutSources(n.getText()))
 				.append('\u0001').append(n.getNoteText()).append('\u0001')
 				.append(n.getLink());
 		NodeAttributeTableModel a = n.getAttributes();
@@ -365,7 +506,10 @@ public abstract class LanSession implements ActionFilter.FinalActionFilter,
 	// title and closing
 
 	protected void updateTitle() {
-		mMain.getMapModuleManager().updateMapModuleName();
+		// nothing to update when no map is open any more
+		if (mMain.getMapModuleManager().getMapModule() != null) {
+			mMain.getMapModuleManager().updateMapModuleName();
+		}
 	}
 
 	public String getMapTitle(String pOldTitle, MapModule pMapModule,

@@ -126,8 +126,8 @@ public final class LanGuest extends LanSession {
 		try {
 			SwingUtilities.invokeAndWait(() -> {
 				try {
-					MindMapController controller = guest.openMap(w.get("map"),
-							guest.mTitle);
+					MindMapController controller = guest.openMap(guest
+							.incoming(w.get("map"), w), guest.mTitle);
 					guest.setPeople(w.get("people"));
 					guest.bind(controller);
 				} catch (Exception e) {
@@ -175,7 +175,7 @@ public final class LanGuest extends LanSession {
 				// my own edit, back in the host's order: already applied
 				mPending = Math.max(0, mPending - 1);
 			} else {
-				apply(m.get("do"), m.get("undo"));
+				apply(incoming(m.get("do"), m), incoming(m.get("undo"), m));
 			}
 			break;
 		case LanMessage.PEOPLE:
@@ -195,7 +195,7 @@ public final class LanGuest extends LanSession {
 			}
 			break;
 		case LanMessage.SNAPSHOT:
-			replaceMap(m.get("map"), m.getLong("seq"));
+			replaceMap(incoming(m.get("map"), m), m.getLong("seq"));
 			break;
 		case LanMessage.BYE:
 			markEnded();
@@ -242,8 +242,10 @@ public final class LanGuest extends LanSession {
 
 	protected void localEdit(String doXml, String undoXml) {
 		mPending++;
-		mConnection.send(new LanMessage(LanMessage.EDIT).put("do", doXml).put(
-				"undo", undoXml));
+		java.util.Map<String, byte[]> files = new java.util.LinkedHashMap<>();
+		String d = outgoing(doXml, files), u = outgoing(undoXml, files);
+		mConnection.send(attach(new LanMessage(LanMessage.EDIT).put("do", d)
+				.put("undo", u), files));
 	}
 
 	protected void selected(String nodeId) {

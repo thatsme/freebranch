@@ -85,6 +85,11 @@ public final class LanHost extends LanSession {
 		String bind = System.getProperty("freemind.lan.bind");
 		java.net.InetAddress address = bind == null ? null
 				: java.net.InetAddress.getByName(bind);
+		String fixed = System.getProperty("freemind.lan.port");
+		if (fixed != null) {
+			// tests: a port of their own
+			return new ServerSocket(Integer.parseInt(fixed), 50, address);
+		}
 		for (int port = FIRST_PORT; port < FIRST_PORT + 20; port++) {
 			try {
 				return new ServerSocket(port, 50, address);
@@ -188,9 +193,11 @@ public final class LanHost extends LanSession {
 		try {
 			// queued: written by the connection's own thread, in order
 			// before any edit that follows
-			c.send(new LanMessage(LanMessage.WELCOME).put("id", id).put(
-					"seq", mSeq).put("title", mTitle).put("map", mapXml())
-					.put("people", encodePeople(mPeople.values())));
+			java.util.Map<String, byte[]> files = new java.util.LinkedHashMap<>();
+			String map = outgoing(mapXml(), files);
+			c.send(attach(new LanMessage(LanMessage.WELCOME).put("id", id)
+					.put("seq", mSeq).put("title", mTitle).put("map", map).put(
+							"people", encodePeople(mPeople.values())), files));
 		} catch (Exception e) {
 			mPeople.remove(id);
 			c.close(e);
@@ -221,10 +228,11 @@ public final class LanHost extends LanSession {
 		}
 		switch (m.type) {
 		case LanMessage.EDIT:
-			if (apply(m.get("do"), m.get("undo"))) {
-				broadcast(new LanMessage(LanMessage.ACTION).put("seq", ++mSeq)
-						.put("author", who.id).put("do", m.get("do")).put(
-								"undo", m.get("undo")), null);
+			if (apply(incoming(m.get("do"), m), incoming(m.get("undo"), m))) {
+				// as sent (neutral picture names), with the pictures
+				broadcast(copyFiles(m, new LanMessage(LanMessage.ACTION).put(
+						"seq", ++mSeq).put("author", who.id).put("do",
+						m.get("do")).put("undo", m.get("undo"))), null);
 			}
 			break;
 		case LanMessage.PRESENCE:
@@ -234,8 +242,10 @@ public final class LanHost extends LanSession {
 			break;
 		case LanMessage.RESYNC:
 			try {
-				c.send(new LanMessage(LanMessage.SNAPSHOT).put("seq", mSeq)
-						.put("map", mapXml()));
+				java.util.Map<String, byte[]> files = new java.util.LinkedHashMap<>();
+				String map = outgoing(mapXml(), files);
+				c.send(attach(new LanMessage(LanMessage.SNAPSHOT).put("seq",
+						mSeq).put("map", map), files));
 			} catch (Exception e) {
 				freemind.main.Resources.getInstance().logException(e);
 			}
@@ -276,8 +286,10 @@ public final class LanHost extends LanSession {
 	}
 
 	protected void localEdit(String doXml, String undoXml) {
-		broadcast(new LanMessage(LanMessage.ACTION).put("seq", ++mSeq).put(
-				"author", mMyId).put("do", doXml).put("undo", undoXml), null);
+		java.util.Map<String, byte[]> files = new java.util.LinkedHashMap<>();
+		String d = outgoing(doXml, files), u = outgoing(undoXml, files);
+		broadcast(attach(new LanMessage(LanMessage.ACTION).put("seq", ++mSeq)
+				.put("author", mMyId).put("do", d).put("undo", u), files), null);
 	}
 
 	protected void selected(String nodeId) {

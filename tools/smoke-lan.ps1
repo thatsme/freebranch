@@ -4,7 +4,7 @@
 # screenshots of both windows as bin\lan-host.png and bin\lan-guest.png and
 # closes both. Each FreeMind has its own throw-away home folder in bin\.
 param(
-  [string]$Dist = 'bin\dist-lan',
+  [string]$Dist = 'bin\dist-lan2',
   [string]$Map = '',
   [string[]]$Keys = @(),
   # keys typed into the guest instead (after the host keys)
@@ -74,8 +74,8 @@ function Save-Shot($who) {
   "$who window: $($win.MainWindowTitle) -> $png"
 }
 try {
-  $hostArgs = @('-Dfreemind.lan.share=test1234', '-Dfreemind.lan.bind=127.0.0.1')
-  $guestArgs = @('-Dfreemind.lan.join=test1234', '-Dfreemind.lan.address=127.0.0.1:47701')
+  $hostArgs = @('-Dfreemind.lan.share=test1234', '-Dfreemind.lan.bind=127.0.0.1', '-Dfreemind.lan.port=47790')
+  $guestArgs = @('-Dfreemind.lan.join=test1234', '-Dfreemind.lan.address=127.0.0.1:47790')
   if ($AutoEdit) { $hostArgs += '-Dfreemind.lan.edit=Edit-from-host'; $guestArgs += '-Dfreemind.lan.edit=Edit-from-guest' }
   $mapArg = @(); if ($Map) { $mapArg = @($Map) }
   $a = @('-Djava.security.manager=allow', "-Duser.home=$($homes['host'])", '-Xmx512M', '-Xss8M') + $hostArgs + @('-cp', $cp, 'freemind.main.FreeMindStarter') + $mapArg
