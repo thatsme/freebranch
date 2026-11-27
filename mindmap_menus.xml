@@ -201,7 +201,6 @@
 					<menu_category name="change"/>
 				</menu_category>
 				<menu_separator/>
-				<menu_action name="showAttributeManagerAction" field="showAttributeManagerAction" key_ref="keystroke_show_attribute_manager"/>
 				<menu_action name="assignAttributes" field="assignAttributes" key_ref="keystroke_assign_attributes"/>
 				<menu_separator/>
 				<menu_category name="time_management">

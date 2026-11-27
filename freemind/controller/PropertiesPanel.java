@@ -296,7 +296,71 @@ public class PropertiesPanel extends JPanel implements SideBar.Tab {
 			});
 			menu.add(sum);
 		}
+		if (element != null && controller.getMap() != null
+				&& !controller.getMap().isReadOnly()) {
+			menu.addSeparator();
+			javax.swing.JMenuItem rename = new javax.swing.JMenuItem(
+					controller.getResourceString("properties_rename"));
+			rename.addActionListener(ev -> renameProperty(controller, element));
+			menu.add(rename);
+			javax.swing.JMenuItem delete = new javax.swing.JMenuItem(
+					controller.getResourceString("properties_delete_all"));
+			delete.addActionListener(ev -> deleteProperty(controller, element));
+			menu.add(delete);
+		}
 		return menu;
+	}
+
+	/** Renames a property on all nodes (keeps its type and sum setting). */
+	private static void renameProperty(Controller controller,
+			AttributeRegistryElement element) {
+		String oldName = element.getKey().toString();
+		Object input = javax.swing.JOptionPane.showInputDialog(controller
+				.getFrame().getJFrame(), java.text.MessageFormat.format(
+				controller.getResourceString("properties_rename_prompt"),
+				oldName), controller.getResourceString("properties_rename"),
+				javax.swing.JOptionPane.PLAIN_MESSAGE, null, null, oldName);
+		String newName = input == null ? "" : input.toString().trim();
+		if (newName.isEmpty() || newName.equals(oldName)) {
+			return;
+		}
+		PropertyType type = element.getExplicitType();
+		boolean sum = element.isSumOnParents();
+		AttributeRegistry registry = controller.getMap().getRegistry()
+				.getAttributes();
+		registry.getAttributeController().performReplaceAtributeName(oldName,
+				newName);
+		AttributeRegistryElement renamed = registry.getElement(newName);
+		if (renamed != null) {
+			if (type != null && renamed.getExplicitType() == null) {
+				renamed.setExplicitType(type);
+			}
+			if (!sum) {
+				renamed.setSumOnParents(false);
+			}
+		}
+		controller.getMap().setSaved(false);
+		registry.fireStateChanged();
+	}
+
+	/** Removes a property from all nodes of the map, after asking. */
+	private static void deleteProperty(Controller controller,
+			AttributeRegistryElement element) {
+		String name = element.getKey().toString();
+		int answer = javax.swing.JOptionPane.showConfirmDialog(controller
+				.getFrame().getJFrame(), java.text.MessageFormat.format(
+				controller.getResourceString("properties_delete_confirm"),
+				name), controller.getResourceString("properties_delete_all"),
+				javax.swing.JOptionPane.OK_CANCEL_OPTION,
+				javax.swing.JOptionPane.WARNING_MESSAGE);
+		if (answer != javax.swing.JOptionPane.OK_OPTION) {
+			return;
+		}
+		AttributeRegistry registry = controller.getMap().getRegistry()
+				.getAttributes();
+		registry.getAttributeController().performRemoveAttribute(name);
+		controller.getMap().setSaved(false);
+		registry.fireStateChanged();
 	}
 
 	/** Sets the type of a property for the whole map. */
