@@ -23,14 +23,11 @@ package tests.freemind.findreplace;
 import java.util.ArrayList;
 import java.util.regex.Pattern;
 
-import javax.swing.table.AbstractTableModel;
-
 import tests.freemind.FreeMindTestBase;
-import accessories.plugins.time.FlatNodeTableFilterModel;
-import accessories.plugins.time.TimeList;
-import accessories.plugins.time.TimeList.NodeHolder;
+import freemind.controller.SearchPanel;
 import freemind.main.HtmlTools;
 
+/** HTML-aware find and replace (Search panel). */
 public class FindTextTests extends FreeMindTestBase {
 
 	public void testTagRemoval() throws Exception {
@@ -49,41 +46,6 @@ public class FindTextTests extends FreeMindTestBase {
 		String input = "test<test>";
 		assertEquals("nothing is removed:", input,
 				HtmlTools.removeHtmlTagsFromString(input));
-	}
-
-	/**
-	 * Tests that html tags are not matched by the filter:
-	 * 
-	 * @throws Exception
-	 */
-	public void testFlatNodeTableFilter() throws Exception {
-		AbstractTableModel tm = new AbstractTableModel() {
-
-			public int getRowCount() {
-				return 1;
-			}
-
-			public int getColumnCount() {
-				return 1;
-			}
-
-			public Object getValueAt(int rowIndex, int columnIndex) {
-				TestMindMapNode testMindMapNode = new TestMindMapNode();
-				testMindMapNode
-				.setText("<html><strong>test</strong></html>");
-				if (columnIndex == 0) {
-					return new TimeList.NodeHolder(testMindMapNode);
-				} else {
-					return new TimeList.NotesHolder(testMindMapNode);
-				}
-			}
-		};
-		FlatNodeTableFilterModel dut = new FlatNodeTableFilterModel(tm, 0, 1);
-		assertEquals("One row:", 1, dut.getRowCount());
-		dut.setFilter("strong");
-		assertEquals("No row:", 0, dut.getRowCount());
-		dut.setFilter("test");
-		assertEquals("One row:", 1, dut.getRowCount());
 	}
 
 	public void testPositions() throws Exception {
@@ -124,83 +86,39 @@ public class FindTextTests extends FreeMindTestBase {
 				HtmlTools.getInstance().getReplaceResult(
 						Pattern.compile("strong"), "strang",
 						"<html><strong>blabla</strong></html>"));
-
-	}
-
-	public void testGetPureRegularExpression() {
-		executeRegExpRemovalAndTest("input", "input");
-		executeRegExpRemovalAndTest("aaa.*bb", "aaa\\..*bb");
-		executeRegExpRemovalAndTest("aaa(.*)bb", "aaa\\(\\..*\\)bb");
-		executeRegExpRemovalAndTest("$aaa*bb^", "\\$aaa.*bb\\^");
-	}
-
-	private void executeRegExpRemovalAndTest(String input, String outputExpected) {
-		String result = TimeList.getPureRegularExpression(input);
-		assertEquals("remove regexp from '" + input + "' has lead to '"
-				+ result + "' but expected was '" + outputExpected + "'",
-				outputExpected, result);
 	}
 
 	public void testReplaceNodeText() throws Exception {
 		// normal text is replaced,
-		TimeList.IReplaceInputInformation info = new TestReplaceInputInfo(
-				"<html><strong>test</strong></html>",
-				"<html><strong>blabla</strong></html>");
-		TimeList.replace(info, "test", "blabla");
+		check("<html><strong>test</strong></html>",
+				"<html><strong>blabla</strong></html>", "test", "blabla");
 		// but tags not:
-		info = new TestReplaceInputInfo("<html><strong>test</strong></html>",
-				"<html><strong>test</strong></html>");
-		TimeList.replace(info, "strong", "strang");
-		// and replaces <tag>tes</tag>t by <tag>text</tag>:
-		info = new TestReplaceInputInfo("<html><strong>tes</strong>t</html>",
-				"<html><strong>blabla</strong></html>");
-		TimeList.replace(info, "test", "blabla");
-		// and replaces tex<tag>t</tag> by text<tag></tag>:
-		info = new TestReplaceInputInfo("<html>tes<strong>t</strong></html>",
-				"<html>blabla<strong></strong></html>");
-		TimeList.replace(info, "test", "blabla");
-		// replace with environment
-		info = new TestReplaceInputInfo(
-				"<html>before<strong>tes</strong>tafter</html>",
-				"<html>before<strong>blabla</strong>after</html>");
-		TimeList.replace(info, "test", "blabla");
+		check("<html><strong>test</strong></html>",
+				"<html><strong>test</strong></html>", "strong", "strang");
+		// text split by a tag is not matched (left unchanged):
+		check("<html><strong>tes</strong>t</html>",
+				"<html><strong>tes</strong>t</html>", "test", "blabla");
+		check("<html>tes<strong>t</strong></html>",
+				"<html>tes<strong>t</strong></html>", "test", "blabla");
+		// replace with text around it
+		check("<html>before<strong>test</strong>after</html>",
+				"<html>before<strong>blabla</strong>after</html>", "test",
+				"blabla");
 		// no replace at all
-		info = new TestReplaceInputInfo("<html><strong>tes</strong>t</html>",
-				"<html><strong>tes</strong>t</html>" /*
-													 * No change as search text
-													 * does not occur
-													 */);
-		TimeList.replace(info, "text", "blabla");
+		check("<html><strong>tes</strong>t</html>",
+				"<html><strong>tes</strong>t</html>", "text", "blabla");
 		// no html at all
-		info = new TestReplaceInputInfo("beforetestafter", "beforeblablaafter");
-		TimeList.replace(info, "test", "blabla");
+		check("beforetestafter", "beforeblablaafter", "test", "blabla");
 	}
 
-	private final class TestReplaceInputInfo implements
-			TimeList.IReplaceInputInformation {
-		private final String input;
-
-		private final String output;
-
-		private TestReplaceInputInfo(String input, String output) {
-			super();
-			this.input = input;
-			this.output = output;
-		}
-
-		public int getLength() {
-			return 1;
-		}
-
-		public NodeHolder getNodeHolderAt(int i) {
-			TestMindMapNode testMindMapNode = new TestMindMapNode();
-			testMindMapNode.setText(input);
-			return new TimeList.NodeHolder(testMindMapNode);
-		}
-
-		public void changeString(NodeHolder holder, String newText) {
-			assertEquals("correct replacement", output, newText);
-		}
+	public void testReplaceIgnoresCaseAndRegexCharacters() throws Exception {
+		check("Backend and Frontend", "BackEND and FrontEND", "end", "END");
+		check("cost (EUR) 5", "cost [EUR] 5", "(EUR)", "[EUR]");
+		check("a.b a-b", "a$1b a-b", "a.b", "a$1b");
 	}
 
+	private void check(String input, String expected, String find,
+			String replacement) {
+		assertEquals(expected, SearchPanel.replace(input, find, replacement));
+	}
 }

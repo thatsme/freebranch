@@ -332,7 +332,6 @@ public class MindMapController extends ControllerAdapter implements
 	public Action importLinkedBranch = new ImportLinkedBranchAction();
 	public Action importLinkedBranchWithoutRoot = new ImportLinkedBranchWithoutRootAction();
 
-	public Action showAttributeManagerAction = null;
 	public Action propertyAction = null;
 
 	public Action increaseNodeFont = new NodeGeneralAction(this,
@@ -469,7 +468,6 @@ public class MindMapController extends ControllerAdapter implements
 		mRegistrations = new Vector();
 
 		attributeController = new MindMapModeAttributeController(this);
-		showAttributeManagerAction = getController().showAttributeManagerAction;
 		propertyAction = getController().propertyAction;
 	}
 

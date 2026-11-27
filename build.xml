@@ -211,7 +211,7 @@
     </target>
 
 	
-	<target name="dist" depends="jar, browser">
+	<target name="dist" depends="jar">
 		<!-- launchers for the built program (they need lib/ next to them) -->
 		<copy todir="${dist}">
 			<fileset dir="${src}/launchers">
@@ -229,12 +229,6 @@
 			</fileset>
 		</copy>
 		<chmod file="${dist}/freemind.sh" perm="u+rx"/>
-		<copy todir="${dist}">
-			<fileset dir="${src}/windows-launcher">
-			  <include name="FreeMind.exe"/>
-			  <include name="FreeMind64.exe"/>
-			</fileset>
-		</copy>
 		<mkdir dir="${dist}/doc" />
 		<copy todir="${dist}/doc">
 			<fileset dir="${src}/doc/">
@@ -319,7 +313,7 @@
 			<arg value="--input" /><arg file="${package}/input" />
 			<arg value="--main-jar" /><arg value="lib/freemind.jar" />
 			<arg value="--main-class" /><arg value="freemind.main.FreeMindStarter" />
-			<arg value="--icon" /><arg file="${src}/windows-launcher/FreeMind.ico" />
+			<arg value="--icon" /><arg file="${src}/images/FreeMind.ico" />
 			<arg value="--java-options" /><arg value="-Djava.security.manager=allow" />
 			<arg value="--java-options" /><arg value="-Xmx1024m" />
 			<arg value="--java-options" /><arg value="-Xss8M" />
@@ -342,8 +336,6 @@
 	</target>
 
 	<target name="dist_icon">
-<!--		<copy file="${src}/windows-launcher/Freemind_light_bulb.exe"
-			tofile="${dist}/Freemind.exe" overwrite="true"/> -->
 	</target>
 
 	<target name="dist_macos" if="isMacOs">
@@ -434,7 +426,7 @@
 		</exec>
 	</target>
 	
-	<target name="post" depends="dist,browser">
+	<target name="post" depends="dist">
 		<mkdir dir="${post}" />
 <!--		<tar tarfile="${post}/freemind-bin.tar"
 			basedir="${dist}"
@@ -450,7 +442,7 @@
 		<tar tarfile="${post}/freemind-src.tar"
 			longfile="gnu"
 			basedir="${src_base_for_post}"
-			includes="freemind/**,.classpath,.project" excludes="freemind/bin/**" />
+			includes="freemind/**" excludes="freemind/bin/**" />
 		<gzip src="${post}/freemind-src.tar"
 			zipfile="${post}/freemind-src-${ver}.tar.gz" />
 		<delete>
@@ -466,8 +458,6 @@
 	<!--	<zip destfile="${post}/freemind-src-${ver}.zip"
 			basedir="${src_base_for_post}"
 			includes="freemind/**,.classpath,.project" /> -->
-		<zip destfile="${post}/freemind-browser-${ver}.zip"
-			basedir="${dist}/browser" />
 		<ant antfile="plugins/build.xml" target="post"/>
 		<antcall target="post_macos">
 		</antcall>
@@ -558,60 +548,6 @@
 		</jar>
 		<delete file="${temp.manifest.file}" failonerror="false"/>
 		<ant antfile="${acc_build}" target="jar"/>
-	</target>
-
-	<target name="browser" depends="build">
-		<mkdir dir="${dist}/browser" />
-		<jar jarfile="${dist}/browser/freemindbrowser.jar" >
-			<fileset dir="${build}">
-
-				<include name="freemind/common/TextTranslator.class"/>
-				<include name="freemind/common/NamedObject.class"/>
-				<include name="freemind/view/*"/>
-				<include name="freemind/view/mindmapview/*"/>
-				<include name="freemind/view/mindmapview/attributeview/*"/>
-				<include name="freemind/main/*"/>
-				<include name="freemind/controller/*"/>
-				<include name="freemind/controller/filter/**"/>
-				<include name="freemind/extensions/*"/>
-				<include name="freemind/preferences/*"/>
-				<include name="freemind/preferences/layout/*"/>
-				<include name="freemind/modes/*"/>
-				<include name="freemind/modes/attributes/*"/>
-				<include name="freemind/modes/browsemode/*"/>
-				<include name="freemind/modes/common/**"/>
-				<include name="freemind/modes/viewmodes/*"/>
-
-			</fileset>
-			<fileset dir="${src}">
-				<include name="images/*"/>
-				<include name="images/icons/*.png"/>
-				<include name="images/svg/*"/>
-				<include name="*.properties"/>
-				<exclude name="Resources_*.properties"/>
-				<!--				<include name="*.xml"/>
-				<exclude name="build.xml"/> -->
-				<exclude name="images/*.svg"/>
-				<exclude name="images/splash.JPG"/>
-				<exclude name="images/Freemind_Splash_Butterfly_Modern.png"/>
-				<exclude name="images/FreeMindWindowIcon.icns"/>
-
-			</fileset>
-			<fileset dir="${src}">
-				<include name="Resources_en.properties"/>
-			</fileset>
-		</jar>
-		<copy todir="${dist}/browser" >
-			<fileset dir="${src}/html">
-				<include name="*.*html"/>
-			</fileset>
-			<fileset dir="${src}">
-				<include name="license*"/>
-			</fileset>
-			<fileset dir="${src}/doc">
-				<include name="freemind.mm"/>
-			</fileset>
-		</copy>
 	</target>
 
 	<target name="doc" depends="gen">

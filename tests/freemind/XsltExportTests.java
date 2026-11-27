@@ -49,8 +49,7 @@ public class XsltExportTests extends TestCase {
 	private static final File DIR = new File("accessories");
 
 	/** Stylesheets that convert maps to something else. */
-	private static final String[] EXPORTS = { "freemind2applet.xsl",
-			"freemind2flash.xsl", "freemind2html.xsl", "mm2csv.xsl",
+	private static final String[] EXPORTS = { "freemind2html.xsl", "mm2csv.xsl",
 			"mm2html.xsl", "mm2latex.xsl", "mm2latexartcl.xsl",
 			"mm2latexbook.xsl", "mm2msp_utf8.xsl",
 			"mm2ooimpress.manifest.xsl", "mm2ooimpress.xsl",

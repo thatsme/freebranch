@@ -68,6 +68,11 @@ Features
   the search box) replaces the old time scheduler / node list windows.
 * The Attribute Manager is no longer in the Tools menu; renaming and
   deleting a property on all nodes is in the property menu.
+* Removed: HTML export as Java applet and as Flash (no browser runs
+  them any more), the 2014 Windows launcher (launch4j; "ant package"
+  builds the application), Eclipse project files, and the code of the
+  windows replaced above (time scheduler list, old calendar, Attribute
+  Manager).
 * Offers to restore unsaved changes from automatic saves after FreeMind
   was not closed normally.
 * Markdown export (map or branch), import, and pasting of Markdown

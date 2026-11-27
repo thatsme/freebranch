@@ -535,7 +535,6 @@ public class MapView extends JPanel implements Printable, Autoscroll {
 
 		// One call of scrollRectToVisible suffices
 		// after patching the FreeMind.java
-		// and the FreeMindApplet
 		content.scrollRectToVisible(rect);
 	}
 

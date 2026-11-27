@@ -102,7 +102,6 @@ import freemind.modes.ModesCreator;
 import freemind.modes.attributes.AttributeRegistry;
 import freemind.modes.attributes.AttributeTableLayoutModel;
 import freemind.modes.browsemode.BrowseMode;
-import freemind.modes.mindmapmode.attributeactors.AttributeManagerDialog;
 import freemind.preferences.FreemindPropertyListener;
 import freemind.preferences.layout.OptionPanel;
 import freemind.preferences.layout.OptionPanel.OptionPanelFeedback;
@@ -192,7 +191,6 @@ public class Controller implements MapModuleChangeObserver {
 	public Action documentation;
 	public Action license;
 	public Action showFilterToolbarAction;
-	public Action showAttributeManagerAction;
 	public Action navigationPreviousMap;
 	public Action navigationNextMap;
 	public Action navigationMoveMapLeftAction;
@@ -216,7 +214,6 @@ public class Controller implements MapModuleChangeObserver {
 
 	private static Vector propertyChangeListeners = new Vector();
 
-	private AttributeManagerDialog attributeDialog = null;
 	private Vector mTabbedPaneMapModules;
 	private JTabbedPane mTabbedPane;
 	private boolean mTabbedPaneSelectionUpdate = true;
@@ -280,7 +277,6 @@ public class Controller implements MapModuleChangeObserver {
 		navigationMoveMapLeftAction = new NavigationMoveMapLeftAction(this);
 		navigationMoveMapRightAction = new NavigationMoveMapRightAction(this);
 		showFilterToolbarAction = new ShowFilterToolbarAction(this);
-		showAttributeManagerAction = new ShowAttributeDialogAction(this);
 		toggleMenubar = new ToggleMenubarAction(this);
 		toggleToolbar = new ToggleToolbarAction(this);
 		toggleLeftToolbar = new ToggleLeftToolbarAction(this);
@@ -1015,7 +1011,6 @@ public class Controller implements MapModuleChangeObserver {
 		showAllAttributes.setEnabled(enabled);
 		showSelectedAttributes.setEnabled(enabled);
 		hideAllAttributes.setEnabled(enabled);
-		showAttributeManagerAction.setEnabled(enabled);
 		((MainToolBar) getToolBar()).setAllActions(enabled);
 		showSelectionAsRectangle.setEnabled(enabled);
 	}
@@ -1461,31 +1456,6 @@ public class Controller implements MapModuleChangeObserver {
 
 		public void actionPerformed(ActionEvent event) {
 			mapModuleManager.previousMapModule();
-		}
-	}
-
-	private class ShowAttributeDialogAction extends AbstractAction {
-		private Controller c;
-
-		ShowAttributeDialogAction(Controller c) {
-			super(c.getResourceString("attributes_dialog"), new ImageIcon(
-					getResource("images/showAttributes.gif")));
-			this.c = c;
-		}
-
-		private AttributeManagerDialog getAttributeDialog() {
-			if (attributeDialog == null) {
-				attributeDialog = new AttributeManagerDialog(c);
-			}
-			return attributeDialog;
-		}
-
-		public void actionPerformed(ActionEvent e) {
-			if (getAttributeDialog().isVisible() == false
-					&& getMapModule() != null) {
-				getAttributeDialog().pack();
-				getAttributeDialog().show();
-			}
 		}
 	}
 

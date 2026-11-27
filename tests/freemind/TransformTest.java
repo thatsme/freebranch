@@ -67,24 +67,6 @@ public class TransformTest extends FreeMindTestBase {
 				properties);
 	}
 
-	public void testExportHtmlApplet() throws Exception {
-		String mapFileToBeExported = TESTMAP_MM;
-		String destinationFileName = "/tmp/test_applet.html";
-		Properties properties = getProperties(EXPORT_WITH_XSLT_XML,
-				"accessories/plugins/ExportWithXSLT_Applet.properties");
-		doExportWithExportPlugin(mapFileToBeExported, destinationFileName,
-				properties);
-	}
-
-	public void testExportHtmlFlash() throws Exception {
-		String mapFileToBeExported = TESTMAP_MM;
-		String destinationFileName = "/tmp/test_flash.html";
-		Properties properties = getProperties(EXPORT_WITH_XSLT_XML,
-				"accessories/plugins/ExportWithXSLT_Flash.properties");
-		doExportWithExportPlugin(mapFileToBeExported, destinationFileName,
-				properties);
-	}
-
 	public void testExportOoo() throws Exception {
 		String mapFileToBeExported = TESTMAP_MM;
 		String destinationFileName = "/tmp/test_ooo.odt";

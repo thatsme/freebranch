@@ -252,6 +252,28 @@ public class SearchPanel extends JPanel implements SideBar.Tab {
 	}
 
 	/**
+	 * Node text (plain or HTML) with every occurrence of find replaced,
+	 * ignoring case. In HTML only the text is searched, not the tags; text
+	 * split by a tag (e.g. "te&lt;b&gt;st&lt;/b&gt;") is not matched.
+	 */
+	public static String replace(String text, String find, String replacement) {
+		// escape regex characters one by one (the HTML matcher cannot
+		// handle \Q...\E quoting); the replacement is used literally
+		StringBuilder literal = new StringBuilder();
+		for (char c : find.toCharArray()) {
+			if ("\\^$.|?*+()[]{}".indexOf(c) >= 0) {
+				literal.append('\\');
+			}
+			literal.append(c);
+		}
+		java.util.regex.Pattern pattern = java.util.regex.Pattern.compile(
+				"(" + literal + ")", java.util.regex.Pattern.CASE_INSENSITIVE
+						| java.util.regex.Pattern.UNICODE_CASE);
+		return HtmlTools.getInstance().getReplaceResult(pattern, replacement,
+				text);
+	}
+
+	/**
 	 * Replaces the searched text (as typed, ignoring case) in the text of
 	 * every found node. Each change can be undone.
 	 */
@@ -264,12 +286,6 @@ public class SearchPanel extends JPanel implements SideBar.Tab {
 			return;
 		}
 		freemind.modes.mindmapmode.MindMapController mmc = (freemind.modes.mindmapmode.MindMapController) mc;
-		java.util.regex.Pattern pattern = java.util.regex.Pattern.compile(
-				java.util.regex.Pattern.quote(find),
-				java.util.regex.Pattern.CASE_INSENSITIVE
-						| java.util.regex.Pattern.UNICODE_CASE);
-		String replacement = java.util.regex.Matcher
-				.quoteReplacement(mReplace.getText());
 		List nodes = new ArrayList();
 		for (int i = 0; i < mModel.getSize(); i++) {
 			nodes.add(((Result) mModel.get(i)).node);
@@ -281,8 +297,7 @@ public class SearchPanel extends JPanel implements SideBar.Tab {
 			if (text == null) {
 				continue;
 			}
-			String result = HtmlTools.getInstance().getReplaceResult(pattern,
-					replacement, text);
+			String result = replace(text, find, mReplace.getText());
 			if (!text.equals(result)) {
 				mmc.setNodeText(node, result);
 				changed++;

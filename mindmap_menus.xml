@@ -370,9 +370,6 @@
 			<menu_category name="filter">
 				<menu_action name="showFilterToolbarAction" field="showFilterToolbarAction"/>
 			</menu_category>
-<!-- 		<menu_category name="attributes">
-				<menu_action field="showAttributeManagerAction" key_ref="keystroke_show_attribute_manager"/>
-			</menu_category>  -->
 			<menu_separator/>
 			<menu_category name="folding">
 			</menu_category>
