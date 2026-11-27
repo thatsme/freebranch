@@ -65,7 +65,7 @@ public class SaveAll extends ModeControllerHookAdapter {
 				JOptionPane
 						.showMessageDialog(
 								getController().getFrame().getContentPane(),
-								"FreeMind",
+								"FreeBranch",
 								getResourceString("accessories/plugins/SaveAll.properties_save_all_cancelled"),
 								JOptionPane.ERROR_MESSAGE);
 				return;

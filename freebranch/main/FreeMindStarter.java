@@ -71,7 +71,7 @@ public class FreeMindStarter {
 					xToolkit.getClass().getDeclaredField("awtAppClassName");
 			awtAppClassNameField.setAccessible(true);
 			try {
-				awtAppClassNameField.set(xToolkit, "FreeMind");
+				awtAppClassNameField.set(xToolkit, "FreeBranch");
 			} catch (java.lang.IllegalAccessException ex) {
 				System.err.println("Could not set window name");
 			}
@@ -106,12 +106,12 @@ public class FreeMindStarter {
 	private void checkJavaVersion() {
 		System.out.println("Checking Java Version...");
 		if (JAVA_VERSION.compareTo("1.4.0") < 0) {
-			String message = "Warning: FreeMind requires version Java 1.4.0 or higher (your version: "
+			String message = "Warning: FreeBranch requires version Java 1.4.0 or higher (your version: "
 					+ JAVA_VERSION
 					+ ", installed in "
 					+ System.getProperty("java.home") + ").";
 			System.err.println(message);
-			JOptionPane.showMessageDialog(null, message, "FreeMind",
+			JOptionPane.showMessageDialog(null, message, "FreeBranch",
 					JOptionPane.WARNING_MESSAGE);
 			System.exit(1);
 		}

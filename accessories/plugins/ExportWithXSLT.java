@@ -115,7 +115,7 @@ public class ExportWithXSLT extends ExportHook {
 				String transformErrors = transform(saveFile);
 				if (transformErrors != null) {
 					JOptionPane.showMessageDialog(null,
-							getResourceString(transformErrors), "Freemind",
+							getResourceString(transformErrors), "FreeBranch",
 							JOptionPane.ERROR_MESSAGE);
 					mTransformResultWithoutError = false;
 				} else {
@@ -161,7 +161,7 @@ public class ExportWithXSLT extends ExportHook {
 		if (!success) {
 			// JOptionPane.showMessageDialog(null,
 			// getResourceString("error_applying_template"),
-			// "Freemind", JOptionPane.ERROR_MESSAGE);
+			// "FreeBranch", JOptionPane.ERROR_MESSAGE);
 			return "error_applying_template";
 		}
 		// create directory?
@@ -192,7 +192,7 @@ public class ExportWithXSLT extends ExportHook {
 		}
 		if (!success) {
 			// JOptionPane.showMessageDialog(null,
-			// getResourceString("error_creating_directory"), "Freemind",
+			// getResourceString("error_creating_directory"), "FreeBranch",
 			// JOptionPane.ERROR_MESSAGE);
 			return "error_creating_directory";
 		}

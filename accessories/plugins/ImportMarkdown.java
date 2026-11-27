@@ -66,7 +66,7 @@ public class ImportMarkdown extends ModeControllerHookAdapter {
 		} catch (Exception e) {
 			freebranch.main.Resources.getInstance().logException(e);
 			JOptionPane.showMessageDialog(controller.getFrame()
-					.getContentPane(), e.getLocalizedMessage(), "FreeMind",
+					.getContentPane(), e.getLocalizedMessage(), "FreeBranch",
 					JOptionPane.ERROR_MESSAGE);
 		}
 	}

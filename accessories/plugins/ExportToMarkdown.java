@@ -53,7 +53,7 @@ public class ExportToMarkdown extends ExportHook {
 		} catch (Exception e) {
 			freebranch.main.Resources.getInstance().logException(e);
 			JOptionPane.showMessageDialog(getController().getFrame()
-					.getContentPane(), e.getLocalizedMessage(), "FreeMind",
+					.getContentPane(), e.getLocalizedMessage(), "FreeBranch",
 					JOptionPane.ERROR_MESSAGE);
 		}
 	}

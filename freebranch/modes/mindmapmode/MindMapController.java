@@ -1661,7 +1661,7 @@ public class MindMapController extends ControllerAdapter implements
 		FreeMindFileDialog chooser = getFileChooser(fileFilter);
 		if (getMap().getFile() == null) {
 			JOptionPane.showMessageDialog(getFrame().getContentPane(),
-					getText("not_saved_for_link_error"), "FreeMind",
+					getText("not_saved_for_link_error"), "FreeBranch",
 					JOptionPane.WARNING_MESSAGE);
 			return null;
 			// In the previous version Freemind automatically displayed save

@@ -75,7 +75,7 @@ public class RevertAction extends FreemindAction implements ActorXml {
 			File file = mindMapController.getMap().getFile();
 			if (file == null) {
 				JOptionPane.showMessageDialog(mindMapController.getView(),
-						mindMapController.getText("map_not_saved"), "FreeMind",
+						mindMapController.getText("map_not_saved"), "FreeBranch",
 						JOptionPane.ERROR_MESSAGE);
 				return;
 			}

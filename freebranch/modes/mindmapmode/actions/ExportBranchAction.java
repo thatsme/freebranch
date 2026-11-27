@@ -94,7 +94,7 @@ public class ExportBranchAction extends AbstractAction {
 				int overwriteMap = JOptionPane.showConfirmDialog(
 						mMindMapController.getView(),
 						mMindMapController.getText("map_already_exists"),
-						"FreeMind", JOptionPane.YES_NO_OPTION);
+						"FreeBranch", JOptionPane.YES_NO_OPTION);
 				if (overwriteMap != JOptionPane.YES_OPTION) {
 					return;
 				}

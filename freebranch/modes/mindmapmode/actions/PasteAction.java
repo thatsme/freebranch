@@ -903,7 +903,7 @@ public class PasteAction extends AbstractAction implements ActorXml {
 						JOptionPane.showMessageDialog(
 								mMindMapController.getView(),
 								mMindMapController.getText("map_not_saved"),
-								"FreeMind", JOptionPane.ERROR_MESSAGE);
+								"FreeBranch", JOptionPane.ERROR_MESSAGE);
 						return null;
 					}
 					// PNG: lossless (screenshots), keeps transparency

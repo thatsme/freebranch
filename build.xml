@@ -20,10 +20,10 @@
 	<property name="acc_build" location="accessories/plugins/build.xml" />
 	<property name="dist" location="bin/dist" />
 	<property name="dist.lib" location="${dist}/lib" />
-	<property name="dist_macos_name" value="FreeMind_${ver}" />
+	<property name="dist_macos_name" value="FreeBranch_${ver}" />
 	<property name="dist_macos_base" location="bin/dist_macos" />
 	<property name="dist_macos" location="${dist_macos_base}/${dist_macos_name}" />
-	<property name="dist_macos_app_name" value="FreeMind.app" />
+	<property name="dist_macos_app_name" value="FreeBranch.app" />
 	<property name="dist_macos_app" location="${dist_macos}/${dist_macos_app_name}"/>
 	<property name="dist_macos_contents" location="${dist_macos_app}/Contents"/>
 	<property name="dist_macos_info" location="${dist_macos_contents}/Info.plist"/>
@@ -82,7 +82,7 @@
 		<loadproperties srcfile="${freemind.buildnumber.file}"></loadproperties>
 		<property name="version" value="${ver}_${build.number}"/>
     	<property environment="env" />
-		<echo>FreeMind Version = ${ver}, build ${build.number}.</echo>
+		<echo>FreeBranch Version = ${ver}, build ${build.number}.</echo>
     		<echo>Checking for duplicate Resource strings</echo>
     		<exec os="Linux" executable="${src}/check_for_duplicate_resources.sh"></exec>
     </target>
@@ -282,7 +282,7 @@
 
 	<!-- =================================
           target: package
-         Self-contained application (FreeMind.exe with its own Java
+         Self-contained application (FreeBranch.exe with its own Java
          runtime, no Java installation needed) built with jpackage from
          the JDK running Ant, plus a zip of it. Output: ${package}.
          ================================= -->
@@ -293,7 +293,7 @@
 	<target name="dist.clean" description="--> removes the dist folder (no files left from older builds)">
 		<delete dir="${dist}" />
 	</target>
-	<target name="package" depends="dist.clean, dist" description="--> FreeMind application with bundled Java runtime (jpackage) and zip">
+	<target name="package" depends="dist.clean, dist" description="--> FreeBranch application with bundled Java runtime (jpackage) and zip">
 		<property environment="env" />
 		<condition property="jpackage.exe" value="${java.home}/bin/jpackage.exe" else="${java.home}/bin/jpackage">
 			<os family="windows" />
@@ -309,10 +309,10 @@
 		</copy>
 		<exec executable="${jpackage.exe}" failonerror="true">
 			<arg value="--type" /><arg value="app-image" />
-			<arg value="--name" /><arg value="FreeMind" />
+			<arg value="--name" /><arg value="FreeBranch" />
 			<arg value="--app-version" /><arg value="${ver}" />
-			<arg value="--vendor" /><arg value="FreeMind" />
-			<arg value="--description" /><arg value="FreeMind - free mind mapping software" />
+			<arg value="--vendor" /><arg value="FreeBranch" />
+			<arg value="--description" /><arg value="FreeBranch - free mind mapping software" />
 			<arg value="--input" /><arg file="${package}/input" />
 			<arg value="--main-jar" /><arg value="lib/freemind.jar" />
 			<arg value="--main-class" /><arg value="freebranch.main.FreeMindStarter" />
@@ -326,16 +326,16 @@
 			<arg value="--dest" /><arg file="${package}" />
 		</exec>
 		<delete dir="${package}/input" />
-		<!-- jpackage puts every jar on the class path; FreeMind loads
+		<!-- jpackage puts every jar on the class path; FreeBranch loads
 		     plugins (plugins/) with their own class loaders and the applet
 		     (browser/) is not part of the application: keep only lib/. -->
-		<replaceregexp file="${package}/FreeMind/app/FreeMind.cfg" flags="g"
+		<replaceregexp file="${package}/FreeBranch/app/FreeBranch.cfg" flags="g"
 			match="app\.classpath=\$APPDIR\\(plugins|browser)\\[^\r\n]*\r?\n" replace="" />
-		<zip destfile="${package}/FreeMind-${ver}-windows.zip" level="9">
-			<zipfileset dir="${package}/FreeMind" prefix="FreeMind" />
+		<zip destfile="${package}/FreeBranch-${ver}-windows.zip" level="9">
+			<zipfileset dir="${package}/FreeBranch" prefix="FreeBranch" />
 		</zip>
-		<echo message="Application: ${package}/FreeMind/FreeMind.exe" />
-		<echo message="Zip:         ${package}/FreeMind-${ver}-windows.zip" />
+		<echo message="Application: ${package}/FreeBranch/FreeBranch.exe" />
+		<echo message="Zip:         ${package}/FreeBranch-${ver}-windows.zip" />
 	</target>
 
 	<target name="dist_icon">
@@ -349,12 +349,12 @@
 		             classpath="${src}/lib/${appbundler.jar}" />
 		
 		<bundleapp outputdirectory="${dist_macos}"
-		            name="FreeMind"
-		            displayname="FreeMind"
+		            name="FreeBranch"
+		            displayname="FreeBranch"
 					shortversion="${ver} (build: ${build.number})"
-					copyright="FreeMind ${ver} (build: ${build.number}) application (c) ${freemind.installer_year}"
+					copyright="FreeBranch ${ver} (build: ${build.number}) application (c) ${freemind.installer_year}"
                     icon="${src}/images/FreeBranch.icns"
-		            identifier="freebranch.main.FreeMind"
+		            identifier="freebranch.main.FreeBranch"
 		            mainclassname="freebranch.main.FreeMindStarter"
 			>
 			<runtime dir="${env.JAVA_HOME}"/>
@@ -422,7 +422,7 @@
 	<!-- installs the application directly on this mac. -->
 	<target name="install_macos" if="isMacOs" depends="dist">
 		<!-- Remove old application -->
-		<delete dir="/Applications/FreeMind.app" failonerror="off"/>
+		<delete dir="/Applications/FreeBranch.app" failonerror="off"/>
 		<exec dir="." executable="mv" os="Mac OS X">
 			<arg path="${dist_macos_app}"/>
 			<arg path="/Applications"/>

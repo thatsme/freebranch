@@ -888,7 +888,7 @@ public abstract class ControllerAdapter implements ModeController,
 		String exceptionType = ex.getClass().getName();
 		if (exceptionType.equals("freebranch.main.XMLParseException")) {
 			int showDetail = JOptionPane.showConfirmDialog(getView(),
-					getText("map_corrupted"), "FreeMind",
+					getText("map_corrupted"), "FreeBranch",
 					JOptionPane.YES_NO_OPTION, JOptionPane.ERROR_MESSAGE);
 			if (showDetail == JOptionPane.YES_OPTION) {
 				getController().errorMessage(ex);
@@ -932,7 +932,7 @@ public abstract class ControllerAdapter implements ModeController,
 
 			if (f.exists()) { // If file exists, ask before overwriting.
 				int overwriteMap = JOptionPane.showConfirmDialog(getView(),
-						getText("map_already_exists"), "FreeMind",
+						getText("map_already_exists"), "FreeBranch",
 						JOptionPane.YES_NO_OPTION);
 				if (overwriteMap != JOptionPane.YES_OPTION) {
 					// repeat the save as dialog.

@@ -191,7 +191,7 @@ public class MindMapNodeDropListener implements DropTargetListener {
 					String message = mMindMapController
 							.getText("node_is_write_protected");
 					JOptionPane.showMessageDialog(mMindMapController.getFrame()
-							.getContentPane(), message, "Freemind",
+							.getContentPane(), message, "FreeBranch",
 							JOptionPane.ERROR_MESSAGE);
 					return;
 				}
@@ -206,7 +206,7 @@ public class MindMapNodeDropListener implements DropTargetListener {
 									.getText("cannot_move_to_child");
 							JOptionPane.showMessageDialog(mMindMapController
 									.getFrame().getContentPane(), message,
-									"Freemind", JOptionPane.WARNING_MESSAGE);
+									"FreeBranch", JOptionPane.WARNING_MESSAGE);
 							dtde.dropComplete(true);
 							return;
 						}

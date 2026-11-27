@@ -232,7 +232,7 @@ public class EncryptNode extends MindMapNodeHookAdapter {
 							mindMapController.getFrame().getContentPane(),
 							mindMapController
 									.getText("accessories/plugins/EncryptNode.properties_insert_encrypted_node_first"),
-							"Freemind", JOptionPane.INFORMATION_MESSAGE);
+							"FreeBranch", JOptionPane.INFORMATION_MESSAGE);
 		}
 	}
 
@@ -258,7 +258,7 @@ public class EncryptNode extends MindMapNodeHookAdapter {
 								getMindMapController()
 										.getText(
 												"accessories/plugins/EncryptNode.properties_wrong_password"),
-								"Freemind", JOptionPane.ERROR_MESSAGE);
+								"FreeBranch", JOptionPane.ERROR_MESSAGE);
 			} else {
 				return; // correct password.
 			}

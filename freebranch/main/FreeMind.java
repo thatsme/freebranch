@@ -272,7 +272,7 @@ public class FreeMind extends JFrame implements FreeMindMain {
 
 	public FreeMind(Properties pDefaultPreferences,
 			Properties pUserPreferences, File pAutoPropertiesFile) {
-		super("FreeMind");
+		super("FreeBranch");
 		// Focus searcher
 		try {
 			System.setSecurityManager(new FreeMindSecurityManager());
@@ -529,7 +529,7 @@ public class FreeMind extends JFrame implements FreeMindMain {
 			OutputStream out = new FileOutputStream(autoPropertiesFile);
 			final OutputStreamWriter outputStreamWriter = new OutputStreamWriter(
 					out, "8859_1");
-			outputStreamWriter.write("#FreeMind ");
+			outputStreamWriter.write("#FreeBranch ");
 			outputStreamWriter.write(VERSION.toString());
 			outputStreamWriter.write('\n');
 			outputStreamWriter.flush();
@@ -1089,9 +1089,9 @@ public class FreeMind extends JFrame implements FreeMindMain {
 				// endlessly, so log it as NOTICE, not
 				// ERROR
 				logger.info("An error occurred"
-						+ " while connecting to the FreeMind server instance."
+						+ " while connecting to the FreeBranch server instance."
 						+ " This probably means that"
-						+ " FreeMind crashed and/or exited abnormally"
+						+ " FreeBranch crashed and/or exited abnormally"
 						+ " the last time it was run." + " If you don't"
 						+ " know what this means, don't worry. Exception: "+e );
 			}

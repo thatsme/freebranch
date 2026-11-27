@@ -100,7 +100,7 @@ public class MapSharingController {
         //TODO: Evil hack. Need to retrieve the title here for real
         // application.
         //Also, this can change when a new map is created...
-        frameTitle = "Freemind";
+        frameTitle = "FreeBranch";
 
     }
 

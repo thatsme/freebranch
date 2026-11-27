@@ -51,7 +51,7 @@ public class ExportReport extends ExportHook {
 		if (entry == null) {
 			JOptionPane.showMessageDialog(getController().getFrame()
 					.getContentPane(), MessageFormat.format(getController()
-					.getText("export_report_missing"), report), "FreeMind",
+					.getText("export_report_missing"), report), "FreeBranch",
 					JOptionPane.ERROR_MESSAGE);
 			return;
 		}
@@ -63,7 +63,7 @@ public class ExportReport extends ExportHook {
 		String error = new XmlExporter().transform(map, entry.url, target);
 		if (error != null) {
 			JOptionPane.showMessageDialog(getController().getFrame()
-					.getContentPane(), error, "FreeMind",
+					.getContentPane(), error, "FreeBranch",
 					JOptionPane.ERROR_MESSAGE);
 			return;
 		}

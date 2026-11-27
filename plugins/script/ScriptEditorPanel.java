@@ -428,7 +428,7 @@ public class ScriptEditorPanel extends JDialog {
 			// ask if really cancel:
 			int action = JOptionPane.showConfirmDialog(this, mFrame
 					.getResourceString("ScriptEditorPanel.changed_save"),
-					"FreeMind", JOptionPane.YES_NO_CANCEL_OPTION);
+					"FreeBranch", JOptionPane.YES_NO_CANCEL_OPTION);
 			if (action == JOptionPane.CANCEL_OPTION)
 				return;
 			if(action == JOptionPane.YES_OPTION) {

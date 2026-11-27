@@ -58,7 +58,7 @@ public class JoinNodesAction extends AbstractAction {
 			if (node.hasChildren()) {
 				JOptionPane.showMessageDialog(mapView,
 						controller.getText("cannot_join_nodes_with_children"),
-						"FreeMind", JOptionPane.WARNING_MESSAGE);
+						"FreeBranch", JOptionPane.WARNING_MESSAGE);
 				return;
 			}
 		}

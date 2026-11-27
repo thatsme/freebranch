@@ -1,5 +1,5 @@
-# Starts the built FreeMind (bin\dist) with a throw-away home folder inside
-# bin\, waits, saves a screenshot of the FreeMind window only, then closes it.
+# Starts the built FreeBranch (bin\dist) with a throw-away home folder inside
+# bin\, waits, saves a screenshot of the FreeBranch window only, then closes it.
 param(
   [string]$LookAndFeel = '',
   [string]$Out = 'smoke',
@@ -89,11 +89,11 @@ while ((Get-Date) -lt $deadline) {
   Start-Sleep -Milliseconds 500
   $own = @(Get-OwnJavaIds)
   $win = Get-Process -Id $own -ErrorAction SilentlyContinue |
-    Where-Object { $_.MainWindowTitle -like '*FreeMind*' -and $_.MainWindowTitle -notlike '*Splash*' } |
+    Where-Object { $_.MainWindowTitle -like '*FreeBranch*' -and $_.MainWindowTitle -notlike '*Splash*' } |
     Select-Object -First 1
   if ($win -and $win.MainWindowTitle -like '*Map*') { break }
 }
-if (-not $win) { Stop-OwnJava; throw 'FreeMind window did not appear' }
+if (-not $win) { Stop-OwnJava; throw 'FreeBranch window did not appear' }
 Start-Sleep -Seconds 3
 [W]::ShowWindow($win.MainWindowHandle, 9) | Out-Null
 [W]::SetForegroundWindow($win.MainWindowHandle) | Out-Null

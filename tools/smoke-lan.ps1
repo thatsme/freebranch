@@ -1,8 +1,8 @@
-# Two FreeMinds on this computer sharing a map (loopback only: no firewall
+# Two FreeBranch instances on this computer sharing a map (loopback only: no firewall
 # question). Starts a host (sharing -Map) and a guest (joining it), types
 # -Keys into the host (only when its window is in front), then saves
 # screenshots of both windows as bin\lan-host.png and bin\lan-guest.png and
-# closes both. Each FreeMind has its own throw-away home folder in bin\.
+# closes both. Each instance has its own throw-away home folder in bin\.
 param(
   [string]$Dist = 'bin\dist-lan2',
   [string]$Map = '',
@@ -47,7 +47,7 @@ function Get-Ids($who) {
 }
 function Get-Window($who) {
   Get-Process -Id @(Get-Ids $who) -ErrorAction SilentlyContinue |
-    Where-Object { $_.MainWindowTitle -like '*FreeMind*' } | Select-Object -First 1
+    Where-Object { $_.MainWindowTitle -like '*FreeBranch*' } | Select-Object -First 1
 }
 function Stop-All { foreach ($w in 'host','guest') { $i = @(Get-Ids $w); if ($i.Count) { Stop-Process -Id $i -Force -ErrorAction SilentlyContinue } } }
 function Send-To($who, $keys) {

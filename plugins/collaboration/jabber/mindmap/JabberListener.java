@@ -78,7 +78,7 @@ public class JabberListener {
             session.connect(jabberServer, port);
             session.getUserService().login();
             logger.info("User logged in.\n");
-            session.getPresenceService().setToAvailable("FreeMind Session",
+            session.getPresenceService().setToAvailable("FreeBranch Session",
                     null, false);
 
             //Send a test message:

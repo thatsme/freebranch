@@ -839,13 +839,13 @@ public class Controller implements MapModuleChangeObserver {
 	public void informationMessage(Object message) {
 		JOptionPane
 				.showMessageDialog(getFrame().getContentPane(),
-						message.toString(), "FreeMind",
+						message.toString(), "FreeBranch",
 						JOptionPane.INFORMATION_MESSAGE);
 	}
 
 	public void informationMessage(Object message, JComponent component) {
 		JOptionPane.showMessageDialog(component, message.toString(),
-				"FreeMind", JOptionPane.INFORMATION_MESSAGE);
+				"FreeBranch", JOptionPane.INFORMATION_MESSAGE);
 	}
 
 	public void errorMessage(Object message) {
@@ -860,13 +860,13 @@ public class Controller implements MapModuleChangeObserver {
 			}
 		}
 		JOptionPane.showMessageDialog(getFrame().getContentPane(), myMessage,
-				"FreeMind", JOptionPane.ERROR_MESSAGE);
+				"FreeBranch", JOptionPane.ERROR_MESSAGE);
 
 	}
 
 	public void errorMessage(Object message, JComponent component) {
 		JOptionPane.showMessageDialog(component, message.toString(),
-				"FreeMind", JOptionPane.ERROR_MESSAGE);
+				"FreeBranch", JOptionPane.ERROR_MESSAGE);
 	}
 
 	public void obtainFocusForSelected() {
@@ -1845,7 +1845,7 @@ public class Controller implements MapModuleChangeObserver {
 					});
 			options.buildPanel();
 			options.setProperties();
-			dialog.setTitle("Freemind Properties");
+			dialog.setTitle("FreeBranch Properties");
 			dialog.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 			dialog.addWindowListener(new WindowAdapter() {
 				public void windowClosing(WindowEvent event) {

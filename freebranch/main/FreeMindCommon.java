@@ -363,12 +363,12 @@ public class FreeMindCommon {
 				// then we check if the directory exists and is really
 				// a directory.
 				if (!file.exists()) {
-					throw new IllegalArgumentException("FreeMind base dir '"
+					throw new IllegalArgumentException("FreeBranch base dir '"
 							+ file + "' does not exist.");
 				}
 				if (!file.isDirectory()) {
 					throw new IllegalArgumentException(
-							"FreeMind base dir (!) '" + file
+							"FreeBranch base dir (!) '" + file
 									+ "' is not a directory.");
 				}
 				// set the member variable
@@ -377,7 +377,7 @@ public class FreeMindCommon {
 			} catch (Exception e) {
 				Resources.getInstance().logException(e);
 				throw new IllegalArgumentException(
-						"FreeMind base dir can't be determined.");
+						"FreeBranch base dir can't be determined.");
 			}
 		}
 		// return the value of the cache variable

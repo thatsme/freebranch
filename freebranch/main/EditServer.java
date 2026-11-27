@@ -72,7 +72,7 @@ public class EditServer extends Thread {
 
 	// {{{ EditServer constructor
 	EditServer(String portFile, FreeMindMain pFrame) {
-		super("FreeMind server daemon [" + portFile + "]");
+		super("FreeBranch server daemon [" + portFile + "]");
 		mFrame = pFrame;
 		if (logger == null) {
 			logger = freebranch.main.Resources.getInstance().getLogger(

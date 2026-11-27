@@ -370,7 +370,7 @@ public class Registration implements HookRegistration, ActorXml,
 		}
 		VersionInformation freemindVersion = controller.getFrame()
 				.getFreemindVersion();
-		loader.headers.put("User-agent", "FreeMind " + freemindVersion);
+		loader.headers.put("User-agent", "FreeBranch " + freemindVersion);
 		return loader;
 	}
 
