@@ -52,8 +52,8 @@ public class PropertyExportTests extends FreeMindTestBase {
 
 	/** Stylesheet exports, as in File > Export and Export with XSLT. */
 	static final String[] XSLT = { "toxhtml.xsl", "freemind2html.xsl",
-			"mm2oowriter.xsl", "mm2ooimpress.xsl", "mm2wordml_utf8.xsl",
-			"mm2xls_utf8.xsl", "mm2csv.xsl", "mm2text.xsl", "mm2opml.xsl",
+			"mm2oowriter.xsl", "mm2ooimpress.xsl",
+			"mm2csv.xsl", "mm2text.xsl", "mm2opml.xsl",
 			"mm2latex.xsl", "mm2latexartcl.xsl", "mm2latexbook.xsl",
 			"mm2tjitasks.xsl", "mm2tjiresources.xsl", "mm2msp_utf8.xsl" };
 
@@ -74,6 +74,9 @@ public class PropertyExportTests extends FreeMindTestBase {
 		lines.add(header.toString());
 		lines.add(row("Markdown (Java)", markdown()));
 		lines.add(row("HTML (Java)", html()));
+		lines.add(row("Word .docx (Java)", docx().get("word/document.xml")));
+		lines.add(row("Excel .xlsx (Java)", xlsx().get(
+				"xl/worksheets/sheet1.xml")));
 		for (String xsl : XSLT) {
 			String out;
 			try {
@@ -248,6 +251,75 @@ public class PropertyExportTests extends FreeMindTestBase {
 		javax.xml.parsers.DocumentBuilderFactory.newInstance()
 				.newDocumentBuilder().parse(
 						new java.io.ByteArrayInputStream(xml.getBytes("UTF-8")));
+	}
+
+	/** The parts of a written Office file: name to XML text. */
+	static java.util.Map<String, String> unzip(byte[] zip) throws Exception {
+		java.util.Map<String, String> parts = new java.util.HashMap<>();
+		try (java.util.zip.ZipInputStream in = new java.util.zip.ZipInputStream(
+				new java.io.ByteArrayInputStream(zip))) {
+			for (java.util.zip.ZipEntry e; (e = in.getNextEntry()) != null;) {
+				String xml = new String(in.readAllBytes(), "UTF-8");
+				parseXml(xml); // every part is well-formed
+				parts.put(e.getName(), xml);
+			}
+		}
+		return parts;
+	}
+
+	java.util.Map<String, String> docx() throws Exception {
+		ByteArrayOutputStream out = new ByteArrayOutputStream();
+		freemind.modes.mindmapmode.DocxWriter.write(load(), out,
+				java.util.Locale.getDefault());
+		// kept in bin/ to open in Word by hand
+		Files.write(new File("bin/export-test.docx").toPath(), out.toByteArray());
+		return unzip(out.toByteArray());
+	}
+
+	java.util.Map<String, String> xlsx() throws Exception {
+		ByteArrayOutputStream out = new ByteArrayOutputStream();
+		freemind.modes.mindmapmode.XlsxWriter.write(load(), out);
+		Files.write(new File("bin/export-test.xlsx").toPath(), out.toByteArray());
+		return unzip(out.toByteArray());
+	}
+
+	public void testWordDocument() throws Exception {
+		java.util.Map<String, String> parts = docx();
+		for (String part : new String[] { "[Content_Types].xml", "_rels/.rels",
+				"word/document.xml", "word/styles.xml",
+				"word/_rels/document.xml.rels" }) {
+			assertTrue(part, parts.containsKey(part));
+		}
+		String doc = parts.get("word/document.xml");
+		assertAll("Word", doc);
+		assertTrue(doc, doc.indexOf("<w:pStyle w:val=\"Title\"/>") >= 0);
+		assertTrue(doc, doc.indexOf("<w:pStyle w:val=\"Heading1\"/>") >= 0);
+		assertTrue(doc, doc.indexOf("<w:tbl>") >= 0);
+		assertTrue(doc, has(doc, "Σ 10,500|Σ 10.500"));
+		// the link property is text; the document has no hyperlink nodes
+		assertTrue(parts.get("word/_rels/document.xml.rels").indexOf(
+				"styles.xml") >= 0);
+	}
+
+	public void testExcelWorkbookHasTypedCells() throws Exception {
+		java.util.Map<String, String> parts = xlsx();
+		String sheet = parts.get("xl/worksheets/sheet1.xml");
+		assertTrue(parts.containsKey("xl/workbook.xml"));
+		assertTrue(parts.containsKey("xl/styles.xml"));
+		// header: Level, Node, then the properties in order of first use
+		assertTrue(sheet, sheet.indexOf(">Level</t>") >= 0);
+		assertTrue(sheet, sheet.indexOf(">Owner</t>") >= 0);
+		// Development (row 4): Due as a date, Budget as a number
+		long serial = java.time.temporal.ChronoUnit.DAYS.between(
+				java.time.LocalDate.of(1899, 12, 30),
+				java.time.LocalDate.of(2026, 12, 10));
+		assertTrue(sheet, sheet.indexOf("<v>" + serial + "</v>") >= 0);
+		assertTrue(sheet, sheet.indexOf("><v>6500</v></c>") >= 0);
+		// Approved = yes: a boolean cell
+		assertTrue(sheet, sheet.indexOf("t=\"b\"><v>1</v>") >= 0);
+		// rows grouped by level
+		assertTrue(sheet, sheet.indexOf("outlineLevel=\"1\"") >= 0);
+		assertTrue(sheet, sheet.indexOf("<autoFilter ref=\"A1:H4\"/>") >= 0);
 	}
 
 	public void testWriterDocumentHasPropertyTables() throws Exception {

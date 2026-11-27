@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<plugin label="accessories/plugins/ExportToOffice">
+	<plugin_action documentation="%accessories/plugins/ExportToDocx.properties_documentation"
+		name="%accessories/plugins/ExportToDocx.properties_name"
+		base="freemind.extensions.ModeControllerHookAdapter"
+		label="accessories/plugins/ExportToDocx.properties"
+		class_name="accessories.plugins.ExportToOffice">
+		<plugin_mode class_name="freemind.modes.mindmapmode"/>
+		<plugin_menu location="menu_bar/file/export/text/exportDocx"/>
+		<plugin_property name="format" value="docx"/>
+		<plugin_property name="file_description" value="Word (*.docx)"/>
+	</plugin_action>
+	<plugin_action documentation="%accessories/plugins/ExportToXlsx.properties_documentation"
+		name="%accessories/plugins/ExportToXlsx.properties_name"
+		base="freemind.extensions.ModeControllerHookAdapter"
+		label="accessories/plugins/ExportToXlsx.properties"
+		class_name="accessories.plugins.ExportToOffice">
+		<plugin_mode class_name="freemind.modes.mindmapmode"/>
+		<plugin_menu location="menu_bar/file/export/text/exportXlsx"/>
+		<plugin_property name="format" value="xlsx"/>
+		<plugin_property name="file_description" value="Excel (*.xlsx)"/>
+	</plugin_action>
+</plugin>

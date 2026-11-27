@@ -55,13 +55,13 @@ public class XsltExportTests extends TestCase {
 			"mm2ooimpress.manifest.xsl", "mm2ooimpress.xsl",
 			"mm2oowriter.manifest.xsl", "mm2oowriter.xsl", "mm2opml.xsl",
 			"mm2text.xsl", "mm2tjiresources.xsl", "mm2tjitasks.xsl",
-			"mm2wordml_utf8.xsl", "mm2xls_utf8.xsl", "toxhtml.xsl" };
+			"toxhtml.xsl" };
 
 	/** Exports whose result must be well-formed XML. */
 	private static final String[] XML_RESULTS = { "mm2ooimpress.manifest.xsl",
 			"mm2ooimpress.xsl", "mm2oowriter.manifest.xsl", "mm2oowriter.xsl",
-			"mm2opml.xsl", "mm2wordml_utf8.xsl",
-			"mm2xls_utf8.xsl", "mm2msp_utf8.xsl", "toxhtml.xsl" };
+			"mm2opml.xsl",
+			"mm2msp_utf8.xsl", "toxhtml.xsl" };
 
 	public void testEveryExportRuns() throws Exception {
 		List problems = new ArrayList();

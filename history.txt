@@ -68,6 +68,19 @@ Features
   the search box) replaces the old time scheduler / node list windows.
 * The Attribute Manager is no longer in the Tools menu; renaming and
   deleting a property on all nodes is in the property menu.
+* Exports keep node properties: Markdown (a table under headings,
+  "**Name:** value" under list items; Markdown import reads them back),
+  HTML, OpenOffice Writer and Impress, CSV (one column per property),
+  text, OPML (outline attributes, read back on import), LaTeX, MS Project
+  (Start/Due/Done fill task fields). Documents show formatted values and
+  the totals of number properties.
+* New: File > Export > As Word document (.docx) and As Excel workbook
+  (.xlsx), with real numbers, dates and yes/no cells in Excel. They
+  replace the Word 2003 and Excel 2003 XML stylesheets.
+* Fixed: CSV export did not quote text with commas; text export lost
+  characters outside Latin-1; LaTeX exports wrote &amp; for &.
+* Retired exports: TaskCoach, XBEL bookmarks, TWiki and two duplicate
+  HTML stylesheets.
 * Removed: HTML export as Java applet and as Flash (no browser runs
   them any more), the 2014 Windows launcher (launch4j; "ant package"
   builds the application), Eclipse project files, and the code of the
