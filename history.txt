@@ -65,6 +65,9 @@ User interface
   their two control points (dragged as for the curve) or a straight line:
   context menu of the link. Saved as SHAPE (CUBIC_CURVE, LINEAR_PATH,
   LINE), the attribute and values Freeplane uses.
+* New edge style "Elbow" (Format > Edge Styles): horizontal out of the
+  parent, vertical, horizontal into the child, with rounded corners.
+  Saved as STYLE="horizontal", Freeplane's name for it.
 * Branch edges join the underline of fork nodes without a step.
 * Edit > Copy Link to Node puts a link to the selected node on the
   clipboard. Entered with Insert > Hyperlink (Text Field), it is stored

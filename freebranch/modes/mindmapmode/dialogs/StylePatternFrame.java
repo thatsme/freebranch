@@ -94,7 +94,8 @@ public class StylePatternFrame extends JPanel implements TextTranslator,
 	private static final String[] EDGE_STYLES = new String[] {
 			EdgeAdapter.EDGESTYLE_LINEAR, EdgeAdapter.EDGESTYLE_BEZIER,
 			EdgeAdapter.EDGESTYLE_SHARP_LINEAR,
-			EdgeAdapter.EDGESTYLE_SHARP_BEZIER };
+			EdgeAdapter.EDGESTYLE_SHARP_BEZIER,
+			EdgeAdapter.EDGESTYLE_HORIZONTAL };
 
 	private static final String[] EDGE_WIDTHS = new String[] {
 			"EdgeWidth_parent", "EdgeWidth_thin", "EdgeWidth_1", "EdgeWidth_2",

@@ -167,6 +167,7 @@
 						<menu_checked_action field="EdgeStyle_bezier"/>
 						<menu_checked_action field="EdgeStyle_sharp_linear"/>
 						<menu_checked_action field="EdgeStyle_sharp_bezier"/>
+						<menu_checked_action field="EdgeStyle_horizontal"/>
 				</menu_submenu>
 				<menu_submenu name="widths" name_ref="format_menu_edge_widths">				
 						<menu_checked_action field="EdgeWidth_WIDTH_PARENT"/>
@@ -298,6 +299,7 @@
 						<menu_checked_action field="EdgeStyle_bezier"/>
 						<menu_checked_action field="EdgeStyle_sharp_linear"/>
 						<menu_checked_action field="EdgeStyle_sharp_bezier"/>
+						<menu_checked_action field="EdgeStyle_horizontal"/>
 				</menu_submenu>
 				<menu_submenu name="widths" name_ref="format_menu_edge_widths">				
 						<menu_checked_action field="EdgeWidth_WIDTH_PARENT"/>

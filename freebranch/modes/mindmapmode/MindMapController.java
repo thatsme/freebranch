@@ -373,6 +373,7 @@ public class MindMapController extends ControllerAdapter implements
 	public EdgeStyleAction EdgeStyle_bezier = null;
 	public EdgeStyleAction EdgeStyle_sharp_linear = null;
 	public EdgeStyleAction EdgeStyle_sharp_bezier = null;
+	public EdgeStyleAction EdgeStyle_horizontal = null;
 	public EdgeStyleAction edgeStyles[] = null;
 	public NodeColorBlendAction nodeColorBlend = null;
 	public NodeStyleAction fork = null;
@@ -533,9 +534,11 @@ public class MindMapController extends ControllerAdapter implements
 				EdgeAdapter.EDGESTYLE_SHARP_LINEAR);
 		EdgeStyle_sharp_bezier = new EdgeStyleAction(this,
 				EdgeAdapter.EDGESTYLE_SHARP_BEZIER);
+		EdgeStyle_horizontal = new EdgeStyleAction(this,
+				EdgeAdapter.EDGESTYLE_HORIZONTAL);
 		edgeStyles = new EdgeStyleAction[] { EdgeStyle_linear,
 				EdgeStyle_bezier, EdgeStyle_sharp_linear,
-				EdgeStyle_sharp_bezier };
+				EdgeStyle_sharp_bezier, EdgeStyle_horizontal };
 		cloud = new CloudAction(this);
 		cloudColor = new freebranch.modes.mindmapmode.actions.CloudColorAction(
 				this);

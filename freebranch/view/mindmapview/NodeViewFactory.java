@@ -93,6 +93,7 @@ class NodeViewFactory {
 
 	private static NodeViewFactory factory;
 	private EdgeView sharpBezierEdgeView;
+	private EdgeView elbowEdgeView;
 	private EdgeView sharpLinearEdgeView;
 	private EdgeView bezierEdgeView;
 	private EdgeView linearEdgeView;
@@ -120,9 +121,18 @@ class NodeViewFactory {
 			return getSharpLinearEdgeView();
 		case EdgeAdapter.INT_EDGESTYLE_SHARP_BEZIER:
 			return getSharpBezierEdgeView();
+		case EdgeAdapter.INT_EDGESTYLE_HORIZONTAL:
+			return getElbowEdgeView();
 		default:
 			return getLinearEdgeView();
 		}
+	}
+
+	private EdgeView getElbowEdgeView() {
+		if (elbowEdgeView == null) {
+			elbowEdgeView = new ElbowEdgeView();
+		}
+		return elbowEdgeView;
 	}
 
 	private EdgeView getSharpBezierEdgeView() {
