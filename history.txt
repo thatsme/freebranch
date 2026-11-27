@@ -61,6 +61,10 @@ User interface
 * Arrow links can have a label in their middle (context menu of the link:
   "Arrow Link Label..."), undoable and shared in shared maps. It is saved
   as MIDDLE_LABEL, the attribute Freeplane uses for the same purpose.
+* Arrow links can be drawn as a curve (as before), a polyline through
+  their two control points (dragged as for the curve) or a straight line:
+  context menu of the link. Saved as SHAPE (CUBIC_CURVE, LINEAR_PATH,
+  LINE), the attribute and values Freeplane uses.
 * Branch edges join the underline of fork nodes without a step.
 * Edit > Copy Link to Node puts a link to the selected node on the
   clipboard. Entered with Insert > Hyperlink (Text Field), it is stored

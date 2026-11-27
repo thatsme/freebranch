@@ -37,6 +37,8 @@ public abstract class ArrowLinkAdapter extends LinkAdapter implements
 	protected String endArrow;
 	/** text in the middle of the link (Freeplane: MIDDLE_LABEL), or null */
 	protected String middleLabel;
+	/** SHAPE_LINE or SHAPE_POLYLINE; null for the default curve */
+	protected String shape;
 	protected boolean showControlPointsFlag;
 
 	public ArrowLinkAdapter(MindMapNode source, MindMapNode target,
@@ -68,6 +70,16 @@ public abstract class ArrowLinkAdapter extends LinkAdapter implements
 
 	public String getMiddleLabel() {
 		return middleLabel;
+	}
+
+	public String getShape() {
+		return shape == null ? SHAPE_CURVE : shape;
+	}
+
+	/** Sets the shape; unknown values and null give the curve. */
+	public void setShape(String pShape) {
+		shape = SHAPE_LINE.equals(pShape) || SHAPE_POLYLINE.equals(pShape) ? pShape
+				: null;
 	}
 
 	/** Sets the text in the middle of the link; null or blank removes it. */
@@ -161,6 +173,8 @@ public abstract class ArrowLinkAdapter extends LinkAdapter implements
 			arrowLink.setAttribute("ENDARROW", (getEndArrow()));
 		if (getMiddleLabel() != null)
 			arrowLink.setAttribute("MIDDLE_LABEL", getMiddleLabel());
+		if (shape != null)
+			arrowLink.setAttribute("SHAPE", shape);
 		return arrowLink;
 	}
 	
@@ -181,6 +195,7 @@ public abstract class ArrowLinkAdapter extends LinkAdapter implements
 		linkTarget.setStartArrow(getStartArrow());
 		linkTarget.setStartInclination(getStartInclination());
 		linkTarget.setMiddleLabel(getMiddleLabel());
+		linkTarget.setShape(shape);
 		linkTarget.setStyle(getStyle());
 		linkTarget.setTarget(getTarget());
 		linkTarget.setWidth(getWidth());

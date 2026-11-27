@@ -54,6 +54,16 @@ public interface MindMapArrowLink extends MindMapLink {
 	/** The text shown in the middle of the link, or null. */
 	public String getMiddleLabel();
 
+	/** Shape: a curve through the control points (Freeplane's name). */
+	public static final String SHAPE_CURVE = "CUBIC_CURVE";
+	/** Shape: one straight line from source to target. */
+	public static final String SHAPE_LINE = "LINE";
+	/** Shape: straight segments through the two control points. */
+	public static final String SHAPE_POLYLINE = "LINEAR_PATH";
+
+	/** {@link #SHAPE_CURVE}, {@link #SHAPE_LINE} or {@link #SHAPE_POLYLINE}. */
+	public String getShape();
+
 	/**
 	 * @param map
 	 *            TODO

@@ -30,6 +30,7 @@
    <xs:attribute name='ENDINCLINATION' type='xs:string' use='optional'/>
    <xs:attribute name='ID' type='xs:string' use='optional'/>
    <xs:attribute name='MIDDLE_LABEL' type='xs:string' use='optional'/>
+   <xs:attribute name='SHAPE' type='xs:string' use='optional'/>
    <xs:attribute name='STARTARROW' type='xs:string' use='optional'/>
    <xs:attribute name='STARTINCLINATION' type='xs:string' use='optional'/>
   </xs:complexType>
@@ -44,6 +45,7 @@
    <xs:attribute name='ENDINCLINATION' type='xs:string' use='optional'/>
    <xs:attribute name='ID' type='xs:string' use='optional'/>
    <xs:attribute name='MIDDLE_LABEL' type='xs:string' use='optional'/>
+   <xs:attribute name='SHAPE' type='xs:string' use='optional'/>
    <xs:attribute name='STARTARROW' type='xs:string' use='optional'/>
    <xs:attribute name='STARTINCLINATION' type='xs:string' use='optional'/>
   </xs:complexType>

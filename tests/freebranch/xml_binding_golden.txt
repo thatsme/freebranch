@@ -574,3 +574,7 @@ sample	arrow_link_label_xml_action.full	<?xml version="1.0" encoding="UTF-8"?><a
 sample	arrow_link_label_xml_action.zero	REFUSED
 sample	arrow_link_label_xml_action.special	<?xml version="1.0" encoding="UTF-8"?><arrow_link_label_xml_action id=" a&amp;b &lt;c> &quot;d&quot; 'e' \\f é中\ud83d\ude00\u0001\u000a\u0009g 0" label=" a&amp;b &lt;c> &quot;d&quot; 'e' \\f é中\ud83d\ude00\u0001\u000a\u0009g 1"/>
 sample	arrow_link_label_xml_action.empty	<?xml version="1.0" encoding="UTF-8"?><arrow_link_label_xml_action id="" label=""/>
+sample	arrow_link_shape_xml_action.full	<?xml version="1.0" encoding="UTF-8"?><arrow_link_shape_xml_action id="v0" shape="v1"/>
+sample	arrow_link_shape_xml_action.zero	REFUSED
+sample	arrow_link_shape_xml_action.special	<?xml version="1.0" encoding="UTF-8"?><arrow_link_shape_xml_action id=" a&amp;b &lt;c> &quot;d&quot; 'e' \\f é中\ud83d\ude00\u0001\u000a\u0009g 0" shape=" a&amp;b &lt;c> &quot;d&quot; 'e' \\f é中\ud83d\ude00\u0001\u000a\u0009g 1"/>
+sample	arrow_link_shape_xml_action.empty	<?xml version="1.0" encoding="UTF-8"?><arrow_link_shape_xml_action id="" shape=""/>

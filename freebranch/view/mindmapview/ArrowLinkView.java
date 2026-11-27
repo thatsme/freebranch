@@ -29,10 +29,13 @@ import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.Polygon;
 import java.awt.Rectangle;
+import java.awt.Shape;
 import java.awt.RenderingHints;
 import java.awt.Stroke;
 import java.awt.geom.CubicCurve2D;
 import java.awt.geom.FlatteningPathIterator;
+import java.awt.geom.Line2D;
+import java.awt.geom.Path2D;
 import java.awt.geom.PathIterator;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
@@ -51,6 +54,8 @@ public class ArrowLinkView {
 	protected CubicCurve2D arrowLinkCurve;
 	/** where the middle label was painted, or null */
 	protected Rectangle labelBounds;
+	/** the line as drawn (curve, polyline or line), for hit tests */
+	protected Shape arrowLinkShape;
 	static final Stroke DEF_STROKE = new BasicStroke(1);
 
 	/* Note, that source and target are nodeviews and not nodemodels!. */
@@ -143,21 +148,44 @@ public class ArrowLinkView {
 		}
 
 		labelBounds = null;
+		arrowLinkShape = null;
+		String shape = arrowLinkModel.getShape();
+		boolean line = MindMapArrowLink.SHAPE_LINE.equals(shape)
+				&& p1 != null && p2 != null;
 		if (p1 != null && p2 != null) {
 			arrowLinkCurve.setCurve(p1, p3, p4, p2);
-			g.draw(arrowLinkCurve);
-			paintMiddleLabel(g, p1, p3, p4, p2);
+			if (MindMapArrowLink.SHAPE_POLYLINE.equals(shape)) {
+				Path2D path = new Path2D.Double();
+				path.moveTo(p1.x, p1.y);
+				path.lineTo(p3.x, p3.y);
+				path.lineTo(p4.x, p4.y);
+				path.lineTo(p2.x, p2.y);
+				arrowLinkShape = path;
+				g.draw(path);
+				paintMiddleLabel(g, (p3.x + p4.x) / 2, (p3.y + p4.y) / 2);
+			} else if (line) {
+				arrowLinkShape = new Line2D.Double(p1, p2);
+				g.draw(arrowLinkShape);
+				paintMiddleLabel(g, (p1.x + p2.x) / 2, (p1.y + p2.y) / 2);
+			} else {
+				arrowLinkShape = arrowLinkCurve;
+				g.draw(arrowLinkCurve);
+				// the point of the curve at t = 0.5
+				paintMiddleLabel(g, (p1.x + 3 * p3.x + 3 * p4.x + p2.x) / 8,
+						(p1.y + 3 * p3.y + 3 * p4.y + p2.y) / 8);
+			}
 		}
+		// arrows point along the first and the last segment
 		if (isSourceVisible() && !arrowLinkModel.getStartArrow().equals("None")) {
-			paintArrow(p1, p3, g);
+			paintArrow(p1, line ? p2 : p3, g);
 		}
 		// arrow target:
 		if (isTargetVisible() && !arrowLinkModel.getEndArrow().equals("None")) {
-			paintArrow(p2, p4, g);
+			paintArrow(p2, line ? p1 : p4, g);
 		}
-		// Control Points
-		if (arrowLinkModel.getShowControlPointsFlag() || !isSourceVisible()
-				|| !isTargetVisible()) {
+		// Control Points (a straight line has none)
+		if (!line && (arrowLinkModel.getShowControlPointsFlag() || !isSourceVisible()
+				|| !isTargetVisible())) {
 			g.setStroke(new BasicStroke(getWidth(), BasicStroke.CAP_ROUND,
 					BasicStroke.JOIN_ROUND, 0, new float[] { 0, 3, 0, 3 }, 0));
 			if (p1 != null) {
@@ -170,11 +198,10 @@ public class ArrowLinkView {
 	}
 
 	/**
-	 * The label in the middle of the curve (its point at t = 0.5), on the
-	 * map's background so that it stays readable over the line.
+	 * The label centered on the middle of the line, on the map's background
+	 * so that it stays readable over the line.
 	 */
-	private void paintMiddleLabel(Graphics2D g, Point p1, Point p3, Point p4,
-			Point p2) {
+	private void paintMiddleLabel(Graphics2D g, int pCenterX, int pCenterY) {
 		String label = arrowLinkModel.getMiddleLabel();
 		if (label == null) {
 			return;
@@ -190,8 +217,8 @@ public class ArrowLinkView {
 		int padY = (int) Math.round(1 * getZoom());
 		int w = fm.stringWidth(label) + 2 * padX;
 		int h = fm.getHeight() + 2 * padY;
-		int x = (p1.x + 3 * p3.x + 3 * p4.x + p2.x) / 8 - w / 2;
-		int y = (p1.y + 3 * p3.y + 3 * p4.y + p2.y) / 8 - h / 2;
+		int x = pCenterX - w / 2;
+		int y = pCenterY - h / 2;
 		labelBounds = new Rectangle(x, y, w, h);
 		Color background = getMap().getBackground();
 		g.setColor(new Color(background.getRed(), background.getGreen(),
@@ -291,8 +318,9 @@ public class ArrowLinkView {
 			return true;
 		Rectangle2D rec = getControlPoint(p);
 		// flatten the curve and test for intersection (bug fix, fc, 16.1.2004).
+		Shape drawn = arrowLinkShape != null ? arrowLinkShape : arrowLinkCurve;
 		FlatteningPathIterator pi = new FlatteningPathIterator(
-				arrowLinkCurve.getPathIterator(null),
+				drawn.getPathIterator(null),
 				MAXIMAL_RECTANGLE_SIZE_FOR_COLLISION_DETECTION / 4, 10/*
 																	 * =maximal
 																	 * 2^10=1024

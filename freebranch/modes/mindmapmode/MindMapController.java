@@ -155,6 +155,7 @@ import freebranch.modes.mindmapmode.actions.ApplyPatternAction;
 import freebranch.modes.mindmapmode.actions.BoldAction;
 import freebranch.modes.mindmapmode.actions.ChangeArrowLinkEndPoints;
 import freebranch.modes.mindmapmode.actions.ArrowLinkLabelAction;
+import freebranch.modes.mindmapmode.actions.ArrowLinkShapeAction;
 import freebranch.modes.mindmapmode.actions.ChangeArrowsInArrowLinkAction;
 import freebranch.modes.mindmapmode.actions.CloudAction;
 import freebranch.modes.mindmapmode.actions.ColorArrowLinkAction;
@@ -382,6 +383,7 @@ public class MindMapController extends ControllerAdapter implements
 	public RemoveArrowLinkAction removeArrowLinkAction = null;
 	public ColorArrowLinkAction colorArrowLinkAction = null;
 	public ArrowLinkLabelAction arrowLinkLabelAction = null;
+	public ArrowLinkShapeAction arrowLinkShapeAction = null;
 	public ChangeArrowsInArrowLinkAction changeArrowsInArrowLinkAction = null;
 	public NodeBackgroundColorAction nodeBackgroundColor = null;
 	public RemoveNodeBackgroundColorAction removeNodeBackgroundColor = null;
@@ -542,6 +544,8 @@ public class MindMapController extends ControllerAdapter implements
 		addArrowLinkAction.setRemoveAction(removeArrowLinkAction);
 		colorArrowLinkAction = new ColorArrowLinkAction(this, null);
 		arrowLinkLabelAction = new ArrowLinkLabelAction(this, null);
+		arrowLinkShapeAction = new ArrowLinkShapeAction(this, null,
+				MindMapArrowLink.SHAPE_CURVE);
 		changeArrowsInArrowLinkAction = new ChangeArrowsInArrowLinkAction(this,
 				"none", null, null, true, true);
 		nodeBackgroundColor = new NodeBackgroundColorAction(this);
@@ -1055,6 +1059,17 @@ public class MindMapController extends ControllerAdapter implements
 			itemtn.setSelected(a && !b);
 			itemnn.setSelected(!a && !b);
 
+			/* The shape as radio buttons: */
+			arrowLinkPopup.addSeparator();
+			String[] shapes = { MindMapArrowLink.SHAPE_CURVE,
+					MindMapArrowLink.SHAPE_POLYLINE, MindMapArrowLink.SHAPE_LINE };
+			for (int s = 0; s < shapes.length; s++) {
+				JRadioButtonMenuItem item = new JRadioButtonMenuItem(
+						new ArrowLinkShapeAction(this, link, shapes[s]));
+				item.setSelected(shapes[s].equals(link.getShape()));
+				arrowLinkPopup.add(item);
+			}
+
 			arrowLinkPopup.addSeparator();
 
 			arrowLinkPopup.add(new GotoLinkNodeAction(this, link.getSource()));
@@ -1508,6 +1523,11 @@ public class MindMapController extends ControllerAdapter implements
 
 	public void removeReference(MindMapLink arrowLink) {
 		removeArrowLinkAction.removeReference(arrowLink);
+	}
+
+	/** The shape of a connector: MindMapArrowLink.SHAPE_*. */
+	public void setArrowLinkShape(MindMapArrowLink arrowLink, String shape) {
+		arrowLinkShapeAction.setShape(arrowLink, shape);
 	}
 
 	/** The text in the middle of a connector; null or blank removes it. */

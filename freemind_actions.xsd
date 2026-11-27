@@ -46,6 +46,7 @@
 					<xs:element ref="arrow_link_arrow_xml_action"/>
 					<xs:element ref="arrow_link_point_xml_action"/>
 					<xs:element ref="arrow_link_label_xml_action"/>
+					<xs:element ref="arrow_link_shape_xml_action"/>
 
 					<xs:element ref="set_attribute_name_elementary_action"/>
 					<xs:element ref="set_attribute_value_elementary_action"/>
@@ -345,6 +346,20 @@
 			<xs:extension base="xml_action">
 				<xs:attribute name="id" use="required" type="xs:string"/>
 				<xs:attribute name="label" use="optional" type="xs:string"/>
+			</xs:extension>
+		</xs:complexContent>
+	  </xs:complexType>
+	</xs:element>
+
+	<!-- Arrow Link Shape Action: CUBIC_CURVE (no shape), LINE or
+	     LINEAR_PATH (straight segments through the two control points),
+	     the values Freeplane uses -->
+	<xs:element name="arrow_link_shape_xml_action">
+	  <xs:complexType>
+		<xs:complexContent>
+			<xs:extension base="xml_action">
+				<xs:attribute name="id" use="required" type="xs:string"/>
+				<xs:attribute name="shape" use="optional" type="xs:string"/>
 			</xs:extension>
 		</xs:complexContent>
 	  </xs:complexType>
