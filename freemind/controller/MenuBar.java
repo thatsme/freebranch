@@ -410,6 +410,13 @@ public class MenuBar extends JMenuBar {
 		if (tableKey != null) {
 			table.setAccelerator(KeyStroke.getKeyStroke(tableKey));
 		}
+		JMenuItem tasks = menuHolder.addAction(c.tasksPanel, VIEW_MENU
+				+ "toolbars/tasksPanel");
+		String tasksKey = c.getFrame().getAdjustableProperty(
+				"keystroke_tasks_panel");
+		if (tasksKey != null) {
+			tasks.setAccelerator(KeyStroke.getKeyStroke(tasksKey));
+		}
 		menuHolder.addSeparator(VIEW_MENU);
 
 		JMenuItem showSelectionAsRectangle = menuHolder.addAction(

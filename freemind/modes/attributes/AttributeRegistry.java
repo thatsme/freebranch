@@ -309,7 +309,8 @@ public class AttributeRegistry {
 		for (int i = 0; i < size(); i++) {
 			final AttributeRegistryElement element = getElement(i);
 			if (element.isRestricted() || element.isVisible()
-					|| element.getExplicitType() != null) {
+					|| element.getExplicitType() != null
+					|| !element.isSumOnParents()) {
 				XMLElement attributeData = element.save();
 				attributeRegistry.addChild(attributeData);
 				toBeSaved = true;

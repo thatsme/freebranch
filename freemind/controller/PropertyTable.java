@@ -80,6 +80,7 @@ import freemind.modes.ModeController;
 import freemind.modes.attributes.AttributeRegistry;
 import freemind.modes.attributes.AttributeRegistryElement;
 import freemind.modes.attributes.NodeAttributeTableModel;
+import freemind.modes.attributes.PropertyTotals;
 import freemind.modes.attributes.PropertyType;
 import freemind.modes.mindmapmode.attributeactors.AttributesListener;
 import freemind.view.MapModule;
@@ -924,20 +925,34 @@ public class PropertyTable extends JDialog {
 			return element != null ? element.getType() : PropertyType.TEXT;
 		}
 
+		/** The node's value, or the total below it (number properties). */
 		public Object getValueAt(int row, int col) {
 			MindMapNode node = mNodes.get(row);
 			if (col == 0) {
 				return node;
 			}
-			NodeAttributeTableModel attributes = node.getAttributes();
 			String name = mColumns.get(col - 1);
-			for (int i = 0; i < attributes.getRowCount(); i++) {
-				if (name.equals(attributes.getName(i))) {
-					Object v = attributes.getValue(i);
-					return v == null ? "" : v.toString();
-				}
+			String own = PropertyTotals.own(node, name);
+			if (own != null) {
+				return own;
 			}
-			return "";
+			String total = total(row, col);
+			return total != null ? total : "";
+		}
+
+		/** Total of the nodes below, if the cell shows one; else null. */
+		String total(int row, int col) {
+			if (col <= 0 || mMap == null) {
+				return null;
+			}
+			String name = mColumns.get(col - 1);
+			MindMapNode node = mNodes.get(row);
+			if (!PropertyTotals.sums(registry().getElement(name))
+					|| PropertyTotals.own(node, name) != null) {
+				return null;
+			}
+			java.math.BigDecimal sum = PropertyTotals.total(node, name);
+			return sum == null ? null : PropertyTotals.plain(sum);
 		}
 
 		/** The text shown in a cell. */
@@ -946,7 +961,8 @@ public class PropertyTable extends JDialog {
 			if (col == 0) {
 				return text((MindMapNode) v);
 			}
-			return typeOf(col).display((String) v, Locale.getDefault());
+			String shown = typeOf(col).display((String) v, Locale.getDefault());
+			return total(row, col) != null ? "Σ " + shown : shown;
 		}
 
 		public boolean isCellEditable(int row, int col) {
@@ -955,6 +971,12 @@ public class PropertyTable extends JDialog {
 
 		public void setValueAt(Object value, int row, int col) {
 			if (col > 0 && row < mNodes.size()) {
+				String total = total(row, col);
+				if (total != null && value != null
+						&& typeOf(col).normalize(value.toString()).equals(total)) {
+					// the total was not changed: keep computing it
+					return;
+				}
 				store(mNodes.get(row), getColumnName(col), typeOf(col), value);
 			}
 		}
@@ -967,10 +989,23 @@ public class PropertyTable extends JDialog {
 			int col = table.convertColumnIndexToModel(column);
 			int modelRow = table.convertRowIndexToModel(row);
 			String shown = mModel.shown(modelRow, col);
+			// forget the color of the previous cell
+			setForeground(null);
 			super.getTableCellRendererComponent(table, shown, isSelected,
 					hasFocus, row, column);
 			PropertyType type = mModel.typeOf(col);
 			setHorizontalAlignment(type == PropertyType.NUMBER ? RIGHT : LEFT);
+			// totals of the nodes below: lighter and in italics
+			boolean computed = mModel.total(modelRow, col) != null;
+			setFont(table.getFont().deriveFont(
+					computed ? java.awt.Font.ITALIC : java.awt.Font.PLAIN));
+			if (computed && !isSelected) {
+				java.awt.Color dim = UIManager
+						.getColor("Label.disabledForeground");
+				if (dim != null) {
+					setForeground(dim);
+				}
+			}
 			if (col == 0) {
 				// indent by depth, so the outline stays readable
 				int depth = NodeNavigator.pathFromRoot(mModel.node(modelRow))

@@ -41,7 +41,8 @@ import freemind.modes.Mode;
 import freemind.view.MapModule;
 
 /**
- * Panel at the right of the main window with tabs (outline, search). Shown on
+ * Panel at the right of the main window with tabs (outline, search,
+ * properties, tasks). Shown on
  * demand; the tabs are told when another map becomes current.
  */
 public class SideBar extends JPanel {
@@ -74,12 +75,14 @@ public class SideBar extends JPanel {
 	public static final String OUTLINE = "outline";
 	public static final String SEARCH = "search";
 	public static final String PROPERTIES = "properties";
+	public static final String TASKS = "tasks";
 
 	private final Controller mController;
 	private final JTabbedPane mTabs = new JTabbedPane();
 	private final OutlinePanel mOutline;
 	private final SearchPanel mSearch;
 	private final PropertiesPanel mProperties;
+	private final TasksPanel mTasks;
 
 	SideBar(Controller controller) {
 		super(new BorderLayout());
@@ -92,10 +95,12 @@ public class SideBar extends JPanel {
 		mOutline = new OutlinePanel(controller);
 		mSearch = new SearchPanel(controller);
 		mProperties = new PropertiesPanel(controller);
+		mTasks = new TasksPanel(controller);
 		mTabs.addTab(controller.getResourceString("outline_panel"), mOutline);
 		mTabs.addTab(controller.getResourceString("search_tab"), mSearch);
 		mTabs.addTab(controller.getResourceString("properties_panel"),
 				mProperties);
+		mTabs.addTab(controller.getResourceString("tasks_panel"), mTasks);
 		mTabs.addChangeListener(e -> {
 			Tab tab = (Tab) mTabs.getSelectedComponent();
 			if (tab != null && isShowing()) {
@@ -148,11 +153,15 @@ public class SideBar extends JPanel {
 		mOutline.mapChanged(map);
 		mSearch.mapChanged(map);
 		mProperties.mapChanged(map);
+		mTasks.mapChanged(map);
 	}
 
 	private Component tabFor(String name) {
 		if (PROPERTIES.equals(name)) {
 			return mProperties;
+		}
+		if (TASKS.equals(name)) {
+			return mTasks;
 		}
 		return SEARCH.equals(name) ? mSearch : mOutline;
 	}

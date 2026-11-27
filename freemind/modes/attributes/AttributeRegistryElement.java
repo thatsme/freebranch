@@ -79,6 +79,8 @@ public class AttributeRegistryElement {
 	private Boolean restrictionModel;
 	/** Explicit type of the property, or null to infer it from the values. */
 	private PropertyType type;
+	/** Number property: parents without a value show the sum below them. */
+	private boolean sumOnParents = true;
 
 	public AttributeRegistryElement(AttributeRegistry registry, String key) {
 		super();
@@ -102,6 +104,15 @@ public class AttributeRegistryElement {
 
 	public void setExplicitType(PropertyType type) {
 		this.type = type;
+		registry.fireAttributesChanged();
+	}
+
+	public boolean isSumOnParents() {
+		return sumOnParents;
+	}
+
+	public void setSumOnParents(boolean sum) {
+		this.sumOnParents = sum;
 		registry.fireAttributesChanged();
 	}
 
@@ -169,6 +180,9 @@ public class AttributeRegistryElement {
 		if (type != null) {
 			// ignored by FreeMind 1.0, values stay plain text
 			element.setAttribute("TYPE", type.getId());
+		}
+		if (!sumOnParents) {
+			element.setAttribute("SUM", "false");
 		}
 		if (isRestricted()) {
 			element.setAttribute("RESTRICTED", "true");

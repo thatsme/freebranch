@@ -87,7 +87,8 @@ public class AttributeView implements ChangeListener, TableModelListener {
 				getNodeView().getContentPane().add(chips);
 			}
 			chips.setAlignmentX(getNodeView().isLeft() ? 1f : 0f);
-			chips.setVisible(currentAttributeTableModel.areAttributesVisible());
+			// also shown without own properties (totals of the branch)
+			chips.setVisible(true);
 			chips.revalidate();
 			chips.repaint();
 			return;
@@ -272,6 +273,13 @@ public class AttributeView implements ChangeListener, TableModelListener {
 	public void tableChanged(TableModelEvent e) {
 		MapView map = getNodeView().getMap();
 		map.getModel().nodeChanged(getNode());
+		if (MapStyle.isModern()) {
+			// totals shown on the nodes above may have changed
+			for (MindMapNode n = getNode().getParentNode(); n != null; n = n
+					.getParentNode()) {
+				map.getModel().nodeRefresh(n);
+			}
+		}
 	}
 
 	public String getViewType() {

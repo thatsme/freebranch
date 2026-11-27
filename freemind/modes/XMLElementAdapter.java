@@ -529,6 +529,10 @@ public abstract class XMLElementAdapter extends XMLElement {
 				getMap().getRegistry().getAttributes()
 						.getElement(attributeName).setExplicitType(type);
 			}
+			if ("false".equals(getAttribute("SUM"))) {
+				getMap().getRegistry().getAttributes()
+						.getElement(attributeName).setSumOnParents(false);
+			}
 			return;
 		}
 	}

@@ -29,6 +29,7 @@ import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -37,7 +38,10 @@ import javax.swing.JComponent;
 
 import freemind.main.MapStyle;
 import freemind.modes.MindMapNode;
+import freemind.modes.attributes.AttributeRegistry;
 import freemind.modes.attributes.AttributeRegistryElement;
+import freemind.modes.attributes.AttributeTableLayoutModel;
+import freemind.modes.attributes.PropertyTotals;
 import freemind.modes.attributes.AttributeTableModel;
 import freemind.modes.attributes.PropertyType;
 import freemind.view.mindmapview.MapView;
@@ -82,10 +86,17 @@ class PropertyChips extends JComponent {
 	private static final class Label {
 		final String dim;
 		final String main;
+		/** A total computed from the nodes below (not stored). */
+		final boolean computed;
 
 		Label(String dim, String main) {
+			this(dim, main, false);
+		}
+
+		Label(String dim, String main, boolean computed) {
 			this.dim = dim;
 			this.main = main;
+			this.computed = computed;
 		}
 	}
 
@@ -114,6 +125,25 @@ class PropertyChips extends JComponent {
 					shown = shown.substring(0, MAX_VALUE - 1) + "…";
 				}
 				result.add(new Label(name + "  ", shown));
+			}
+		}
+		// totals of number properties the node has no value for
+		AttributeRegistry registry = mView.getAttributeRegistry();
+		if (registry.getAttributeViewType() != AttributeTableLayoutModel.HIDE_ALL) {
+			MindMapNode node = mView.getNode();
+			for (int i = 0; i < registry.size(); i++) {
+				AttributeRegistryElement element = registry.getElement(i);
+				String name = registry.getKey(i).toString();
+				if (!PropertyTotals.sums(element)
+						|| PropertyTotals.own(node, name) != null) {
+					continue;
+				}
+				BigDecimal total = PropertyTotals.total(node, name);
+				if (total != null) {
+					result.add(new Label("Σ " + name + "  ",
+							PropertyType.NUMBER.display(
+									PropertyTotals.plain(total), locale), true));
+				}
 			}
 		}
 		return result;
@@ -198,10 +228,21 @@ class PropertyChips extends JComponent {
 				x = 0;
 				y += lineHeight + gap;
 			}
-			g.setColor(fill);
-			g.fillRoundRect(x, y, w, lineHeight, arc, arc);
+			if (!label.computed) {
+				g.setColor(fill);
+				g.fillRoundRect(x, y, w, lineHeight, arc, arc);
+			}
 			g.setColor(border);
+			// totals: outline only, dashed
+			java.awt.Stroke stroke = g.getStroke();
+			if (label.computed) {
+				g.setStroke(new java.awt.BasicStroke(Math.max(1f, z),
+						java.awt.BasicStroke.CAP_BUTT,
+						java.awt.BasicStroke.JOIN_ROUND, 10f, new float[] {
+								3 * z, 2 * z }, 0f));
+			}
 			g.drawRoundRect(x, y, w - 1, lineHeight - 1, arc, arc);
+			g.setStroke(stroke);
 			int baseline = y + (lineHeight - fm.getHeight()) / 2
 					+ fm.getAscent();
 			g.setColor(dimText);

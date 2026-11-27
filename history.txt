@@ -49,6 +49,15 @@ Features
   numbers and dates are refused), and changes can be undone. Selecting a
   row shows the node on the map and the other way round. Right click on a
   column header sets the property type.
+* Totals: a node without its own value of a number property shows the
+  sum of the values below it (marked with a sum sign, dashed label on the
+  map, italics in the table). Totals are computed, never saved; they can
+  be turned off per property in the type menu ("Sum on parent nodes",
+  saved as SUM="false" in the attribute registry).
+* Tasks tab in the side bar (View > Tasks, Ctrl+Shift+D): nodes with a
+  date property (e.g. Due) or a Status, grouped into overdue, today, next
+  7 days, later and no due date. The check box (or Space) marks a task
+  done by setting its Done property or its Status; a click shows the node.
 * Offers to restore unsaved changes from automatic saves after FreeMind
   was not closed normally.
 * Markdown export (map or branch), import, and pasting of Markdown

@@ -281,6 +281,21 @@ public class PropertiesPanel extends JPanel implements SideBar.Tab {
 			group.add(item);
 			menu.add(item);
 		}
+		if (element != null && element.getType() == PropertyType.NUMBER) {
+			menu.addSeparator();
+			final javax.swing.JCheckBoxMenuItem sum = new javax.swing.JCheckBoxMenuItem(
+					controller.getResourceString("properties_sum"),
+					element.isSumOnParents());
+			sum.addActionListener(ev -> {
+				element.setSumOnParents(sum.isSelected());
+				if (controller.getMap() != null) {
+					controller.getMap().setSaved(false);
+					controller.getMap().getRegistry().getAttributes()
+							.fireStateChanged();
+				}
+			});
+			menu.add(sum);
+		}
 		return menu;
 	}
 
@@ -290,6 +305,8 @@ public class PropertiesPanel extends JPanel implements SideBar.Tab {
 		if (element != null) {
 			element.setExplicitType(type);
 			map.setSaved(false);
+			// labels on the map show the new type
+			map.getRegistry().getAttributes().fireStateChanged();
 		}
 	}
 
