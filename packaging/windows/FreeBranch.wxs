@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Windows Installer package for FreeBranch (WiX Toolset 5).
+
+	Installs the self-contained application built by the "package" target
+	(FreeBranch.exe with its own Java runtime) into Program Files, with a
+	Start menu shortcut. A newer package replaces an installed older one.
+
+	Variables (set by the "msi" target in build.xml):
+	  AppDir   folder of the application image (bin/package/FreeBranch)
+	  Version  product version, e.g. 1.0.0.202
+	  Icon     application icon (.ico)
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+	xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+
+	<Package Name="FreeBranch" Manufacturer="FreeBranch"
+		Version="$(Version)" Scope="perMachine"
+		UpgradeCode="5D57E9F3-68E7-46AC-9A2B-E3EAAAC2315E">
+
+		<MajorUpgrade AllowSameVersionUpgrades="yes"
+			DowngradeErrorMessage="A newer version of FreeBranch is already installed." />
+		<MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+		<Icon Id="FreeBranch.ico" SourceFile="$(Icon)" />
+		<Property Id="ARPPRODUCTICON" Value="FreeBranch.ico" />
+		<Property Id="ARPURLINFOABOUT" Value="https://github.com/thatsme/freebranch" />
+
+		<StandardDirectory Id="ProgramFiles64Folder">
+			<Directory Id="INSTALLFOLDER" Name="FreeBranch" />
+		</StandardDirectory>
+		<StandardDirectory Id="ProgramMenuFolder" />
+
+		<ComponentGroup Id="Application" Directory="INSTALLFOLDER">
+			<Component Id="MainExecutable">
+				<File Id="FreeBranchExe" Source="$(AppDir)\FreeBranch.exe" KeyPath="yes">
+					<Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder"
+						Name="FreeBranch" Description="Mind mapping"
+						WorkingDirectory="INSTALLFOLDER" Icon="FreeBranch.ico"
+						Advertise="yes" />
+				</File>
+			</Component>
+			<Files Include="$(AppDir)\**">
+				<Exclude Files="$(AppDir)\FreeBranch.exe" />
+			</Files>
+		</ComponentGroup>
+
+		<Feature Id="Main" Title="FreeBranch">
+			<ComponentGroupRef Id="Application" />
+		</Feature>
+
+		<!-- Welcome, installation folder, install; no license page (the
+		     license is installed with the program). -->
+		<ui:WixUI Id="WixUI_InstallDir" InstallDirectory="INSTALLFOLDER" />
+		<UI>
+			<Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog"
+				Value="InstallDirDlg" Order="2" />
+			<Publish Dialog="InstallDirDlg" Control="Back" Event="NewDialog"
+				Value="WelcomeDlg" Order="2" />
+		</UI>
+	</Package>
+</Wix>

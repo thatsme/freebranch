@@ -248,7 +248,7 @@ public class EditNodeWYSIWYG extends EditNodeBase {
 				font = Tools.updateFontSize(font, this.getView().getZoom(),
 						font.getSize());
 			}
-			final Color nodeTextBackground = node.getTextBackground();
+			final Color nodeTextBackground = node.getEditorBackground();
 			rule += "font-family: " + font.getFamily() + ";";
 			rule += "font-size: " + font.getSize() + "pt;";
 			// Daniel said:, but no effect:
@@ -259,7 +259,7 @@ public class EditNodeWYSIWYG extends EditNodeBase {
 			if (node.getModel().isBold()) {
 				rule += "font-weight: bold; ";
 			}
-			final Color nodeTextColor = node.getTextColor();
+			final Color nodeTextColor = node.getEditorTextColor();
 			rule += "color: " + Tools.colorToXml(nodeTextColor) + ";";
 			rule += "}\n";
 			rule += "p {";

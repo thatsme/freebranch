@@ -230,9 +230,9 @@ public class EditNodeDialog extends EditNodeBase {
 					font.getSize());
 			textArea.setFont(font);
 
-			final Color nodeTextColor = getNode().getTextColor();
+			final Color nodeTextColor = getNode().getEditorTextColor();
 			textArea.setForeground(nodeTextColor);
-			final Color nodeTextBackground = getNode().getTextBackground();
+			final Color nodeTextBackground = getNode().getEditorBackground();
 			textArea.setBackground(nodeTextBackground);
 			textArea.setCaretColor(nodeTextColor);
 

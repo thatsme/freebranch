@@ -360,6 +360,96 @@ public abstract class LanSession implements ActionFilter.FinalActionFilter,
 		return xml;
 	}
 
+	/**
+	 * After the map was saved: the pictures received in this session are
+	 * copied next to it ("&lt;map&gt;_files", as for pasted pictures) and
+	 * linked relative to the map, so that the saved copy does not depend on
+	 * the session's private folder. Node texts and notes are changed through
+	 * the controller.
+	 *
+	 * @return the number of changed texts (then the map needs saving again).
+	 */
+	protected int movePicturesNextToMap(MindMapController controller) {
+		File mapFile = controller.getMap().getFile();
+		if (mapFile == null || mCache == null) {
+			return 0;
+		}
+		int[] changed = new int[1];
+		movePictures(controller, controller.getMap().getRootNode(), mapFile,
+				changed);
+		return changed[0];
+	}
+
+	private void movePictures(MindMapController controller, MindMapNode node,
+			File mapFile, int[] changed) {
+		String text = node.getText();
+		String moved = localPictures(text, mapFile);
+		if (moved != text) {
+			controller.setNodeText(node, moved);
+			changed[0]++;
+		}
+		String note = node.getNoteText();
+		String movedNote = localPictures(note, mapFile);
+		if (movedNote != note) {
+			controller.setNoteText(node, movedNote);
+			changed[0]++;
+		}
+		for (ListIterator it = node.childrenUnfolded(); it.hasNext();) {
+			movePictures(controller, (MindMapNode) it.next(), mapFile, changed);
+		}
+	}
+
+	/** html with pictures of the session folder moved; html itself if none. */
+	private String localPictures(String html, File mapFile) {
+		if (html == null || html.toLowerCase().indexOf("<img") < 0) {
+			return html;
+		}
+		java.util.regex.Matcher m = IMG.matcher(html);
+		StringBuffer result = new StringBuffer();
+		boolean any = false;
+		while (m.find()) {
+			String replacement = m.group(0);
+			File received = receivedPicture(m.group(2));
+			if (received != null) {
+				try {
+					File folder = freebranch.modes.mindmapmode.actions.PastedImages
+							.imageFolder(mapFile);
+					folder.mkdirs();
+					File target = new File(folder, received.getName());
+					if (!target.exists()) {
+						java.nio.file.Files.copy(received.toPath(),
+								target.toPath());
+					}
+					replacement = m.group(1)
+							+ freebranch.main.Tools.fileToRelativeUrlString(
+									target, mapFile) + m.group(3);
+					any = true;
+				} catch (Exception e) {
+					freebranch.main.Resources.getInstance().logException(e);
+				}
+			}
+			m.appendReplacement(result, java.util.regex.Matcher
+					.quoteReplacement(replacement));
+		}
+		m.appendTail(result);
+		return any ? result.toString() : html;
+	}
+
+	/** The file of a picture received in this session, or null. */
+	private File receivedPicture(String src) {
+		if (!src.toLowerCase().startsWith("file:")) {
+			return null;
+		}
+		try {
+			File file = new File(new java.net.URI(src)).getCanonicalFile();
+			return file.isFile()
+					&& file.getParentFile().equals(mCache.getCanonicalFile()) ? file
+					: null;
+		} catch (Exception e) {
+			return null;
+		}
+	}
+
 	/** The folder for received pictures of this session. */
 	private File cache() {
 		if (mCache == null) {

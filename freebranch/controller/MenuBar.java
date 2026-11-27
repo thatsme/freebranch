@@ -32,6 +32,8 @@ import java.util.ListIterator;
 
 import javax.swing.Action;
 import javax.swing.ButtonGroup;
+import java.io.File;
+
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
@@ -200,6 +202,16 @@ public class MenuBar extends JMenuBar {
 		menuHolder.addAction(c.faq, HELP_MENU + "doc/faq");
 		menuHolder.addAction(c.keyDocumentation, HELP_MENU
 				+ "doc/keyDocumentation");
+		File[] examples = c.getExampleMaps();
+		if (examples.length > 0) {
+			JMenu examplesMenu = new JMenu(c.getResourceString("examples"));
+			for (final File example : examples) {
+				JMenuItem item = new JMenuItem(Controller.exampleTitle(example));
+				item.addActionListener(e -> c.openExample(example));
+				examplesMenu.add(item);
+			}
+			menuHolder.addMenuItem(examplesMenu, HELP_MENU + "doc/examples");
+		}
 		menuHolder.addSeparator(HELP_MENU);
 		menuHolder.addCategory(HELP_MENU + "bugs");
 		menuHolder.addSeparator(HELP_MENU);

@@ -336,6 +336,31 @@
 		<echo message="Zip:         ${package}/FreeBranch-${ver}-windows.zip" />
 	</target>
 
+	<!-- =================================
+          target: msi
+         Windows Installer package of the application from "package",
+         built with the WiX Toolset 5 command line ("wix", installed with
+         "dotnet tool install -g wix" plus the UI extension:
+         "wix extension add -g WixToolset.UI.wixext/5.0.2").
+         Output: ${package}/FreeBranch-<version>-windows-x64.msi
+         ================================= -->
+	<target name="msi" depends="package" description="--> Windows Installer package (.msi) of the application, needs the WiX Toolset 5">
+		<property name="msi.file" location="${package}/FreeBranch-${ver}-windows-x64.msi" />
+		<exec executable="wix" failonerror="true" resolveexecutable="true">
+			<arg value="build" />
+			<arg value="-nologo" />
+			<arg value="-arch" /><arg value="x64" />
+			<arg value="-ext" /><arg value="WixToolset.UI.wixext" />
+			<arg value="-d" /><arg value="AppDir=${package}/FreeBranch" />
+			<arg value="-d" /><arg value="Version=${ver}.${build.number}" />
+			<arg value="-d" /><arg value="Icon=${src}/images/FreeBranch.ico" />
+			<arg value="-o" /><arg file="${msi.file}" />
+			<arg file="${src}/packaging/windows/FreeBranch.wxs" />
+		</exec>
+		<delete file="${package}/FreeBranch-${ver}-windows-x64.wixpdb" />
+		<echo message="Installer:   ${msi.file}" />
+	</target>
+
 	<target name="dist_icon">
 	</target>
 

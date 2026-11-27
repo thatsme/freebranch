@@ -1336,6 +1336,78 @@ public class Controller implements MapModuleChangeObserver {
 	// Help
 	//
 
+	/** Folder of the example maps shipped with the program. */
+	private File getExamplesFolder() {
+		return new File(getFrame().getFreemindBaseDir(), "doc"
+				+ File.separator + "examples");
+	}
+
+	/** The example maps shipped with the program, sorted by name. */
+	public File[] getExampleMaps() {
+		File[] maps = getExamplesFolder().listFiles(
+				(dir, name) -> name.toLowerCase().endsWith(".mm"));
+		if (maps == null) {
+			return new File[0];
+		}
+		java.util.Arrays.sort(maps);
+		return maps;
+	}
+
+	/** Menu text for an example map: "service-ticket.mm" -> "Service ticket". */
+	public static String exampleTitle(File map) {
+		String name = map.getName().replaceFirst("(?i)\\.mm$", "")
+				.replace('-', ' ').replace('_', ' ');
+		return name.isEmpty() ? name : Character.toUpperCase(name.charAt(0))
+				+ name.substring(1);
+	}
+
+	/**
+	 * Opens an example map for editing. The program folder is usually not
+	 * writable, so the examples (with their pictures) are copied once into
+	 * "FreeBranch Examples" in the user's documents; copies that exist
+	 * already are kept, with the user's changes.
+	 */
+	public void openExample(File example) {
+		try {
+			File home = new File(System.getProperty("user.home"));
+			File documents = new File(home, "Documents");
+			File target = new File(documents.isDirectory() ? documents : home,
+					"FreeBranch Examples");
+			copyMissing(getExamplesFolder().toPath(), target.toPath());
+			final URL url = Tools.fileToUrl(new File(target, example.getName()));
+			SwingUtilities.invokeLater(new Runnable() {
+				public void run() {
+					try {
+						if (createNewMode("MindMap")) {
+							getModeController().load(url);
+						}
+					} catch (Exception e) {
+						freebranch.main.Resources.getInstance().logException(e);
+					}
+				}
+			});
+		} catch (Exception e) {
+			freebranch.main.Resources.getInstance().logException(e);
+			errorMessage(e.getMessage());
+		}
+	}
+
+	private static void copyMissing(java.nio.file.Path from,
+			java.nio.file.Path to) throws java.io.IOException {
+		try (java.util.stream.Stream<java.nio.file.Path> paths = java.nio.file.Files
+				.walk(from)) {
+			for (java.nio.file.Path source : (Iterable<java.nio.file.Path>) paths::iterator) {
+				java.nio.file.Path copy = to.resolve(from.relativize(source)
+						.toString());
+				if (java.nio.file.Files.isDirectory(source)) {
+					java.nio.file.Files.createDirectories(copy);
+				} else if (!java.nio.file.Files.exists(copy)) {
+					java.nio.file.Files.copy(source, copy);
+				}
+			}
+		}
+	}
+
 	private class DocumentationAction extends AbstractAction {
 		Controller controller;
 
@@ -1419,11 +1491,92 @@ public class Controller implements MapModuleChangeObserver {
 		}
 
 		public void actionPerformed(ActionEvent e) {
-			JOptionPane.showMessageDialog(getView(),
-					controller.getResourceString("about_text")
-							+ getFrame().getFreemindVersion(),
+			String version = getFrame().getFreemindVersion().toString();
+			String build = getBuildNumber();
+			// The translated text ends with its own "Version:" label.
+			String credits = controller.getResourceString("about_text");
+			String versionLabel = "Version";
+			java.util.regex.Matcher m = java.util.regex.Pattern.compile(
+					"(?s)^(.*?)\\s*([^\\n!.?:]{1,20}):\\s*$").matcher(credits);
+			if (m.matches()) {
+				credits = m.group(1);
+				versionLabel = m.group(2).trim();
+			}
+			StringBuilder details = new StringBuilder();
+			details.append(versionLabel).append(": ").append(version);
+			if (build != null) {
+				details.append(" (build ").append(build).append(')');
+			}
+			details.append("\nJava: ")
+					.append(System.getProperty("java.version")).append(" (")
+					.append(System.getProperty("java.vendor")).append(")\n")
+					.append(System.getProperty("os.name")).append(' ')
+					.append(System.getProperty("os.version")).append(" (")
+					.append(System.getProperty("os.arch")).append(")\n\n")
+					.append(credits);
+
+			JPanel panel = new JPanel(new BorderLayout(0, 8));
+			JLabel title = new JLabel("FreeBranch " + version);
+			title.setFont(title.getFont().deriveFont(Font.BOLD,
+					title.getFont().getSize2D() * 1.5f));
+			panel.add(title, BorderLayout.NORTH);
+			// selectable, so that the version can be copied into a report
+			javax.swing.JTextArea text = new javax.swing.JTextArea(
+					details.toString());
+			text.setEditable(false);
+			text.setOpaque(false);
+			text.setLineWrap(true);
+			text.setWrapStyleWord(true);
+			text.setColumns(42);
+			text.setFont(new JLabel().getFont());
+			text.setBorder(null);
+			panel.add(text, BorderLayout.CENTER);
+			final String home = getProperty("webFreeMindLocation");
+			if (home != null && home.length() > 0) {
+				JButton link = new JButton("<html><a href=''>" + home
+						+ "</a></html>");
+				link.setBorderPainted(false);
+				link.setContentAreaFilled(false);
+				link.setHorizontalAlignment(JButton.LEFT);
+				link.setMargin(new Insets(0, 0, 0, 0));
+				link.setCursor(java.awt.Cursor
+						.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+				link.addActionListener(new ActionListener() {
+					public void actionPerformed(ActionEvent pEvent) {
+						try {
+							getFrame().openDocument(new URL(home));
+						} catch (Exception ex) {
+							freebranch.main.Resources.getInstance()
+									.logException(ex);
+						}
+					}
+				});
+				panel.add(link, BorderLayout.SOUTH);
+			}
+			Icon icon = null;
+			URL iconUrl = getFrame().getResource("images/FreeBranchIcon-64.png");
+			if (iconUrl != null) {
+				icon = new ImageIcon(iconUrl);
+			}
+			JOptionPane.showMessageDialog(getView(), panel,
 					controller.getResourceString("about"),
-					JOptionPane.INFORMATION_MESSAGE);
+					JOptionPane.INFORMATION_MESSAGE, icon);
+		}
+
+		/** The build number written by the build, or null. */
+		private String getBuildNumber() {
+			URL url = Controller.class.getClassLoader().getResource(
+					"version.properties");
+			if (url == null) {
+				return null;
+			}
+			try (java.io.InputStream in = url.openStream()) {
+				java.util.Properties props = new java.util.Properties();
+				props.load(in);
+				return props.getProperty("build.number");
+			} catch (java.io.IOException ex) {
+				return null;
+			}
 		}
 	}
 

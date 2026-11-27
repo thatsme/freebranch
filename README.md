@@ -60,6 +60,7 @@ Requirements: JDK 21 or later. Apache Ant is included (`tools/`).
 |---|---|
 | `tools/ant.cmd dist` (Windows) or `tools/ant.sh dist` | Program in `bin/dist` |
 | `tools/ant.cmd package` | `bin/package/FreeBranch/FreeBranch.exe` with bundled Java runtime, and `bin/package/FreeBranch-<version>-windows.zip` |
+| `tools/ant.cmd msi` | `bin/package/FreeBranch-<version>-windows-x64.msi`, a Windows Installer package of the application (requires the WiX Toolset 5 command line `wix` with the `WixToolset.UI.wixext` extension) |
 | `tools/ant.cmd test` | JUnit tests; reports in `bin/reports` |
 
 All build output goes to `bin/`.

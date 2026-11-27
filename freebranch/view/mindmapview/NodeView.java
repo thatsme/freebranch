@@ -1594,6 +1594,28 @@ public class NodeView extends JComponent implements TreeModelListener {
 		return getBackgroundColor();
 	}
 
+	/**
+	 * The color actually drawn behind the node's text: like
+	 * getTextBackground(), but the filled root of the modern map style
+	 * included. Editors use it, so that their text has the same contrast as
+	 * on the map.
+	 */
+	public Color getEditorBackground() {
+		if (MapStyle.isModern() && isRoot()
+				&& getModel().getBackgroundColor() == null) {
+			return MapStyle.rootFill();
+		}
+		return getTextBackground();
+	}
+
+	/** Text color for editors, readable on getEditorBackground(). */
+	public Color getEditorTextColor() {
+		Color background = getEditorBackground();
+		Color text = getTextColor();
+		return background == null ? text : MapStyle.ensureContrast(text,
+				background);
+	}
+
 	private Color getBackgroundColor() {
 		final MindMapCloud cloud = getModel().getCloud();
 		if (cloud != null) {

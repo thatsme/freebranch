@@ -11,7 +11,11 @@ param(
   [string[]]$GuestKeys = @(),
   [int]$Wait = 14,
   # text of a node each side adds by itself (no keys needed)
-  [switch]$AutoEdit
+  [switch]$AutoEdit,
+  # extra JVM arguments for the guest (e.g. '-Dstartup_groovy_script=...')
+  [string[]]$GuestJvmArgs = @(),
+  # extra preferences for the guest's auto.properties ("key=value")
+  [string[]]$GuestPrefs = @()
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -35,6 +39,9 @@ foreach ($h in $homes.Values) {
   Remove-Item -Recurse -Force $h -ErrorAction SilentlyContinue
   New-Item -ItemType Directory -Force (Join-Path $h '.freemind') | Out-Null
   Set-Content -Encoding ascii (Join-Path $h '.freemind\auto.properties') 'lookandfeel=flatlight'
+}
+if ($GuestPrefs.Count) {
+  Add-Content -Encoding ascii (Join-Path $homes['guest'] '.freemind\auto.properties') $GuestPrefs
 }
 function Start-FM($who, $extra) {
   $args = @('-Djava.security.manager=allow', "-Duser.home=$($homes[$who])", '-Xmx512M', '-Xss8M') + $extra + @('-cp', $cp, 'freebranch.main.FreeMindStarter')
@@ -76,6 +83,7 @@ function Save-Shot($who) {
 try {
   $hostArgs = @('-Dfreemind.lan.share=test1234', '-Dfreemind.lan.bind=127.0.0.1', '-Dfreemind.lan.port=47790')
   $guestArgs = @('-Dfreemind.lan.join=test1234', '-Dfreemind.lan.address=127.0.0.1:47790')
+  $guestArgs += $GuestJvmArgs
   if ($AutoEdit) { $hostArgs += '-Dfreemind.lan.edit=Edit-from-host'; $guestArgs += '-Dfreemind.lan.edit=Edit-from-guest' }
   $mapArg = @(); if ($Map) { $mapArg = @($Map) }
   $a = @('-Djava.security.manager=allow', "-Duser.home=$($homes['host'])", '-Xmx512M', '-Xss8M') + $hostArgs + @('-cp', $cp, 'freebranch.main.FreeMindStarter') + $mapArg

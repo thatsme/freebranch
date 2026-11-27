@@ -22,14 +22,17 @@ package plugins.collaboration.lan;
 
 import java.net.InetSocketAddress;
 import java.net.Socket;
+import java.text.MessageFormat;
 import java.util.Base64;
 import java.util.List;
 
+import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 
 import freebranch.controller.Controller;
 import freebranch.modes.MindMap;
 import freebranch.modes.mindmapmode.MindMapController;
+import freebranch.view.MapModule;
 
 /**
  * A guest of a shared map. Own edits are applied at once and sent to the
@@ -197,12 +200,14 @@ public final class LanGuest extends LanSession {
 		case LanMessage.SNAPSHOT:
 			replaceMap(incoming(m.get("map"), m), m.getLong("seq"));
 			break;
-		case LanMessage.BYE:
+		case LanMessage.BYE: {
 			markEnded();
 			mConnection.close(null);
+			MindMapController controller = mController;
 			detach();
-			tell("lan_host_ended");
+			offerSave(controller, "lan_save_copy_host_ended", "lan_host_ended");
 			break;
+		}
 		default:
 		}
 	}
@@ -210,9 +215,49 @@ public final class LanGuest extends LanSession {
 	private void hostGone() {
 		if (!ended()) {
 			markEnded();
+			MindMapController controller = mController;
 			detach();
-			tell("lan_host_lost");
+			offerSave(controller, "lan_save_copy_host_lost", "lan_host_lost");
 		}
+	}
+
+	/**
+	 * The session has ended: asks whether to save the own copy of the map
+	 * (Save As), then keeps the received pictures next to the saved map.
+	 * Without the map still open (it was closed, which ended the session)
+	 * only the message is shown, if any.
+	 */
+	private void offerSave(final MindMapController controller,
+			final String questionKey, final String messageKey) {
+		SwingUtilities.invokeLater(() -> {
+			MapModule module = null;
+			if (controller != null) {
+				for (Object o : mMain.getMapModuleManager()
+						.getMapModuleVector()) {
+					if (((MapModule) o).getModel() == controller.getMap()) {
+						module = (MapModule) o;
+					}
+				}
+			}
+			if (module == null) {
+				if (messageKey != null) {
+					tell(messageKey);
+				}
+				return;
+			}
+			mMain.getMapModuleManager().changeToMapModule(module);
+			int answer = JOptionPane.showConfirmDialog(mMain.getFrame()
+					.getJFrame(), MessageFormat.format(mMain
+					.getResourceString(questionKey), mTitle), mMain
+					.getResourceString("lan_menu"), JOptionPane.YES_NO_OPTION,
+					JOptionPane.QUESTION_MESSAGE);
+			if (answer != JOptionPane.YES_OPTION || !controller.saveAs()) {
+				return;
+			}
+			if (movePicturesNextToMap(controller) > 0) {
+				controller.save();
+			}
+		});
 	}
 
 	/** The host's map replaces the own copy (EDT). */
@@ -260,6 +305,8 @@ public final class LanGuest extends LanSession {
 		markEnded();
 		mConnection.send(new LanMessage(LanMessage.BYE));
 		mConnection.closeAfterSending();
+		MindMapController controller = mController;
 		detach();
+		offerSave(controller, "lan_save_copy_left", null);
 	}
 }

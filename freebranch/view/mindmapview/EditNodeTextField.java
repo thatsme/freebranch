@@ -148,9 +148,9 @@ public class EditNodeTextField extends EditNodeBase {
 		}
 		textfield.setFont(font);
 
-		final Color nodeTextColor = nodeView.getTextColor();
+		final Color nodeTextColor = nodeView.getEditorTextColor();
 		textfield.setForeground(nodeTextColor);
-		final Color nodeTextBackground = nodeView.getTextBackground();
+		final Color nodeTextBackground = nodeView.getEditorBackground();
 		textfield.setBackground(nodeTextBackground);
 		textfield.setCaretColor(nodeTextColor);
 

@@ -150,13 +150,27 @@ public class PropertyTable extends JDialog {
 
 	private final AttributesListener mRegistryListener = e -> scheduleRefresh();
 
+	/**
+	 * The node selected in the map. It always has a row, so that properties
+	 * can be added to a node that has none yet.
+	 */
+	private MindMapNode mFocus;
+
 	private final ModeController.NodeSelectionListener mSelection = new ModeController.NodeSelectionListener() {
 		public void onUpdateNodeHook(MindMapNode node) {
 		}
 
 		public void onFocusNode(NodeView node) {
 			if (node != null && !mSyncing) {
-				selectRow(node.getModel());
+				mFocus = node.getModel();
+				if (!mModel.mNodes.contains(mFocus)) {
+					// a node without properties: give it a row to fill in
+					if (mTable.isEditing()) {
+						mTable.getCellEditor().stopCellEditing();
+					}
+					refresh();
+				}
+				selectRow(mFocus);
 			}
 		}
 
@@ -402,9 +416,10 @@ public class PropertyTable extends JDialog {
 				.getMapModule().getDisplayName() : "";
 		setTitle(mController.getResourceString("property_table")
 				+ (name.isEmpty() ? "" : " — " + name));
+		mFocus = mListened != null ? mListened.getSelected() : null;
 		refresh();
-		if (mListened != null && mListened.getSelected() != null) {
-			selectRow(mListened.getSelected());
+		if (mFocus != null) {
+			selectRow(mFocus);
 		}
 	}
 
@@ -423,6 +438,7 @@ public class PropertyTable extends JDialog {
 		}
 		mObserved.clear();
 		mMap = null;
+		mFocus = null;
 		mListened = null;
 	}
 
@@ -520,7 +536,7 @@ public class PropertyTable extends JDialog {
 					shown++;
 				}
 			}
-			if (shown > 0 || mAllNodes.isSelected()) {
+			if (shown > 0 || mAllNodes.isSelected() || node == mFocus) {
 				nodes.add(node);
 			}
 		}
@@ -878,6 +894,8 @@ public class PropertyTable extends JDialog {
 	private void store(MindMapNode node, String name, PropertyType type,
 			Object input) {
 		String value = type.normalize(input == null ? "" : input.toString());
+		// a node without properties shares an empty table: give it its own
+		node.createAttributeTableModel();
 		NodeAttributeTableModel attributes = node.getAttributes();
 		int row = -1;
 		for (int i = 0; i < attributes.getRowCount(); i++) {
