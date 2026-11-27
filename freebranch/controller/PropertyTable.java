@@ -117,6 +117,13 @@ public class PropertyTable extends JDialog {
 	private final TableRowSorter<Model> mSorter;
 	private final JTextField mFilter = new ShortcutSafeTextField();
 	private final JCheckBox mAllNodes;
+	/**
+	 * Only the selected node and the nodes below it, with only the properties
+	 * they use; the table follows the map selection.
+	 */
+	private final JCheckBox mBranch;
+	/** Names added with "Add property" that no node uses yet. */
+	private final Set<String> mAdded = new LinkedHashSet<>();
 	private final JLabel mCount = new JLabel();
 	private final Timer mRefresh;
 	/** Column widths by property name, kept when the columns change. */
@@ -163,7 +170,7 @@ public class PropertyTable extends JDialog {
 		public void onFocusNode(NodeView node) {
 			if (node != null && !mSyncing) {
 				mFocus = node.getModel();
-				if (!mModel.mNodes.contains(mFocus)) {
+				if (mBranch.isSelected() || !mModel.mNodes.contains(mFocus)) {
 					// a node without properties: give it a row to fill in
 					if (mTable.isEditing()) {
 						mTable.getCellEditor().stopCellEditing();
@@ -283,6 +290,15 @@ public class PropertyTable extends JDialog {
 				controller.getResourceString("property_table_all_nodes"));
 		mAllNodes.setFocusable(false);
 		mAllNodes.addActionListener(e -> refresh());
+		mBranch = new JCheckBox(
+				controller.getResourceString("property_table_branch"));
+		mBranch.setFocusable(false);
+		mBranch.addActionListener(e -> {
+			refresh();
+			if (mFocus != null) {
+				selectRow(mFocus);
+			}
+		});
 		JButton addColumn = new JButton(
 				controller.getResourceString("property_table_add_column"));
 		addColumn.setFocusable(false);
@@ -294,6 +310,7 @@ public class PropertyTable extends JDialog {
 		left.add(mFilter);
 		top.add(left, BorderLayout.WEST);
 		JPanel right = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
+		right.add(mBranch);
 		right.add(mAllNodes);
 		right.add(addColumn);
 		top.add(right, BorderLayout.EAST);
@@ -437,6 +454,7 @@ public class PropertyTable extends JDialog {
 			m.removeTableModelListener(mNodeListener);
 		}
 		mObserved.clear();
+		mAdded.clear();
 		mMap = null;
 		mFocus = null;
 		mListened = null;
@@ -464,12 +482,18 @@ public class PropertyTable extends JDialog {
 		List<MindMapNode> nodes = new ArrayList<>();
 		Set<String> names = new LinkedHashSet<>();
 		if (mMap != null) {
-			collect(mMap.getRootNode(), nodes, names);
-			// properties known in the map without values yet come last
-			AttributeRegistry registry = registry();
-			for (int i = 0; i < registry.size(); i++) {
-				if (!MapSettings.isSetting(registry.getKey(i))) {
-					names.add(registry.getKey(i).toString());
+			boolean branch = mBranch.isSelected() && inMap(mFocus);
+			collect(branch ? mFocus : mMap.getRootNode(), nodes, names);
+			if (branch) {
+				// only the properties used in the branch, and new ones
+				names.addAll(mAdded);
+			} else {
+				// properties known in the map without values yet come last
+				AttributeRegistry registry = registry();
+				for (int i = 0; i < registry.size(); i++) {
+					if (!MapSettings.isSetting(registry.getKey(i))) {
+						names.add(registry.getKey(i).toString());
+					}
 				}
 			}
 		}
@@ -519,6 +543,14 @@ public class PropertyTable extends JDialog {
 			mSyncing = false;
 		}
 		updateCount();
+	}
+
+	/** True if the node is part of the current map (not deleted). */
+	private boolean inMap(MindMapNode node) {
+		while (node != null && node != mMap.getRootNode()) {
+			node = node.getParentNode();
+		}
+		return node != null;
 	}
 
 	/** Nodes in map order (all, or those with properties). */
@@ -722,6 +754,7 @@ public class PropertyTable extends JDialog {
 		if (!registry().containsElement(name)) {
 			registry().getAttributeController().performRegistryAttribute(name);
 		}
+		mAdded.add(name);
 		refresh();
 		int col = mModel.mColumns.indexOf(name) + 1;
 		if (col > 0) {
