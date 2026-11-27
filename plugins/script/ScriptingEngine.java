@@ -231,11 +231,6 @@ public class ScriptingEngine extends MindMapHookAdapter {
 				.getProperty(FreeMind.RESOURCES_EXECUTE_SCRIPTS_WITHOUT_NETWORK_RESTRICTION);
 		String executeWithoutExecRestriction = frame
 				.getProperty(FreeMind.RESOURCES_EXECUTE_SCRIPTS_WITHOUT_EXEC_RESTRICTION);
-		String signedScriptsWithoutRestriction = frame
-				.getProperty(FreeMind.RESOURCES_SIGNED_SCRIPT_ARE_TRUSTED);
-		/* *************** */
-		/* **Signature ** */
-		/* *************** */
 		PrintStream oldOut = System.out;
 		Object value = null;
 		GroovyRuntimeException e1 = null;
@@ -246,15 +241,6 @@ public class ScriptingEngine extends MindMapHookAdapter {
 				.isPreferenceTrue(executeWithoutNetworkRestriction);
 		boolean execPerm = Tools
 				.isPreferenceTrue(executeWithoutExecRestriction);
-		if (Tools.isPreferenceTrue(signedScriptsWithoutRestriction)) {
-			boolean isSigned = new SignedScriptHandler().isScriptSigned(script,
-					pOutStream);
-			if (isSigned) {
-				filePerm = true;
-				networkPerm = true;
-				execPerm = true;
-			}
-		}
 		final ScriptingSecurityManager scriptingSecurityManager = new ScriptingSecurityManager(
 				filePerm, networkPerm, execPerm);
 		// Only present on Java versions that still allow a security manager
@@ -303,8 +289,6 @@ public class ScriptingEngine extends MindMapHookAdapter {
 			frame.setProperty(
 					FreeMind.RESOURCES_EXECUTE_SCRIPTS_WITHOUT_EXEC_RESTRICTION,
 					executeWithoutExecRestriction);
-			frame.setProperty(FreeMind.RESOURCES_SIGNED_SCRIPT_ARE_TRUSTED,
-					signedScriptsWithoutRestriction);
 		}
 		/*
 		 * Cover exceptions in normal security context (ie. no problem with

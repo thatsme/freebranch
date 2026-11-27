@@ -19,6 +19,11 @@ Security
 * Scripts of a map are shown before they run for the first time
   (Run once / Always trust / Cancel); trusted scripts are remembered by
   fingerprint, so changed scripts are shown again.
+* Script signing is removed: the "Sign Script..." command of the script
+  editor, the options "Trust signed scripts" and "Optional User Key
+  Alias for Signing", and the FreeMind public key built into the
+  program. A "//SIGN:" line in an older map no longer lifts any
+  restriction; such scripts run like any other script.
 * While file, network or program restrictions are on, scripts that use
   such classes or calls (and reflection, class loading, compile-time
   code) are refused before running.

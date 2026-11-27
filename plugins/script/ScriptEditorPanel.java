@@ -104,7 +104,6 @@ public class ScriptEditorPanel extends JDialog {
 
 	private AbstractAction mRunAction;
 
-	private SignAction mSignAction;
 
 	private final class ResultFieldStream extends OutputStream {
 		public void write(int pByte) throws IOException {
@@ -127,25 +126,6 @@ public class ScriptEditorPanel extends JDialog {
 				mScriptResultField.setText("");
 				mScriptModel.executeScript(mScriptList.getSelectedIndex(),
 						getPrintStream(), getErrorHandler());
-			}
-		}
-	}
-
-	private final class SignAction extends AbstractAction {
-		private SignAction(String pArg0) {
-			super(pArg0);
-		}
-
-		public void actionPerformed(ActionEvent arg0) {
-			storeCurrent();
-			if (!mScriptList.isSelectionEmpty()) {
-				int selectedIndex = mScriptList.getSelectedIndex();
-				ScriptHolder script = mScriptModel.getScript(selectedIndex);
-				String signedScript = new SignedScriptHandler().signScript(
-						script.mScript, Resources.getInstance(), mFrame);
-				script.setScript(signedScript);
-				mScriptModel.setScript(selectedIndex, script);
-				mScriptTextField.setText(signedScript);
 			}
 		}
 	}
@@ -346,10 +326,6 @@ public class ScriptEditorPanel extends JDialog {
 				pFrame.getResourceString("plugins/ScriptEditor.run"));
 		mRunAction.setEnabled(false);
 		addAction(menu, mRunAction);
-		mSignAction = new SignAction(
-				pFrame.getResourceString("plugins/ScriptEditor.sign"));
-		mSignAction.setEnabled(false);
-		addAction(menu, mSignAction);
 		AbstractAction cancelAction = new CancelAction(
 				pFrame.getResourceString("plugins/ScriptEditor.cancel"));
 		addAction(menu, cancelAction);
@@ -390,7 +366,6 @@ public class ScriptEditorPanel extends JDialog {
 	private void select(int pIndex) {
 		mScriptTextField.setEnabled(pIndex >= 0);
 		mRunAction.setEnabled(pIndex >= 0);
-		mSignAction.setEnabled(pIndex >= 0);
 		if (pIndex < 0) {
 			mScriptTextField.setText("");
 			return;

@@ -44,7 +44,6 @@ public class AllTests {
 		suite.addTest(new TestSuite(HtmlConversionTests.class));
 		suite.addTest(new TestSuite(TransformTest.class));
 		suite.addTest(new TestSuite(MarshallerTests.class));
-		suite.addTest(new TestSuite(SignedScriptTests.class));
 		suite.addTest(new TestSuite(LastStorageManagementTests.class));
 		suite.addTest(new TestSuite(ToolsTests.class));
 		suite.addTest(new TestSuite(ExportTests.class));
