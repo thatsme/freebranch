@@ -161,7 +161,6 @@ import freebranch.modes.mindmapmode.actions.CloudAction;
 import freebranch.modes.mindmapmode.actions.ColorArrowLinkAction;
 import freebranch.modes.mindmapmode.actions.CompoundActionHandler;
 import freebranch.modes.mindmapmode.actions.CopyAction;
-import freebranch.modes.mindmapmode.actions.CopyNodeLinkAction;
 import freebranch.modes.mindmapmode.actions.CopySingleAction;
 import freebranch.modes.mindmapmode.actions.CutAction;
 import freebranch.modes.mindmapmode.actions.DeleteChildAction;
@@ -342,7 +341,6 @@ public class MindMapController extends ControllerAdapter implements
 	public RedoAction redo = null;
 	public CopyAction copy = null;
 	public Action copySingle = null;
-	public Action copyNodeLink = null;
 	public CutAction cut = null;
 	public PasteAction paste = null;
 	public PasteAsPlainTextAction pasteAsPlainText = null;
@@ -486,7 +484,6 @@ public class MindMapController extends ControllerAdapter implements
 		pasteAsPlainText = new PasteAsPlainTextAction(this);
 		copy = new CopyAction(this);
 		copySingle = new CopySingleAction(this);
-		copyNodeLink = new CopyNodeLinkAction(this);
 		bold = new BoldAction(this);
 		italic = new ItalicAction(this);
 		underlined = new UnderlinedAction(this);
@@ -1157,7 +1154,6 @@ public class MindMapController extends ControllerAdapter implements
 		cut.setEnabled(enabled);
 		copy.setEnabled(enabled);
 		copySingle.setEnabled(enabled);
-		copyNodeLink.setEnabled(enabled);
 		paste.setEnabled(enabled);
 		pasteAsPlainText.setEnabled(enabled);
 		undo.setEnabled(enabled);

@@ -71,8 +71,8 @@ public class SetLinkByTextFieldAction extends FreemindAction implements
 	}
 
 	/**
-	 * A pasted "file:" link (e.g. from Edit > Copy Link to Node) relative to
-	 * the map: "#ID" when it points into the map itself, "other.mm#ID" or
+	 * A pasted "file:" link relative to the map, as the file chooser stores
+	 * links: "#ID" when it points into the map itself, "other.mm#ID" or
 	 * "../dir/other.mm" otherwise. Other links, and all links of a map that
 	 * is not saved yet, are returned unchanged.
 	 */

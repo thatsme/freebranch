@@ -72,12 +72,9 @@ User interface
 * The handle at the start of a node shows an open hand cursor (a closed
   one while the node is moved); a press and release with the mouse moved
   in between no longer counts as a click that edits or folds the node.
-* Edit > Copy Link to Node puts a link to the selected node on the
-  clipboard. Entered with Insert > Hyperlink (Text Field), it is stored
-  as "#ID" in the same map and relative to the map otherwise (for
-  example "../budget.mm#ID_123"); following it opens the map and
-  selects the node. The map is marked as changed when the node's ID is
-  not yet in the saved file.
+* Insert > Hyperlink (Text Field) stores a pasted file link to a map
+  relative to the map, as the file chooser does ("#ID" inside the same
+  map).
 * FlatLaf look and feel (Light by default; Dark, IntelliJ and Darcula
   selectable).
 * Modern map style: a color per main branch, tapered edges, filled root
