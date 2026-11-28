@@ -91,14 +91,14 @@ public final class LanHost extends LanSession {
 
 	/**
 	 * The listening socket on the first free port from FIRST_PORT. The
-	 * system property freemind.lan.bind limits it to one address (tests use
+	 * system property freebranch.lan.bind limits it to one address (tests use
 	 * 127.0.0.1: no firewall question, no other computer).
 	 */
 	private static ServerSocket openServer() throws IOException {
-		String bind = System.getProperty("freemind.lan.bind");
+		String bind = System.getProperty("freebranch.lan.bind");
 		java.net.InetAddress address = bind == null ? null
 				: java.net.InetAddress.getByName(bind);
-		String fixed = System.getProperty("freemind.lan.port");
+		String fixed = System.getProperty("freebranch.lan.port");
 		if (fixed != null) {
 			// tests: a port of their own
 			return new ServerSocket(Integer.parseInt(fixed), 50, address);
@@ -192,11 +192,11 @@ public final class LanHost extends LanSession {
 			c.close(null);
 			return;
 		}
-		// the guest's own FreeMind instance id (unique per running FreeMind)
+		// the guest's own FreeBranch instance id (unique per running FreeBranch)
 		String id = instance == null || instance.isEmpty() ? java.util.UUID
 				.randomUUID().toString() : instance;
 		if (mPeople.containsKey(id)) {
-			// the same FreeMind joining twice
+			// the same FreeBranch joining twice
 			id = id + "-" + Long.toHexString(System.nanoTime());
 		}
 		int color = LanSession.COLORS[mNextColor++ % LanSession.COLORS.length]

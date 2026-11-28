@@ -33,10 +33,10 @@ import javax.swing.JOptionPane;
 import freebranch.controller.Controller;
 import freebranch.extensions.ExportHook;
 import freebranch.extensions.ModeControllerHookAdapter;
-import freebranch.main.FreeMindCommon;
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranchCommon;
+import freebranch.main.FreeBranchMain;
 
-import freebranch.modes.FreeMindFileDialog;
+import freebranch.modes.FreeBranchFileDialog;
 import freebranch.modes.MindMap;
 import freebranch.modes.ModeController;
 import freebranch.modes.mindmapmode.MarkdownConverter;
@@ -51,7 +51,7 @@ public class ImportMarkdown extends ModeControllerHookAdapter {
 	public void startupMapHook() {
 		super.startupMapHook();
 		ModeController controller = getController();
-		FreeMindFileDialog chooser = controller
+		FreeBranchFileDialog chooser = controller
 				.getFileChooser(new ExportHook.ImageFilter("md",
 						getResourceString("file_description")));
 		if (chooser.showOpenDialog(controller.getFrame().getContentPane()) != JFileChooser.APPROVE_OPTION) {
@@ -72,11 +72,11 @@ public class ImportMarkdown extends ModeControllerHookAdapter {
 	}
 
 	/** Opens the Markdown as a new map that has not been saved yet. */
-	static void importMap(FreeMindMain frame, ModeController controller,
+	static void importMap(FreeBranchMain frame, ModeController controller,
 			String markdown, String title) throws Exception {
 		File temp = File.createTempFile("import-", "."
-				+ FreeMindCommon.FREEMIND_FILE_EXTENSION_WITHOUT_DOT,
-				new File(frame.getFreemindDirectory()));
+				+ FreeBranchCommon.FREEBRANCH_FILE_EXTENSION_WITHOUT_DOT,
+				new File(frame.getFreeBranchDirectory()));
 		try {
 			try (Writer out = new OutputStreamWriter(
 					new FileOutputStream(temp), "UTF-8")) {

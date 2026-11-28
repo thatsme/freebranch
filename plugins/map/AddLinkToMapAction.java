@@ -50,7 +50,7 @@ public class AddLinkToMapAction extends MindMapNodeHookAdapter {
 					// TODO: ask user if should overwrite?
 					continue;
 				}
-				getMindMapController().setLink(node, FreeMindMapController.getLink(hook));
+				getMindMapController().setLink(node, FreeBranchMapController.getLink(hook));
 			}
 		}
 	}

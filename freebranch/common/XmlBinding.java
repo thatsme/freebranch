@@ -41,7 +41,7 @@ import org.w3c.dom.Node;
 import de.foltin.StringEncoder;
 
 /**
- * Reads and writes the classes generated from freemind_actions.xsd (undo
+ * Reads and writes the classes generated from freebranch_actions.xsd (undo
  * actions, patterns, menus, plugin descriptions, stored window state, ...)
  * as XML, following the binding.xml that the generator (de.foltin.
  * CompileXsdStart) writes next to the classes.

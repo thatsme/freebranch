@@ -6,7 +6,7 @@
     Document   : mm2text.xsl
     Created on : 01 February 2004, 17:17
     Author     : joerg feuerhake joerg.feuerhake@free-penguin.org
-    Description: transforms freemind mm format to text, handles crossrefs and adds numbering. feel free to customize it while leaving the ancient authors
+    Description: transforms freebranch mm format to text, handles crossrefs and adds numbering. feel free to customize it while leaving the ancient authors
                     mentioned. thank you
     ChangeLog:
     2026: UTF-8; one line per node; properties ("Name: value") and notes
@@ -20,7 +20,7 @@
 <xsl:key name="refid" match="node" use="@ID" />
 
     <xsl:template match="/">
-        <xsl:text>#MindMapExport FreemindVersion:</xsl:text><xsl:value-of select="map/@version"/>
+        <xsl:text>#MindMapExport FreeBranchVersion:</xsl:text><xsl:value-of select="map/@version"/>
         <xsl:text>&#xA;</xsl:text>
         <xsl:text>&#xA;</xsl:text><xsl:apply-templates select="map/node"/>
     </xsl:template>
@@ -40,7 +40,7 @@
             <xsl:text>)</xsl:text>
          </xsl:if>
     <xsl:text>&#xA;</xsl:text>
-    <!-- properties: formatted value and totals when exported by FreeMind -->
+    <!-- properties: formatted value and totals when exported by FreeBranch -->
     <xsl:for-each select="attribute|total">
         <xsl:text>    </xsl:text><xsl:value-of select="@NAME"/><xsl:text>: </xsl:text>
         <xsl:choose>

@@ -48,7 +48,7 @@ import org.openstreetmap.gui.jmapviewer.events.JMVCommandEvent;
 import org.openstreetmap.gui.jmapviewer.interfaces.JMapViewerEventListener;
 import org.openstreetmap.gui.jmapviewer.tilesources.OsmTileSource.Mapnik;
 
-import plugins.map.FreeMindMapController.CursorPositionListener;
+import plugins.map.FreeBranchMapController.CursorPositionListener;
 import plugins.map.MapNodePositionHolder.MapNodePositionListener;
 import plugins.map.Registration.NodeVisibilityListener;
 import accessories.plugins.time.TableSorter;
@@ -72,7 +72,7 @@ import freebranch.view.mindmapview.NodeView;
  * 
  * Demonstrates the usage of {@link JMapViewer}
  * 
- * @author Jan Peter Stotz adapted for FreeMind by Chris.
+ * @author Jan Peter Stotz adapted for FreeBranch by Chris.
  */
 public class MapDialog extends MindMapHookAdapter implements
 		JMapViewerEventListener, MapModuleChangeObserver,
@@ -304,7 +304,7 @@ public class MapDialog extends MindMapHookAdapter implements
 		/*
 		 * (non-Javadoc)
 		 * 
-		 * @see plugins.map.FreeMindMapController.CursorPositionListener#
+		 * @see plugins.map.FreeBranchMapController.CursorPositionListener#
 		 * cursorPositionChanged(org.openstreetmap.gui.jmapviewer.Coordinate)
 		 */
 		public void cursorPositionChanged(Coordinate pCursorPosition) {
@@ -342,7 +342,7 @@ public class MapDialog extends MindMapHookAdapter implements
 				getRegistration().getTileCache(), this);
 		map.addJMVListener(this);
 		map.setScrollWrapEnabled(true);
-		FreeMindMapController.changeTileSource(Mapnik.class.getName(), map);
+		FreeBranchMapController.changeTileSource(Mapnik.class.getName(), map);
 		OsmTileLoader loader = getRegistration().createTileLoader(map);
 		map.setTileLoader(loader);
 		map.setCursorPosition(new Coordinate(49.8, 8.8));
@@ -436,7 +436,7 @@ public class MapDialog extends MindMapHookAdapter implements
 		mResultTable.getTableHeader().setReorderingAllowed(false);
 		mResultTableModel = new ResultTableModel(getMap().getCursorPosition(),
 				getMindMapController());
-		getFreeMindMapController().addCursorPositionListener(mResultTableModel);
+		getFreeBranchMapController().addCursorPositionListener(mResultTableModel);
 		mResultTableSorter = new TableSorter(mResultTableModel);
 		mResultTable.setModel(mResultTableSorter);
 		mResultTableSorter.setTableHeader(mResultTable.getTableHeader());
@@ -536,19 +536,19 @@ public class MapDialog extends MindMapHookAdapter implements
 			mLastDividerPosition = storage.getLastDividerPosition();
 			mSearchSplitPane.setDividerLocation(mLastDividerPosition);
 			// restore last map positions
-			final Vector positionHolderVector = getFreeMindMapController()
+			final Vector positionHolderVector = getFreeBranchMapController()
 					.getPositionHolderVector();
 			for (Iterator it = storage.getListMapLocationStorageList()
 					.iterator(); it.hasNext();) {
 				MapLocationStorage location = (MapLocationStorage) it.next();
 				positionHolderVector
-						.add(new FreeMindMapController.PositionHolder(location
+						.add(new FreeBranchMapController.PositionHolder(location
 								.getCursorLatitude(), location
 								.getCursorLongitude(), location.getZoom()));
 			}
-			if (getFreeMindMapController().checkPositionHolderIndex(
+			if (getFreeBranchMapController().checkPositionHolderIndex(
 					storage.getMapLocationStorageIndex())) {
-				getFreeMindMapController().setPositionHolderIndex(
+				getFreeBranchMapController().setPositionHolderIndex(
 						storage.getMapLocationStorageIndex());
 			}
 			// TODO: Better would be to store these data per map.
@@ -556,8 +556,8 @@ public class MapDialog extends MindMapHookAdapter implements
 					storage.getMapCenterLongitude(), storage.getZoom());
 			final Coordinate position = new Coordinate(
 					storage.getCursorLatitude(), storage.getCursorLongitude());
-			getFreeMindMapController().setCursorPosition(position);
-			FreeMindMapController
+			getFreeBranchMapController().setCursorPosition(position);
+			FreeBranchMapController
 					.changeTileSource(storage.getTileSource(), map);
 		}
 		addMarkersToMap();
@@ -685,8 +685,8 @@ public class MapDialog extends MindMapHookAdapter implements
 		return mMyMindMapController;
 	}
 
-	public FreeMindMapController getFreeMindMapController() {
-		return map.getFreeMindMapController();
+	public FreeBranchMapController getFreeBranchMapController() {
+		return map.getFreeBranchMapController();
 	}
 
 	/**
@@ -728,9 +728,9 @@ public class MapDialog extends MindMapHookAdapter implements
 			setting.setColumnSorting(mResultTableSorter.getSortingStatus(i));
 			storage.addTableColumnSetting(setting);
 		}
-		for (Iterator it = getFreeMindMapController().getPositionHolderVector()
+		for (Iterator it = getFreeBranchMapController().getPositionHolderVector()
 				.iterator(); it.hasNext();) {
-			FreeMindMapController.PositionHolder pos = (FreeMindMapController.PositionHolder) it
+			FreeBranchMapController.PositionHolder pos = (FreeBranchMapController.PositionHolder) it
 					.next();
 			MapLocationStorage mapLocationStorage = new MapLocationStorage();
 			mapLocationStorage.setCursorLatitude(pos.lat);
@@ -738,7 +738,7 @@ public class MapDialog extends MindMapHookAdapter implements
 			mapLocationStorage.setZoom(pos.zoom);
 			storage.addMapLocationStorage(mapLocationStorage);
 		}
-		storage.setMapLocationStorageIndex(getFreeMindMapController()
+		storage.setMapLocationStorageIndex(getFreeBranchMapController()
 				.getPositionHolderIndex());
 		getMindMapController().storeDialogPositions(mMapDialog, storage,
 				WINDOW_PREFERENCE_STORAGE_PROPERTY);
@@ -873,7 +873,7 @@ public class MapDialog extends MindMapHookAdapter implements
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freebranch.modes.ModeController.NodeSelectionListener#onSelectHook(freemind
+	 * freebranch.modes.ModeController.NodeSelectionListener#onSelectHook(freebranch
 	 * .view.mindmapview.NodeView)
 	 */
 	public void onFocusNode(NodeView pNode) {
@@ -897,7 +897,7 @@ public class MapDialog extends MindMapHookAdapter implements
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freebranch.modes.ModeController.NodeSelectionListener#onDeselectHook(freemind
+	 * freebranch.modes.ModeController.NodeSelectionListener#onDeselectHook(freebranch
 	 * .view.mindmapview.NodeView)
 	 */
 	public void onLostFocusNode(NodeView pNode) {
@@ -908,7 +908,7 @@ public class MapDialog extends MindMapHookAdapter implements
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freebranch.modes.ModeController.NodeSelectionListener#onSaveNode(freemind
+	 * freebranch.modes.ModeController.NodeSelectionListener#onSaveNode(freebranch
 	 * .modes.MindMapNode)
 	 */
 	public void onSaveNode(MindMapNode pNode) {
@@ -948,7 +948,7 @@ public class MapDialog extends MindMapHookAdapter implements
 
 	public void displaySearchItem(int index) {
 		Place place = getPlace(index);
-		getFreeMindMapController().setCursorPosition(place);
+		getFreeBranchMapController().setCursorPosition(place);
 		if (mSingleSearch && isSearchBarVisible()) {
 			toggleSearchBar();
 		}
@@ -990,7 +990,7 @@ public class MapDialog extends MindMapHookAdapter implements
 			toggleSearchBar();
 		}
 		mSearchTerm.setText(searchText);
-		boolean resultOk = getFreeMindMapController().search(mResultTableModel,
+		boolean resultOk = getFreeBranchMapController().search(mResultTableModel,
 				mResultTable, searchText, mTableOriginalBackgroundColor);
 		final int rowCount = mResultTableModel.getRowCount();
 		if (resultOk) {
@@ -1042,6 +1042,6 @@ public class MapDialog extends MindMapHookAdapter implements
 	protected void addSearchResultsToMap() {
 		int[] selectedRows = mResultTable.getSelectedRows();
 		logger.info("Add results to map.");
-		getFreeMindMapController().addSearchResultsToMap(selectedRows);
+		getFreeBranchMapController().addSearchResultsToMap(selectedRows);
 	}
 }

@@ -37,12 +37,12 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 
 import plugins.svg.ExportVectorGraphic;
-import freebranch.main.FreeMind;
+import freebranch.main.FreeBranch;
 import freebranch.view.mindmapview.IndependantMapViewCreator;
 import freebranch.view.mindmapview.MapView;
 
 /** SVG and PDF export (Batik / FOP) as the File > Export menu does them. */
-public class VectorExportTests extends FreeMindTestBase {
+public class VectorExportTests extends FreeBranchTestBase {
 
 	/** Gives the test access to the export's drawing code. */
 	private static class Exporter extends ExportVectorGraphic {
@@ -52,12 +52,12 @@ public class VectorExportTests extends FreeMindTestBase {
 	}
 
 	private SVGGraphics2D drawTestMap() throws Exception {
-		mFreeMindMain.getProperties().setProperty(
-				FreeMind.RESOURCES_CONVERT_TO_CURRENT_VERSION, "true");
+		mFreeBranchMain.getProperties().setProperty(
+				FreeBranch.RESOURCES_CONVERT_TO_CURRENT_VERSION, "true");
 		JPanel parent = new JPanel();
 		parent.setBounds(new Rectangle(0, 0, 400, 600));
 		MapView view = new IndependantMapViewCreator().createMapViewForFile(
-				"tests/freebranch/testmap.mm", parent, mFreeMindMain);
+				"tests/freebranch/testmap.mm", parent, mFreeBranchMain);
 		view.getRoot().getMainView().doLayout();
 		parent.doLayout();
 		parent.validate();

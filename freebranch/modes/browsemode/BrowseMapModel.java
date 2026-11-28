@@ -28,7 +28,7 @@ import java.net.URL;
 import java.security.AccessControlException;
 import java.util.HashMap;
 
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranchMain;
 import freebranch.modes.MapAdapter;
 import freebranch.modes.MindMapLinkRegistry;
 import freebranch.modes.ModeController;
@@ -41,11 +41,11 @@ public class BrowseMapModel extends MapAdapter {
 	//
 	// Constructors
 	//
-	public BrowseMapModel(FreeMindMain frame, ModeController modeController) {
+	public BrowseMapModel(FreeBranchMain frame, ModeController modeController) {
 		this(null, frame, modeController);
 	}
 
-	public BrowseMapModel(BrowseNodeModel root, FreeMindMain frame,
+	public BrowseMapModel(BrowseNodeModel root, FreeBranchMain frame,
 			ModeController modeController) {
 		super(frame, modeController);
 		if (root != null)

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  FreeMind map to OPML 2.0.
+  FreeBranch map to OPML 2.0.
   The root node becomes the title and the single top-level outline. Formatted
   (HTML) node text is exported as plain text, links as url (type="link"),
   notes as the _note attribute used by common outliners, properties as

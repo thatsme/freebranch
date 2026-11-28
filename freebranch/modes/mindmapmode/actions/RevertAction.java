@@ -51,7 +51,7 @@ import freebranch.modes.mindmapmode.actions.xml.ActorXml;
  * @author foltin
  * 
  */
-public class RevertAction extends FreemindAction implements ActorXml {
+public class RevertAction extends FreeBranchAction implements ActorXml {
 
 	private final MindMapController mindMapController;
 
@@ -157,7 +157,7 @@ public class RevertAction extends FreemindAction implements ActorXml {
 				} else {
 					// the map is given by xml. we store it and open it.
 					String filePrefix = mindMapController
-							.getText("freemind_reverted");
+							.getText("freebranch_reverted");
 					if (revertAction.getFilePrefix() != null) {
 						filePrefix = revertAction.getFilePrefix();
 					}

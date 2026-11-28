@@ -26,9 +26,9 @@ import java.net.MalformedURLException;
 import javax.swing.AbstractAction;
 import javax.swing.JFileChooser;
 
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranchMain;
 import freebranch.main.Tools;
-import freebranch.modes.FreeMindFileDialog;
+import freebranch.modes.FreeBranchFileDialog;
 import freebranch.modes.MindMapNode;
 import freebranch.modes.mindmapmode.MindMapController;
 
@@ -45,11 +45,11 @@ public class ImportFolderStructureAction extends AbstractAction {
 	}
 
 	public void actionPerformed(ActionEvent e) {
-		FreeMindFileDialog chooser = controller.getFileChooser(null);
+		FreeBranchFileDialog chooser = controller.getFileChooser(null);
 		chooser.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
 		chooser.setDialogTitle(controller
 				.getText("select_folder_for_importing"));
-		FreeMindMain frame = getFrame();
+		FreeBranchMain frame = getFrame();
 		int returnVal = chooser.showOpenDialog(frame.getContentPane());
 		if (returnVal == JFileChooser.APPROVE_OPTION) {
 			File folder = chooser.getSelectedFile();
@@ -74,7 +74,7 @@ public class ImportFolderStructureAction extends AbstractAction {
 		}
 	}
 
-	private FreeMindMain getFrame() {
+	private FreeBranchMain getFrame() {
 		return controller.getFrame();
 	}
 

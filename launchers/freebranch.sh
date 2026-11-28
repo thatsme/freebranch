@@ -4,8 +4,8 @@
 #             (based on Jan Schulz's input)
 # 2004-11-28, minor changes for version 0.8.0 by deb@zorglub.s.bawue.de
 # 2005-01-08, removed bashims to make script POSIX conform
-# 2005-01-16, added usage of FREEMIND_BASE_DIR variable
-# 2005-02-18, add -Dfreemind.base.dir to make plugins work, add some ""
+# 2005-01-16, added usage of FREEBRANCH_BASE_DIR variable
+# 2005-02-18, add -Dfreebranch.base.dir to make plugins work, add some ""
 #             and enhance debug mode.
 # 2005-11-08, adding commons-codec to classpath.
 # 2005-11-09, add some dpkg/rpm information and check for Sun/Blackdown VM.
@@ -14,7 +14,7 @@
 #             add -Dgnu.java.awt.peer.gtk.Graphics=Graphics2D for non-Sun JREs
 # 2008-02-03, add debug values script and exit
 # 2008-05-20 (fc): -Xmx256M -Djava.security.manager=allow added
-# 2008-08-08 (ewl) accept OpenJDK as valid VM to run FreeMind.
+# 2008-08-08 (ewl) accept OpenJDK as valid VM to run FreeBranch.
 
 # we only want to test the script, not FreeBranch itself
 if ( echo "${DEBUG}" | grep -qe "script" )
@@ -138,7 +138,7 @@ output_debug_info() {
 #--------- Put the environment together --------------------------------
 
 _source /etc/freebranch/freebranchrc
-_source ~/.freemind/freemindrc
+_source ~/.freebranch/freebranchrc
 
 findjava
 if [ $? -ne 0 ]
@@ -162,7 +162,7 @@ freepath="${freepath%/bin}" # nothing happens if freebranch is not installed
                             # under something/bin
 
 # we try different possibilities to find freebranch.jar
-for jar in "${FREEMIND_BASE_DIR}" \
+for jar in "${FREEBRANCH_BASE_DIR}" \
 	"${freepath}" "${freepath}/share/freebranch" "${freepath}/freebranch"
 do
 	if [ -f "${jar}/lib/freebranch.jar" ]
@@ -179,15 +179,15 @@ then
 	exit 1
 fi
 
-if [ ! -f ~/.freemind/patterns.xml ] && [ -f /etc/freebranch/patterns.xml ]
+if [ ! -f ~/.freebranch/patterns.xml ] && [ -f /etc/freebranch/patterns.xml ]
 then
-	if [ ! -d ~/.freemind ]
+	if [ ! -d ~/.freebranch ]
 	then
-		_debug "Creating directory ~/.freemind."
-		mkdir -p ~/.freemind
+		_debug "Creating directory ~/.freebranch."
+		mkdir -p ~/.freebranch
 	fi
-	_debug "Copying patterns.xml to ~/.freemind."
-	cp /etc/freebranch/patterns.xml ~/.freemind/patterns.xml
+	_debug "Copying patterns.xml to ~/.freebranch."
+	cp /etc/freebranch/patterns.xml ~/.freebranch/patterns.xml
 fi
 
 #--------- Call (at last) FreeBranch -------------------------------------
@@ -209,11 +209,11 @@ ${freedir}/lib/xercesImpl.jar:\
 ${freedir}"
 if [ "${JAVA_TYPE}" = "sun" ]
 then
-	_debug "Calling: '${JAVACMD} -Dfreemind.base.dir=${freedir} -cp ${CLASSPATH} freebranch.main.FreeMindStarter  $@'."
+	_debug "Calling: '${JAVACMD} -Dfreebranch.base.dir=${freedir} -cp ${CLASSPATH} freebranch.main.FreeBranchStarter  $@'."
 	( echo "${DEBUG}" | grep -qe "exit" ) && exit 0 # do not start FreeBranch
-	"${JAVACMD}" -Xmx256M -Djava.security.manager=allow -Dfreemind.base.dir="${freedir}" -cp "${CLASSPATH}" freebranch.main.FreeMindStarter "$@"
+	"${JAVACMD}" -Xmx256M -Djava.security.manager=allow -Dfreebranch.base.dir="${freedir}" -cp "${CLASSPATH}" freebranch.main.FreeBranchStarter "$@"
 else # non-Sun environments don't work currently.
-	_debug "Calling: '${JAVACMD} -Dgnu.java.awt.peer.gtk.Graphics=Graphics2D -Dfreemind.base.dir=${freedir} -cp ${CLASSPATH} freebranch.main.FreeMindStarter  $@'."
+	_debug "Calling: '${JAVACMD} -Dgnu.java.awt.peer.gtk.Graphics=Graphics2D -Dfreebranch.base.dir=${freedir} -cp ${CLASSPATH} freebranch.main.FreeBranchStarter  $@'."
 	( echo "${DEBUG}" | grep -qe "exit" ) && exit 0 # do not start FreeBranch
-	"${JAVACMD}" -Xmx256M -Djava.security.manager=allow -Dgnu.java.awt.peer.gtk.Graphics=Graphics2D -Dfreemind.base.dir="${freedir}" -cp "${CLASSPATH}" freebranch.main.FreeMindStarter "$@"
+	"${JAVACMD}" -Xmx256M -Djava.security.manager=allow -Dgnu.java.awt.peer.gtk.Graphics=Graphics2D -Dfreebranch.base.dir="${freedir}" -cp "${CLASSPATH}" freebranch.main.FreeBranchStarter "$@"
 fi

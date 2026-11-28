@@ -89,9 +89,9 @@ import freebranch.controller.MapModuleManager.MapModuleChangeObserver;
 import freebranch.controller.actions.generated.instance.MindmapLastStateStorage;
 import freebranch.controller.filter.FilterController;
 import freebranch.controller.printpreview.PreviewDialog;
-import freebranch.main.FreeMind;
-import freebranch.main.FreeMindCommon;
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranch;
+import freebranch.main.FreeBranchCommon;
+import freebranch.main.FreeBranchMain;
 import freebranch.main.IconTheme;
 import freebranch.main.Resources;
 import freebranch.main.Tools;
@@ -102,7 +102,7 @@ import freebranch.modes.ModesCreator;
 import freebranch.modes.attributes.AttributeRegistry;
 import freebranch.modes.attributes.AttributeTableLayoutModel;
 import freebranch.modes.browsemode.BrowseMode;
-import freebranch.preferences.FreemindPropertyListener;
+import freebranch.preferences.FreeBranchPropertyListener;
 import freebranch.preferences.layout.OptionPanel;
 import freebranch.preferences.layout.OptionPanel.OptionPanelFeedback;
 import freebranch.view.MapModule;
@@ -134,7 +134,7 @@ public class Controller implements MapModuleChangeObserver {
 	private MapModuleManager mapModuleManager;// new MapModuleManager();
 	/** The current mode */
 	private Mode mMode;
-	private FreeMindMain frame;
+	private FreeBranchMain frame;
 	private MainToolBar toolbar;
 	private JToolBar filterToolbar;
 	private JPanel northToolbarPanel;
@@ -206,7 +206,7 @@ public class Controller implements MapModuleChangeObserver {
 
 	public Action showSelectionAsRectangle;
 	public PropertyAction propertyAction;
-	public OpenURLAction freemindUrl;
+	public OpenURLAction freebranchUrl;
 
 	private static final float[] zoomValues = { 25 / 100f, 50 / 100f,
 			75 / 100f, 100 / 100f, 150 / 100f, 200 / 100f, 300 / 100f,
@@ -221,7 +221,7 @@ public class Controller implements MapModuleChangeObserver {
 	//
 	// Constructors
 	//
-	public Controller(FreeMindMain frame) {
+	public Controller(FreeBranchMain frame) {
 		this.frame = frame;
 		if (logger == null) {
 			logger = frame.getLogger(this.getClass().getName());
@@ -248,8 +248,8 @@ public class Controller implements MapModuleChangeObserver {
 		page = new PageAction(this);
 		quit = new QuitAction(this);
 		about = new AboutAction(this);
-		freemindUrl = new OpenURLAction(this, getResourceString("FreeMind"),
-				getProperty("webFreeMindLocation"));
+		freebranchUrl = new OpenURLAction(this, getResourceString("FreeBranch"),
+				getProperty("webFreeBranchLocation"));
 		faq = new OpenURLAction(this, getResourceString("FAQ"),
 				getProperty("webFAQLocation"));
 		keyDocumentation = new KeyDocumentationAction(this);
@@ -312,7 +312,7 @@ public class Controller implements MapModuleChangeObserver {
 	 */
 	public void initialization() {
 		/**
-		 * Arranges the keyboard focus especially after opening FreeMind.
+		 * Arranges the keyboard focus especially after opening FreeBranch.
 		 * */
 		KeyboardFocusManager focusManager = KeyboardFocusManager
 				.getCurrentKeyboardFocusManager();
@@ -322,7 +322,7 @@ public class Controller implements MapModuleChangeObserver {
 				if ("focusOwner".equals(prop)) {
 					Component comp = (Component) e.getNewValue();
 					logger.fine("Focus change for " + comp);
-					if (comp instanceof FreeMindMain) {
+					if (comp instanceof FreeBranchMain) {
 						obtainFocusForSelected();
 					}
 				}
@@ -346,7 +346,7 @@ public class Controller implements MapModuleChangeObserver {
 			"Liberation Sans" };
 
 	/**
-	 * The default node font of freemind.properties (Segoe UI) exists on
+	 * The default node font of freebranch.properties (Segoe UI) exists on
 	 * Windows only. When it is missing, the platform's font becomes the
 	 * default as well, so it is not stored in the user's preferences as if
 	 * chosen there. A missing font the user chose is replaced the same way,
@@ -404,19 +404,19 @@ public class Controller implements MapModuleChangeObserver {
 		if (oldValue == null || !oldValue.equals(value)) {
 			for (Iterator i = Controller.getPropertyChangeListeners()
 					.iterator(); i.hasNext();) {
-				FreemindPropertyListener listener = (FreemindPropertyListener) i
+				FreeBranchPropertyListener listener = (FreeBranchPropertyListener) i
 						.next();
 				listener.propertyChanged(property, value, oldValue);
 			}
 		}
 	}
 
-	public FreeMindMain getFrame() {
+	public FreeBranchMain getFrame() {
 		return frame;
 	}
 
 	public JFrame getJFrame() {
-		FreeMindMain f = getFrame();
+		FreeBranchMain f = getFrame();
 		if (f instanceof JFrame)
 			return (JFrame) f;
 		return null;
@@ -431,7 +431,7 @@ public class Controller implements MapModuleChangeObserver {
 	}
 
 	/**
-	 * @return the current modeController, or null, if FreeMind is just starting
+	 * @return the current modeController, or null, if FreeBranch is just starting
 	 *         and there is no modeController present.
 	 */
 	/** The panel with outline and search, created on first use. */
@@ -473,7 +473,7 @@ public class Controller implements MapModuleChangeObserver {
 		if (getMapModule() != null) {
 			return getMapModule().getView();
 		} else {
-			// System.err.println("[Freemind-Developer-Internal-Warning (do not write a bug report, please)]: Tried to get view without being able to get map module.");
+			// System.err.println("[FreeBranch-Developer-Internal-Warning (do not write a bug report, please)]: Tried to get view without being able to get map module.");
 			return null;
 		}
 	}
@@ -710,7 +710,7 @@ public class Controller implements MapModuleChangeObserver {
 		}
 		toolbar.validate();
 		toolbar.repaint();
-		MenuBar menuBar = getFrame().getFreeMindMenuBar();
+		MenuBar menuBar = getFrame().getFreeBranchMenuBar();
 		menuBar.updateMenus(newModeController);
 		IconTheme.apply(toolbar);
 		IconTheme.apply(menuBar);
@@ -771,7 +771,7 @@ public class Controller implements MapModuleChangeObserver {
 
 	public void setMenubarVisible(boolean visible) {
 		menubarVisible = visible;
-		getFrame().getFreeMindMenuBar().setVisible(menubarVisible);
+		getFrame().getFreeBranchMenuBar().setVisible(menubarVisible);
 	}
 
 	public void setToolbarVisible(boolean visible) {
@@ -826,7 +826,7 @@ public class Controller implements MapModuleChangeObserver {
 		return nodeDropListener;
 	}
 
-	public void setFrame(FreeMindMain frame) {
+	public void setFrame(FreeBranchMain frame) {
 		this.frame = frame;
 	}
 
@@ -920,7 +920,7 @@ public class Controller implements MapModuleChangeObserver {
 			// to be all right!!
 			// but I cannot avoid thinking of this change to be a bad hack ....
 			logger.info("No view present. No focus!");
-			getFrame().getFreeMindMenuBar().requestFocus();
+			getFrame().getFreeBranchMenuBar().requestFocus();
 		}
 	}
 
@@ -1090,7 +1090,7 @@ public class Controller implements MapModuleChangeObserver {
 		}
 		// store last tab session:
 		int index = 0;
-		String lastStateMapXml = getProperty(FreeMindCommon.MINDMAP_LAST_STATE_MAP_STORAGE);
+		String lastStateMapXml = getProperty(FreeBranchCommon.MINDMAP_LAST_STATE_MAP_STORAGE);
 		LastStateStorageManagement management = new LastStateStorageManagement(
 				lastStateMapXml);
 		management.setLastFocussedTab(-1);
@@ -1106,12 +1106,12 @@ public class Controller implements MapModuleChangeObserver {
 			}
 			index++;
 		}
-		setProperty(FreeMindCommon.MINDMAP_LAST_STATE_MAP_STORAGE,
+		setProperty(FreeBranchCommon.MINDMAP_LAST_STATE_MAP_STORAGE,
 				management.getXml());
 
 		String lastOpenedString = lastOpened.save();
 		setProperty("lastOpened", lastOpenedString);
-		getFrame().setProperty(FreeMindCommon.ON_START_IF_NOT_SPECIFIED,
+		getFrame().setProperty(FreeBranchCommon.ON_START_IF_NOT_SPECIFIED,
 				currentMapRestorable != null ? currentMapRestorable : "");
 		// getFrame().setProperty("menubarVisible",menubarVisible ? "true" :
 		// "false");
@@ -1365,7 +1365,7 @@ public class Controller implements MapModuleChangeObserver {
 
 		public URL convertLocalLink(String map) throws MalformedURLException {
 			/* new handling for relative urls. fc, 29.10.2003. */
-			String applicationPath = frame.getFreemindBaseDir();
+			String applicationPath = frame.getFreeBranchBaseDir();
 			// remove "." and make url
 			return Tools
 					.fileToUrl(new File(applicationPath + map.substring(1)));
@@ -1379,7 +1379,7 @@ public class Controller implements MapModuleChangeObserver {
 
 	/** Folder of the example maps shipped with the program. */
 	private File getExamplesFolder() {
-		return new File(getFrame().getFreemindBaseDir(), "doc"
+		return new File(getFrame().getFreeBranchBaseDir(), "doc"
 				+ File.separator + "examples");
 	}
 
@@ -1532,8 +1532,8 @@ public class Controller implements MapModuleChangeObserver {
 		}
 
 		public void actionPerformed(ActionEvent e) {
-			String version = getFrame().getFreemindVersion().toString();
-			String build = getBuildNumber();
+			String version = getFrame().getFreeBranchVersion().toString();
+			String build = Tools.getBuildNumber();
 			// The translated text ends with its own "Version:" label.
 			String credits = controller.getResourceString("about_text");
 			String versionLabel = "Version";
@@ -1572,7 +1572,7 @@ public class Controller implements MapModuleChangeObserver {
 			text.setFont(new JLabel().getFont());
 			text.setBorder(null);
 			panel.add(text, BorderLayout.CENTER);
-			final String home = getProperty("webFreeMindLocation");
+			final String home = getProperty("webFreeBranchLocation");
 			if (home != null && home.length() > 0) {
 				JButton link = new JButton("<html><a href=''>" + home
 						+ "</a></html>");
@@ -1604,21 +1604,6 @@ public class Controller implements MapModuleChangeObserver {
 					JOptionPane.INFORMATION_MESSAGE, icon);
 		}
 
-		/** The build number written by the build, or null. */
-		private String getBuildNumber() {
-			URL url = Controller.class.getClassLoader().getResource(
-					"version.properties");
-			if (url == null) {
-				return null;
-			}
-			try (java.io.InputStream in = url.openStream()) {
-				java.util.Properties props = new java.util.Properties();
-				props.load(in);
-				return props.getProperty("build.number");
-			} catch (java.io.IOException ex) {
-				return null;
-			}
-		}
 	}
 
 	private class LicenseAction extends AbstractAction {
@@ -1950,16 +1935,16 @@ public class Controller implements MapModuleChangeObserver {
 
 	public void toggleSelectionAsRectangle() {
 		if (isSelectionAsRectangle()) {
-			setProperty(FreeMind.RESOURCE_DRAW_RECTANGLE_FOR_SELECTION,
+			setProperty(FreeBranch.RESOURCE_DRAW_RECTANGLE_FOR_SELECTION,
 					BooleanProperty.FALSE_VALUE);
 		} else {
-			setProperty(FreeMind.RESOURCE_DRAW_RECTANGLE_FOR_SELECTION,
+			setProperty(FreeBranch.RESOURCE_DRAW_RECTANGLE_FOR_SELECTION,
 					BooleanProperty.TRUE_VALUE);
 		}
 	}
 
 	private boolean isSelectionAsRectangle() {
-		return getProperty(FreeMind.RESOURCE_DRAW_RECTANGLE_FOR_SELECTION)
+		return getProperty(FreeBranch.RESOURCE_DRAW_RECTANGLE_FOR_SELECTION)
 				.equalsIgnoreCase(BooleanProperty.TRUE_VALUE);
 	}
 
@@ -1971,7 +1956,7 @@ public class Controller implements MapModuleChangeObserver {
 	}
 
 	public static void addPropertyChangeListener(
-			FreemindPropertyListener listener) {
+			FreeBranchPropertyListener listener) {
 		Controller.propertyChangeListeners.add(listener);
 	}
 
@@ -1982,7 +1967,7 @@ public class Controller implements MapModuleChangeObserver {
 	 *            parameter is set to null.
 	 */
 	public static void addPropertyChangeListenerAndPropagate(
-			FreemindPropertyListener listener) {
+			FreeBranchPropertyListener listener) {
 		Controller.addPropertyChangeListener(listener);
 		Properties properties = Resources.getInstance().getProperties();
 		for (Iterator it = properties.keySet().iterator(); it.hasNext();) {
@@ -1992,7 +1977,7 @@ public class Controller implements MapModuleChangeObserver {
 	}
 
 	public static void removePropertyChangeListener(
-			FreemindPropertyListener listener) {
+			FreeBranchPropertyListener listener) {
 		Controller.propertyChangeListeners.remove(listener);
 	}
 
@@ -2016,7 +2001,7 @@ public class Controller implements MapModuleChangeObserver {
 			JDialog dialog = new JDialog(getFrame().getJFrame(), true /* modal */);
 			dialog.setResizable(true);
 			dialog.setUndecorated(false);
-			final OptionPanel options = new OptionPanel((FreeMind) getFrame(),
+			final OptionPanel options = new OptionPanel((FreeBranch) getFrame(),
 					dialog, new OptionPanelFeedback() {
 
 						public void writeProperties(Properties props) {
@@ -2074,7 +2059,7 @@ public class Controller implements MapModuleChangeObserver {
 	}
 
 	public class OptionAntialiasAction extends AbstractAction implements
-			FreemindPropertyListener {
+			FreeBranchPropertyListener {
 		OptionAntialiasAction(Controller controller) {
 			Controller.addPropertyChangeListener(this);
 		}
@@ -2108,7 +2093,7 @@ public class Controller implements MapModuleChangeObserver {
 
 		public void propertyChanged(String propertyName, String newValue,
 				String oldValue) {
-			if (propertyName.equals(FreeMindCommon.RESOURCE_ANTIALIAS)) {
+			if (propertyName.equals(FreeBranchCommon.RESOURCE_ANTIALIAS)) {
 				changeAntialias(newValue);
 			}
 		}
@@ -2125,7 +2110,7 @@ public class Controller implements MapModuleChangeObserver {
 
 	// switch auto properties for selection mechanism fc, 7.12.2003.
 	private class OptionSelectionMechanismAction extends AbstractAction
-			implements FreemindPropertyListener {
+			implements FreeBranchPropertyListener {
 		Controller c;
 
 		OptionSelectionMechanismAction(Controller controller) {
@@ -2151,13 +2136,13 @@ public class Controller implements MapModuleChangeObserver {
 
 		public void propertyChanged(String propertyName, String newValue,
 				String oldValue) {
-			if (propertyName.equals(FreeMind.RESOURCES_SELECTION_METHOD)) {
+			if (propertyName.equals(FreeBranch.RESOURCES_SELECTION_METHOD)) {
 				changeSelection(newValue);
 			}
 		}
 	}
 
-	// open faq url from freeminds page:
+	// open faq url from freebranchs page:
 	private class OpenURLAction extends AbstractAction {
 		Controller c;
 		private final String url;

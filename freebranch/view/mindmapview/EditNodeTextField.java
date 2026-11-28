@@ -50,7 +50,7 @@ import javax.swing.undo.UndoManager;
 
 import com.inet.jortho.SpellChecker;
 
-import freebranch.main.FreeMindCommon;
+import freebranch.main.FreeBranchCommon;
 import freebranch.main.Resources;
 import freebranch.main.Tools;
 import freebranch.modes.MindMapNode;
@@ -244,7 +244,7 @@ public class EditNodeTextField extends EditNodeBase {
 	class TextFieldListener implements KeyListener, FocusListener,
 			MouseListener, ComponentListener {
 		private boolean checkSpelling = Resources.getInstance()
-				.getBoolProperty(FreeMindCommon.CHECK_SPELLING);
+				.getBoolProperty(FreeBranchCommon.CHECK_SPELLING);
 
 		public void focusGained(FocusEvent e) {
 		} // focus gained
@@ -375,7 +375,7 @@ public class EditNodeTextField extends EditNodeBase {
 				.removeComponentListener((ComponentListener) textFieldListener);
 		// workaround for java bug
 		// http://bugs.sun.com/bugdatabase/view_bug.do?bug_id=7075600, see
-		// FreeMindStarter
+		// FreeBranchStarter
 		parent.remove(textfield);
 		parent.revalidate();
 		parent.repaint(bounds);

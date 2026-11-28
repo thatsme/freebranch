@@ -28,7 +28,7 @@ import javax.swing.JOptionPane;
 
 import freebranch.common.OptionalDontShowMeAgainDialog;
 import freebranch.common.TextTranslator;
-import freebranch.main.FreeMind;
+import freebranch.main.FreeBranch;
 import freebranch.main.HtmlTools;
 import freebranch.modes.MindMapNode;
 import freebranch.modes.mindmapmode.hooks.MindMapNodeHookAdapter;
@@ -87,7 +87,7 @@ public class SearchInMapForNodeTextAction extends MindMapNodeHookAdapter {
 				},
 				new OptionalDontShowMeAgainDialog.StandardPropertyHandler(
 						getMindMapController().getController(),
-						FreeMind.RESOURCES_SEARCH_FOR_NODE_TEXT_WITHOUT_QUESTION),
+						FreeBranch.RESOURCES_SEARCH_FOR_NODE_TEXT_WITHOUT_QUESTION),
 				OptionalDontShowMeAgainDialog.ONLY_OK_SELECTION_IS_STORED)
 				.show().getResult();
 		if (showResult != JOptionPane.OK_OPTION) {

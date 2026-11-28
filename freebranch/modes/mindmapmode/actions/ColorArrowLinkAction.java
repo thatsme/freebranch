@@ -44,7 +44,7 @@ import freebranch.modes.mindmapmode.MindMapController;
 import freebranch.modes.mindmapmode.actions.xml.ActionPair;
 import freebranch.modes.mindmapmode.actions.xml.ActorXml;
 
-public class ColorArrowLinkAction extends FreemindAction implements ActorXml {
+public class ColorArrowLinkAction extends FreeBranchAction implements ActorXml {
 
 	MindMapArrowLinkModel arrowLink;
 

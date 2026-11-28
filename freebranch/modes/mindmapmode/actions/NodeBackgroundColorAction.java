@@ -39,7 +39,7 @@ import freebranch.modes.mindmapmode.MindMapNodeModel;
 import freebranch.modes.mindmapmode.actions.xml.ActionPair;
 import freebranch.modes.mindmapmode.actions.xml.ActorXml;
 
-public class NodeBackgroundColorAction extends FreemindAction implements
+public class NodeBackgroundColorAction extends FreeBranchAction implements
 		ActorXml {
 	private final MindMapController controller;
 

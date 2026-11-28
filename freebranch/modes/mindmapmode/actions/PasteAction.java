@@ -51,7 +51,7 @@ import freebranch.controller.actions.generated.instance.TransferableFile;
 import freebranch.controller.actions.generated.instance.TransferableImage;
 import freebranch.controller.actions.generated.instance.UndoPasteNodeAction;
 import freebranch.controller.actions.generated.instance.XmlAction;
-import freebranch.main.FreeMind;
+import freebranch.main.FreeBranch;
 import freebranch.main.HtmlTools;
 import freebranch.main.Resources;
 import freebranch.main.Tools;
@@ -281,7 +281,7 @@ public class PasteAction extends AbstractAction implements ActorXml {
 				}
 				// and now? paste it:
 				String mapContent = MindMapMapModel.MAP_INITIAL_START
-						+ FreeMind.XML_VERSION + "\"><node TEXT=\"DUMMY\">";
+						+ FreeBranch.XML_VERSION + "\"><node TEXT=\"DUMMY\">";
 				for (int j = 0; j < textLines.length; j++) {
 					mapContent += textLines[j];
 				}
@@ -637,7 +637,7 @@ public class PasteAction extends AbstractAction implements ActorXml {
 	private MindMapNode pasteMarkdown(String markdown, MindMapNode parent,
 			boolean isLeft) {
 		String mapContent = MindMapMapModel.MAP_INITIAL_START
-				+ FreeMind.XML_VERSION + "\"><node TEXT=\"DUMMY\">"
+				+ FreeBranch.XML_VERSION + "\"><node TEXT=\"DUMMY\">"
 				+ MarkdownConverter.toNodesXml(markdown) + "</node></map>";
 		MindMapNode pasted = null;
 		try {

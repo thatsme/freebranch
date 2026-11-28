@@ -571,7 +571,7 @@
 	
 
 	<!-- Node properties as a small table (formatted values and totals when
-	     exported by FreeMind). NoHeading and LastHeading control the layout
+	     exported by FreeBranch). NoHeading and LastHeading control the layout
 	     and are not shown. -->
 	<xsl:template name="property-table">
 		<xsl:variable name="props" select="attribute[not(@NAME = 'NoHeading' or @NAME = 'LastHeading')]|total"/>

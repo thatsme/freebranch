@@ -16,7 +16,7 @@
 		instanciation="ApplyToRoot">
 		<!-- Instantiations: Once, OnceForRoot, OnceForAllNodes, Other, ApplyToRoot	 --> 
 		<!-- 
-		freemind.properties:
+		freebranch.properties:
 # new, foltin, 01.10.2011:
 keystroke_accessories/plugins/ChangeRootNode.properties_key=control alt V
 		-->

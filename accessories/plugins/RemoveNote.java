@@ -32,7 +32,7 @@ import javax.swing.JOptionPane;
 import freebranch.common.OptionalDontShowMeAgainDialog;
 import freebranch.controller.MenuItemEnabledListener;
 import freebranch.extensions.HookRegistration;
-import freebranch.main.FreeMind;
+import freebranch.main.FreeBranch;
 import freebranch.modes.MindMap;
 import freebranch.modes.MindMapNode;
 import freebranch.modes.ModeController;
@@ -56,7 +56,7 @@ public class RemoveNote extends MindMapNodeHookAdapter {
 				"really_remove_notes", "confirmation", getMindMapController(),
 				new OptionalDontShowMeAgainDialog.StandardPropertyHandler(
 						getMindMapController().getController(),
-						FreeMind.RESOURCES_REMOVE_NOTES_WITHOUT_QUESTION),
+						FreeBranch.RESOURCES_REMOVE_NOTES_WITHOUT_QUESTION),
 				OptionalDontShowMeAgainDialog.ONLY_OK_SELECTION_IS_STORED)
 				.show().getResult();
 		if (showResult != JOptionPane.OK_OPTION) {

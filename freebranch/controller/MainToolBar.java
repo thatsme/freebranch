@@ -23,7 +23,7 @@ package freebranch.controller;
 import java.awt.Insets;
 import java.util.logging.Logger;
 
-public class MainToolBar extends FreeMindToolBar {
+public class MainToolBar extends FreeBranchToolBar {
 	Controller controller;
 	private static Logger logger = null;
 

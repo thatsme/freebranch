@@ -46,7 +46,7 @@
  *****************************************************************************/
 
 /*
- * This version of XMLElement has been *altered* for the purposes of FreeMind
+ * This version of XMLElement has been *altered* for the purposes of FreeBranch
  * toUpperCase(Locale.ENGLISH) for turkish added.
  */
 

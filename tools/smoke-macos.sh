@@ -28,8 +28,8 @@ WORK=$(mktemp -d "${TMPDIR:-/tmp}/freebranch-smoke.XXXXXX")
 WORK=$(cd "$WORK" && pwd -P)
 MNT="$WORK/mnt"
 FMHOME="$WORK/home"
-LOG="$FMHOME/.freemind/log.0"
-mkdir -p "$MNT" "$FMHOME/.freemind"
+LOG="$FMHOME/.freebranch/log.0"
+mkdir -p "$MNT" "$FMHOME/.freebranch"
 
 PID=
 cleanup() {
@@ -46,7 +46,7 @@ fail() {
 		echo "---- last lines of $LOG ----" >&2
 		tail -n 60 "$LOG" >&2
 	fi
-	[ -n "${SMOKE_ARTIFACTS:-}" ] && mkdir -p "$SMOKE_ARTIFACTS" && cp -R "$FMHOME/.freemind" "$SMOKE_ARTIFACTS/" 2>/dev/null || true
+	[ -n "${SMOKE_ARTIFACTS:-}" ] && mkdir -p "$SMOKE_ARTIFACTS" && cp -R "$FMHOME/.freebranch" "$SMOKE_ARTIFACTS/" 2>/dev/null || true
 	exit 1
 }
 ok() { echo "ok:   $1"; }

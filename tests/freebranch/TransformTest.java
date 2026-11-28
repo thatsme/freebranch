@@ -39,7 +39,7 @@ import freebranch.controller.actions.generated.instance.PluginAction;
 import freebranch.controller.actions.generated.instance.PluginProperty;
 import freebranch.main.Tools;
 
-public class TransformTest extends FreeMindTestBase {
+public class TransformTest extends FreeBranchTestBase {
 
 	private static final String TESTMAP_MM = "tests/freebranch/testmap.mm";
 	private static final String EXPORT_WITH_XSLT_XML = "accessories/plugins/ExportWithXSLT.xml";
@@ -113,7 +113,7 @@ public class TransformTest extends FreeMindTestBase {
 		Tools.copyStream(xmlSource, out, true);
 		ExportWithXSLT exportHook = new ExportWithXSLT();
 		MindMapControllerMock controller = new MindMapControllerMock(
-				mFreeMindMain, out.toString());
+				mFreeBranchMain, out.toString());
 		exportHook.setController(controller);
 
 		exportHook.setProperties(properties);
@@ -131,7 +131,7 @@ public class TransformTest extends FreeMindTestBase {
 		ByteArrayOutputStream out = new ByteArrayOutputStream();
 		Tools.copyStream(xmlSource, out, true);
 		ExportToOoWriter exportHook = new ExportToOoWriter();
-		exportHook.setController(new MindMapControllerMock(mFreeMindMain, out
+		exportHook.setController(new MindMapControllerMock(mFreeBranchMain, out
 				.toString()));
 
 		exportHook.setProperties(properties);

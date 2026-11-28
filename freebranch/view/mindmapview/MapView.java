@@ -66,7 +66,7 @@ import freebranch.controller.Controller;
 import freebranch.controller.NodeKeyListener;
 import freebranch.controller.NodeMotionListener;
 import freebranch.controller.NodeMouseMotionListener;
-import freebranch.main.FreeMind;
+import freebranch.main.FreeBranch;
 import freebranch.main.MapStyle;
 import freebranch.main.MapTheme;
 import freebranch.main.Resources;
@@ -76,7 +76,7 @@ import freebranch.modes.MindMap;
 import freebranch.modes.MindMapArrowLink;
 import freebranch.modes.MindMapLink;
 import freebranch.modes.MindMapNode;
-import freebranch.preferences.FreemindPropertyListener;
+import freebranch.preferences.FreeBranchPropertyListener;
 
 /**
  * This class represents the view of a whole MindMap (in analogy to class
@@ -161,7 +161,7 @@ public class MapView extends JPanel implements Printable, Autoscroll {
 	public static Color standardNodeTextColor;
 	static boolean standardDrawRectangleForSelection;
 	private static Stroke standardSelectionStroke;
-	static private FreemindPropertyListener propertyChangeListener;
+	static private FreeBranchPropertyListener propertyChangeListener;
 
 	private class Selected {
 		private Vector mySelected = new Vector();
@@ -324,7 +324,7 @@ public class MapView extends JPanel implements Printable, Autoscroll {
 		if (standardNodeTextColor == null) {
 			try {
 				String stdcolor = getController().getFrame().getProperty(
-						FreeMind.RESOURCES_BACKGROUND_COLOR);
+						FreeBranch.RESOURCES_BACKGROUND_COLOR);
 				standardMapBackgroundColor = Tools.xmlToColor(stdcolor);
 			} catch (Exception ex) {
 				freebranch.main.Resources.getInstance().logException(ex);
@@ -332,7 +332,7 @@ public class MapView extends JPanel implements Printable, Autoscroll {
 			}
 			try {
 				String stdcolor = getController().getFrame().getProperty(
-						FreeMind.RESOURCES_NODE_TEXT_COLOR);
+						FreeBranch.RESOURCES_NODE_TEXT_COLOR);
 				standardNodeTextColor = Tools.xmlToColor(stdcolor);
 			} catch (Exception ex) {
 				freebranch.main.Resources.getInstance().logException(ex);
@@ -341,7 +341,7 @@ public class MapView extends JPanel implements Printable, Autoscroll {
 			// initialize the selectedColor:
 			try {
 				String stdcolor = getController().getFrame().getProperty(
-						FreeMind.RESOURCES_SELECTED_NODE_COLOR);
+						FreeBranch.RESOURCES_SELECTED_NODE_COLOR);
 				standardSelectColor = Tools.xmlToColor(stdcolor);
 			} catch (Exception ex) {
 				freebranch.main.Resources.getInstance().logException(ex);
@@ -351,7 +351,7 @@ public class MapView extends JPanel implements Printable, Autoscroll {
 			// initialize the selectedTextColor:
 			try {
 				String stdtextcolor = getController().getFrame().getProperty(
-						FreeMind.RESOURCES_SELECTED_NODE_RECTANGLE_COLOR);
+						FreeBranch.RESOURCES_SELECTED_NODE_RECTANGLE_COLOR);
 				standardSelectRectangleColor = Tools.xmlToColor(stdtextcolor);
 			} catch (Exception ex) {
 				freebranch.main.Resources.getInstance().logException(ex);
@@ -359,7 +359,7 @@ public class MapView extends JPanel implements Printable, Autoscroll {
 			}
 			try {
 				String drawCircle = getController().getFrame().getProperty(
-						FreeMind.RESOURCE_DRAW_RECTANGLE_FOR_SELECTION);
+						FreeBranch.RESOURCE_DRAW_RECTANGLE_FOR_SELECTION);
 				standardDrawRectangleForSelection = Tools
 						.xmlToBoolean(drawCircle);
 			} catch (Exception ex) {
@@ -369,7 +369,7 @@ public class MapView extends JPanel implements Printable, Autoscroll {
 
 			try {
 				String printOnWhite = getController().getFrame().getProperty(
-						FreeMind.RESOURCE_PRINT_ON_WHITE_BACKGROUND);
+						FreeBranch.RESOURCE_PRINT_ON_WHITE_BACKGROUND);
 				printOnWhiteBackground = Tools.xmlToBoolean(printOnWhite);
 			} catch (Exception ex) {
 				freebranch.main.Resources.getInstance().logException(ex);
@@ -440,33 +440,33 @@ public class MapView extends JPanel implements Printable, Autoscroll {
 	}
 
 	private void createPropertyChangeListener() {
-		propertyChangeListener = new FreemindPropertyListener() {
+		propertyChangeListener = new FreeBranchPropertyListener() {
 
 			public void propertyChanged(String propertyName, String newValue,
 					String oldValue) {
-				if (propertyName.equals(FreeMind.RESOURCES_NODE_TEXT_COLOR)) {
+				if (propertyName.equals(FreeBranch.RESOURCES_NODE_TEXT_COLOR)) {
 					standardNodeTextColor = Tools.xmlToColor(newValue);
 					controller.getMapModule().getView().getRoot().updateAll();
 				} else if (propertyName
-						.equals(FreeMind.RESOURCES_BACKGROUND_COLOR)) {
+						.equals(FreeBranch.RESOURCES_BACKGROUND_COLOR)) {
 					standardMapBackgroundColor = Tools.xmlToColor(newValue);
 					MapView view = controller.getMapModule().getView();
 					view.setBackground(view.themeBackground());
 				} else if (propertyName
-						.equals(FreeMind.RESOURCES_SELECTED_NODE_COLOR)) {
+						.equals(FreeBranch.RESOURCES_SELECTED_NODE_COLOR)) {
 					standardSelectColor = Tools.xmlToColor(newValue);
 					controller.getMapModule().getView().repaintSelecteds();
 				} else if (propertyName
-						.equals(FreeMind.RESOURCES_SELECTED_NODE_RECTANGLE_COLOR)) {
+						.equals(FreeBranch.RESOURCES_SELECTED_NODE_RECTANGLE_COLOR)) {
 					standardSelectRectangleColor = Tools.xmlToColor(newValue);
 					controller.getMapModule().getView().repaintSelecteds();
 				} else if (propertyName
-						.equals(FreeMind.RESOURCE_DRAW_RECTANGLE_FOR_SELECTION)) {
+						.equals(FreeBranch.RESOURCE_DRAW_RECTANGLE_FOR_SELECTION)) {
 					standardDrawRectangleForSelection = Tools
 							.xmlToBoolean(newValue);
 					controller.getMapModule().getView().repaintSelecteds();
 				} else if (propertyName
-						.equals(FreeMind.RESOURCE_PRINT_ON_WHITE_BACKGROUND)) {
+						.equals(FreeBranch.RESOURCE_PRINT_ON_WHITE_BACKGROUND)) {
 					printOnWhiteBackground = Tools.xmlToBoolean(newValue);
 				}
 			}
@@ -561,7 +561,7 @@ public class MapView extends JPanel implements Printable, Autoscroll {
 		logger.fine("Scroll to " + rect + ", " + this.getPreferredSize());
 
 		// One call of scrollRectToVisible suffices
-		// after patching the FreeMind.java
+		// after patching the FreeBranch.java
 		content.scrollRectToVisible(rect);
 	}
 

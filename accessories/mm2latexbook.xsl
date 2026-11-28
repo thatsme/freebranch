@@ -6,7 +6,7 @@
     Document   : mm2latexarticl.xsl
     Created on : 01 February 2004, 17:17
     Author     : joerg feuerhake joerg.feuerhake@free-penguin.org
-    Description: transforms freemind mm format to latex scrartcl, handles crossrefs ignores the rest. feel free to customize it while leaving the ancient authors
+    Description: transforms freebranch mm format to latex scrartcl, handles crossrefs ignores the rest. feel free to customize it while leaving the ancient authors
                     mentioned. thank you
     Thanks to:  Tayeb.Lemlouma@inrialpes.fr for writing the LaTeX escape scripts and giving inspiration
     ChangeLog:
@@ -251,7 +251,7 @@
 
 
 	<!-- Node properties as a small table (formatted values and totals when
-	     exported by FreeMind). NoHeading and LastHeading control the layout
+	     exported by FreeBranch). NoHeading and LastHeading control the layout
 	     and are not shown. -->
 	<xsl:template name="property-table">
 		<xsl:variable name="props" select="attribute[not(@NAME = 'NoHeading' or @NAME = 'LastHeading')]|total"/>

@@ -1,6 +1,6 @@
-<project name="freemind" default="dist" basedir=".">
+<project name="freebranch" default="dist" basedir=".">
     <!-- read version number from java source:  -->
-    <loadfile property="ver" srcfile="freebranch/main/FreeMind.java">
+    <loadfile property="ver" srcfile="freebranch/main/FreeBranch.java">
       <filterchain>
         <tokenfilter>
           <filetokenizer/>
@@ -11,7 +11,7 @@
       </filterchain>
     </loadfile>
 	
-	<property name="freemind.buildnumber.file" value="version.properties"/>
+	<property name="freebranch.buildnumber.file" value="version.properties"/>
 	<property name="src" location="."/>
 	<property name="build" location="bin/classes" />
 	<property name="testbuild" location="bin/testclasses" />
@@ -24,10 +24,10 @@
 	<property name="java_source_version" value="21" />
 	<property name="java_target_version" value="21" />
 	<property name="build.compiler" value="modern" />
-	<property name="freemind_socket" location="${user.home}/.freemind/freemind.socket"/>
+	<property name="freebranch_socket" location="${user.home}/.freebranch/freebranch.socket"/>
 
 	<!-- begin generator part -->
-	<!-- freemind_actions.xsd describes the XML of undo actions, patterns,
+	<!-- freebranch_actions.xsd describes the XML of undo actions, patterns,
 	     menus, plugin descriptions and stored window state. de.foltin.
 	     CompileXsdStart generates their classes and binding.xml from it;
 	     freebranch.common.XmlBinding reads binding.xml to write and read
@@ -58,7 +58,7 @@
 
 	<target name="xmlbind.checkStatusOfGeneration">
 		<uptodate property="xmlbind.isUpToDate" targetfile="${gen.binding}">
-			<srcfiles dir="${src}" includes="freemind_actions.xsd,de/foltin/CompileXsdStart.java" />
+			<srcfiles dir="${src}" includes="freebranch_actions.xsd,de/foltin/CompileXsdStart.java" />
 		</uptodate>
 	</target>
 
@@ -66,8 +66,8 @@
           target: init                      
          - - - - - - - - - - - - - - - - - -->
     <target name="init">
-		<buildnumber file="${freemind.buildnumber.file}"/>
-		<loadproperties srcfile="${freemind.buildnumber.file}"></loadproperties>
+		<buildnumber file="${freebranch.buildnumber.file}"/>
+		<loadproperties srcfile="${freebranch.buildnumber.file}"></loadproperties>
 		<property name="version" value="${ver}_${build.number}"/>
     	<property environment="env" />
 		<echo>FreeBranch Version = ${ver}, build ${build.number}.</echo>
@@ -76,20 +76,20 @@
 	<!-- =================================
           target: gen
          ================================= -->
-	<target name="gen" depends="xmlbind.checkStatusOfGeneration" description="--> Generates the classes and binding.xml from freemind_actions.xsd." unless="xmlbind.isUpToDate">
+	<target name="gen" depends="xmlbind.checkStatusOfGeneration" description="--> Generates the classes and binding.xml from freebranch_actions.xsd." unless="xmlbind.isUpToDate">
 		<delete dir="${gen.dir}" quiet="true" />
 		<mkdir dir="${gen.dir}/tool" />
 		<javac includeantruntime="false" srcdir="${src}" destdir="${gen.dir}/tool"
 			debug="${debug}" source="${java_source_version}" target="${java_target_version}">
 			<include name="de/foltin/CompileXsdStart.java" />
 		</javac>
-		<!-- the generator reads freemind_actions.xsd and writes binding/src
+		<!-- the generator reads freebranch_actions.xsd and writes binding/src
 		     in its working directory -->
-		<copy file="${src}/freemind_actions.xsd" todir="${gen.dir}" />
+		<copy file="${src}/freebranch_actions.xsd" todir="${gen.dir}" />
 		<java fork="true" dir="${gen.dir}" classpath="${gen.dir}/tool"
 			classname="de.foltin.CompileXsdStart" failonerror="true" />
 		<delete dir="${gen.dir}/tool" />
-		<delete file="${gen.dir}/freemind_actions.xsd" />
+		<delete file="${gen.dir}/freebranch_actions.xsd" />
 		<available file="${gen.binding}" property="gen.binding.written" />
 		<fail unless="gen.binding.written" message="The generator did not write ${gen.binding}" />
 	</target>
@@ -130,7 +130,7 @@
 			<exclude name="de/foltin/CompileXsdStart.java" />
 			<exclude name="bin/**" />
 		</javac>
-		<copy todir="${testbuild}" file="${src}/freemind.properties"/>
+		<copy todir="${testbuild}" file="${src}/freebranch.properties"/>
 		<copy file="${gen.binding}" todir="${testbuild}/${gen.binding.dir}" />
 	</target>
 
@@ -175,7 +175,7 @@
 		<mkdir dir="${dist}/doc" />
 		<copy todir="${dist}/doc">
 			<fileset dir="${src}/doc/">
-				<include name="freemind*.mm"/>
+				<include name="freebranch*.mm"/>
 				<include name="FM_Key_Mappings_Quick_Guide*.pdf"/>
 				<include name="FM_Key_Mappings_Quick_Guide*.odt"/>
 			</fileset>
@@ -248,12 +248,12 @@
 			<arg value="--description" /><arg value="FreeBranch - free mind mapping software" />
 			<arg value="--input" /><arg file="${package}/input" />
 			<arg value="--main-jar" /><arg value="lib/freebranch.jar" />
-			<arg value="--main-class" /><arg value="freebranch.main.FreeMindStarter" />
+			<arg value="--main-class" /><arg value="freebranch.main.FreeBranchStarter" />
 			<arg value="--icon" /><arg file="${src}/images/FreeBranch.ico" />
 			<arg value="--java-options" /><arg value="-Djava.security.manager=allow" />
 			<arg value="--java-options" /><arg value="-Xmx1024m" />
 			<arg value="--java-options" /><arg value="-Xss8M" />
-			<arg value="--java-options" /><arg value="-Dfreemind.base.dir=$APPDIR" />
+			<arg value="--java-options" /><arg value="-Dfreebranch.base.dir=$APPDIR" />
 			<arg value="--add-modules" /><arg value="${package.modules}" />
 			<arg value="--jlink-options" /><arg value="--strip-debug --no-man-pages --no-header-files --compress=zip-6" />
 			<arg value="--dest" /><arg file="${package}" />
@@ -332,7 +332,7 @@
 			<arg value="--description" /><arg value="FreeBranch - free mind mapping software" />
 			<arg value="--input" /><arg file="${package}/input" />
 			<arg value="--main-jar" /><arg value="lib/freebranch.jar" />
-			<arg value="--main-class" /><arg value="freebranch.main.FreeMindStarter" />
+			<arg value="--main-class" /><arg value="freebranch.main.FreeBranchStarter" />
 			<arg value="--icon" /><arg file="${src}/images/FreeBranch.icns" />
 			<arg value="--mac-package-identifier" /><arg value="freebranch.main.FreeBranch" />
 			<arg value="--mac-package-name" /><arg value="FreeBranch" />
@@ -340,7 +340,7 @@
 			<arg value="--java-options" /><arg value="-Djava.security.manager=allow" />
 			<arg value="--java-options" /><arg value="-Xmx1024m" />
 			<arg value="--java-options" /><arg value="-Xss8M" />
-			<arg value="--java-options" /><arg value="-Dfreemind.base.dir=$APPDIR" />
+			<arg value="--java-options" /><arg value="-Dfreebranch.base.dir=$APPDIR" />
 			<arg value="--add-modules" /><arg value="${package.modules}" />
 			<arg value="--jlink-options" /><arg value="--strip-debug --no-man-pages --no-header-files --compress=zip-6" />
 			<arg value="--dest" /><arg file="${package}" />
@@ -370,7 +370,7 @@
 			<attribute name="Built-By" value="${user.name}" />
 			<attribute name="Built-Number" value="${build.number}" />
 			<attribute name="Created-By" value="Joerg Mueller, Daniel Polansky, Christian Foltin, Dimitry Polivaev, and others." />
-			<attribute name="Main-Class" value="freebranch.main.FreeMindStarter" />
+			<attribute name="Main-Class" value="freebranch.main.FreeBranchStarter" />
 			<attribute name="Class-Path" value="freebranch.jar .. flatlaf-3.8.jar flatlaf-extras-3.8.jar jsvg-2.2.0.jar commons-lang-2.0.jar forms-1.0.5.jar jortho.jar xalan.jar serializer.jar xml-apis.jar xercesImpl.jar SimplyHTML/gnu-regexp-1.1.4.jar gnu-regexp-1.1.4.jar SimplyHTML/SimplyHTML.jar SimplyHTML.jar"/>
 		</manifest>
 		<jar jarfile="${FM.jar}"
@@ -385,13 +385,13 @@
 				<include name="images/*"/>
 				<include name="images/icons/*.png"/>
 				<include name="images/svg/*"/>
-				<include name="freemind.properties"/>
+				<include name="freebranch.properties"/>
 				<include name="version.properties"/>
 				<include name="patterns.xml"/>
 				<include name="patterns_updater.xslt"/>
 				<include name="i18n/Resources_*.properties"/>
 				<include name="mindmap_menus.xml"/>
-				<include name="**/freemind_version_updater.xslt"/>
+				<include name="**/freebranch_version_updater.xslt"/>
 				<include name="i18n/spelling/*"/>
 			</fileset>
 		</jar>
@@ -413,6 +413,7 @@
 		<delete dir="bin/classes"  quiet="true"/>
 		<delete dir="${build}"  quiet="true"/>
 		<delete dir="${dist}"  quiet="true"/>
+		<delete dir="${testbuild}"  quiet="true"/>
 		<delete dir="${gen.dir}"  quiet="true"/>
 		<delete>
 			<fileset defaultexcludes="no" dir="${src}" includes="**/*~"/>
@@ -428,7 +429,7 @@
 	<target name="_run">
 		<!-- failonerror is false here, as we want to
 		     make runWithoutPreferences safe. -->
-		<java classname="freebranch.main.FreeMindStarter"
+		<java classname="freebranch.main.FreeBranchStarter"
           fork="yes"
           dir="${dist}" spawn="${spawn}" failonerror="false">
 			<!--    <jvmarg value="-Djava.util.logging.config.file=logging.properties" /> -->
@@ -440,17 +441,17 @@
 		</java>
 	</target>
 	<target name="runSharingScenario" depends="dist">
-		<delete file="${freemind_socket}" quiet="true"/>
+		<delete file="${freebranch_socket}" quiet="true"/>
 		<antcall target="_run">
 	    		<param name="spawn" value="true"/>
 		</antcall>	
 		<!-- Wait for the socket file to appear: -->
 		<waitfor maxwait="30" maxwaitunit="second">
-		        <available file="${freemind_socket}"/>
+		        <available file="${freebranch_socket}"/>
 		</waitfor>
 		<sleep milliseconds="500"/>
 		<!-- Remove it such that a second instance appears: -->
-		<delete file="${freemind_socket}" quiet="true"/>
+		<delete file="${freebranch_socket}" quiet="true"/>
 		<antcall target="_run">
 	    		<param name="spawn" value="true"/>
 		</antcall>	
@@ -460,14 +461,14 @@
           target: runWithoutPreferences
          ================================= -->
     <target name="runWithoutPreferences" description="Starts the application moving the current preferences temporarily away.">
-    	<rename dest="${user.home}/.freemind_bak" src="${user.home}/.freemind"/>
-    	<mkdir dir="${user.home}/.freemind"/>
+    	<rename dest="${user.home}/.freebranch_bak" src="${user.home}/.freebranch"/>
+    	<mkdir dir="${user.home}/.freebranch"/>
      	<antcall target="run"></antcall>
-    	<exec dir="${user.home}/.freemind" executable="cat" os="Linux" failifexecutionfails="no" failonerror="false">
+    	<exec dir="${user.home}/.freebranch" executable="cat" os="Linux" failifexecutionfails="no" failonerror="false">
 			<arg value="auto.properties"/>
     	</exec>
-    	<delete dir="${user.home}/.freemind" failonerror="false"></delete>
-        <rename src="${user.home}/.freemind_bak" dest="${user.home}/.freemind" replace="yes"></rename>
+    	<delete dir="${user.home}/.freebranch" failonerror="false"></delete>
+        <rename src="${user.home}/.freebranch_bak" dest="${user.home}/.freebranch" replace="yes"></rename>
     </target>
 
 </project>

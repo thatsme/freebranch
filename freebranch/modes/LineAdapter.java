@@ -22,12 +22,12 @@ package freebranch.modes;
 
 import java.awt.Color;
 
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranchMain;
 import freebranch.main.Tools;
 
 public abstract class LineAdapter implements MindMapLine {
 
-	protected FreeMindMain frame;
+	protected FreeBranchMain frame;
 	protected MindMapNode target;
 
 	public static final int DEFAULT_WIDTH = -1;
@@ -41,7 +41,7 @@ public abstract class LineAdapter implements MindMapLine {
 	//
 	// Constructors
 	//
-	public LineAdapter(MindMapNode target, FreeMindMain frame) {
+	public LineAdapter(MindMapNode target, FreeBranchMain frame) {
 		this.frame = frame;
 		this.target = target;
 		width = DEFAULT_WIDTH;
@@ -76,7 +76,7 @@ public abstract class LineAdapter implements MindMapLine {
 		}
 	}
 
-	public FreeMindMain getFrame() {
+	public FreeBranchMain getFrame() {
 		return frame;
 	}
 

@@ -32,7 +32,7 @@ import javax.swing.AbstractAction;
 import freebranch.controller.actions.generated.instance.CompoundAction;
 import freebranch.controller.actions.generated.instance.FoldAction;
 import freebranch.controller.actions.generated.instance.XmlAction;
-import freebranch.main.FreeMind;
+import freebranch.main.FreeBranch;
 import freebranch.main.Resources;
 import freebranch.main.Tools;
 import freebranch.modes.MindMapNode;
@@ -130,7 +130,7 @@ public class ToggleFoldedAction extends AbstractAction implements ActorXml {
 			boolean fold = foldAction.getFolded();
 			modeController._setFolded(node, fold);
 			if (Resources.getInstance().getBoolProperty(
-					FreeMind.RESOURCES_SAVE_FOLDING_STATE)) {
+					FreeBranch.RESOURCES_SAVE_FOLDING_STATE)) {
 				modeController.nodeChanged(node);
 			}
 		}

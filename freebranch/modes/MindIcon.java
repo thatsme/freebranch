@@ -149,7 +149,7 @@ public class MindIcon implements Comparable, IconInformation {
 			if (imageURL == null) { // As standard icon not found, try user's
 				try {
 					final File file = new File(Resources.getInstance()
-							.getFreemindDirectory(), "icons/" + getName()
+							.getFreeBranchDirectory(), "icons/" + getName()
 							+ ".png");
 					if (file.canRead()) {
 						imageURL = Tools.fileToUrl(file);

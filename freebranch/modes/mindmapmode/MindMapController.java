@@ -118,15 +118,15 @@ import freebranch.extensions.PermanentNodeHook;
 import freebranch.extensions.UndoEventReceiver;
 import freebranch.main.ExampleFileFilter;
 import freebranch.main.FixedHTMLWriter;
-import freebranch.main.FreeMind;
-import freebranch.main.FreeMindCommon;
+import freebranch.main.FreeBranch;
+import freebranch.main.FreeBranchCommon;
 import freebranch.main.HtmlTools;
 import freebranch.main.Resources;
 import freebranch.main.Tools;
 import freebranch.main.XMLElement;
 import freebranch.modes.ControllerAdapter;
 import freebranch.modes.EdgeAdapter;
-import freebranch.modes.FreeMindFileDialog;
+import freebranch.modes.FreeBranchFileDialog;
 import freebranch.modes.MapAdapter;
 import freebranch.modes.MindIcon;
 import freebranch.modes.MindMap;
@@ -253,7 +253,7 @@ public class MindMapController extends ControllerAdapter implements
 					MindMapController.this,
 					new OptionalDontShowMeAgainDialog.StandardPropertyHandler(
 							getController(),
-							FreeMind.RESOURCES_RELOAD_FILES_WITHOUT_QUESTION),
+							FreeBranch.RESOURCES_RELOAD_FILES_WITHOUT_QUESTION),
 					OptionalDontShowMeAgainDialog.BOTH_OK_AND_CANCEL_OPTIONS_ARE_STORED)
 					.show().getResult();
 			if (showResult != JOptionPane.OK_OPTION) {
@@ -645,8 +645,8 @@ public class MindMapController extends ControllerAdapter implements
 	public boolean load(String xmlMapContents, String filePrefix) {
 		try {
 			File tempFile = File.createTempFile(filePrefix,
-					freebranch.main.FreeMindCommon.FREEMIND_FILE_EXTENSION,
-					new File(getFrame().getFreemindDirectory()));
+					freebranch.main.FreeBranchCommon.FREEBRANCH_FILE_EXTENSION,
+					new File(getFrame().getFreeBranchDirectory()));
 			FileWriter fw = new FileWriter(tempFile);
 			fw.write(xmlMapContents);
 			fw.close();
@@ -766,7 +766,7 @@ public class MindMapController extends ControllerAdapter implements
 
 	private void createIconActions() {
 		Vector iconNames = MindIcon.getAllIconNames();
-		File iconDir = new File(Resources.getInstance().getFreemindDirectory(),
+		File iconDir = new File(Resources.getInstance().getFreeBranchDirectory(),
 				"icons");
 		if (iconDir.exists()) {
 			String[] userIconArray = iconDir.list(new FilenameFilter() {
@@ -1281,7 +1281,7 @@ public class MindMapController extends ControllerAdapter implements
 			if (parent == null) {
 				return;
 			}
-			FreeMindFileDialog chooser = getFileChooser();
+			FreeBranchFileDialog chooser = getFileChooser();
 			int returnVal = chooser.showOpenDialog(getFrame().getContentPane());
 			if (returnVal == JFileChooser.APPROVE_OPTION) {
 				try {
@@ -1404,7 +1404,7 @@ public class MindMapController extends ControllerAdapter implements
 	private class MindMapFilter extends FileFilter implements
 			freebranch.modes.FileExtensionFilter {
 		public String[] getExtensions() {
-			return new String[] { freebranch.main.FreeMindCommon.FREEMIND_FILE_EXTENSION_WITHOUT_DOT };
+			return new String[] { freebranch.main.FreeBranchCommon.FREEBRANCH_FILE_EXTENSION_WITHOUT_DOT };
 		}
 
 		public boolean accept(File f) {
@@ -1413,7 +1413,7 @@ public class MindMapController extends ControllerAdapter implements
 			String extension = Tools.getExtension(f.getName());
 			if (extension != null) {
 				if (extension
-						.equals(freebranch.main.FreeMindCommon.FREEMIND_FILE_EXTENSION_WITHOUT_DOT)) {
+						.equals(freebranch.main.FreeBranchCommon.FREEBRANCH_FILE_EXTENSION_WITHOUT_DOT)) {
 					return true;
 				} else {
 					return false;
@@ -1717,13 +1717,13 @@ public class MindMapController extends ControllerAdapter implements
 	protected String getLinkByFileChooser(FileFilter fileFilter) {
 		String relative = null;
 		File input;
-		FreeMindFileDialog chooser = getFileChooser(fileFilter);
+		FreeBranchFileDialog chooser = getFileChooser(fileFilter);
 		if (getMap().getFile() == null) {
 			JOptionPane.showMessageDialog(getFrame().getContentPane(),
 					getText("not_saved_for_link_error"), "FreeBranch",
 					JOptionPane.WARNING_MESSAGE);
 			return null;
-			// In the previous version Freemind automatically displayed save
+			// In the previous version FreeBranch automatically displayed save
 			// dialog. It happened very often, that user took this save
 			// dialog to be an open link dialog; as a result, the new map
 			// overwrote the linked map.

@@ -22,14 +22,14 @@ package freebranch.modes.browsemode;
 
 import java.awt.Color;
 
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranchMain;
 import freebranch.main.XMLElement;
 import freebranch.modes.EdgeAdapter;
 import freebranch.modes.MindMapNode;
 
 public class BrowseEdgeModel extends EdgeAdapter {
 
-	public BrowseEdgeModel(MindMapNode node, FreeMindMain frame) {
+	public BrowseEdgeModel(MindMapNode node, FreeBranchMain frame) {
 		super(node, frame);
 	}
 

@@ -108,7 +108,7 @@ public class CommandPalette {
 	}
 
 	void show() {
-		JMenuBar menuBar = mController.getFrame().getFreeMindMenuBar();
+		JMenuBar menuBar = mController.getFrame().getFreeBranchMenuBar();
 		collect(menuBar);
 		JRootPane rootPane = SwingUtilities.getRootPane(menuBar);
 		if (rootPane == null) {

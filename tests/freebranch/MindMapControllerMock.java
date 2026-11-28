@@ -42,9 +42,9 @@ import freebranch.controller.Controller;
 import freebranch.controller.MapModuleManager;
 import freebranch.controller.StructuredMenuHolder;
 import freebranch.extensions.HookFactory;
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranchMain;
 import freebranch.main.XMLParseException;
-import freebranch.modes.FreeMindFileDialog;
+import freebranch.modes.FreeBranchFileDialog;
 import freebranch.modes.MapAdapter;
 import freebranch.modes.MindMap;
 import freebranch.modes.MindMapNode;
@@ -62,12 +62,12 @@ import freebranch.view.mindmapview.NodeView;
  */
 public class MindMapControllerMock implements ModeController {
 
-	private final FreeMindMainMock freeMindMain;
+	private final FreeBranchMainMock freebranchMain;
 	private MindMapMock mindMapMock;
 
-	public MindMapControllerMock(FreeMindMainMock freeMindMain,
+	public MindMapControllerMock(FreeBranchMainMock freebranchMain,
 			String pMapXmlString) {
-		this.freeMindMain = freeMindMain;
+		this.freebranchMain = freebranchMain;
 		// TODO Auto-generated constructor stub
 		mindMapMock = new MindMapMock(pMapXmlString);
 	}
@@ -108,7 +108,7 @@ public class MindMapControllerMock implements ModeController {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freebranch.modes.ModeController#deregisterNodeLifetimeListener(freemind
+	 * freebranch.modes.ModeController#deregisterNodeLifetimeListener(freebranch
 	 * .modes.ModeController.NodeLifetimeListener)
 	 */
 	public void deregisterNodeLifetimeListener(NodeLifetimeListener listener) {
@@ -120,7 +120,7 @@ public class MindMapControllerMock implements ModeController {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freebranch.modes.ModeController#deregisterNodeSelectionListener(freemind
+	 * freebranch.modes.ModeController#deregisterNodeSelectionListener(freebranch
 	 * .modes.ModeController.NodeSelectionListener)
 	 */
 	public void deregisterNodeSelectionListener(NodeSelectionListener listener) {
@@ -209,9 +209,9 @@ public class MindMapControllerMock implements ModeController {
 	 * 
 	 * @see freebranch.modes.ModeController#getFrame()
 	 */
-	public FreeMindMain getFrame() {
+	public FreeBranchMain getFrame() {
 		// TODO Auto-generated method stub
-		return freeMindMain;
+		return freebranchMain;
 	}
 
 	/*
@@ -531,7 +531,7 @@ public class MindMapControllerMock implements ModeController {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freebranch.modes.ModeController#registerNodeSelectionListener(freemind.
+	 * freebranch.modes.ModeController#registerNodeSelectionListener(freebranch.
 	 * modes.ModeController.NodeSelectionListener)
 	 */
 	public void registerNodeSelectionListener(NodeSelectionListener listener, boolean pCallWithCurrentSelection) {
@@ -714,7 +714,7 @@ public class MindMapControllerMock implements ModeController {
 
 	}
 
-	public FreeMindFileDialog getFileChooser(FileFilter filter) {
+	public FreeBranchFileDialog getFileChooser(FileFilter filter) {
 		// TODO Auto-generated method stub
 		return null;
 	}

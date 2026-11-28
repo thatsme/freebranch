@@ -22,7 +22,7 @@ package freebranch.modes.browsemode;
 
 import java.util.LinkedList;
 
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranchMain;
 import freebranch.main.XMLElement;
 import freebranch.modes.MindMap;
 import freebranch.modes.NodeAdapter;
@@ -37,13 +37,13 @@ public class BrowseNodeModel extends NodeAdapter {
 	// Constructors
 	//
 
-	public BrowseNodeModel(FreeMindMain frame, MindMap map) {
+	public BrowseNodeModel(FreeBranchMain frame, MindMap map) {
 		super(frame, map);
 		children = new LinkedList();
 		setEdge(new BrowseEdgeModel(this, getFrame()));
 	}
 
-	public BrowseNodeModel(Object userObject, FreeMindMain frame, MindMap map) {
+	public BrowseNodeModel(Object userObject, FreeBranchMain frame, MindMap map) {
 		super(userObject, frame, map);
 		children = new LinkedList();
 		setEdge(new BrowseEdgeModel(this, getFrame()));

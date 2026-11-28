@@ -49,7 +49,7 @@ import freebranch.extensions.MindMapHook;
 import freebranch.extensions.MindMapHook.PluginBaseClassSearcher;
 import freebranch.extensions.ModeControllerHook;
 import freebranch.extensions.NodeHook;
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranchMain;
 import freebranch.modes.mindmapmode.MindMapController;
 
 /**
@@ -69,7 +69,7 @@ public class MindMapHookFactory extends HookFactoryAdapter {
 	 */
 	private final static String pluginPrefixRegEx = ".*(accessories(/|\\\\)|)plugins(/|\\\\)[^/\\\\]*";
 
-	private FreeMindMain frame;
+	private FreeBranchMain frame;
 
 	// Logging:
 	private java.util.logging.Logger logger;
@@ -86,7 +86,7 @@ public class MindMapHookFactory extends HookFactoryAdapter {
 	/**
 	 *
 	 */
-	public MindMapHookFactory(FreeMindMain frame) {
+	public MindMapHookFactory(FreeBranchMain frame) {
 		this.frame = frame;
 		logger = frame.getLogger(this.getClass().getName());
 		allRegistrationInstances = new HashMap();
@@ -163,7 +163,7 @@ public class MindMapHookFactory extends HookFactoryAdapter {
 					xmlPluginFile = xmlPluginFile.replace('\\', '/')
 							+ importWizard.lookFor;
 					// this is one of our plugins:
-					URL pluginURL = frame.getFreeMindClassLoader().getResource(
+					URL pluginURL = frame.getFreeBranchClassLoader().getResource(
 							xmlPluginFile);
 					// unmarshal xml:
 					Plugin plugin = null;

@@ -55,7 +55,7 @@ import javax.swing.UIManager;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 
-import freebranch.main.FreeMind;
+import freebranch.main.FreeBranch;
 import freebranch.main.HtmlTools;
 import freebranch.modes.MindMap;
 import freebranch.modes.MindMapNode;
@@ -107,7 +107,7 @@ public class SearchPanel extends JPanel implements SideBar.Tab {
 		mInNotes = new JCheckBox(
 				controller.getResourceString("search_panel_in_notes"),
 				!"false".equals(controller
-						.getProperty(FreeMind.RESOURCES_SEARCH_IN_NOTES_TOO)));
+						.getProperty(FreeBranch.RESOURCES_SEARCH_IN_NOTES_TOO)));
 		mInNotes.setFocusable(false);
 		mInNotes.addActionListener(e -> search());
 

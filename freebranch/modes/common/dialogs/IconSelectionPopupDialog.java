@@ -43,7 +43,7 @@ import javax.swing.JPanel;
 import javax.swing.KeyStroke;
 import javax.swing.border.BevelBorder;
 
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranchMain;
 import freebranch.modes.IconInformation;
 
 public class IconSelectionPopupDialog extends JDialog implements KeyListener,
@@ -58,15 +58,15 @@ public class IconSelectionPopupDialog extends JDialog implements KeyListener,
 	private int yDimension;
 	private Position selected = new Position(0, 0);
 	private static Position lastPosition = new Position(0, 0);
-	private FreeMindMain freeMindMain;
+	private FreeBranchMain freebranchMain;
 	private int mModifiers;
 
 	public IconSelectionPopupDialog(JFrame caller, Vector icons,
-			FreeMindMain freeMindMain) {
+			FreeBranchMain freebranchMain) {
 
-		super(caller, freeMindMain.getResourceString("select_icon"));
+		super(caller, freebranchMain.getResourceString("select_icon"));
 		getContentPane().setLayout(new BorderLayout());
-		this.freeMindMain = freeMindMain;
+		this.freebranchMain = freebranchMain;
 		this.icons = icons;
 
 		setDefaultCloseOperation(JDialog.DO_NOTHING_ON_CLOSE);
@@ -156,7 +156,7 @@ public class IconSelectionPopupDialog extends JDialog implements KeyListener,
 		final int index = calculateIndex(position);
 		final IconInformation iconInformation = (IconInformation) icons
 				.get(index);
-		final String keyStroke = freeMindMain
+		final String keyStroke = freebranchMain
 				.getAdjustableProperty(iconInformation
 						.getKeystrokeResourceName());
 		if (keyStroke != null) {

@@ -34,7 +34,7 @@ import javax.xml.transform.stream.StreamResult;
 import javax.xml.transform.stream.StreamSource;
 
 import accessories.plugins.ExportWithXSLT;
-import freebranch.main.FreeMind;
+import freebranch.main.FreeBranch;
 import freebranch.modes.MindMap;
 import freebranch.modes.attributes.NodeAttributeTableModel;
 import freebranch.view.mindmapview.IndependantMapViewCreator;
@@ -44,17 +44,17 @@ import freebranch.view.mindmapview.MapView;
  * The service ticket example (doc/examples/service-ticket.mm) and its
  * report stylesheet: amounts, VAT and total are computed in the stylesheet.
  */
-public class TicketReportTests extends FreeMindTestBase {
+public class TicketReportTests extends FreeBranchTestBase {
 
 	static final File MAP = new File("doc/examples/service-ticket.mm");
 
 	private String report(String decimal, String grouping) throws Exception {
-		mFreeMindMain.getProperties().setProperty(
-				FreeMind.RESOURCES_CONVERT_TO_CURRENT_VERSION, "true");
+		mFreeBranchMain.getProperties().setProperty(
+				FreeBranch.RESOURCES_CONVERT_TO_CURRENT_VERSION, "true");
 		JPanel parent = new JPanel();
 		parent.setBounds(new Rectangle(0, 0, 400, 600));
 		MapView view = new IndependantMapViewCreator().createMapViewForFile(
-				MAP.getPath(), parent, mFreeMindMain);
+				MAP.getPath(), parent, mFreeBranchMain);
 		MindMap map = view.getModel();
 		StringWriter xml = new StringWriter();
 		NodeAttributeTableModel.exportXml(map, xml);
@@ -106,12 +106,12 @@ public class TicketReportTests extends FreeMindTestBase {
 	}
 
 	private MindMap loadMap() throws Exception {
-		mFreeMindMain.getProperties().setProperty(
-				FreeMind.RESOURCES_CONVERT_TO_CURRENT_VERSION, "true");
+		mFreeBranchMain.getProperties().setProperty(
+				FreeBranch.RESOURCES_CONVERT_TO_CURRENT_VERSION, "true");
 		JPanel parent = new JPanel();
 		parent.setBounds(new Rectangle(0, 0, 400, 600));
 		return new IndependantMapViewCreator().createMapViewForFile(
-				MAP.getPath(), parent, mFreeMindMain).getModel();
+				MAP.getPath(), parent, mFreeBranchMain).getModel();
 	}
 
 	/** File > Export > Using XSLT gets the same data as the menu exports. */

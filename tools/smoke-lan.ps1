@@ -37,14 +37,14 @@ public static class L {
 $homes = @{ host = Join-Path $root 'bin\home-lanhost'; guest = Join-Path $root 'bin\home-languest' }
 foreach ($h in $homes.Values) {
   Remove-Item -Recurse -Force $h -ErrorAction SilentlyContinue
-  New-Item -ItemType Directory -Force (Join-Path $h '.freemind') | Out-Null
-  Set-Content -Encoding ascii (Join-Path $h '.freemind\auto.properties') 'lookandfeel=flatlight'
+  New-Item -ItemType Directory -Force (Join-Path $h '.freebranch') | Out-Null
+  Set-Content -Encoding ascii (Join-Path $h '.freebranch\auto.properties') 'lookandfeel=flatlight'
 }
 if ($GuestPrefs.Count) {
-  Add-Content -Encoding ascii (Join-Path $homes['guest'] '.freemind\auto.properties') $GuestPrefs
+  Add-Content -Encoding ascii (Join-Path $homes['guest'] '.freebranch\auto.properties') $GuestPrefs
 }
 function Start-FM($who, $extra) {
-  $args = @('-Djava.security.manager=allow', "-Duser.home=$($homes[$who])", '-Xmx512M', '-Xss8M') + $extra + @('-cp', $cp, 'freebranch.main.FreeMindStarter')
+  $args = @('-Djava.security.manager=allow', "-Duser.home=$($homes[$who])", '-Xmx512M', '-Xss8M') + $extra + @('-cp', $cp, 'freebranch.main.FreeBranchStarter')
   Start-Process java -WorkingDirectory $dist -ArgumentList $args -RedirectStandardError (Join-Path $root "bin\lan-$who.log") | Out-Null
 }
 function Get-Ids($who) {
@@ -81,12 +81,12 @@ function Save-Shot($who) {
   "$who window: $($win.MainWindowTitle) -> $png"
 }
 try {
-  $hostArgs = @('-Dfreemind.lan.share=test1234', '-Dfreemind.lan.bind=127.0.0.1', '-Dfreemind.lan.port=47790')
-  $guestArgs = @('-Dfreemind.lan.join=test1234', '-Dfreemind.lan.address=127.0.0.1:47790')
+  $hostArgs = @('-Dfreebranch.lan.share=test1234', '-Dfreebranch.lan.bind=127.0.0.1', '-Dfreebranch.lan.port=47790')
+  $guestArgs = @('-Dfreebranch.lan.join=test1234', '-Dfreebranch.lan.address=127.0.0.1:47790')
   $guestArgs += $GuestJvmArgs
-  if ($AutoEdit) { $hostArgs += '-Dfreemind.lan.edit=Edit-from-host'; $guestArgs += '-Dfreemind.lan.edit=Edit-from-guest' }
+  if ($AutoEdit) { $hostArgs += '-Dfreebranch.lan.edit=Edit-from-host'; $guestArgs += '-Dfreebranch.lan.edit=Edit-from-guest' }
   $mapArg = @(); if ($Map) { $mapArg = @($Map) }
-  $a = @('-Djava.security.manager=allow', "-Duser.home=$($homes['host'])", '-Xmx512M', '-Xss8M') + $hostArgs + @('-cp', $cp, 'freebranch.main.FreeMindStarter') + $mapArg
+  $a = @('-Djava.security.manager=allow', "-Duser.home=$($homes['host'])", '-Xmx512M', '-Xss8M') + $hostArgs + @('-cp', $cp, 'freebranch.main.FreeBranchStarter') + $mapArg
   Start-Process java -WorkingDirectory $dist -ArgumentList $a -RedirectStandardError (Join-Path $root 'bin\lan-host.log') | Out-Null
   Start-Sleep -Seconds 8
   Start-FM 'guest' $guestArgs

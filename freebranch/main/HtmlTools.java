@@ -711,7 +711,7 @@ public class HtmlTools {
 	}
 
 	/**
-	 * Is used from XSLT! Don't change, unless you change the freemind_version_updater.xslt, too.
+	 * Is used from XSLT! Don't change, unless you change the freebranch_version_updater.xslt, too.
 	 * @param input
 	 * @return
 	 */

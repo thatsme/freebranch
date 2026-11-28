@@ -36,8 +36,8 @@ import javax.xml.transform.stream.StreamSource;
 import freebranch.controller.Controller;
 import freebranch.extensions.ExportHook;
 import freebranch.extensions.ModeControllerHookAdapter;
-import freebranch.main.FreeMindCommon;
-import freebranch.modes.FreeMindFileDialog;
+import freebranch.main.FreeBranchCommon;
+import freebranch.modes.FreeBranchFileDialog;
 import freebranch.modes.MindMap;
 import freebranch.modes.ModeController;
 import freebranch.modes.mindmapmode.MindMapMapModel;
@@ -52,7 +52,7 @@ public class ImportOpml extends ModeControllerHookAdapter {
 	public void startupMapHook() {
 		super.startupMapHook();
 		ModeController controller = getController();
-		FreeMindFileDialog chooser = controller
+		FreeBranchFileDialog chooser = controller
 				.getFileChooser(new ExportHook.ImageFilter("opml",
 						getResourceString("file_description")));
 		if (chooser.showOpenDialog(controller.getFrame().getContentPane()) != JFileChooser.APPROVE_OPTION) {
@@ -63,8 +63,8 @@ public class ImportOpml extends ModeControllerHookAdapter {
 			URL xsl = getResource("accessories/opml2mm.xsl");
 			byte[] map = toMap(opml, xsl);
 			File temp = File.createTempFile("import-", "."
-					+ FreeMindCommon.FREEMIND_FILE_EXTENSION_WITHOUT_DOT,
-					new File(controller.getFrame().getFreemindDirectory()));
+					+ FreeBranchCommon.FREEBRANCH_FILE_EXTENSION_WITHOUT_DOT,
+					new File(controller.getFrame().getFreeBranchDirectory()));
 			try {
 				try (FileOutputStream out = new FileOutputStream(temp)) {
 					out.write(map);
@@ -90,7 +90,7 @@ public class ImportOpml extends ModeControllerHookAdapter {
 		}
 	}
 
-	/** The OPML file as FreeMind map XML. */
+	/** The OPML file as FreeBranch map XML. */
 	public static byte[] toMap(File opml, URL opml2mm) throws Exception {
 		try (InputStream xsl = opml2mm.openStream()) {
 			Transformer t = TransformerFactory.newInstance().newTransformer(

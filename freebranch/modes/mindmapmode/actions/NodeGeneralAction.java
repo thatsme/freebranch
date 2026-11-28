@@ -152,7 +152,7 @@ public class NodeGeneralAction extends AbstractXmlAction {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freebranch.controller.actions.FreeMindAction#act(freebranch.controller.actions
+	 * freebranch.controller.actions.FreeBranchAction#act(freebranch.controller.actions
 	 * .generated.instance.XmlAction)
 	 */
 	public void act(XmlAction action) {

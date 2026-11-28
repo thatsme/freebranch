@@ -70,15 +70,15 @@ import freebranch.common.XmlBindingTools;
 import freebranch.controller.StructuredMenuHolder;
 import freebranch.controller.actions.generated.instance.OptionPanelWindowConfigurationStorage;
 import freebranch.controller.actions.generated.instance.WindowConfigurationStorage;
-import freebranch.main.FreeMind;
-import freebranch.main.FreeMindCommon;
+import freebranch.main.FreeBranch;
+import freebranch.main.FreeBranchCommon;
 import freebranch.main.Tools;
 import freebranch.modes.IconInformation;
 import freebranch.modes.MindIcon;
 import freebranch.modes.MindMapNode;
 import freebranch.modes.ModeController;
 import freebranch.modes.mindmapmode.MindMapController;
-import freebranch.preferences.FreemindPropertyContributor;
+import freebranch.preferences.FreeBranchPropertyContributor;
 
 /**
  * @author foltin
@@ -110,7 +110,7 @@ public class OptionPanel implements TextTranslator {
 
 	private final OptionPanelFeedback feedback;
 
-	private static FreeMind fmMain;
+	private static FreeBranch fmMain;
 
 	private static final String PREFERENCE_STORAGE_PROPERTY = "OptionPanel_Window_Properties";
 	private static final String DEFAULT_LAYOUT_FORMAT = "right:max(40dlu;p), 4dlu, 120dlu, 7dlu";
@@ -119,7 +119,7 @@ public class OptionPanel implements TextTranslator {
 	 * @throws IOException
 	 * 
 	 */
-	public OptionPanel(FreeMind fm, JDialog frame, OptionPanelFeedback feedback) {
+	public OptionPanel(FreeBranch fm, JDialog frame, OptionPanelFeedback feedback) {
 		super();
 		if (fmMain == null) {
 			fmMain = fm;
@@ -254,13 +254,13 @@ public class OptionPanel implements TextTranslator {
 	public String getText(String string) {
 		if (string == null)
 			return null;
-		checkConnectionToFreeMindMain();
+		checkConnectionToFreeBranchMain();
 		return fmMain.getResourceString("OptionPanel." + string);
 	}
 
-	private static void checkConnectionToFreeMindMain() {
+	private static void checkConnectionToFreeBranchMain() {
 		if (fmMain == null) {
-			throw new IllegalArgumentException("FreeMindMain not set yet.");
+			throw new IllegalArgumentException("FreeBranchMain not set yet.");
 		}
 	}
 
@@ -458,7 +458,7 @@ public class OptionPanel implements TextTranslator {
 		 * For the codes see
 		 * http://www.loc.gov/standards/iso639-2/php/English_list.php
 		 */
-		"language.tooltip", FreeMindCommon.RESOURCE_LANGUAGE,
+		"language.tooltip", FreeBranchCommon.RESOURCE_LANGUAGE,
 				new String[] { "automatic", "ar", "bg", "cs", "de", "dk", "en",
 						"el", "es", "et", "eu", "fr", "gl", "hr", "hu", "id",
 						"it", "ja", "ko", "lt", "nl", "nn", "nb", "pl",
@@ -473,13 +473,13 @@ public class OptionPanel implements TextTranslator {
 					}
 				})); // automatic
 
-		controls.add(new BooleanProperty(FreeMindCommon.CHECK_SPELLING
-				+ TOOLTIP_EXT, FreeMindCommon.CHECK_SPELLING)); // true
+		controls.add(new BooleanProperty(FreeBranchCommon.CHECK_SPELLING
+				+ TOOLTIP_EXT, FreeBranchCommon.CHECK_SPELLING)); // true
 
 		// INTERNAL PROPERTY.
 		// controls
 		// .add(new StringProperty(
-		// "The Modes which Freemind will load on startup, full Class names,
+		// "The Modes which FreeBranch will load on startup, full Class names,
 		// comma, identifier, separated by a comma.",
 		// "modes_since_0_8_0")); //
 		// freebranch.modes.browsemode.BrowseMode,Browse,freebranch.modes.mindmapmode.MindMapMode,MindMap
@@ -493,61 +493,61 @@ public class OptionPanel implements TextTranslator {
 		// "This is the place where the users properties file is located. It is
 		// ignored by the applet (set Parameters in the html file instead). You
 		// can write '~' to indicate the users home directory. Of course this
-		// works only in the default 'freemind.properties', which is included in
-		// the jar file, not for the users freemind.props out of the jar file.",
-		// "properties_folder")); // .freemind
+		// works only in the default 'freebranch.properties', which is included in
+		// the jar file, not for the users freebranch.props out of the jar file.",
+		// "properties_folder")); // .freebranch
 
 		controls.add(new NextLineProperty());
 		controls.add(new SeparatorProperty("proxy"));
-		controls.add(new BooleanProperty(FreeMind.PROXY_USE_SETTINGS
-				+ TOOLTIP_EXT, FreeMind.PROXY_USE_SETTINGS));
-		controls.add(new StringProperty(FreeMind.PROXY_HOST + TOOLTIP_EXT,
-				FreeMind.PROXY_HOST));
-		controls.add(new NumberProperty(FreeMind.PROXY_PORT + TOOLTIP_EXT,
-				FreeMind.PROXY_PORT, 1, 65535, 1));
-		controls.add(new BooleanProperty(FreeMind.PROXY_IS_AUTHENTICATED
-				+ TOOLTIP_EXT, FreeMind.PROXY_IS_AUTHENTICATED));
-		controls.add(new StringProperty(FreeMind.PROXY_USER + TOOLTIP_EXT,
-				FreeMind.PROXY_USER));
+		controls.add(new BooleanProperty(FreeBranch.PROXY_USE_SETTINGS
+				+ TOOLTIP_EXT, FreeBranch.PROXY_USE_SETTINGS));
+		controls.add(new StringProperty(FreeBranch.PROXY_HOST + TOOLTIP_EXT,
+				FreeBranch.PROXY_HOST));
+		controls.add(new NumberProperty(FreeBranch.PROXY_PORT + TOOLTIP_EXT,
+				FreeBranch.PROXY_PORT, 1, 65535, 1));
+		controls.add(new BooleanProperty(FreeBranch.PROXY_IS_AUTHENTICATED
+				+ TOOLTIP_EXT, FreeBranch.PROXY_IS_AUTHENTICATED));
+		controls.add(new StringProperty(FreeBranch.PROXY_USER + TOOLTIP_EXT,
+				FreeBranch.PROXY_USER));
 		controls.add(new PasswordProperty(
-				FreeMind.PROXY_PASSWORD + TOOLTIP_EXT, FreeMind.PROXY_PASSWORD));
+				FreeBranch.PROXY_PASSWORD + TOOLTIP_EXT, FreeBranch.PROXY_PASSWORD));
 
 		controls.add(new NextLineProperty());
 		controls.add(new SeparatorProperty("files"));
 		controls.add(new NumberProperty(null, "last_opened_list_length", 0,
 				200, 1)); // 25
-		controls.add(new BooleanProperty(FreeMindCommon.LOAD_LAST_MAP
-				+ TOOLTIP_EXT, FreeMindCommon.LOAD_LAST_MAP)); // true
-		controls.add(new BooleanProperty(FreeMind.RESOURCES_DON_T_OPEN_PORT
-				+ TOOLTIP_EXT, FreeMind.RESOURCES_DON_T_OPEN_PORT));
+		controls.add(new BooleanProperty(FreeBranchCommon.LOAD_LAST_MAP
+				+ TOOLTIP_EXT, FreeBranchCommon.LOAD_LAST_MAP)); // true
+		controls.add(new BooleanProperty(FreeBranch.RESOURCES_DON_T_OPEN_PORT
+				+ TOOLTIP_EXT, FreeBranch.RESOURCES_DON_T_OPEN_PORT));
 		controls.add(new BooleanProperty(
-				FreeMindCommon.LOAD_LAST_MAPS_AND_LAYOUT + TOOLTIP_EXT,
-				FreeMindCommon.LOAD_LAST_MAPS_AND_LAYOUT)); // true
+				FreeBranchCommon.LOAD_LAST_MAPS_AND_LAYOUT + TOOLTIP_EXT,
+				FreeBranchCommon.LOAD_LAST_MAPS_AND_LAYOUT)); // true
 		controls.add(new BooleanProperty(
 
 		"experimental_file_locking_on.tooltip", "experimental_file_locking_on")); // false
 		controls.add(new NextLineProperty());
 		controls.add(new StringProperty(null, "userproperties")); // user.properties
 
-		// FIXME: Remove autoproperties from Freemind.
+		// FIXME: Remove autoproperties from FreeBranch.
 		// controls.add(new StringProperty(null, "autoproperties")); //
 		// auto.properties
 
 		controls.add(new StringProperty(null, "patternsfile")); // patterns.xml
 		// FIXME: Which one? controls.add(new StringProperty(
 		// "The URL of the documentation mindmap (.mm)", "docmapurl")); //
-		// ./doc/freemind.mm
+		// ./doc/freebranch.mm
 
 		// replaced by browsemode_initial_map?? (See Controller,
 		// DocumentationAction).
 		// controls.add(new StringProperty(null,
-		// "docmapurl_since_version_0_7_0")); // ./doc/freemind.mm
+		// "docmapurl_since_version_0_7_0")); // ./doc/freebranch.mm
 		//
 		// The Browse Mode
 		//
 
 		controls.add(new StringProperty("browsemode_initial_map.tooltip",
-				"browsemode_initial_map")); // ./doc/freemind.mm
+				"browsemode_initial_map")); // ./doc/freebranch.mm
 		controls.add(new NextLineProperty());
 		controls.add(new SeparatorProperty("automatic_save"));
 		controls.add(new StringProperty("time_for_automatic_save.tooltip",
@@ -563,17 +563,17 @@ public class OptionPanel implements TextTranslator {
 				"number_of_different_files_for_automatic_save")); // 10
 
 		controls.add(new StringProperty("path_to_automatic_saves.tooltip",
-				"path_to_automatic_saves")); // freemind_home
+				"path_to_automatic_saves")); // freebranch_home
 
 		controls.add(new NextLineProperty());
 		controls.add(new SeparatorProperty("save"));
 
 		controls.add(new BooleanProperty(
 				"resources_save_folding_state.tooltip",
-				FreeMind.RESOURCES_SAVE_FOLDING_STATE)); // true
+				FreeBranch.RESOURCES_SAVE_FOLDING_STATE)); // true
 		controls.add(new BooleanProperty(
 				"save_only_intrisically_needed_ids.tooltip",
-				FreeMindCommon.SAVE_ONLY_INTRISICALLY_NEEDED_IDS)); // false
+				FreeBranchCommon.SAVE_ONLY_INTRISICALLY_NEEDED_IDS)); // false
 		/***********************************************************************
 		 * Defaults
 		 * ****************************************************************
@@ -581,42 +581,42 @@ public class OptionPanel implements TextTranslator {
 		controls.add(new NewTabProperty("Defaults"));
 		controls.add(new SeparatorProperty("default_styles"));
 		controls.add(new ComboProperty("standardnodestyle.tooltip",
-				FreeMind.RESOURCES_NODE_STYLE, MindMapNode.NODE_STYLES, this)); // as_parent
+				FreeBranch.RESOURCES_NODE_STYLE, MindMapNode.NODE_STYLES, this)); // as_parent
 
 		controls.add(new ComboProperty("standardrootnodestyle.tooltip",
-				FreeMind.RESOURCES_ROOT_NODE_STYLE, new String[] {
+				FreeBranch.RESOURCES_ROOT_NODE_STYLE, new String[] {
 						MindMapNode.STYLE_FORK, MindMapNode.STYLE_BUBBLE,
 						MindMapNode.STYLE_COMBINED }, this)); // fork
 
 		controls.add(new NextLineProperty());
 		controls.add(new SeparatorProperty("default_colors"));
 		controls.add(new ColorProperty("standardnodetextcolor.tooltip",
-				FreeMind.RESOURCES_NODE_TEXT_COLOR,
-				fmMain.getDefaultProperty(FreeMind.RESOURCES_NODE_TEXT_COLOR),
+				FreeBranch.RESOURCES_NODE_TEXT_COLOR,
+				fmMain.getDefaultProperty(FreeBranch.RESOURCES_NODE_TEXT_COLOR),
 				this)); // #000000
 
 		controls.add(new ColorProperty("standardedgecolor.tooltip",
-				FreeMind.RESOURCES_EDGE_COLOR, fmMain
-						.getDefaultProperty(FreeMind.RESOURCES_EDGE_COLOR),
+				FreeBranch.RESOURCES_EDGE_COLOR, fmMain
+						.getDefaultProperty(FreeBranch.RESOURCES_EDGE_COLOR),
 				this)); // #808080
 
 		controls.add(new ColorProperty("standardlinkcolor.tooltip",
-				FreeMind.RESOURCES_LINK_COLOR, fmMain
-						.getDefaultProperty(FreeMind.RESOURCES_LINK_COLOR),
+				FreeBranch.RESOURCES_LINK_COLOR, fmMain
+						.getDefaultProperty(FreeBranch.RESOURCES_LINK_COLOR),
 				this)); // #b0b0b0
 
 		controls.add(new ColorProperty("standardbackgroundcolor.tooltip",
-				FreeMind.RESOURCES_BACKGROUND_COLOR,
-				fmMain.getDefaultProperty(FreeMind.RESOURCES_BACKGROUND_COLOR),
+				FreeBranch.RESOURCES_BACKGROUND_COLOR,
+				fmMain.getDefaultProperty(FreeBranch.RESOURCES_BACKGROUND_COLOR),
 				this)); // #ffffff
 
 		controls.add(new BooleanProperty(
-				FreeMind.RESOURCE_PRINT_ON_WHITE_BACKGROUND + TOOLTIP_EXT,
-				FreeMind.RESOURCE_PRINT_ON_WHITE_BACKGROUND)); // true
+				FreeBranch.RESOURCE_PRINT_ON_WHITE_BACKGROUND + TOOLTIP_EXT,
+				FreeBranch.RESOURCE_PRINT_ON_WHITE_BACKGROUND)); // true
 
 		controls.add(new ColorProperty("standardcloudcolor.tooltip",
-				FreeMind.RESOURCES_CLOUD_COLOR, fmMain
-						.getDefaultProperty(FreeMind.RESOURCES_CLOUD_COLOR),
+				FreeBranch.RESOURCES_CLOUD_COLOR, fmMain
+						.getDefaultProperty(FreeBranch.RESOURCES_CLOUD_COLOR),
 				this)); // #f0f0f0
 
 		controls.add(new NextLineProperty());
@@ -641,7 +641,7 @@ public class OptionPanel implements TextTranslator {
 		controls.add(new NextLineProperty());
 		controls.add(new SeparatorProperty("other_defaults"));
 		controls.add(new ComboProperty("standardedgestyle.tooltip",
-				FreeMind.RESOURCES_EDGE_STYLE, new String[] { "bezier",
+				FreeBranch.RESOURCES_EDGE_STYLE, new String[] { "bezier",
 						"linear" }, this)); // bezier
 
 		// controls.add(new ComboProperty(
@@ -661,13 +661,13 @@ public class OptionPanel implements TextTranslator {
 		controls.add(new NewTabProperty("Appearance"));
 		controls.add(new SeparatorProperty("look_and_feel"));
 		LookAndFeelInfo[] lafInfo = UIManager.getInstalledLookAndFeels();
-		String[] fixedNames = new String[FreeMind.FLATLAF_NAMES.length + 6];
-		System.arraycopy(FreeMind.FLATLAF_NAMES, 0, fixedNames, 0,
-				FreeMind.FLATLAF_NAMES.length);
+		String[] fixedNames = new String[FreeBranch.FLATLAF_NAMES.length + 6];
+		System.arraycopy(FreeBranch.FLATLAF_NAMES, 0, fixedNames, 0,
+				FreeBranch.FLATLAF_NAMES.length);
 		String[] classicNames = { "default", "metal", "windows", "motif",
 				"gtk", "nothing" };
 		System.arraycopy(classicNames, 0, fixedNames,
-				FreeMind.FLATLAF_NAMES.length, classicNames.length);
+				FreeBranch.FLATLAF_NAMES.length, classicNames.length);
 		int reservedCount = fixedNames.length;
 		String[] lafNames = new String[lafInfo.length + reservedCount];
 		Vector translatedLafNames = new Vector();
@@ -682,43 +682,43 @@ public class OptionPanel implements TextTranslator {
 			translatedLafNames.add(info.getName());
 		}
 		controls.add(new ComboProperty("lookandfeel.tooltip",
-				FreeMind.RESOURCE_LOOKANDFEEL, lafNames, translatedLafNames)); // default
+				FreeBranch.RESOURCE_LOOKANDFEEL, lafNames, translatedLafNames)); // default
 
 		controls.add(new BooleanProperty("use_tabbed_pane.tooltip",
-				FreeMind.RESOURCES_USE_TABBED_PANE)); // true
-		controls.add(new ComboProperty(FreeMind.J_SPLIT_PANE_SPLIT_TYPE
-				+ TOOLTIP_EXT, FreeMind.J_SPLIT_PANE_SPLIT_TYPE,
-				new String[] { FreeMind.VERTICAL_SPLIT_BELOW,
-						FreeMind.HORIZONTAL_SPLIT_RIGHT }, this));
+				FreeBranch.RESOURCES_USE_TABBED_PANE)); // true
+		controls.add(new ComboProperty(FreeBranch.J_SPLIT_PANE_SPLIT_TYPE
+				+ TOOLTIP_EXT, FreeBranch.J_SPLIT_PANE_SPLIT_TYPE,
+				new String[] { FreeBranch.VERTICAL_SPLIT_BELOW,
+						FreeBranch.HORIZONTAL_SPLIT_RIGHT }, this));
 
 		controls.add(new NumberProperty(
 				StructuredMenuHolder.AMOUNT_OF_VISIBLE_MENU_ITEMS + TOOLTIP_EXT,
 				StructuredMenuHolder.AMOUNT_OF_VISIBLE_MENU_ITEMS, 10,
 				Integer.MAX_VALUE, 1));
 
-		controls.add(new BooleanProperty(FreeMind.RESOURCES_DISPLAY_FOLDING_BUTTONS+TOOLTIP_EXT,
-				FreeMind.RESOURCES_DISPLAY_FOLDING_BUTTONS)); // true
+		controls.add(new BooleanProperty(FreeBranch.RESOURCES_DISPLAY_FOLDING_BUTTONS+TOOLTIP_EXT,
+				FreeBranch.RESOURCES_DISPLAY_FOLDING_BUTTONS)); // true
 		// controls.add(new BooleanProperty(
 		//
-		// "use_split_pane.tooltip", FreeMind.RESOURCES_USE_SPLIT_PANE)); //
+		// "use_split_pane.tooltip", FreeBranch.RESOURCES_USE_SPLIT_PANE)); //
 		// true
 
 		/* ***************************************************************** */
 		controls.add(new NextLineProperty());
 		controls.add(new SeparatorProperty("selection_colors"));
 		controls.add(new BooleanProperty(
-				FreeMind.RESOURCE_DRAW_RECTANGLE_FOR_SELECTION + TOOLTIP_EXT,
-				FreeMind.RESOURCE_DRAW_RECTANGLE_FOR_SELECTION)); // false
+				FreeBranch.RESOURCE_DRAW_RECTANGLE_FOR_SELECTION + TOOLTIP_EXT,
+				FreeBranch.RESOURCE_DRAW_RECTANGLE_FOR_SELECTION)); // false
 		controls.add(new ColorProperty(
 				"standardselectednoderectanglecolor.tooltip",
-				FreeMind.RESOURCES_SELECTED_NODE_RECTANGLE_COLOR,
-				fmMain.getDefaultProperty(FreeMind.RESOURCES_SELECTED_NODE_RECTANGLE_COLOR),
+				FreeBranch.RESOURCES_SELECTED_NODE_RECTANGLE_COLOR,
+				fmMain.getDefaultProperty(FreeBranch.RESOURCES_SELECTED_NODE_RECTANGLE_COLOR),
 				this)); // #000000
 
 		controls.add(new ColorProperty(
 				"standardselectednodecolor.tooltip",
-				FreeMind.RESOURCES_SELECTED_NODE_COLOR,
-				fmMain.getDefaultProperty(FreeMind.RESOURCES_SELECTED_NODE_COLOR),
+				FreeBranch.RESOURCES_SELECTED_NODE_COLOR,
+				fmMain.getDefaultProperty(FreeBranch.RESOURCES_SELECTED_NODE_COLOR),
 				this)); // #D2D2D2
 
 		/* ***************************************************************** */
@@ -733,7 +733,7 @@ public class OptionPanel implements TextTranslator {
 		controls.add(new NextLineProperty());
 		controls.add(new SeparatorProperty("anti_alias"));
 		controls.add(new ComboProperty("antialias.tooltip",
-				FreeMindCommon.RESOURCE_ANTIALIAS, new String[] {
+				FreeBranchCommon.RESOURCE_ANTIALIAS, new String[] {
 						"antialias_edges", "antialias_all", "antialias_none" },
 				this)); // true
 
@@ -772,11 +772,11 @@ public class OptionPanel implements TextTranslator {
 
 		controls.add(new SeparatorProperty("note_properties"));
 		controls.add(new BooleanProperty(null,
-				FreeMind.RESOURCES_DON_T_SHOW_NOTE_ICONS));
+				FreeBranch.RESOURCES_DON_T_SHOW_NOTE_ICONS));
 		controls.add(new BooleanProperty(null,
-				FreeMind.RESOURCES_DON_T_SHOW_NOTE_TOOLTIPS));
-		controls.add(new NumberProperty(FreeMind.TOOLTIP_DISPLAY_TIME
-				+ ".tooltip", FreeMind.TOOLTIP_DISPLAY_TIME, 0,
+				FreeBranch.RESOURCES_DON_T_SHOW_NOTE_TOOLTIPS));
+		controls.add(new NumberProperty(FreeBranch.TOOLTIP_DISPLAY_TIME
+				+ ".tooltip", FreeBranch.TOOLTIP_DISPLAY_TIME, 0,
 				Integer.MAX_VALUE, 1)); // 4000
 		controls.add(new SeparatorProperty("icon_properties"));
 		controls.add(new StringProperty("icon_order_description",
@@ -838,17 +838,17 @@ public class OptionPanel implements TextTranslator {
 		// W
 
 		controls.add(new KeyProperty(frame, null,
-				FreeMind.KEYSTROKE_PREVIOUS_MAP)); // control
+				FreeBranch.KEYSTROKE_PREVIOUS_MAP)); // control
 		// LEFT
 
-		controls.add(new KeyProperty(frame, null, FreeMind.KEYSTROKE_NEXT_MAP)); // control
+		controls.add(new KeyProperty(frame, null, FreeBranch.KEYSTROKE_NEXT_MAP)); // control
 		// RIGHT
 
 		controls.add(new KeyProperty(frame, null,
-				FreeMind.KEYSTROKE_MOVE_MAP_LEFT));
+				FreeBranch.KEYSTROKE_MOVE_MAP_LEFT));
 
 		controls.add(new KeyProperty(frame, null,
-				FreeMind.KEYSTROKE_MOVE_MAP_RIGHT));
+				FreeBranch.KEYSTROKE_MOVE_MAP_RIGHT));
 
 		controls.add(new KeyProperty(frame, null, "keystroke_mode_MindMap")); // alt
 		// 1
@@ -1167,8 +1167,8 @@ public class OptionPanel implements TextTranslator {
 		controls.add(new SeparatorProperty("behaviour"));
 		controls.add(new BooleanProperty("enable_node_movement.tooltip",
 				"enable_node_movement"));
-		controls.add(new BooleanProperty(FreeMind.RESOURCES_SEARCH_IN_NOTES_TOO
-				+ TOOLTIP_EXT, FreeMind.RESOURCES_SEARCH_IN_NOTES_TOO));
+		controls.add(new BooleanProperty(FreeBranch.RESOURCES_SEARCH_IN_NOTES_TOO
+				+ TOOLTIP_EXT, FreeBranch.RESOURCES_SEARCH_IN_NOTES_TOO));
 
 		controls.add(new ComboProperty("placenewbranches.tooltip",
 				"placenewbranches", new String[] { "first", "last" }, this)); // last
@@ -1198,35 +1198,35 @@ public class OptionPanel implements TextTranslator {
 		controls.add(new SeparatorProperty("resources_notifications"));
 		controls.add(new RemindValueProperty(
 				"remind_type_of_new_nodes.tooltip",
-				FreeMind.RESOURCES_REMIND_USE_RICH_TEXT_IN_NEW_LONG_NODES,
+				FreeBranch.RESOURCES_REMIND_USE_RICH_TEXT_IN_NEW_LONG_NODES,
 				modeController));
 		controls.add(new DontShowNotificationProperty(
 				"resources_convert_to_current_version.tooltip",
-				FreeMind.RESOURCES_CONVERT_TO_CURRENT_VERSION));
+				FreeBranch.RESOURCES_CONVERT_TO_CURRENT_VERSION));
 		controls.add(new RemindValueProperty(
 				"reload_files_without_question.tooltip",
-				FreeMind.RESOURCES_RELOAD_FILES_WITHOUT_QUESTION,
+				FreeBranch.RESOURCES_RELOAD_FILES_WITHOUT_QUESTION,
 				modeController));
 		controls.add(new DontShowNotificationProperty(
 				"delete_nodes_without_question.tooltip",
-				FreeMind.RESOURCES_DELETE_NODES_WITHOUT_QUESTION));
+				FreeBranch.RESOURCES_DELETE_NODES_WITHOUT_QUESTION));
 		controls.add(new DontShowNotificationProperty(
 				"cut_nodes_without_question.tooltip",
-				FreeMind.RESOURCES_CUT_NODES_WITHOUT_QUESTION));
+				FreeBranch.RESOURCES_CUT_NODES_WITHOUT_QUESTION));
 		controls.add(new DontShowNotificationProperty(
 				"remove_notes_without_question.tooltip",
-				FreeMind.RESOURCES_REMOVE_NOTES_WITHOUT_QUESTION));
+				FreeBranch.RESOURCES_REMOVE_NOTES_WITHOUT_QUESTION));
 		controls.add(new RemindValueProperty(
-				FreeMind.RESOURCES_COMPLETE_CLONING + ".tooltip",
-				FreeMind.RESOURCES_COMPLETE_CLONING, modeController));
+				FreeBranch.RESOURCES_COMPLETE_CLONING + ".tooltip",
+				FreeBranch.RESOURCES_COMPLETE_CLONING, modeController));
 		controls.add(new DontShowNotificationProperty(
 				"execute_scripts_without_asking.tooltip",
-				FreeMind.RESOURCES_EXECUTE_SCRIPTS_WITHOUT_ASKING));
+				FreeBranch.RESOURCES_EXECUTE_SCRIPTS_WITHOUT_ASKING));
 
 		controls.add(new NextLineProperty());
-		controls.add(new SeparatorProperty(FreeMind.RESOURCES_SELECTION_METHOD));
+		controls.add(new SeparatorProperty(FreeBranch.RESOURCES_SELECTION_METHOD));
 		controls.add(new ComboProperty("selection_method.tooltip",
-				FreeMind.RESOURCES_SELECTION_METHOD, new String[] {
+				FreeBranch.RESOURCES_SELECTION_METHOD, new String[] {
 						"selection_method_direct", "selection_method_delayed",
 						"selection_method_by_click" }, this)); // selection_method_direct
 
@@ -1236,7 +1236,7 @@ public class OptionPanel implements TextTranslator {
 		controls.add(new NextLineProperty());
 		controls.add(new SeparatorProperty("mouse_wheel"));
 		controls.add(new NumberProperty("wheel_velocity.tooltip",
-				FreeMind.RESOURCES_WHEEL_VELOCITY, 1, 250, 1));
+				FreeBranch.RESOURCES_WHEEL_VELOCITY, 1, 250, 1));
 		controls.add(new NextLineProperty());
 		controls.add(new SeparatorProperty("undo"));
 		controls.add(new NumberProperty("undo_levels.tooltip", "undo_levels",
@@ -1305,7 +1305,7 @@ public class OptionPanel implements TextTranslator {
 				"export_icons_in_html")); // false
 
 		for (Iterator iter = sContributors.iterator(); iter.hasNext();) {
-			FreemindPropertyContributor contributor = (FreemindPropertyContributor) iter
+			FreeBranchPropertyContributor contributor = (FreeBranchPropertyContributor) iter
 					.next();
 			controls.addAll(contributor.getControls(this));
 		}
@@ -1324,11 +1324,11 @@ public class OptionPanel implements TextTranslator {
 
 	private static Set sContributors = new HashSet();
 
-	public static void addContributor(FreemindPropertyContributor contributor) {
+	public static void addContributor(FreeBranchPropertyContributor contributor) {
 		sContributors.add(contributor);
 	}
 
-	public static void removeContributor(FreemindPropertyContributor contributor) {
+	public static void removeContributor(FreeBranchPropertyContributor contributor) {
 		sContributors.remove(contributor);
 	}
 

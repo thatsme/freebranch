@@ -27,7 +27,7 @@ import javax.swing.JTextField;
 import javax.swing.KeyStroke;
 
 /**
- * Text field for use in the main window. FreeMind binds plain keys
+ * Text field for use in the main window. FreeBranch binds plain keys
  * window-wide (e.g. F/E/S/D move the selection, Delete removes nodes); keys
  * without Ctrl/Alt/Meta that the field itself does not use are kept from
  * reaching those bindings while typing here. Ctrl shortcuts still work.

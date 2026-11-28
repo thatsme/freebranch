@@ -23,7 +23,7 @@ package freebranch.modes.browsemode;
 import java.util.HashMap;
 import java.util.Vector;
 
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranchMain;
 import freebranch.main.XMLElement;
 import freebranch.modes.ArrowLinkAdapter;
 import freebranch.modes.ArrowLinkTarget;
@@ -57,29 +57,29 @@ public class BrowseXMLElement extends XMLElementAdapter {
 				mIdToTarget);
 	}
 
-	protected NodeAdapter createNodeAdapter(FreeMindMain frame, String nodeClass) {
+	protected NodeAdapter createNodeAdapter(FreeBranchMain frame, String nodeClass) {
 		if (nodeClass == ENCRYPTED_BROWSE_NODE) {
 			return new EncryptedBrowseNode(frame, mModeController);
 		}
 		return new BrowseNodeModel(frame, getMap());
 	}
 
-	protected EdgeAdapter createEdgeAdapter(NodeAdapter node, FreeMindMain frame) {
+	protected EdgeAdapter createEdgeAdapter(NodeAdapter node, FreeBranchMain frame) {
 		return new BrowseEdgeModel(node, frame);
 	}
 
 	protected CloudAdapter createCloudAdapter(NodeAdapter node,
-			FreeMindMain frame) {
+			FreeBranchMain frame) {
 		return new BrowseCloudModel(node, frame);
 	}
 
 	protected ArrowLinkAdapter createArrowLinkAdapter(NodeAdapter source,
-			NodeAdapter target, FreeMindMain frame) {
+			NodeAdapter target, FreeBranchMain frame) {
 		return new BrowseArrowLinkModel(source, target, frame);
 	}
 
 	protected ArrowLinkTarget createArrowLinkTarget(NodeAdapter source,
-			NodeAdapter target, FreeMindMain frame) {
+			NodeAdapter target, FreeBranchMain frame) {
 		// FIXME: Need an implementation here
 		return null;
 	}

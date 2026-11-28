@@ -13,7 +13,7 @@
 	- A node showing a picture becomes a photo; its note is the caption.
 	- Every other node becomes a section with its note as text.
 
-	Parameters (set by FreeMind): decimal_separator and grouping_separator of
+	Parameters (set by FreeBranch): decimal_separator and grouping_separator of
 	the user's locale, for the computed amounts.
 -->
 <xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
@@ -209,7 +209,7 @@
 		</xsl:choose>
 	</xsl:template>
 
-	<!-- formatted value (from FreeMind's export), else the stored one -->
+	<!-- formatted value (from FreeBranch's export), else the stored one -->
 	<xsl:template name="value">
 		<xsl:choose>
 			<xsl:when test="@DISPLAY"><xsl:value-of select="@DISPLAY"/></xsl:when>

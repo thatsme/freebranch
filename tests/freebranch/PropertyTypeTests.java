@@ -32,7 +32,7 @@ import java.util.Locale;
 
 import javax.swing.JPanel;
 
-import freebranch.main.FreeMind;
+import freebranch.main.FreeBranch;
 import freebranch.modes.MindMap;
 import freebranch.modes.attributes.AttributeRegistry;
 import freebranch.modes.attributes.PropertyType;
@@ -40,7 +40,7 @@ import freebranch.modes.mindmapmode.MindMapMapModel;
 import freebranch.view.mindmapview.IndependantMapViewCreator;
 
 /** Typed node properties (attributes). */
-public class PropertyTypeTests extends FreeMindTestBase {
+public class PropertyTypeTests extends FreeBranchTestBase {
 
 	private static PropertyType infer(String... values) {
 		return PropertyType.infer(Arrays.asList(values).iterator());
@@ -125,11 +125,11 @@ public class PropertyTypeTests extends FreeMindTestBase {
 	}
 
 	private MindMap open(File file) throws Exception {
-		mFreeMindMain.getProperties().setProperty(
-				FreeMind.RESOURCES_CONVERT_TO_CURRENT_VERSION, "true");
+		mFreeBranchMain.getProperties().setProperty(
+				FreeBranch.RESOURCES_CONVERT_TO_CURRENT_VERSION, "true");
 		JPanel parent = new JPanel();
 		parent.setBounds(new Rectangle(0, 0, 400, 600));
 		return new IndependantMapViewCreator().createMapViewForFile(
-				file.getPath(), parent, mFreeMindMain).getModel();
+				file.getPath(), parent, mFreeBranchMain).getModel();
 	}
 }

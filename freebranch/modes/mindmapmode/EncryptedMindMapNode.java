@@ -29,7 +29,7 @@ import java.util.Vector;
 import javax.swing.ImageIcon;
 import javax.swing.tree.MutableTreeNode;
 
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranchMain;
 import freebranch.main.HtmlTools;
 import freebranch.main.MapEncryption;
 import freebranch.main.XMLElement;
@@ -76,7 +76,7 @@ public class EncryptedMindMapNode extends MindMapNodeModel {
 
 	/**
      */
-	public EncryptedMindMapNode(Object userObject, FreeMindMain frame,
+	public EncryptedMindMapNode(Object userObject, FreeBranchMain frame,
 			MindMap map) {
 		super(userObject, frame, map);
 		if (encryptedIcon == null) {

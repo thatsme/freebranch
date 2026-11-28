@@ -23,10 +23,10 @@ package freebranch.modes;
 import java.awt.Color;
 
 import freebranch.controller.Controller;
-import freebranch.main.FreeMind;
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranch;
+import freebranch.main.FreeBranchMain;
 import freebranch.main.Tools;
-import freebranch.preferences.FreemindPropertyListener;
+import freebranch.preferences.FreeBranchPropertyListener;
 
 public abstract class LinkAdapter extends LineAdapter implements MindMapLink {
 
@@ -41,7 +41,7 @@ public abstract class LinkAdapter extends LineAdapter implements MindMapLink {
 	private String uniqueId;
 
 	public LinkAdapter(MindMapNode source, MindMapNode target,
-			FreeMindMain frame) {
+			FreeBranchMain frame) {
 		super(target, frame);
 		this.source = source;
 		destinationLabel = null;
@@ -116,7 +116,7 @@ public abstract class LinkAdapter extends LineAdapter implements MindMapLink {
 	}
 
 	protected String getStandardColorPropertyString() {
-		return FreeMind.RESOURCES_LINK_COLOR;
+		return FreeBranch.RESOURCES_LINK_COLOR;
 	}
 
 	protected String getStandardStylePropertyString() {
@@ -124,10 +124,10 @@ public abstract class LinkAdapter extends LineAdapter implements MindMapLink {
 	}
 
 	protected static class LinkAdapterListener implements
-			FreemindPropertyListener {
+			FreeBranchPropertyListener {
 		public void propertyChanged(String propertyName, String newValue,
 				String oldValue) {
-			if (propertyName.equals(FreeMind.RESOURCES_LINK_COLOR)) {
+			if (propertyName.equals(FreeBranch.RESOURCES_LINK_COLOR)) {
 				LinkAdapter.standardColor = Tools.xmlToColor(newValue);
 			}
 			if (propertyName.equals(RESOURCES_STANDARDLINKSTYLE)) {

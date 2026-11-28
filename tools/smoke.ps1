@@ -10,7 +10,7 @@ param(
   # screenshot (e.g. '^+p' then text). Sent only while that window is the
   # foreground window.
   [string[]]$Keys = @(),
-  # Optional folder whose files are copied into the test's .freemind
+  # Optional folder whose files are copied into the test's .freebranch
   # folder before starting (e.g. leftover automatic saves).
   [string]$Seed = '',
   # Extra JVM arguments, e.g. '-Dstartup_groovy_script=D:\x.groovy'
@@ -26,24 +26,24 @@ $root = Split-Path -Parent $PSScriptRoot
 $dist = Join-Path $root $Dist
 $fmHome = Join-Path $root "bin\home-$Out"
 Remove-Item -Recurse -Force $fmHome -ErrorAction SilentlyContinue
-New-Item -ItemType Directory -Force (Join-Path $fmHome '.freemind') | Out-Null
+New-Item -ItemType Directory -Force (Join-Path $fmHome '.freebranch') | Out-Null
 if ($Seed) {
   Get-ChildItem $Seed | ForEach-Object {
-    Copy-Item $_.FullName (Join-Path $fmHome '.freemind')
+    Copy-Item $_.FullName (Join-Path $fmHome '.freebranch')
     # keep modification times (they decide what is offered)
-    (Get-Item (Join-Path (Join-Path $fmHome '.freemind') $_.Name)).LastWriteTime = $_.LastWriteTime
+    (Get-Item (Join-Path (Join-Path $fmHome '.freebranch') $_.Name)).LastWriteTime = $_.LastWriteTime
   }
 }
 $prefLines = @()
 if ($LookAndFeel) { $prefLines += "lookandfeel=$LookAndFeel" }
 $prefLines += $Prefs
 if ($prefLines.Count -gt 0) {
-  Set-Content -Encoding ascii (Join-Path $fmHome '.freemind\auto.properties') $prefLines
+  Set-Content -Encoding ascii (Join-Path $fmHome '.freebranch\auto.properties') $prefLines
 }
 $cp = 'lib\freebranch.jar;lib\forms-1.0.5.jar;lib\xalan.jar;lib\serializer.jar;lib\xml-apis.jar;lib\xercesImpl.jar;lib\jortho.jar;lib\flatlaf-3.8.jar;lib\flatlaf-extras-3.8.jar;lib\jsvg-2.2.0.jar'
 $log = Join-Path $root "bin\$Out.log"
 $javaArgs = @('-Djava.security.manager=allow', "-Duser.home=$fmHome",
-  '-Xmx512M', '-Xss8M') + $JvmArgs + @('-cp', $cp, 'freebranch.main.FreeMindStarter')
+  '-Xmx512M', '-Xss8M') + $JvmArgs + @('-cp', $cp, 'freebranch.main.FreeBranchStarter')
 if ($Map) { $javaArgs += $Map }
 $p = Start-Process java -WorkingDirectory $dist -PassThru -RedirectStandardError $log -ArgumentList $javaArgs
 

@@ -17,7 +17,7 @@
  *    Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-// adapted to freemind by christianfoltin, 29.2.2004.
+// adapted to freebranch by christianfoltin, 29.2.2004.
 // taken from /usr/share/xemacs/xemacs-packages/etc/jde/java/src/jde/wizards/ImportWizard.java
 // changed: package name, commented out the static method.
 //			if (current.toLowerCase().endsWith(".properties")) {
@@ -37,7 +37,7 @@ import java.util.logging.Logger;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranchMain;
 
 /**
  * Converts an unqualified class name to import statements by scanning through
@@ -51,10 +51,10 @@ public class ImportWizard {
 	public final String lookFor = ".xml";
 	/** Stores the list of all classes in the classpath */
 	public Vector CLASS_LIST = new Vector(500);
-	private final FreeMindMain mFrame;
+	private final FreeBranchMain mFrame;
 	private static Logger logger = null;
 
-	public ImportWizard(FreeMindMain frame) {
+	public ImportWizard(FreeBranchMain frame) {
 		this.mFrame = frame;
 		if (logger == null) {
 			logger = frame.getLogger(this.getClass().getName());
@@ -75,7 +75,7 @@ public class ImportWizard {
 		String classPath = System.getProperty("java.class.path");
 		String classPathSeparator = File.pathSeparator;
 		// add the current dir to find more plugins
-		classPath = mFrame.getFreemindBaseDir() + classPathSeparator
+		classPath = mFrame.getFreeBranchBaseDir() + classPathSeparator
 				+ classPath;
 		logger.info("Classpath for plugins:" + classPath);
 		// to remove duplicates
@@ -219,7 +219,7 @@ public class ImportWizard {
  * christianfoltin * Bug fix: B19 startup fails with
  * "Mode not available: Mindmap" *
  * https://sourceforge.net/tracker/?func=detail&atid
- * =107118&aid=2025279&group_id=7118 * FreeMind Starter: no more statics.
+ * =107118&aid=2025279&group_id=7118 * FreeBranch Starter: no more statics.
  * 
  * Revision 1.1.4.6.2.15 2008/07/18 16:14:25 christianfoltin * Renamed zh into
  * zh_TW (patch from willyann * Reverted changes to Tools.

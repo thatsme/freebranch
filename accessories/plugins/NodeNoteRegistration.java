@@ -54,8 +54,8 @@ import freebranch.controller.MenuItemSelectedListener;
 import freebranch.controller.actions.generated.instance.EditNoteToNodeAction;
 import freebranch.controller.actions.generated.instance.XmlAction;
 import freebranch.extensions.HookRegistration;
-import freebranch.main.FreeMind;
-import freebranch.main.FreeMindCommon;
+import freebranch.main.FreeBranch;
+import freebranch.main.FreeBranchCommon;
 import freebranch.main.Resources;
 import freebranch.main.Tools;
 import freebranch.modes.MindMap;
@@ -180,7 +180,7 @@ public class NodeNoteRegistration implements HookRegistration, ActorXml,
 				// Dimitry:
 				// Images referenced from documents with bases given by
 				// pFile.toURI().toURL() are not shown in SimplyHTML
-				// (bug [ freemind-Bugs-2019223 ] Images are not shown in the
+				// (bug [ freebranch-Bugs-2019223 ] Images are not shown in the
 				// Notes view)
 				// => the old method File.toURL() must be used again.
 				document.setBase(node.getMap().getFile().toURI().toURL());
@@ -304,7 +304,7 @@ public class NodeNoteRegistration implements HookRegistration, ActorXml,
 
 	public boolean shouldUseSplitPane() {
 		return "true".equals(controller.getFrame().getProperty(
-				FreeMind.RESOURCES_USE_SPLIT_PANE));
+				FreeBranch.RESOURCES_USE_SPLIT_PANE));
 	}
 
 	class JumpToMapAction extends AbstractAction {
@@ -394,7 +394,7 @@ public class NodeNoteRegistration implements HookRegistration, ActorXml,
 		southPanel.add(noteViewerComponent, BorderLayout.CENTER);
 		noteViewerComponent.setVisible(true);
 		if ("true".equals(controller.getFrame().getProperty(
-				FreeMind.RESOURCES_USE_DEFAULT_FONT_FOR_NOTES_TOO))) {
+				FreeBranch.RESOURCES_USE_DEFAULT_FONT_FOR_NOTES_TOO))) {
 			// set default font for notes:
 			Font defaultFont = controller.getController().getDefaultFont();
 			if (Resources.getInstance().getBoolProperty(
@@ -414,7 +414,7 @@ public class NodeNoteRegistration implements HookRegistration, ActorXml,
 			rule += "font-size: " + defaultFont.getSize() + "pt;";
 			rule += "}\n";
 			if ("true".equals(controller.getFrame().getProperty(
-					FreeMind.RESOURCES_USE_MARGIN_TOP_ZERO_FOR_NOTES))) {
+					FreeBranch.RESOURCES_USE_MARGIN_TOP_ZERO_FOR_NOTES))) {
 				/*
 				 * this is used for paragraph spacing. I put it here, too, as
 				 * the tooltip display uses the same spacing. But it is to be
@@ -458,14 +458,14 @@ public class NodeNoteRegistration implements HookRegistration, ActorXml,
 		}
 		boolean showIcon = enabled;
 		if (Resources.getInstance().getBoolProperty(
-				FreeMind.RESOURCES_DON_T_SHOW_NOTE_ICONS)) {
+				FreeBranch.RESOURCES_DON_T_SHOW_NOTE_ICONS)) {
 			showIcon = false;
 		}
 		node.setStateIcon(NodeNoteBase.NODE_NOTE_ICON, (showIcon) ? noteIcon
 				: null);
 		// tooltip, first try.
 		if (!Resources.getInstance().getBoolProperty(
-				FreeMind.RESOURCES_DON_T_SHOW_NOTE_TOOLTIPS)) {
+				FreeBranch.RESOURCES_DON_T_SHOW_NOTE_TOOLTIPS)) {
 			getMindMapController().setToolTip(node, "nodeNoteText",
 					(enabled) ? node.getNoteText() : null);
 		}
@@ -520,7 +520,7 @@ public class NodeNoteRegistration implements HookRegistration, ActorXml,
 			htmlEditorPanel.setMinimumSize(new Dimension(100, 100));
 
 	        boolean checkSpelling = Resources.getInstance().
-	        		getBoolProperty(FreeMindCommon.CHECK_SPELLING);
+	        		getBoolProperty(FreeBranchCommon.CHECK_SPELLING);
 			if (checkSpelling) {
 				SpellChecker.register(htmlEditorPanel.getEditorPane());
 			}

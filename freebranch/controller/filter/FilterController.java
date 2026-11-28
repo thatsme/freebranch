@@ -58,7 +58,7 @@ public class FilterController implements MapModuleChangeObserver {
 	static private ConditionRenderer conditionRenderer = null;
 	static private ConditionFactory conditionFactory;
 	private MindMap map;
-	static final String FREEMIND_FILTER_EXTENSION_WITHOUT_DOT = "mmfilter";
+	static final String FREEBRANCH_FILTER_EXTENSION_WITHOUT_DOT = "mmfilter";
 	private static Filter inactiveFilter;
 
 	public FilterController(Controller c) {

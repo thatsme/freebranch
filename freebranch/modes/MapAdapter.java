@@ -44,7 +44,7 @@ import javax.swing.tree.TreeNode;
 import freebranch.controller.filter.DefaultFilter;
 import freebranch.controller.filter.Filter;
 import freebranch.controller.filter.condition.NoFilteringCondition;
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranchMain;
 import freebranch.main.Tools;
 import freebranch.main.XMLParseException;
 
@@ -59,7 +59,7 @@ public abstract class MapAdapter extends DefaultTreeModel implements MindMap {
 	protected boolean readOnly = true;
 	private File file;
 	private long mFileTime = 0;
-	private FreeMindMain frame;
+	private FreeBranchMain frame;
 	static protected Logger logger;
 	private MapRegistry registry;
 	private Filter filter = null;
@@ -67,7 +67,7 @@ public abstract class MapAdapter extends DefaultTreeModel implements MindMap {
 	private HashSet mMapSourceChangedObserverSet = new HashSet();
 	private Timer mTimerForFileChangeObservation;
 
-	public MapAdapter(FreeMindMain frame, ModeController modeController) {
+	public MapAdapter(FreeBranchMain frame, ModeController modeController) {
 		super(null);
 		this.frame = frame;
 		this.mModeController = modeController;
@@ -195,7 +195,7 @@ public abstract class MapAdapter extends DefaultTreeModel implements MindMap {
 		}
 	}
 
-	public FreeMindMain getFrame() {
+	public FreeBranchMain getFrame() {
 		return frame;
 	}
 

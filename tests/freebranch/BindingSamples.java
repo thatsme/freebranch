@@ -16,7 +16,7 @@ import org.w3c.dom.Node;
 
 /**
  * Sample objects of every class of the XML binding
- * (freemind_actions.xsd -> binding.xml), filled from the binding itself so
+ * (freebranch_actions.xsd -> binding.xml), filled from the binding itself so
  * that new XSD elements get samples without changes here. The values are
  * deterministic: the same sample is built on every run.
  *

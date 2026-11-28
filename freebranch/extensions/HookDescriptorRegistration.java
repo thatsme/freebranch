@@ -26,7 +26,7 @@ import java.util.List;
 
 import freebranch.controller.actions.generated.instance.Plugin;
 import freebranch.controller.actions.generated.instance.PluginRegistration;
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranchMain;
 
 /**
  * @author foltin
@@ -36,7 +36,7 @@ public class HookDescriptorRegistration extends HookDescriptorBase {
 
 	private final PluginRegistration mRegistration;
 
-	public HookDescriptorRegistration(FreeMindMain frame, String xmlPluginFile,
+	public HookDescriptorRegistration(FreeBranchMain frame, String xmlPluginFile,
 			Plugin pluginBase, PluginRegistration pRegistration) {
 		super(pluginBase, frame, xmlPluginFile);
 		mRegistration = pRegistration;

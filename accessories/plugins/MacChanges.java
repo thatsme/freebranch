@@ -45,8 +45,8 @@ import javax.swing.SwingUtilities;
 import freebranch.controller.Controller;
 import freebranch.controller.Controller.LocalLinkConverter;
 import freebranch.controller.MapModuleManager;
-import freebranch.main.FreeMindMain;
-import freebranch.main.FreeMindMain.StartupFileOpener;
+import freebranch.main.FreeBranchMain;
+import freebranch.main.FreeBranchMain.StartupFileOpener;
 import freebranch.main.Tools;
 
 /**
@@ -63,7 +63,7 @@ public class MacChanges implements AboutHandler, PreferencesHandler,
 
 	private static boolean handlersInstalled = false;
 
-	private final FreeMindMain mFrame;
+	private final FreeBranchMain mFrame;
 
 	/**
 	 * Maps opened from the Finder while FreeBranch starts: opened by the
@@ -73,7 +73,7 @@ public class MacChanges implements AboutHandler, PreferencesHandler,
 
 	private boolean mStartupFilesOpened = false;
 
-	public MacChanges(FreeMindMain pFrame) {
+	public MacChanges(FreeBranchMain pFrame) {
 		mFrame = pFrame;
 		logger = pFrame.getLogger(this.getClass().getName());
 		logger.info("Performing Mac Changes.");
@@ -85,7 +85,7 @@ public class MacChanges implements AboutHandler, PreferencesHandler,
 			public URL convertLocalLink(String link)
 					throws MalformedURLException {
 				try {
-					return Tools.fileToUrl(new File(Tools.getFreeMindBasePath()
+					return Tools.fileToUrl(new File(Tools.getFreeBranchBasePath()
 							+ File.separator + link));
 				} catch (UnsupportedEncodingException e) {
 					freebranch.main.Resources.getInstance().logException(e);

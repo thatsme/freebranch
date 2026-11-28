@@ -74,7 +74,7 @@ public class MapEncryptionTests extends TestCase {
 		assertTrue("20 saves took " + ms + " ms", ms < 1000);
 	}
 
-	public void testFreeMind10DesContentStillOpens() {
+	public void testFreeBranch10DesContentStillOpens() {
 		// what FreeMind 1.0 wrote for encrypted nodes
 		String legacy = new Tools.SingleDesEncrypter(pw("old")).encrypt(TEXT);
 		assertFalse(MapEncryption.isCurrentFormat(legacy));

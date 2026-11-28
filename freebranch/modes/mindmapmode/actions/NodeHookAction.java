@@ -54,7 +54,7 @@ import freebranch.modes.mindmapmode.MindMapController;
 import freebranch.modes.mindmapmode.actions.xml.ActionPair;
 import freebranch.modes.mindmapmode.actions.xml.ActorXml;
 
-public class NodeHookAction extends FreemindAction implements HookAction,
+public class NodeHookAction extends FreeBranchAction implements HookAction,
 		ActorXml, MenuItemEnabledListener, MenuItemSelectedListener {
 	String _hookName;
 	MindMapController mMindMapController;

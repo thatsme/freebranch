@@ -45,8 +45,8 @@ import javax.swing.JPopupMenu;
 import javax.swing.text.JTextComponent;
 
 import freebranch.controller.Controller;
-import freebranch.main.FreeMindCommon;
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranchCommon;
+import freebranch.main.FreeBranchMain;
 import freebranch.main.Resources;
 import freebranch.main.Tools;
 import freebranch.modes.ModeController;
@@ -57,7 +57,7 @@ import freebranch.modes.ModeController;
  */
 public class EditNodeBase {
 	protected static boolean checkSpelling = Resources.getInstance().
-    		getBoolProperty(FreeMindCommon.CHECK_SPELLING);;
+    		getBoolProperty(FreeBranchCommon.CHECK_SPELLING);;
 	protected static final int BUTTON_OK = 0;
 	protected static final int BUTTON_CANCEL = 1;
 	protected static final int BUTTON_SPLIT = 2;
@@ -208,7 +208,7 @@ public class EditNodeBase {
 		return controller.getText(string);
 	}
 
-	protected FreeMindMain getFrame() {
+	protected FreeBranchMain getFrame() {
 		return controller.getFrame();
 	}
 

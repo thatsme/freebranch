@@ -30,7 +30,7 @@ import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
 import freebranch.main.Tools;
-import freebranch.modes.FreeMindFileDialog;
+import freebranch.modes.FreeBranchFileDialog;
 import freebranch.modes.MindMapNode;
 import freebranch.modes.ModeController;
 import freebranch.modes.mindmapmode.MindMapController;
@@ -65,9 +65,9 @@ public class ExportBranchAction extends AbstractAction {
 
 		// Open FileChooser to choose in which file the exported
 		// branch should be stored
-		FreeMindFileDialog chooser = mMindMapController.getFileChooser();
+		FreeBranchFileDialog chooser = mMindMapController.getFileChooser();
 		chooser.setSelectedFile(new File(Tools.getFileNameProposal(node)
-				+ freebranch.main.FreeMindCommon.FREEMIND_FILE_EXTENSION));
+				+ freebranch.main.FreeBranchCommon.FREEBRANCH_FILE_EXTENSION));
 		int returnVal = chooser.showSaveDialog(mMindMapController
 				.getSelectedView());
 		if (returnVal == JFileChooser.APPROVE_OPTION) {
@@ -75,11 +75,11 @@ public class ExportBranchAction extends AbstractAction {
 			URL link;
 			// Force the extension to be .mm
 			String ext = Tools.getExtension(chosenFile.getName());
-			if (!ext.equals(freebranch.main.FreeMindCommon.FREEMIND_FILE_EXTENSION_WITHOUT_DOT)) {
+			if (!ext.equals(freebranch.main.FreeBranchCommon.FREEBRANCH_FILE_EXTENSION_WITHOUT_DOT)) {
 				chosenFile = new File(
 						chosenFile.getParent(),
 						chosenFile.getName()
-								+ freebranch.main.FreeMindCommon.FREEMIND_FILE_EXTENSION);
+								+ freebranch.main.FreeBranchCommon.FREEBRANCH_FILE_EXTENSION);
 			}
 			try {
 				link = Tools.fileToUrl(chosenFile);

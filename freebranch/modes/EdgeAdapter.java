@@ -23,12 +23,12 @@ package freebranch.modes;
 import java.awt.Color;
 
 import freebranch.controller.Controller;
-import freebranch.main.FreeMind;
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranch;
+import freebranch.main.FreeBranchMain;
 import freebranch.main.MapTheme;
 import freebranch.main.Tools;
 import freebranch.main.XMLElement;
-import freebranch.preferences.FreemindPropertyListener;
+import freebranch.preferences.FreeBranchPropertyListener;
 
 public abstract class EdgeAdapter extends LineAdapter implements MindMapEdge {
 
@@ -55,7 +55,7 @@ public abstract class EdgeAdapter extends LineAdapter implements MindMapEdge {
 
 	// private static Color standardEdgeColor = new Color(0);
 
-	public EdgeAdapter(MindMapNode target, FreeMindMain frame) {
+	public EdgeAdapter(MindMapNode target, FreeBranchMain frame) {
 		super(target, frame);
 		NORMAL_WIDTH = WIDTH_PARENT;
 		if (listener == null) {
@@ -172,21 +172,21 @@ public abstract class EdgeAdapter extends LineAdapter implements MindMapEdge {
 	}
 
 	protected String getStandardColorPropertyString() {
-		return FreeMind.RESOURCES_EDGE_COLOR;
+		return FreeBranch.RESOURCES_EDGE_COLOR;
 	}
 
 	protected String getStandardStylePropertyString() {
-		return FreeMind.RESOURCES_EDGE_STYLE;
+		return FreeBranch.RESOURCES_EDGE_STYLE;
 	}
 
 	protected static class EdgeAdapterListener implements
-			FreemindPropertyListener {
+			FreeBranchPropertyListener {
 		public void propertyChanged(String propertyName, String newValue,
 				String oldValue) {
-			if (propertyName.equals(FreeMind.RESOURCES_EDGE_COLOR)) {
+			if (propertyName.equals(FreeBranch.RESOURCES_EDGE_COLOR)) {
 				EdgeAdapter.standardColor = Tools.xmlToColor(newValue);
 			}
-			if (propertyName.equals(FreeMind.RESOURCES_EDGE_STYLE)) {
+			if (propertyName.equals(FreeBranch.RESOURCES_EDGE_STYLE)) {
 				EdgeAdapter.standardStyle = newValue;
 			}
 		}

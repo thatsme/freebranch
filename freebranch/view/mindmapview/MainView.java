@@ -250,10 +250,10 @@ public abstract class MainView extends JLabel {
 		if (super.processKeyBinding(ks, e, condition, pressed))
 			return true;
 		// try key bindings of the menu bar even if the menu bar is not visible
-		final MenuBar freeMindMenuBar = getController().getFrame()
-				.getFreeMindMenuBar();
-		return !freeMindMenuBar.isVisible()
-				&& freeMindMenuBar.processKeyBinding(ks, e,
+		final MenuBar freebranchMenuBar = getController().getFrame()
+				.getFreeBranchMenuBar();
+		return !freebranchMenuBar.isVisible()
+				&& freebranchMenuBar.processKeyBinding(ks, e,
 						JComponent.WHEN_IN_FOCUSED_WINDOW, pressed);
 	}
 

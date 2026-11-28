@@ -42,7 +42,7 @@ import freebranch.controller.Controller;
 import freebranch.controller.MapModuleManager;
 import freebranch.controller.StructuredMenuHolder;
 import freebranch.extensions.HookFactory;
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranchMain;
 import freebranch.main.XMLParseException;
 import freebranch.modes.attributes.AttributeController;
 import freebranch.view.MapModule;
@@ -334,7 +334,7 @@ public interface ModeController extends TextTranslator {
 	default void mapBackgroundClicked() {
 	}
 
-	FreeMindMain getFrame();
+	FreeBranchMain getFrame();
 
 	MapView getView();
 
@@ -379,7 +379,7 @@ public interface ModeController extends TextTranslator {
 
 	public Transferable copy(List selectedNodes, boolean copyInvisible);
 
-	FreeMindFileDialog getFileChooser(FileFilter filter);
+	FreeBranchFileDialog getFileChooser(FileFilter filter);
 
 	void setView(MapView pView);
 

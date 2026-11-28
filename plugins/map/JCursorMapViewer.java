@@ -53,7 +53,7 @@ final class JCursorMapViewer extends JMapViewer {
 	Stroke mStroke = new BasicStroke(2);
 	Stroke mRectangularStroke = new BasicStroke(1, BasicStroke.CAP_SQUARE,
 			BasicStroke.JOIN_MITER, 10.0f, new float[] { 10.0f, 10.0f }, 0.0f);
-	private FreeMindMapController mFreeMindMapController;
+	private FreeBranchMapController mFreeBranchMapController;
 	private final MapDialog mMapHook;
 	private boolean mHideFoldedNodes = true;
 	private Coordinate mRectangularStart;
@@ -70,7 +70,7 @@ final class JCursorMapViewer extends JMapViewer {
 			JDialog pMapDialog, TileCache pTileCache, MapDialog pMapHook) {
 		super(pTileCache, 4);
 		mMapHook = pMapHook;
-		mFreeMindMapController = new FreeMindMapController(this,
+		mFreeBranchMapController = new FreeBranchMapController(this,
 				pMindMapController, pMapDialog, pMapHook);
 		Action updateCursorAction = new AbstractAction() {
 			public void actionPerformed(ActionEvent e) {
@@ -82,8 +82,8 @@ final class JCursorMapViewer extends JMapViewer {
 		setFocusable(false);
 	}
 
-	public FreeMindMapController getFreeMindMapController() {
-		return mFreeMindMapController;
+	public FreeBranchMapController getFreeBranchMapController() {
+		return mFreeBranchMapController;
 	}
 
 	public boolean isUseCursor() {

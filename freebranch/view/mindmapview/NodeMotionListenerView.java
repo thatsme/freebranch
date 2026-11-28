@@ -99,7 +99,7 @@ public class NodeMotionListenerView extends JComponent {
 	public void setMouseEntered() {
 		this.isMouseEntered = true;
 		// fc, 13.3.2008: variable is not used:
-		// final FreeMindMain frame =
+		// final FreeBranchMain frame =
 		// movedView.getMap().getModel().getModeController().getFrame();
 		repaint();
 	}

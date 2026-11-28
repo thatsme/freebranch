@@ -45,7 +45,7 @@ import freebranch.view.mindmapview.NodeView;
  * @author foltin
  * @date 13.08.2013
  */
-public class LayoutTests extends FreeMindTestBase {
+public class LayoutTests extends FreeBranchTestBase {
 
 	private MindMapNodeModel mRoot;
 	private MindMapNodeModel mChild1;
@@ -61,7 +61,7 @@ public class LayoutTests extends FreeMindTestBase {
 		parent.setBounds(bounds);
 		mScrollPane = new MapView.ScrollPane();
 		parent.add(mScrollPane, BorderLayout.CENTER);
-		Controller controller = new Controller(mFreeMindMain);
+		Controller controller = new Controller(mFreeBranchMain);
 		controller.initialization();
 		MindMapMode mode = new MindMapMode() {
 			public freebranch.modes.ModeController createModeController() {
@@ -73,14 +73,14 @@ public class LayoutTests extends FreeMindTestBase {
 		};
 		mode.init(controller);
 		MindMapController mc = (MindMapController) mode.createModeController();
-		mModel = new MindMapMapModel(mFreeMindMain, mc);
+		mModel = new MindMapMapModel(mFreeBranchMain, mc);
 		mc.setModel(mModel);
-		mRoot = new MindMapNodeModel("ROOT", mFreeMindMain,
+		mRoot = new MindMapNodeModel("ROOT", mFreeBranchMain,
 				mModel);
-		mChild1 = new MindMapNodeModel("CHILD1", mFreeMindMain,
+		mChild1 = new MindMapNodeModel("CHILD1", mFreeBranchMain,
 				mModel);
 		mRoot.insert(mChild1, 0);
-		mChild2 = new MindMapNodeModel("CHILD2", mFreeMindMain,
+		mChild2 = new MindMapNodeModel("CHILD2", mFreeBranchMain,
 				mModel);
 		mRoot.insert(mChild2, 1);
 		mModel.setRoot(mRoot);
@@ -134,7 +134,7 @@ public class LayoutTests extends FreeMindTestBase {
 	}
 	
 	public void testYShiftNegativeWith3Childs() throws Exception {
-		MindMapNodeModel child3 = new MindMapNodeModel("CHILD3", mFreeMindMain,
+		MindMapNodeModel child3 = new MindMapNodeModel("CHILD3", mFreeBranchMain,
 				mModel);
 		mModel.insertNodeInto(child3, mRoot, 2);
 		layout(mMapView);
@@ -165,7 +165,7 @@ public class LayoutTests extends FreeMindTestBase {
 	}
 	
 	public void testYShiftNegativeWith3ChildsWithRootMovement() throws Exception {
-		MindMapNodeModel child3 = new MindMapNodeModel("CHILD3", mFreeMindMain,
+		MindMapNodeModel child3 = new MindMapNodeModel("CHILD3", mFreeBranchMain,
 				mModel);
 		mModel.insertNodeInto(child3, mRoot, 2);
 		layout(mMapView);
@@ -185,7 +185,7 @@ public class LayoutTests extends FreeMindTestBase {
 	}
 	
 	public void testYShiftNegativeWith3ChildsYCalcToRoot() throws Exception {
-		MindMapNodeModel child3 = new MindMapNodeModel("CHILD3", mFreeMindMain,
+		MindMapNodeModel child3 = new MindMapNodeModel("CHILD3", mFreeBranchMain,
 				mModel);
 		mModel.insertNodeInto(child3, mRoot, 2);
 		layout(mMapView);

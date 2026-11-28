@@ -34,7 +34,7 @@ import javax.xml.transform.TransformerFactory;
 import javax.xml.transform.stream.StreamResult;
 import javax.xml.transform.stream.StreamSource;
 
-import freebranch.main.FreeMind;
+import freebranch.main.FreeBranch;
 import freebranch.modes.MindMapNode;
 import freebranch.modes.mindmapmode.MarkdownConverter;
 import freebranch.modes.mindmapmode.MindMapController;
@@ -46,12 +46,12 @@ import freebranch.view.mindmapview.MapView;
  * tests/freebranch/properties.mm and is checked for the property names and
  * values. testReport prints the overview.
  */
-public class PropertyExportTests extends FreeMindTestBase {
+public class PropertyExportTests extends FreeBranchTestBase {
 
 	static final File MAP = new File("tests/freebranch/properties.mm");
 
 	/** Stylesheet exports, as in File > Export and Export with XSLT. */
-	static final String[] XSLT = { "freemind2html.xsl",
+	static final String[] XSLT = { "freebranch2html.xsl",
 			"mm2oowriter.xsl", "mm2ooimpress.xsl",
 			"mm2csv.xsl", "mm2text.xsl", "mm2opml.xsl",
 			"mm2latex.xsl", "mm2latexartcl.xsl", "mm2latexbook.xsl",
@@ -156,7 +156,7 @@ public class PropertyExportTests extends FreeMindTestBase {
 		return w.toString();
 	}
 
-	/** The XML FreeMind gives export stylesheets (formatted values, totals). */
+	/** The XML FreeBranch gives export stylesheets (formatted values, totals). */
 	String exportXml() throws Exception {
 		StringWriter w = new StringWriter();
 		freebranch.modes.attributes.NodeAttributeTableModel.exportXml(load()
@@ -367,12 +367,12 @@ public class PropertyExportTests extends FreeMindTestBase {
 	}
 
 	MindMapNode load() throws Exception {
-		mFreeMindMain.getProperties().setProperty(
-				FreeMind.RESOURCES_CONVERT_TO_CURRENT_VERSION, "true");
+		mFreeBranchMain.getProperties().setProperty(
+				FreeBranch.RESOURCES_CONVERT_TO_CURRENT_VERSION, "true");
 		JPanel parent = new JPanel();
 		parent.setBounds(new Rectangle(0, 0, 400, 600));
 		MapView view = new IndependantMapViewCreator().createMapViewForFile(
-				MAP.getPath(), parent, mFreeMindMain);
+				MAP.getPath(), parent, mFreeBranchMain);
 		return view.getModel().getRootNode();
 	}
 

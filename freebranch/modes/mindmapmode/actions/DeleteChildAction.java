@@ -37,7 +37,7 @@ import freebranch.controller.actions.generated.instance.PasteNodeAction;
 import freebranch.controller.actions.generated.instance.UndoPasteNodeAction;
 import freebranch.controller.actions.generated.instance.XmlAction;
 import freebranch.extensions.PermanentNodeHook;
-import freebranch.main.FreeMind;
+import freebranch.main.FreeBranch;
 import freebranch.modes.MindMapNode;
 import freebranch.modes.mindmapmode.MindMapController;
 import freebranch.modes.mindmapmode.actions.PasteAction.NodeCoordinate;
@@ -76,7 +76,7 @@ public class DeleteChildAction extends AbstractAction implements ActorXml {
 				"really_remove_node", "confirmation", mMindMapController,
 				new OptionalDontShowMeAgainDialog.StandardPropertyHandler(
 						mMindMapController.getController(),
-						FreeMind.RESOURCES_DELETE_NODES_WITHOUT_QUESTION),
+						FreeBranch.RESOURCES_DELETE_NODES_WITHOUT_QUESTION),
 				OptionalDontShowMeAgainDialog.ONLY_OK_SELECTION_IS_STORED)
 				.show().getResult();
 		if (showResult != JOptionPane.OK_OPTION) {

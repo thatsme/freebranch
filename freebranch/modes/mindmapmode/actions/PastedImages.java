@@ -35,7 +35,7 @@ import javax.imageio.ImageIO;
 import javax.imageio.ImageReader;
 import javax.imageio.stream.ImageInputStream;
 
-import freebranch.main.FreeMindCommon;
+import freebranch.main.FreeBranchCommon;
 import freebranch.main.Tools;
 
 /**
@@ -52,7 +52,7 @@ public final class PastedImages {
 	private PastedImages() {
 	}
 
-	/** True for files FreeMind shows as images (by extension). */
+	/** True for files FreeBranch shows as images (by extension). */
 	public static boolean isImageFile(File file) {
 		String name = file.getName().toLowerCase(Locale.ROOT);
 		return name.endsWith(".png") || name.endsWith(".jpg")
@@ -62,9 +62,9 @@ public final class PastedImages {
 	/** The folder for images of the given map: "&lt;map&gt;_files". */
 	public static File imageFolder(File mapFile) {
 		String name = mapFile.getName();
-		if (name.endsWith(FreeMindCommon.FREEMIND_FILE_EXTENSION)) {
+		if (name.endsWith(FreeBranchCommon.FREEBRANCH_FILE_EXTENSION)) {
 			name = name.substring(0, name.length()
-					- FreeMindCommon.FREEMIND_FILE_EXTENSION.length());
+					- FreeBranchCommon.FREEBRANCH_FILE_EXTENSION.length());
 		}
 		return new File(mapFile.getParentFile(), name + "_files");
 	}

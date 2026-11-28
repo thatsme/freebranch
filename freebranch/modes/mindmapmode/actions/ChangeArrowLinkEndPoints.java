@@ -38,7 +38,7 @@ import freebranch.modes.mindmapmode.actions.xml.ActorXml;
  * @author foltin
  * 
  */
-public class ChangeArrowLinkEndPoints extends FreemindAction implements
+public class ChangeArrowLinkEndPoints extends FreeBranchAction implements
 		ActorXml {
 	private MindMapController controller;
 

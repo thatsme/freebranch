@@ -53,15 +53,15 @@ import freebranch.controller.filter.FilterInfo;
 import freebranch.extensions.DontSaveMarker;
 import freebranch.extensions.NodeHook;
 import freebranch.extensions.PermanentNodeHook;
-import freebranch.main.FreeMind;
-import freebranch.main.FreeMindCommon;
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranch;
+import freebranch.main.FreeBranchCommon;
+import freebranch.main.FreeBranchMain;
 import freebranch.main.HtmlTools;
 import freebranch.main.Tools;
 import freebranch.main.XMLElement;
 import freebranch.modes.attributes.Attribute;
 import freebranch.modes.attributes.NodeAttributeTableModel;
-import freebranch.preferences.FreemindPropertyListener;
+import freebranch.preferences.FreeBranchPropertyListener;
 import freebranch.view.mindmapview.NodeView;
 import freebranch.view.mindmapview.NodeViewVisitor;
 
@@ -131,7 +131,7 @@ public abstract class NodeAdapter implements MindMapNode {
 	 */
 	private MindMapEdge edge;
 	private Collection views = null;
-	private FreeMindMain frame;
+	private FreeBranchMain frame;
 	private static final boolean ALLOWSCHILDREN = true;
 	private static final boolean ISLEAF = false; // all nodes may have children
 	/** read only empty attribute class */
@@ -159,18 +159,18 @@ public abstract class NodeAdapter implements MindMapNode {
 	private NodeAttributeTableModel attributes;
 	private String noteText;
 	private String xmlNoteText;
-	private static FreemindPropertyListener sSaveIdPropertyChangeListener;
+	private static FreeBranchPropertyListener sSaveIdPropertyChangeListener;
 	private static boolean sSaveOnlyIntrinsicallyNeededIds = false;
 
 	//
 	// Constructors
 	//
 
-	protected NodeAdapter(FreeMindMain frame, MindMap map) {
+	protected NodeAdapter(FreeBranchMain frame, MindMap map) {
 		this(null, frame, map);
 	}
 
-	protected NodeAdapter(Object userObject, FreeMindMain frame, MindMap map) {
+	protected NodeAdapter(Object userObject, FreeBranchMain frame, MindMap map) {
 		this.frame = frame;
 		setText((String) userObject);
 		hooks = null; // lazy, fc, 30.6.2005.
@@ -182,12 +182,12 @@ public abstract class NodeAdapter implements MindMapNode {
 		this.map = map;
 		this.attributes = EMTPY_ATTRIBUTES;
 		if (sSaveIdPropertyChangeListener == null) {
-			sSaveIdPropertyChangeListener = new FreemindPropertyListener() {
+			sSaveIdPropertyChangeListener = new FreeBranchPropertyListener() {
 
 				public void propertyChanged(String propertyName,
 						String newValue, String oldValue) {
 					if (propertyName
-							.equals(FreeMindCommon.SAVE_ONLY_INTRISICALLY_NEEDED_IDS)) {
+							.equals(FreeBranchCommon.SAVE_ONLY_INTRISICALLY_NEEDED_IDS)) {
 						sSaveOnlyIntrinsicallyNeededIds = Boolean.valueOf(
 								newValue).booleanValue();
 					}
@@ -296,7 +296,7 @@ public abstract class NodeAdapter implements MindMapNode {
 		return filterInfo;
 	}
 
-	public FreeMindMain getFrame() {
+	public FreeBranchMain getFrame() {
 		return frame;
 	}
 
@@ -376,10 +376,10 @@ public abstract class NodeAdapter implements MindMapNode {
 		if (style == null) {
 			if (this.isRoot()) {
 				returnedString = getFrame().getProperty(
-						FreeMind.RESOURCES_ROOT_NODE_STYLE);
+						FreeBranch.RESOURCES_ROOT_NODE_STYLE);
 			} else {
 				String stdstyle = getFrame().getProperty(
-						FreeMind.RESOURCES_NODE_STYLE);
+						FreeBranch.RESOURCES_NODE_STYLE);
 				if (stdstyle.equals(MindMapNode.STYLE_AS_PARENT)) {
 					returnedString = getParentNode().getStyle();
 				} else {
@@ -388,7 +388,7 @@ public abstract class NodeAdapter implements MindMapNode {
 			}
 		} else if (this.isRoot() && style.equals(MindMapNode.STYLE_AS_PARENT)) {
 			returnedString = getFrame().getProperty(
-					FreeMind.RESOURCES_ROOT_NODE_STYLE);
+					FreeBranch.RESOURCES_ROOT_NODE_STYLE);
 		} else if (style.equals(MindMapNode.STYLE_AS_PARENT)) {
 			returnedString = getParentNode().getStyle();
 		}

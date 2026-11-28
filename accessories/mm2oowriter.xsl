@@ -328,7 +328,7 @@
 
 		
 	<!-- Node properties: a two-column table (formatted value and totals
-	     when exported by FreeMind, otherwise the stored value). -->
+	     when exported by FreeBranch, otherwise the stored value). -->
 	<xsl:template name="output-properties">
 		<xsl:if test="attribute|total">
 			<table:table table:style-name="PropTable">

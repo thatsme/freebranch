@@ -67,7 +67,7 @@ import freebranch.controller.actions.generated.instance.PatternNodeStyle;
 import freebranch.controller.actions.generated.instance.PatternNodeText;
 import freebranch.controller.actions.generated.instance.PatternPropertyBase;
 import freebranch.controller.actions.generated.instance.PatternScript;
-import freebranch.main.FreeMind;
+import freebranch.main.FreeBranch;
 import freebranch.modes.EdgeAdapter;
 import freebranch.modes.MindIcon;
 import freebranch.modes.MindMapNode;
@@ -322,9 +322,9 @@ public class StylePatternFrame extends JPanel implements TextTranslator,
 		mSetNodeColor = new ThreeCheckBoxProperty(SET_NODE_COLOR + ".tooltip",
 				SET_NODE_COLOR);
 		controls.add(mSetNodeColor);
-		FreeMind fmMain = (FreeMind) mMindMapController.getFrame();
+		FreeBranch fmMain = (FreeBranch) mMindMapController.getFrame();
 		mNodeColor = new ColorProperty(NODE_COLOR + ".tooltip", NODE_COLOR,
-				fmMain.getDefaultProperty(FreeMind.RESOURCES_NODE_TEXT_COLOR),
+				fmMain.getDefaultProperty(FreeBranch.RESOURCES_NODE_TEXT_COLOR),
 				this);
 		controls.add(mNodeColor);
 		mSetNodeBackgroundColor = new ThreeCheckBoxProperty(
@@ -333,7 +333,7 @@ public class StylePatternFrame extends JPanel implements TextTranslator,
 		controls.add(mSetNodeBackgroundColor);
 		mNodeBackgroundColor = new ColorProperty(NODE_BACKGROUND_COLOR
 				+ ".tooltip", NODE_BACKGROUND_COLOR,
-				fmMain.getDefaultProperty(FreeMind.RESOURCES_BACKGROUND_COLOR),
+				fmMain.getDefaultProperty(FreeBranch.RESOURCES_BACKGROUND_COLOR),
 				this);
 		controls.add(mNodeBackgroundColor);
 		controls.add(new SeparatorProperty("NodeStyles"));
@@ -412,7 +412,7 @@ public class StylePatternFrame extends JPanel implements TextTranslator,
 				SET_EDGE_COLOR);
 		controls.add(mSetEdgeColor);
 		mEdgeColor = new ColorProperty(EDGE_COLOR + ".tooltip", EDGE_COLOR,
-				fmMain.getDefaultProperty(FreeMind.RESOURCES_EDGE_COLOR), this);
+				fmMain.getDefaultProperty(FreeBranch.RESOURCES_EDGE_COLOR), this);
 		controls.add(mEdgeColor);
 		/* **** */
 		controls.add(new SeparatorProperty("ScriptingControl"));
@@ -458,20 +458,20 @@ public class StylePatternFrame extends JPanel implements TextTranslator,
 	}
 
 	public void setPattern(Pattern pattern) {
-		FreeMind fmMain = (FreeMind) mMindMapController.getFrame();
+		FreeBranch fmMain = (FreeBranch) mMindMapController.getFrame();
 		setPatternControls(pattern.getPatternNodeColor(), mSetNodeColor,
 				mNodeColor,
-				fmMain.getDefaultProperty(FreeMind.RESOURCES_NODE_TEXT_COLOR));
+				fmMain.getDefaultProperty(FreeBranch.RESOURCES_NODE_TEXT_COLOR));
 		setPatternControls(pattern.getPatternNodeBackgroundColor(),
 				mSetNodeBackgroundColor, mNodeBackgroundColor,
-				fmMain.getDefaultProperty(FreeMind.RESOURCES_BACKGROUND_COLOR));
+				fmMain.getDefaultProperty(FreeBranch.RESOURCES_BACKGROUND_COLOR));
 		setPatternControls(pattern.getPatternNodeStyle(), mSetNodeStyle,
 				mNodeStyle, MindMapNode.STYLE_AS_PARENT);
 		setPatternControls(pattern.getPatternNodeText(), mSetNodeText,
 				mNodeText, "");
 		setPatternControls(pattern.getPatternEdgeColor(), mSetEdgeColor,
 				mEdgeColor,
-				fmMain.getDefaultProperty(FreeMind.RESOURCES_EDGE_COLOR));
+				fmMain.getDefaultProperty(FreeBranch.RESOURCES_EDGE_COLOR));
 		setPatternControls(pattern.getPatternEdgeStyle(), mSetEdgeStyle,
 				mEdgeStyle, EDGE_STYLES[0]);
 		setPatternControls(pattern.getPatternEdgeWidth(), mSetEdgeWidth,

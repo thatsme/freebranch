@@ -250,7 +250,7 @@ public class ExportWithXSLT extends ExportHook {
 			copyFromResource(MindIcon.getIconsPath(),
 					myIcon.getIconBaseFileName(), directoryName2);
 		}
-		File iconDir = new File(Resources.getInstance().getFreemindDirectory(),
+		File iconDir = new File(Resources.getInstance().getFreeBranchDirectory(),
 				"icons");
 		if (iconDir.exists()) {
 			String[] userIconArray = iconDir.list(new FilenameFilter() {

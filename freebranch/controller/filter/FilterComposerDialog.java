@@ -64,7 +64,7 @@ import freebranch.controller.filter.condition.DisjunctConditions;
 import freebranch.controller.filter.util.ExtendedComboBoxModel;
 import freebranch.main.Resources;
 import freebranch.main.Tools;
-import freebranch.modes.FreeMindFileDialog;
+import freebranch.modes.FreeBranchFileDialog;
 import freebranch.modes.MapRegistry;
 import freebranch.modes.MindIcon;
 import freebranch.modes.MindMap;
@@ -332,7 +332,7 @@ public class FilterComposerDialog extends JDialog {
 	static private class MindMapFilterFileFilter extends FileFilter implements
 			freebranch.modes.FileExtensionFilter {
 		public String[] getExtensions() {
-			return new String[] { FilterController.FREEMIND_FILTER_EXTENSION_WITHOUT_DOT };
+			return new String[] { FilterController.FREEBRANCH_FILTER_EXTENSION_WITHOUT_DOT };
 		}
 
 		static FileFilter filter = new MindMapFilterFileFilter();
@@ -343,7 +343,7 @@ public class FilterComposerDialog extends JDialog {
 			String extension = Tools.getExtension(f.getName());
 			if (extension != null) {
 				if (extension
-						.equals(FilterController.FREEMIND_FILTER_EXTENSION_WITHOUT_DOT)) {
+						.equals(FilterController.FREEBRANCH_FILTER_EXTENSION_WITHOUT_DOT)) {
 					return true;
 				} else {
 					return false;
@@ -358,16 +358,16 @@ public class FilterComposerDialog extends JDialog {
 		}
 	}
 
-	protected FreeMindFileDialog getFileChooser() {
+	protected FreeBranchFileDialog getFileChooser() {
 		final ModeController modeController = fc.getMap().getModeController();
-		FreeMindFileDialog chooser = modeController
+		FreeBranchFileDialog chooser = modeController
 				.getFileChooser(MindMapFilterFileFilter.filter);
 		return chooser;
 	}
 
 	private class SaveAction implements ActionListener {
 		public void actionPerformed(ActionEvent e) {
-			FreeMindFileDialog chooser = getFileChooser();
+			FreeBranchFileDialog chooser = getFileChooser();
 			chooser.setDialogTitle(Resources.getInstance().getResourceString(
 					"save_as"));
 			int returnVal = chooser.showSaveDialog(FilterComposerDialog.this);
@@ -379,7 +379,7 @@ public class FilterComposerDialog extends JDialog {
 			try {
 				File f = chooser.getSelectedFile();
 				String canonicalPath = f.getCanonicalPath();
-				final String suffix = '.' + FilterController.FREEMIND_FILTER_EXTENSION_WITHOUT_DOT;
+				final String suffix = '.' + FilterController.FREEBRANCH_FILTER_EXTENSION_WITHOUT_DOT;
 				if (!canonicalPath.endsWith(suffix)) {
 					canonicalPath = canonicalPath + suffix;
 				}
@@ -398,7 +398,7 @@ public class FilterComposerDialog extends JDialog {
 
 	private class LoadAction implements ActionListener {
 		public void actionPerformed(ActionEvent e) {
-			FreeMindFileDialog chooser = getFileChooser();
+			FreeBranchFileDialog chooser = getFileChooser();
 			int returnVal = chooser.showOpenDialog(FilterComposerDialog.this);
 			if (returnVal == JFileChooser.APPROVE_OPTION) {
 				try {

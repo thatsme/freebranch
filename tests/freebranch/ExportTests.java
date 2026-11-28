@@ -34,7 +34,7 @@ import javax.swing.JDialog;
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 
-import freebranch.main.FreeMind;
+import freebranch.main.FreeBranch;
 import freebranch.main.XMLParseException;
 import freebranch.view.mindmapview.IndependantMapViewCreator;
 import freebranch.view.mindmapview.MapView;
@@ -43,19 +43,19 @@ import freebranch.view.mindmapview.MapView;
  * @author foltin
  * @date 12.08.2011
  */
-public class ExportTests extends FreeMindTestBase {
+public class ExportTests extends FreeBranchTestBase {
 	private static final String TESTMAP_MM = "tests/freebranch/testmap.mm";
 
 	public void testExportPng() throws Exception {
 		System.setProperty("java.awt.headless", "true");
 		// testmap.mm is in an older format: accept the conversion instead of
 		// waiting for an answer in a modal dialog.
-		mFreeMindMain.getProperties().setProperty(
-				FreeMind.RESOURCES_CONVERT_TO_CURRENT_VERSION, "true");
+		mFreeBranchMain.getProperties().setProperty(
+				FreeBranch.RESOURCES_CONVERT_TO_CURRENT_VERSION, "true");
 		new File("bin").mkdirs();
 		IndependantMapViewCreator creator = new IndependantMapViewCreator();
 		creator.exportFileToPng(TESTMAP_MM, "bin/test-export.png",
-				mFreeMindMain);
+				mFreeBranchMain);
 		assertTrue(new File("bin/test-export.png").length() > 0);
 
 		System.out.println("Done.");
@@ -63,7 +63,7 @@ public class ExportTests extends FreeMindTestBase {
 
 	public static void main(String[] args) throws FileNotFoundException,
 			XMLParseException, IOException, URISyntaxException {
-		FreeMindMainMock mFreeMindMain = new FreeMindMainMock();
+		FreeBranchMainMock mFreeBranchMain = new FreeBranchMainMock();
 		JDialog fm = new JDialog();
 		fm.setTitle("Title");
 		fm.setModal(true);
@@ -78,7 +78,7 @@ public class ExportTests extends FreeMindTestBase {
 		fm.add(parent, BorderLayout.CENTER);
 		IndependantMapViewCreator creator = new IndependantMapViewCreator();
 		MapView mapView = creator.createMapViewForFile(TESTMAP_MM, parent,
-				mFreeMindMain);
+				mFreeBranchMain);
 		parent.add(mapView, BorderLayout.CENTER);
 		mapView.doLayout();
 		Rectangle innerBounds = mapView.getInnerBounds();

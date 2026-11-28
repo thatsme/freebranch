@@ -26,7 +26,7 @@ import java.util.Vector;
 
 import freebranch.extensions.PermanentNodeHook;
 import freebranch.extensions.PermanentNodeHookSubstituteUnknown;
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranchMain;
 import freebranch.main.Tools;
 import freebranch.main.XMLElement;
 import freebranch.modes.attributes.Attribute;
@@ -40,7 +40,7 @@ public abstract class XMLElementAdapter extends XMLElement {
 	protected static java.util.logging.Logger logger;
 
 	private Object userObject = null;
-	protected FreeMindMain frame;
+	protected FreeBranchMain frame;
 	private NodeAdapter mapChild = null;
 	private HashMap nodeAttributes = new HashMap();
 
@@ -105,24 +105,24 @@ public abstract class XMLElementAdapter extends XMLElement {
 	/** abstract method to create elements of my type (factory). */
 	abstract protected XMLElement createAnotherElement();
 
-	abstract protected NodeAdapter createNodeAdapter(FreeMindMain frame,
+	abstract protected NodeAdapter createNodeAdapter(FreeBranchMain frame,
 			String nodeClass);
 
 	abstract protected EdgeAdapter createEdgeAdapter(NodeAdapter node,
-			FreeMindMain frame);
+			FreeBranchMain frame);
 
 	abstract protected CloudAdapter createCloudAdapter(NodeAdapter node,
-			FreeMindMain frame);
+			FreeBranchMain frame);
 
 	abstract protected ArrowLinkAdapter createArrowLinkAdapter(
-			NodeAdapter source, NodeAdapter target, FreeMindMain frame);
+			NodeAdapter source, NodeAdapter target, FreeBranchMain frame);
 
 	abstract protected ArrowLinkTarget createArrowLinkTarget(
-			NodeAdapter source, NodeAdapter target, FreeMindMain frame);
+			NodeAdapter source, NodeAdapter target, FreeBranchMain frame);
 
 	abstract protected NodeAdapter createEncryptedNode(String additionalInfo);
 
-	protected FreeMindMain getFrame() {
+	protected FreeBranchMain getFrame() {
 		return frame;
 	}
 

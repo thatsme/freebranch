@@ -77,7 +77,7 @@ public abstract class LanSession implements ActionFilter.FinalActionFilter,
 
 	/** A participant as everyone sees them. */
 	static final class Person {
-		/** The participant's FreeMind instance id. */
+		/** The participant's FreeBranch instance id. */
 		final String id;
 		final String name;
 		final int color;
@@ -347,7 +347,7 @@ public abstract class LanSession implements ActionFilter.FinalActionFilter,
 			if (!token.startsWith(TOKEN)
 					|| !token.substring(TOKEN.length()).matches(
 							"[0-9a-f]{32}(\\.[a-z0-9]{1,5})?")) {
-				continue; // only names made by FreeMind
+				continue; // only names made by FreeBranch
 			}
 			try {
 				File file = new File(cache(), token.substring(TOKEN.length()));
@@ -456,7 +456,7 @@ public abstract class LanSession implements ActionFilter.FinalActionFilter,
 	/** The folder for received pictures of this session. */
 	private File cache() {
 		if (mCache == null) {
-			mCache = new File(new File(mMain.getFrame().getFreemindDirectory(),
+			mCache = new File(new File(mMain.getFrame().getFreeBranchDirectory(),
 					"shared"), mMyId.replaceAll("[^A-Za-z0-9-]", ""));
 			mCache.mkdirs();
 		}
@@ -669,7 +669,7 @@ public abstract class LanSession implements ActionFilter.FinalActionFilter,
 	/** Opens map XML as a new, unsaved map and returns its controller. */
 	protected MindMapController openMap(String xml, String title)
 			throws Exception {
-		File dir = new File(mMain.getFrame().getFreemindDirectory());
+		File dir = new File(mMain.getFrame().getFreeBranchDirectory());
 		String safe = title.replaceAll("[\\\\/:*?\"<>|]+", " ").trim();
 		File temp = new File(dir, (safe.isEmpty() ? "shared" : safe)
 				+ ".mm");

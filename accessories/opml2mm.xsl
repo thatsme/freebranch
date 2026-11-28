@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  OPML (1.0 / 2.0) to FreeMind map.
+  OPML (1.0 / 2.0) to FreeBranch map.
   A single top-level outline becomes the root node; several become children
   of a root named after the OPML title. Links (url) and notes (_note) are
   kept. No colors or fonts are set, so the map uses the current style;

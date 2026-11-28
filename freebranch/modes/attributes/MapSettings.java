@@ -28,7 +28,7 @@ import freebranch.modes.MindMap;
 /**
  * Settings of a map (e.g. its report stylesheet), kept in the map file as
  * properties of the root node whose names start with "map:" (so older
- * FreeMind versions keep them). They are not content: labels, the
+ * FreeBranch versions keep them). They are not content: labels, the
  * Properties tab rows, the property table, the Tasks tab and exports leave
  * them out; the Properties tab shows them in its "Map settings" section.
  */

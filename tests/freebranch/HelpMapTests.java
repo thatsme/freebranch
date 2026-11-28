@@ -27,13 +27,13 @@ import java.util.ListIterator;
 
 import javax.swing.JPanel;
 
-import freebranch.main.FreeMind;
+import freebranch.main.FreeBranch;
 import freebranch.modes.MindMapNode;
 import freebranch.view.mindmapview.IndependantMapViewCreator;
 import freebranch.view.mindmapview.MapView;
 
-/** The help maps (Help > Documentation) open, and no longer point to FreeMind's web sites. */
-public class HelpMapTests extends FreeMindTestBase {
+/** The help maps (Help > Documentation) open, and no longer point to FreeBranch's web sites. */
+public class HelpMapTests extends FreeBranchTestBase {
 
 	private static final String[] FORMER_SITES = { "freemind.sourceforge.net",
 			"sourceforge.net/project", "cvs.sourceforge.net", "sourceforge.jp",
@@ -41,7 +41,7 @@ public class HelpMapTests extends FreeMindTestBase {
 
 	public void testEveryHelpMapOpensWithoutFormerWebLinks() throws Exception {
 		File[] maps = new File("doc").listFiles((dir, name) -> name
-				.matches("freemind(_\\w+)?\\.mm"));
+				.matches("freebranch(_\\w+)?\\.mm"));
 		assertNotNull(maps);
 		assertTrue(maps.length >= 10);
 		for (File map : maps) {
@@ -80,8 +80,8 @@ public class HelpMapTests extends FreeMindTestBase {
 	}
 
 	public void testEncryptionChapterInEnglishAndItalian() throws Exception {
-		assertChapter("doc/freemind.mm", "Encryption and sharing");
-		assertChapter("doc/freemind_it.mm", "Cifratura e condivisione");
+		assertChapter("doc/freebranch.mm", "Encryption and sharing");
+		assertChapter("doc/freebranch_it.mm", "Cifratura e condivisione");
 	}
 
 	private void assertChapter(String file, String title) throws Exception {
@@ -105,11 +105,11 @@ public class HelpMapTests extends FreeMindTestBase {
 	}
 
 	private MapView open(File file) throws Exception {
-		mFreeMindMain.getProperties().setProperty(
-				FreeMind.RESOURCES_CONVERT_TO_CURRENT_VERSION, "true");
+		mFreeBranchMain.getProperties().setProperty(
+				FreeBranch.RESOURCES_CONVERT_TO_CURRENT_VERSION, "true");
 		JPanel parent = new JPanel();
 		parent.setBounds(new Rectangle(0, 0, 400, 600));
 		return new IndependantMapViewCreator().createMapViewForFile(
-				file.getPath(), parent, mFreeMindMain);
+				file.getPath(), parent, mFreeBranchMain);
 	}
 }

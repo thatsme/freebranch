@@ -19,8 +19,8 @@ import freebranch.common.TextTranslator;
 import freebranch.controller.actions.generated.instance.Pattern;
 import freebranch.controller.actions.generated.instance.ScriptEditorWindowConfigurationStorage;
 import freebranch.extensions.HookRegistration;
-import freebranch.main.FreeMind;
-import freebranch.main.FreeMindMain.StartupDoneListener;
+import freebranch.main.FreeBranch;
+import freebranch.main.FreeBranchMain.StartupDoneListener;
 import freebranch.main.HtmlTools;
 import freebranch.main.Tools;
 import freebranch.main.Tools.BooleanHolder;
@@ -29,14 +29,14 @@ import freebranch.modes.MindMapNode;
 import freebranch.modes.ModeController;
 import freebranch.modes.mindmapmode.MindMapController;
 import freebranch.modes.mindmapmode.actions.ApplyPatternAction.ExternalPatternAction;
-import freebranch.preferences.FreemindPropertyContributor;
+import freebranch.preferences.FreeBranchPropertyContributor;
 import freebranch.preferences.layout.OptionPanel;
 
 public class ScriptingRegistration implements HookRegistration,
 		ExternalPatternAction, StartupDoneListener {
 
 	private static final class ScriptingPluginPropertyContributor implements
-			FreemindPropertyContributor {
+			FreeBranchPropertyContributor {
 
 		private final MindMapController modeController;
 
@@ -52,17 +52,17 @@ public class ScriptingRegistration implements HookRegistration,
 			controls.add(new SeparatorProperty(
 					"plugins/scripting/separatorPropertyName"));
 			controls.add(new BooleanProperty(
-					FreeMind.RESOURCES_EXECUTE_SCRIPTS_WITHOUT_FILE_RESTRICTION
+					FreeBranch.RESOURCES_EXECUTE_SCRIPTS_WITHOUT_FILE_RESTRICTION
 							+ ".tooltip",
-					FreeMind.RESOURCES_EXECUTE_SCRIPTS_WITHOUT_FILE_RESTRICTION));
+					FreeBranch.RESOURCES_EXECUTE_SCRIPTS_WITHOUT_FILE_RESTRICTION));
 			controls.add(new BooleanProperty(
-					FreeMind.RESOURCES_EXECUTE_SCRIPTS_WITHOUT_NETWORK_RESTRICTION
+					FreeBranch.RESOURCES_EXECUTE_SCRIPTS_WITHOUT_NETWORK_RESTRICTION
 							+ ".tooltip",
-					FreeMind.RESOURCES_EXECUTE_SCRIPTS_WITHOUT_NETWORK_RESTRICTION));
+					FreeBranch.RESOURCES_EXECUTE_SCRIPTS_WITHOUT_NETWORK_RESTRICTION));
 			controls.add(new BooleanProperty(
-					FreeMind.RESOURCES_EXECUTE_SCRIPTS_WITHOUT_EXEC_RESTRICTION
+					FreeBranch.RESOURCES_EXECUTE_SCRIPTS_WITHOUT_EXEC_RESTRICTION
 							+ ".tooltip",
-					FreeMind.RESOURCES_EXECUTE_SCRIPTS_WITHOUT_EXEC_RESTRICTION));
+					FreeBranch.RESOURCES_EXECUTE_SCRIPTS_WITHOUT_EXEC_RESTRICTION));
 			return controls;
 		}
 	}

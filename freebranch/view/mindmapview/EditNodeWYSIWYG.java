@@ -43,7 +43,7 @@ import accessories.plugins.NodeNoteRegistration.SimplyHtmlResources;
 import com.inet.jortho.SpellChecker;
 import com.lightdev.app.shtm.SHTMLPanel;
 
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranchMain;
 import freebranch.main.HtmlTools;
 import freebranch.main.Resources;
 import freebranch.main.Tools;
@@ -228,7 +228,7 @@ public class EditNodeWYSIWYG extends EditNodeBase {
 	public void show() {
 		// Return true if successful.
 		try {
-			final FreeMindMain frame = getFrame();
+			final FreeBranchMain frame = getFrame();
 			if (htmlEditorWindow == null) {
 				htmlEditorWindow = new HTMLDialog(this);
 			}

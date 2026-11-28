@@ -57,7 +57,7 @@ public class MindMapModeAttributeController implements AttributeController {
 		 * (non-Javadoc)
 		 * 
 		 * @see
-		 * freebranch.modes.attributes.AttributeRegistry.Visitor#visit(freemind
+		 * freebranch.modes.attributes.AttributeRegistry.Visitor#visit(freebranch
 		 * .modes.attributes.ConcreteAttributeTableModel)
 		 */
 		public void visit(NodeAttributeTableModel model) {
@@ -90,7 +90,7 @@ public class MindMapModeAttributeController implements AttributeController {
 		 * (non-Javadoc)
 		 * 
 		 * @see
-		 * freebranch.modes.attributes.AttributeRegistry.Visitor#visit(freemind
+		 * freebranch.modes.attributes.AttributeRegistry.Visitor#visit(freebranch
 		 * .modes.attributes.ConcreteAttributeTableModel)
 		 */
 		public void visit(NodeAttributeTableModel model) {
@@ -119,7 +119,7 @@ public class MindMapModeAttributeController implements AttributeController {
 		 * (non-Javadoc)
 		 * 
 		 * @see
-		 * freebranch.modes.attributes.AttributeRegistry.Visitor#visit(freemind
+		 * freebranch.modes.attributes.AttributeRegistry.Visitor#visit(freebranch
 		 * .modes.attributes.ConcreteAttributeTableModel)
 		 */
 		public void visit(NodeAttributeTableModel model) {
@@ -150,7 +150,7 @@ public class MindMapModeAttributeController implements AttributeController {
 		 * (non-Javadoc)
 		 * 
 		 * @see
-		 * freebranch.modes.attributes.AttributeRegistry.Visitor#visit(freemind
+		 * freebranch.modes.attributes.AttributeRegistry.Visitor#visit(freebranch
 		 * .modes.attributes.ConcreteAttributeTableModel)
 		 */
 		public void visit(NodeAttributeTableModel model) {

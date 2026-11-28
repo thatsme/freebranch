@@ -49,8 +49,8 @@ Alternatively, with Java 21 or later installed, the built program in
 `bin/dist` is started with `freebranch.bat` (Windows; `freebranchw.bat`
 without a console window) or `freebranch.sh` (Linux, macOS).
 
-Preferences, automatic saves and logs are kept in the `.freemind` folder
-in the user's home directory, the same folder FreeMind uses.
+Preferences, automatic saves and logs are kept in the `.freebranch` folder
+in the user's home directory.
 
 ## Building
 
@@ -76,7 +76,7 @@ All build output goes to `bin/`.
 3. Run `tools/smoke-macos.sh` to test the result. It mounts the newest
    disk image in `bin/package` (or the one given as argument), copies
    FreeBranch.app out of it and starts it with a temporary home folder,
-   so the preferences in `~/.freemind` are not touched. It checks that
+   so the preferences in `~/.freebranch` are not touched. It checks that
    the bundle is complete and its signature verifies, that the main
    window appears, that maps opened at launch and while running are
    loaded, that Quit ends the program and that the log has no `SEVERE`
@@ -91,7 +91,7 @@ a copy downloaded from elsewhere has to be opened once with right-click >
 Open. To only run the program without packaging it, use
 `tools/ant.sh dist` and `bin/dist/freebranch.sh`.
 
-`freemind_actions.xsd` describes the XML of undo actions (also exchanged
+`freebranch_actions.xsd` describes the XML of undo actions (also exchanged
 in shared maps), patterns, menus, plugin descriptions and stored window
 state. The build generates their classes and `binding.xml` from it into
 `bin/generated` whenever the schema changes (Ant target `gen`, run by
@@ -121,7 +121,7 @@ renders them into the PNG, ICO and ICNS files used by the program.
 | `tests/` | JUnit tests |
 | `launchers/` | Start scripts copied into the built program |
 | `tools/` | Bundled Apache Ant and helper scripts |
-| `freemind.properties` | Default preferences |
+| `freebranch.properties` | Default preferences |
 
 ## License
 

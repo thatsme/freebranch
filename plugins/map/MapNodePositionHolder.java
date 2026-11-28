@@ -286,12 +286,12 @@ public class MapNodePositionHolder extends MapNodePositionHolderBase {
 			try {
 				if (mapFile == null) {
 					// Houston, we have a problem
-					logger.warning("Creating tooltip in .freemind directory, "
+					logger.warning("Creating tooltip in .freebranch directory, "
 							+ "as we don't know, where the map will be stored.");
 				}
 				mTooltipFile = File.createTempFile("node_map_tooltip_"
 						+ getNodeId(), ".png", new File(getController()
-						.getFrame().getFreemindDirectory()));
+						.getFrame().getFreeBranchDirectory()));
 				// not persistent.
 				if (!pForce) {
 					mTooltipFile.deleteOnExit();
@@ -369,7 +369,7 @@ public class MapNodePositionHolder extends MapNodePositionHolderBase {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freebranch.extensions.PermanentNodeHookAdapter#onViewCreatedHook(freemind
+	 * freebranch.extensions.PermanentNodeHookAdapter#onViewCreatedHook(freebranch
 	 * .view.mindmapview.NodeView)
 	 */
 	public void onViewCreatedHook(NodeView pNodeView) {
@@ -382,7 +382,7 @@ public class MapNodePositionHolder extends MapNodePositionHolderBase {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freebranch.extensions.PermanentNodeHookAdapter#onViewRemovedHook(freemind
+	 * freebranch.extensions.PermanentNodeHookAdapter#onViewRemovedHook(freebranch
 	 * .view.mindmapview.NodeView)
 	 */
 	public void onViewRemovedHook(NodeView pNodeView) {
@@ -409,7 +409,7 @@ public class MapNodePositionHolder extends MapNodePositionHolderBase {
 			sMapLocationGif = getController().getFrame().getProperty(
 					MAP_LOCATION);
 		}
-		String link = FreeMindMapController.getLink(mTileSource, mPosition,
+		String link = FreeBranchMapController.getLink(mTileSource, mPosition,
 				mMapCenter, mZoom);
 		// to embed the original thumb nail: getImageTag() +
 		pFileout.append("<a href=\"" + link + "\">" + "<img src=\""

@@ -43,7 +43,7 @@ import javax.swing.Timer;
 import javax.swing.plaf.basic.BasicButtonListener;
 import javax.swing.plaf.basic.BasicButtonUI;
 
-import freebranch.main.FreeMind;
+import freebranch.main.FreeBranch;
 import freebranch.main.Resources;
 import freebranch.main.Tools;
 import freebranch.modes.MindMapNode;
@@ -80,7 +80,7 @@ public class NodeFoldingComponent extends JButton {
 		setAlignmentY(Component.TOP_ALIGNMENT);
 		setUI(new RoundImageButtonUI());
 		mIsEnabled = Resources.getInstance().getBoolProperty(
-				FreeMind.RESOURCES_DISPLAY_FOLDING_BUTTONS);
+				FreeBranch.RESOURCES_DISPLAY_FOLDING_BUTTONS);
 		if (mIsEnabled) {
 			addMouseListener(new MouseListener() {
 	

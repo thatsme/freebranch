@@ -23,12 +23,12 @@ package tests.freebranch.findreplace;
 import java.util.ArrayList;
 import java.util.regex.Pattern;
 
-import tests.freebranch.FreeMindTestBase;
+import tests.freebranch.FreeBranchTestBase;
 import freebranch.controller.SearchPanel;
 import freebranch.main.HtmlTools;
 
 /** HTML-aware find and replace (Search panel). */
-public class FindTextTests extends FreeMindTestBase {
+public class FindTextTests extends FreeBranchTestBase {
 
 	public void testTagRemoval() throws Exception {
 		String input = "<html>test</html>";

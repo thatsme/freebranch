@@ -5,7 +5,7 @@ import java.util.List;
 import freebranch.controller.LastStateStorageManagement;
 import freebranch.controller.actions.generated.instance.MindmapLastStateStorage;
 
-public class LastStorageManagementTests extends FreeMindTestBase {
+public class LastStorageManagementTests extends FreeBranchTestBase {
 
 	private static final String INITIAL_XML = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><mindmap_last_state_map_storage/>";
 	private LastStateStorageManagement mMgm;

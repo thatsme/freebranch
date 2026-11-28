@@ -30,7 +30,7 @@ import java.nio.file.Files;
 
 import javax.swing.JPanel;
 
-import freebranch.main.FreeMind;
+import freebranch.main.FreeBranch;
 import freebranch.main.Tools;
 import freebranch.modes.MindMapNode;
 import freebranch.modes.mindmapmode.EncryptedMindMapNode;
@@ -40,7 +40,7 @@ import freebranch.view.mindmapview.IndependantMapViewCreator;
 import freebranch.view.mindmapview.MapView;
 
 /** A map with an encrypted node from FreeMind 1.0, opened and saved again. */
-public class EncryptedMapTests extends FreeMindTestBase {
+public class EncryptedMapTests extends FreeBranchTestBase {
 
 	private static final String HIDDEN = "hidden child 4711";
 
@@ -157,12 +157,12 @@ public class EncryptedMapTests extends FreeMindTestBase {
 	}
 
 	private MapView open(File file) throws Exception {
-		mFreeMindMain.getProperties().setProperty(
-				FreeMind.RESOURCES_CONVERT_TO_CURRENT_VERSION, "true");
+		mFreeBranchMain.getProperties().setProperty(
+				FreeBranch.RESOURCES_CONVERT_TO_CURRENT_VERSION, "true");
 		JPanel parent = new JPanel();
 		parent.setBounds(new Rectangle(0, 0, 400, 600));
 		return new IndependantMapViewCreator().createMapViewForFile(
-				file.getPath(), parent, mFreeMindMain);
+				file.getPath(), parent, mFreeBranchMain);
 	}
 
 	private static MindMapNode child(MindMapNode node, int i) {

@@ -1,4 +1,4 @@
-/*FreeMindget - A Program for creating and viewing Mindmaps
+/*FreeBranchget - A Program for creating and viewing Mindmaps
  *Copyright (C) 2000-2006  Joerg Mueller, Daniel Polansky, Christian Foltin and others.
  *See COPYING for Details
  *
@@ -52,8 +52,8 @@ import javax.swing.JOptionPane;
 
 import freebranch.common.OptionalDontShowMeAgainDialog;
 import freebranch.common.UnicodeReader;
-import freebranch.main.FreeMind;
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranch;
+import freebranch.main.FreeBranchMain;
 import freebranch.main.HtmlTools;
 import freebranch.main.Resources;
 import freebranch.main.Tools;
@@ -68,7 +68,7 @@ public class MindMapMapModel extends MapAdapter {
 
 	public static final String MAP_INITIAL_START = "<map version=\"";
 	public static final String RESTORE_MODE_MIND_MAP = "MindMap:";
-	public static final String FREEMIND_VERSION_UPDATER_XSLT = "freebranch/modes/mindmapmode/freemind_version_updater.xslt";
+	public static final String FREEBRANCH_VERSION_UPDATER_XSLT = "freebranch/modes/mindmapmode/freebranch_version_updater.xslt";
 	LockManager lockManager;
 	private MindMapLinkRegistry linkRegistry;
 	private Timer timerForAutomaticSaving;
@@ -77,18 +77,18 @@ public class MindMapMapModel extends MapAdapter {
 	 * sure.
 	 */
 	public static final String EXPECTED_START_STRINGS[] = {
-			MAP_INITIAL_START + FreeMind.XML_VERSION + "\"",
+			MAP_INITIAL_START + FreeBranch.XML_VERSION + "\"",
 			MAP_INITIAL_START + "0.7.1\"" };
 
 	//
 	// Constructors
 	//
 
-	public MindMapMapModel(FreeMindMain frame, ModeController modeController) {
+	public MindMapMapModel(FreeBranchMain frame, ModeController modeController) {
 		this(null, frame, modeController);
 	}
 
-	public MindMapMapModel(MindMapNodeModel root, FreeMindMain frame,
+	public MindMapMapModel(MindMapNodeModel root, FreeBranchMain frame,
 			ModeController modeController) {
 		super(frame, modeController);
 		lockManager = Resources.getInstance().getBoolProperty(
@@ -325,7 +325,7 @@ public class MindMapMapModel extends MapAdapter {
 	public void getXml(Writer fileout, boolean saveInvisible,
 			MindMapNode pRootNode) throws IOException {
 		fileout.write("<map ");
-		fileout.write("version=\"" + FreeMind.XML_VERSION + "\"");
+		fileout.write("version=\"" + FreeBranch.XML_VERSION + "\"");
 		fileout.write(">\n");
 		fileout.write("<!-- To view this file, download free mind mapping software FreeMind from http://freemind.sourceforge.net -->\n");
 		getRegistry().save(fileout);
@@ -502,7 +502,7 @@ public class MindMapMapModel extends MapAdapter {
 						mModeController,
 						new OptionalDontShowMeAgainDialog.StandardPropertyHandler(
 								mModeController.getController(),
-								FreeMind.RESOURCES_CONVERT_TO_CURRENT_VERSION),
+								FreeBranch.RESOURCES_CONVERT_TO_CURRENT_VERSION),
 						OptionalDontShowMeAgainDialog.ONLY_OK_SELECTION_IS_STORED)
 						.show().getResult();
 				if (showResult != JOptionPane.OK_OPTION) {
@@ -511,7 +511,7 @@ public class MindMapMapModel extends MapAdapter {
 				}
 			}
 			reader = Tools.getUpdateReader(pReaderCreator.createReader(),
-					FREEMIND_VERSION_UPDATER_XSLT, getFrame());
+					FREEBRANCH_VERSION_UPDATER_XSLT, getFrame());
 			if (reader == null) {
 				// something went wrong on update:
 				// FIXME: Translate me.
@@ -584,8 +584,8 @@ public class MindMapMapModel extends MapAdapter {
 		if (Tools.safeEquals(path, "default")) {
 			path = null;
 		}
-		if (Tools.safeEquals(path, "freemind_home")) {
-			path = getFrame().getFreemindDirectory();
+		if (Tools.safeEquals(path, "freebranch_home")) {
+			path = getFrame().getFreeBranchDirectory();
 		}
 		int delay = Integer.parseInt(getFrame().getProperty(
 				"time_for_automatic_save"));
@@ -775,13 +775,13 @@ public class MindMapMapModel extends MapAdapter {
 	 * The folder automatic saves go to (see path_to_automatic_saves), or null
 	 * if it does not exist.
 	 */
-	public static File automaticSaveDirectory(FreeMindMain frame) {
+	public static File automaticSaveDirectory(FreeBranchMain frame) {
 		String path = frame.getProperty("path_to_automatic_saves");
 		File dir;
 		if (path == null || Tools.safeEquals(path, "default")) {
 			dir = new File(System.getProperty("java.io.tmpdir"));
-		} else if (Tools.safeEquals(path, "freemind_home")) {
-			dir = new File(frame.getFreemindDirectory());
+		} else if (Tools.safeEquals(path, "freebranch_home")) {
+			dir = new File(frame.getFreeBranchDirectory());
 		} else {
 			dir = new File(path);
 		}
@@ -851,7 +851,7 @@ public class MindMapMapModel extends MapAdapter {
 										"FM_"
 												+ ((model.toString() == null) ? "unnamed"
 														: model.toString()),
-										freebranch.main.FreeMindCommon.FREEMIND_FILE_EXTENSION,
+										freebranch.main.FreeBranchCommon.FREEBRANCH_FILE_EXTENSION,
 										pathToStore);
 								if (filesShouldBeDeletedAfterShutdown)
 									tempFile.deleteOnExit();

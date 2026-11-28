@@ -45,11 +45,11 @@ import org.w3c.dom.Document;
  */
 public class XsltExportTests extends TestCase {
 
-	private static final File MAP = new File("doc/freemind.mm");
+	private static final File MAP = new File("doc/freebranch.mm");
 	private static final File DIR = new File("accessories");
 
 	/** Stylesheets that convert maps to something else. */
-	private static final String[] EXPORTS = { "freemind2html.xsl", "mm2csv.xsl",
+	private static final String[] EXPORTS = { "freebranch2html.xsl", "mm2csv.xsl",
 			"mm2latex.xsl", "mm2latexartcl.xsl",
 			"mm2latexbook.xsl", "mm2msp_utf8.xsl",
 			"mm2ooimpress.manifest.xsl", "mm2ooimpress.xsl",

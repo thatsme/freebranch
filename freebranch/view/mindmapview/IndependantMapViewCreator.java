@@ -35,9 +35,9 @@ import java.net.URISyntaxException;
 import javax.imageio.ImageIO;
 import javax.swing.JPanel;
 
-import tests.freebranch.FreeMindMainMock;
+import tests.freebranch.FreeBranchMainMock;
 import freebranch.controller.Controller;
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranchMain;
 import freebranch.main.Tools;
 import freebranch.modes.mindmapmode.MindMapController;
 import freebranch.modes.mindmapmode.MindMapMapModel;
@@ -56,11 +56,11 @@ public class IndependantMapViewCreator {
 					.println("Export map to png.\nUsage:\n java -jar lib/freebranch.jar freebranch.view.mindmapview.IndependantMapViewCreator <map_path>.mm <picture_path>.png");
 			System.exit(0);
 		}
-		FreeMindMainMock freeMindMain = new FreeMindMainMock();
+		FreeBranchMainMock freebranchMain = new FreeBranchMainMock();
 		IndependantMapViewCreator creator = new IndependantMapViewCreator();
 		try {
 			String outputFileName = args[1];
-			creator.exportFileToPng(args[0], outputFileName, freeMindMain);
+			creator.exportFileToPng(args[0], outputFileName, freebranchMain);
 			System.out.println("Export to " + outputFileName + " done.");
 			System.exit(0);
 		} catch (FileNotFoundException e) {
@@ -81,9 +81,9 @@ public class IndependantMapViewCreator {
 	}
 
 	public MapView createMapViewForFile(String inputFileName, JPanel parent,
-			FreeMindMain pFreeMindMain) throws FileNotFoundException,
+			FreeBranchMain pFreeBranchMain) throws FileNotFoundException,
 			IOException, URISyntaxException {
-		Controller controller = new Controller(pFreeMindMain);
+		Controller controller = new Controller(pFreeBranchMain);
 		controller.initialization();
 		MindMapMode mode = new MindMapMode() {
 			public freebranch.modes.ModeController createModeController() {
@@ -95,7 +95,7 @@ public class IndependantMapViewCreator {
 		};
 		mode.init(controller);
 		MindMapController mc = (MindMapController) mode.createModeController();
-		MindMapMapModel model = new MindMapMapModel(pFreeMindMain, mc);
+		MindMapMapModel model = new MindMapMapModel(pFreeBranchMain, mc);
 		mc.setModel(model);
 		model.load(new File(inputFileName));
 		MapView mapView = createMapView(controller, model);
@@ -108,13 +108,13 @@ public class IndependantMapViewCreator {
 	}
 
 	public void exportFileToPng(String inputFileName, String outputFileName,
-			FreeMindMain pFreeMindMain) throws FileNotFoundException,
+			FreeBranchMain pFreeBranchMain) throws FileNotFoundException,
 			IOException, URISyntaxException {
 		JPanel parent = new JPanel();
 		Rectangle bounds = new Rectangle(0, 0, 400, 600);
 		parent.setBounds(bounds);
 		MapView mapView = createMapViewForFile(inputFileName, parent,
-				pFreeMindMain);
+				pFreeBranchMain);
 		// layout components:
 		mapView.getRoot().getMainView().doLayout();
 		parent.setOpaque(true);

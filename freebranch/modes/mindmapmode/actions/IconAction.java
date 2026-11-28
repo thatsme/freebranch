@@ -42,7 +42,7 @@ import freebranch.modes.mindmapmode.MindMapNodeModel;
 import freebranch.modes.mindmapmode.actions.xml.ActionPair;
 import freebranch.modes.mindmapmode.actions.xml.ActorXml;
 
-public class IconAction extends FreemindAction implements ActorXml,
+public class IconAction extends FreeBranchAction implements ActorXml,
 		IconInformation {
 	public MindIcon icon;
 	private final MindMapController modeController;

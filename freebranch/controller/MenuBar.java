@@ -42,12 +42,12 @@ import javax.swing.JRadioButtonMenuItem;
 import javax.swing.KeyStroke;
 import javax.swing.SwingUtilities;
 
-import freebranch.main.FreeMind;
+import freebranch.main.FreeBranch;
 import freebranch.modes.ModeController;
 import freebranch.view.MapModule;
 
 /**
- * This is the menu bar for FreeMind. Actions are defined in MenuListener.
+ * This is the menu bar for FreeBranch. Actions are defined in MenuListener.
  * Moreover, the StructuredMenuHolder of all menus are hold here.
  * */
 public class MenuBar extends JMenuBar {
@@ -176,7 +176,7 @@ public class MenuBar extends JMenuBar {
 		menuHolder.addCategory(MODES_MENU);
 
 		// maps popup menu
-		mapsPopupMenu = new FreeMindPopupMenu();
+		mapsPopupMenu = new FreeBranchPopupMenu();
 		mapsPopupMenu.setName(c.getResourceString("mindmaps"));
 		menuHolder.addCategory(POPUP_MENU + "navigate");
 		// menuHolder.addSeparator(POPUP_MENU);
@@ -198,7 +198,7 @@ public class MenuBar extends JMenuBar {
 		}
 		menuHolder.addSeparator(HELP_MENU);
 		menuHolder.addAction(c.documentation, HELP_MENU + "doc/documentation");
-		menuHolder.addAction(c.freemindUrl, HELP_MENU + "doc/freemind");
+		menuHolder.addAction(c.freebranchUrl, HELP_MENU + "doc/freebranch");
 		menuHolder.addAction(c.faq, HELP_MENU + "doc/faq");
 		menuHolder.addAction(c.keyDocumentation, HELP_MENU
 				+ "doc/keyDocumentation");
@@ -361,24 +361,24 @@ public class MenuBar extends JMenuBar {
 		JMenuItem previousMap = menuHolder.addAction(c.navigationPreviousMap,
 				MINDMAP_MENU + "navigate/navigationPreviousMap");
 		previousMap.setAccelerator(KeyStroke.getKeyStroke(c.getFrame()
-				.getAdjustableProperty(FreeMind.KEYSTROKE_PREVIOUS_MAP)));
+				.getAdjustableProperty(FreeBranch.KEYSTROKE_PREVIOUS_MAP)));
 
 		JMenuItem nextMap = menuHolder.addAction(c.navigationNextMap,
 				MINDMAP_MENU + "navigate/navigationNextMap");
 		nextMap.setAccelerator(KeyStroke.getKeyStroke(c.getFrame()
-				.getAdjustableProperty(FreeMind.KEYSTROKE_NEXT_MAP)));
+				.getAdjustableProperty(FreeBranch.KEYSTROKE_NEXT_MAP)));
 
 		JMenuItem MoveMapLeft = menuHolder.addAction(
 				c.navigationMoveMapLeftAction, MINDMAP_MENU
 						+ "navigate/navigationMoveMapLeft");
 		MoveMapLeft.setAccelerator(KeyStroke.getKeyStroke(c.getFrame()
-				.getAdjustableProperty(FreeMind.KEYSTROKE_MOVE_MAP_LEFT)));
+				.getAdjustableProperty(FreeBranch.KEYSTROKE_MOVE_MAP_LEFT)));
 
 		JMenuItem MoveMapRight = menuHolder.addAction(
 				c.navigationMoveMapRightAction, MINDMAP_MENU
 						+ "navigate/navigationMoveMapRight");
 		MoveMapRight.setAccelerator(KeyStroke.getKeyStroke(c.getFrame()
-				.getAdjustableProperty(FreeMind.KEYSTROKE_MOVE_MAP_RIGHT)));
+				.getAdjustableProperty(FreeBranch.KEYSTROKE_MOVE_MAP_RIGHT)));
 
 		// option menu item moved to mindmap_menus.xml
 

@@ -29,7 +29,7 @@ import freebranch.main.Base64Coding;
  * @author foltin
  * 
  */
-public class Base64Tests extends FreeMindTestBase {
+public class Base64Tests extends FreeBranchTestBase {
 	public void testDifferentBase64ers() throws Exception {
 		String input = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
 		String output = Base64Coding.encode64(input.getBytes());

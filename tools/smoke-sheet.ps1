@@ -3,7 +3,7 @@
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $smoke = Join-Path $PSScriptRoot 'smoke.ps1'
-$map = Join-Path $root 'bin\dist\doc\freemind.mm'
+$map = Join-Path $root 'bin\dist\doc\freebranch.mm'
 $runs = @(
   @('flatlight', $map), @('flatdark', $map), @('flatintellij', ''),
   @('flatdarcula', ''), @('flatdark', ''), @('flatlight', ''))

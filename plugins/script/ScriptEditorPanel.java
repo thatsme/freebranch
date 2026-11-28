@@ -58,7 +58,7 @@ import plugins.script.ScriptingEngine.ErrorHandler;
 import freebranch.controller.BlindIcon;
 import freebranch.controller.StructuredMenuHolder;
 import freebranch.controller.actions.generated.instance.ScriptEditorWindowConfigurationStorage;
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranchMain;
 import freebranch.main.Resources;
 import freebranch.main.Tools;
 
@@ -80,7 +80,7 @@ public class ScriptEditorPanel extends JDialog {
 
 	private static final String WINDOW_PREFERENCE_STORAGE_PROPERTY = "plugins.script.ScriptEditorPanel/window_positions";
 
-	private final FreeMindMain mFrame;
+	private final FreeBranchMain mFrame;
 
 	private final ScriptModel mScriptModel;
 
@@ -236,7 +236,7 @@ public class ScriptEditorPanel extends JDialog {
 		int addNewScript();
 	}
 
-	public ScriptEditorPanel(ScriptModel pScriptModel, FreeMindMain pFrame,
+	public ScriptEditorPanel(ScriptModel pScriptModel, FreeBranchMain pFrame,
 			boolean pHasNewScriptFunctionality) {
 		super(pFrame.getJFrame(), true /* modal */);
 		logger = pFrame.getLogger(this.getClass().getName());

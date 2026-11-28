@@ -20,13 +20,13 @@
 
 package tests.freebranch;
 
-import freebranch.main.FreeMindSplashModern;
-import freebranch.main.IFreeMindSplash;
+import freebranch.main.FreeBranchSplashModern;
+import freebranch.main.IFreeBranchSplash;
 
 /** */
-public class SplashTests extends FreeMindTestBase {
+public class SplashTests extends FreeBranchTestBase {
 	public void testLightBuldSplash() throws InterruptedException {
-		IFreeMindSplash splash = new FreeMindSplashModern(mFreeMindMain);
+		IFreeBranchSplash splash = new FreeBranchSplashModern(mFreeBranchMain);
 		splash.setVisible(true);
 		splash.getFeedBack().setMaximumValue(11);
 		for (int i = 0; i < 10; i++) {

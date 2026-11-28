@@ -36,9 +36,9 @@ import org.codehaus.groovy.ast.ASTNode;
 import org.codehaus.groovy.ast.ModuleNode;
 import org.codehaus.groovy.runtime.InvokerHelper;
 
-import freebranch.main.FreeMind;
-import freebranch.main.FreeMindMain;
-import freebranch.main.FreeMindSecurityManager;
+import freebranch.main.FreeBranch;
+import freebranch.main.FreeBranchMain;
+import freebranch.main.FreeBranchSecurityManager;
 import freebranch.main.Tools;
 import freebranch.main.Tools.BooleanHolder;
 import freebranch.modes.MindMapNode;
@@ -149,9 +149,9 @@ public class ScriptingEngine extends MindMapHookAdapter {
 	 * (unless scripts are set to run without asking).
 	 */
 	static boolean mayRun(MindMapController controller, List scripts) {
-		FreeMindMain frame = controller.getFrame();
+		FreeBranchMain frame = controller.getFrame();
 		if (Tools.isPreferenceTrue(frame
-				.getProperty(FreeMind.RESOURCES_EXECUTE_SCRIPTS_WITHOUT_ASKING))) {
+				.getProperty(FreeBranch.RESOURCES_EXECUTE_SCRIPTS_WITHOUT_ASKING))) {
 			return true;
 		}
 		List untrusted = ScriptTrust.untrusted(frame, scripts);
@@ -192,7 +192,7 @@ public class ScriptingEngine extends MindMapHookAdapter {
 			MindMapController pMindMapController, ErrorHandler pErrorHandler,
 			PrintStream pOutStream, HashMap pScriptCookies) {
 		// ask user if first script:
-		FreeMindMain frame = pMindMapController.getFrame();
+		FreeBranchMain frame = pMindMapController.getFrame();
 		if (!pAlreadyAScriptExecuted.getValue()
 				&& !mayRun(pMindMapController, Collections.singletonList(script))) {
 			return false;
@@ -224,13 +224,13 @@ public class ScriptingEngine extends MindMapHookAdapter {
 		 * such that the scripts are not able to change them).
 		 */
 		String executeWithoutAsking = frame
-				.getProperty(FreeMind.RESOURCES_EXECUTE_SCRIPTS_WITHOUT_ASKING);
+				.getProperty(FreeBranch.RESOURCES_EXECUTE_SCRIPTS_WITHOUT_ASKING);
 		String executeWithoutFileRestriction = frame
-				.getProperty(FreeMind.RESOURCES_EXECUTE_SCRIPTS_WITHOUT_FILE_RESTRICTION);
+				.getProperty(FreeBranch.RESOURCES_EXECUTE_SCRIPTS_WITHOUT_FILE_RESTRICTION);
 		String executeWithoutNetworkRestriction = frame
-				.getProperty(FreeMind.RESOURCES_EXECUTE_SCRIPTS_WITHOUT_NETWORK_RESTRICTION);
+				.getProperty(FreeBranch.RESOURCES_EXECUTE_SCRIPTS_WITHOUT_NETWORK_RESTRICTION);
 		String executeWithoutExecRestriction = frame
-				.getProperty(FreeMind.RESOURCES_EXECUTE_SCRIPTS_WITHOUT_EXEC_RESTRICTION);
+				.getProperty(FreeBranch.RESOURCES_EXECUTE_SCRIPTS_WITHOUT_EXEC_RESTRICTION);
 		PrintStream oldOut = System.out;
 		Object value = null;
 		GroovyRuntimeException e1 = null;
@@ -246,8 +246,8 @@ public class ScriptingEngine extends MindMapHookAdapter {
 		// Only present on Java versions that still allow a security manager
 		// (started with -Djava.security.manager=allow); otherwise the
 		// compile-time guard below is what enforces the restrictions.
-		final FreeMindSecurityManager securityManager = System
-				.getSecurityManager() instanceof FreeMindSecurityManager ? (FreeMindSecurityManager) System
+		final FreeBranchSecurityManager securityManager = System
+				.getSecurityManager() instanceof FreeBranchSecurityManager ? (FreeBranchSecurityManager) System
 				.getSecurityManager() : null;
 		try {
 			System.setOut(pOutStream);
@@ -278,16 +278,16 @@ public class ScriptingEngine extends MindMapHookAdapter {
 			System.setOut(oldOut);
 			/* restore preferences (and assure that the values are unchanged!). */
 			frame.setProperty(
-					FreeMind.RESOURCES_EXECUTE_SCRIPTS_WITHOUT_ASKING,
+					FreeBranch.RESOURCES_EXECUTE_SCRIPTS_WITHOUT_ASKING,
 					executeWithoutAsking);
 			frame.setProperty(
-					FreeMind.RESOURCES_EXECUTE_SCRIPTS_WITHOUT_FILE_RESTRICTION,
+					FreeBranch.RESOURCES_EXECUTE_SCRIPTS_WITHOUT_FILE_RESTRICTION,
 					executeWithoutFileRestriction);
 			frame.setProperty(
-					FreeMind.RESOURCES_EXECUTE_SCRIPTS_WITHOUT_NETWORK_RESTRICTION,
+					FreeBranch.RESOURCES_EXECUTE_SCRIPTS_WITHOUT_NETWORK_RESTRICTION,
 					executeWithoutNetworkRestriction);
 			frame.setProperty(
-					FreeMind.RESOURCES_EXECUTE_SCRIPTS_WITHOUT_EXEC_RESTRICTION,
+					FreeBranch.RESOURCES_EXECUTE_SCRIPTS_WITHOUT_EXEC_RESTRICTION,
 					executeWithoutExecRestriction);
 		}
 		/*

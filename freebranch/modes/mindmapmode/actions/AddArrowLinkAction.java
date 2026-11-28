@@ -41,7 +41,7 @@ import freebranch.modes.mindmapmode.actions.xml.ActorXml;
  * @author foltin
  * 
  */
-public class AddArrowLinkAction extends FreemindAction implements ActorXml {
+public class AddArrowLinkAction extends FreeBranchAction implements ActorXml {
 
 	private final MindMapController modeController;
 

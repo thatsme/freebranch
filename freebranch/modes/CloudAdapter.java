@@ -25,11 +25,11 @@ import java.awt.Color;
 import java.awt.Stroke;
 
 import freebranch.controller.Controller;
-import freebranch.main.FreeMind;
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranch;
+import freebranch.main.FreeBranchMain;
 import freebranch.main.Tools;
 import freebranch.main.XMLElement;
-import freebranch.preferences.FreemindPropertyListener;
+import freebranch.preferences.FreeBranchPropertyListener;
 
 public abstract class CloudAdapter extends LineAdapter implements MindMapCloud {
 
@@ -42,7 +42,7 @@ public abstract class CloudAdapter extends LineAdapter implements MindMapCloud {
 	//
 	// Constructors
 	//
-	public CloudAdapter(MindMapNode target, FreeMindMain frame) {
+	public CloudAdapter(MindMapNode target, FreeBranchMain frame) {
 		super(target, frame);
 		NORMAL_WIDTH = 3;
 		iterativeLevel = -1;
@@ -130,7 +130,7 @@ public abstract class CloudAdapter extends LineAdapter implements MindMapCloud {
 	}
 
 	protected String getStandardColorPropertyString() {
-		return FreeMind.RESOURCES_CLOUD_COLOR;
+		return FreeBranch.RESOURCES_CLOUD_COLOR;
 	}
 
 	protected String getStandardStylePropertyString() {
@@ -138,10 +138,10 @@ public abstract class CloudAdapter extends LineAdapter implements MindMapCloud {
 	}
 
 	protected static class CloudAdapterListener implements
-			FreemindPropertyListener {
+			FreeBranchPropertyListener {
 		public void propertyChanged(String propertyName, String newValue,
 				String oldValue) {
-			if (propertyName.equals(FreeMind.RESOURCES_CLOUD_COLOR)) {
+			if (propertyName.equals(FreeBranch.RESOURCES_CLOUD_COLOR)) {
 				CloudAdapter.standardColor = Tools.xmlToColor(newValue);
 			}
 			if (propertyName.equals(RESOURCES_STANDARDCLOUDSTYLE)) {

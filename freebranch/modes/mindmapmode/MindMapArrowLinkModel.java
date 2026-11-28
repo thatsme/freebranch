@@ -22,7 +22,7 @@ package freebranch.modes.mindmapmode;
 
 import java.awt.Point;
 
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranchMain;
 import freebranch.modes.ArrowLinkAdapter;
 import freebranch.modes.MindMapNode;
 import freebranch.view.mindmapview.MapView;
@@ -31,7 +31,7 @@ import freebranch.view.mindmapview.NodeView;
 public class MindMapArrowLinkModel extends ArrowLinkAdapter {
 
 	public MindMapArrowLinkModel(MindMapNode source, MindMapNode target,
-			FreeMindMain frame) {
+			FreeBranchMain frame) {
 		super(source, target, frame);
 	}
 

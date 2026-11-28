@@ -71,7 +71,7 @@ public class KeyEventTranslator {
 					return null;
 				else {
 					returnValue = new Key(modifiersToString(modifiers),
-					// fc, 12.5.2005: changed to upper case as Freemind seems to
+					// fc, 12.5.2005: changed to upper case as FreeBranch seems to
 					// need this.
 							'\0', Character.toUpperCase((char) keyCode));
 				}

@@ -30,7 +30,7 @@ import java.util.Vector;
 
 import javax.swing.Action;
 
-import freebranch.main.FreeMind;
+import freebranch.main.FreeBranch;
 import freebranch.main.Tools;
 import freebranch.modes.MindIcon;
 import freebranch.modes.MindMapNode;
@@ -64,7 +64,7 @@ public class IconSelectionPlugin extends MindMapNodeHookAdapter {
 		actions.add(controller.removeLastIconAction);
 		actions.add(controller.removeAllIconsAction);
 
-		FreeMind frame = (FreeMind) getController().getFrame();
+		FreeBranch frame = (FreeBranch) getController().getFrame();
 		IconSelectionPopupDialog selectionDialog = new IconSelectionPopupDialog(
 				frame.getJFrame(), actions, frame);
 

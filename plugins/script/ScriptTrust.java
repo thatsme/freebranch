@@ -43,7 +43,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranchMain;
 
 /**
  * Decides whether scripts may run, like macros in office programs: scripts
@@ -78,7 +78,7 @@ public final class ScriptTrust {
 		}
 	}
 
-	private static Set remembered(FreeMindMain frame) {
+	private static Set remembered(FreeBranchMain frame) {
 		String value = frame.getProperty(PROPERTY);
 		Set set = new LinkedHashSet();
 		if (value != null && value.trim().length() > 0) {
@@ -87,12 +87,12 @@ public final class ScriptTrust {
 		return set;
 	}
 
-	public static boolean isTrusted(FreeMindMain frame, String script) {
+	public static boolean isTrusted(FreeBranchMain frame, String script) {
 		return remembered(frame).contains(fingerprint(script));
 	}
 
 	/** The scripts not trusted yet, in their order. */
-	public static List untrusted(FreeMindMain frame, Collection scripts) {
+	public static List untrusted(FreeBranchMain frame, Collection scripts) {
 		Set known = remembered(frame);
 		List result = new ArrayList();
 		for (Iterator it = scripts.iterator(); it.hasNext();) {
@@ -104,7 +104,7 @@ public final class ScriptTrust {
 		return result;
 	}
 
-	public static void trust(FreeMindMain frame, Collection scripts) {
+	public static void trust(FreeBranchMain frame, Collection scripts) {
 		Set known = remembered(frame);
 		for (Iterator it = scripts.iterator(); it.hasNext();) {
 			String fp = fingerprint((String) it.next());
@@ -130,7 +130,7 @@ public final class ScriptTrust {
 	 *
 	 * @return CANCEL, RUN_ONCE or ALWAYS.
 	 */
-	public static int ask(FreeMindMain frame, String mapName, List scripts) {
+	public static int ask(FreeBranchMain frame, String mapName, List scripts) {
 		final int[] result = { CANCEL };
 		final JDialog dialog = new JDialog(frame.getJFrame(),
 				frame.getResourceString("script_trust_title"), true);

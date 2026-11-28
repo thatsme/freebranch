@@ -32,7 +32,7 @@ import javax.swing.JLabel;
 
 import com.jgoodies.forms.builder.DefaultFormBuilder;
 
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranchMain;
 import freebranch.modes.MindIcon;
 import freebranch.modes.common.dialogs.IconSelectionPopupDialog;
 
@@ -44,7 +44,7 @@ public class IconProperty extends PropertyBean implements PropertyControl,
 
 	JButton mButton;
 
-	private final FreeMindMain mFreeMindMain;
+	private final FreeBranchMain mFreeBranchMain;
 
 	/**
 	 * Of IconInformation s.
@@ -53,12 +53,12 @@ public class IconProperty extends PropertyBean implements PropertyControl,
 
 	private MindIcon mActualIcon = null;
 
-	public IconProperty(String description, String label, FreeMindMain frame,
+	public IconProperty(String description, String label, FreeBranchMain frame,
 			Vector icons) {
 		super();
 		this.description = description;
 		this.label = label;
-		this.mFreeMindMain = frame;
+		this.mFreeBranchMain = frame;
 		this.mIcons = icons;
 		mButton = new JButton();
 		mButton.addActionListener(this);
@@ -105,8 +105,8 @@ public class IconProperty extends PropertyBean implements PropertyControl,
 			descriptions.add(icon.getDescription());
 		}
 		IconSelectionPopupDialog dialog = new IconSelectionPopupDialog(
-				mFreeMindMain.getJFrame(), icons, mFreeMindMain);
-		dialog.setLocationRelativeTo(mFreeMindMain.getJFrame());
+				mFreeBranchMain.getJFrame(), icons, mFreeBranchMain);
+		dialog.setLocationRelativeTo(mFreeBranchMain.getJFrame());
 		dialog.setModal(true);
 		dialog.setVisible(true);
 		int result = dialog.getResult();

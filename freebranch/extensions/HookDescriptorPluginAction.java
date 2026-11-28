@@ -32,7 +32,7 @@ import freebranch.controller.actions.generated.instance.PluginAction;
 import freebranch.controller.actions.generated.instance.PluginMenu;
 import freebranch.controller.actions.generated.instance.PluginMode;
 import freebranch.controller.actions.generated.instance.PluginProperty;
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranchMain;
 
 /**
  * This is an information class that holds all outer properties of a hook, i.e.
@@ -50,7 +50,7 @@ public class HookDescriptorPluginAction extends HookDescriptorBase {
 	private Vector modes;
 	private PluginAction pluginAction;
 
-	public HookDescriptorPluginAction(FreeMindMain frame, String xmlPluginFile,
+	public HookDescriptorPluginAction(FreeBranchMain frame, String xmlPluginFile,
 			Plugin pluginBase, PluginAction pluginAction) {
 		super(pluginBase, frame, xmlPluginFile);
 		this.pluginAction = pluginAction;

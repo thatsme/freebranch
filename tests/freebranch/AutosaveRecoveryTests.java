@@ -74,10 +74,10 @@ public class AutosaveRecoveryTests extends TestCase {
 
 	public void testAutoSaveWithoutOriginIsOfferedByName() throws Exception {
 		// written by FreeMind 1.0, which did not record the map file
-		file("FM_freemind.mm14249171641502849290.mm", 4000000L);
+		file("FM_freebranch.mm14249171641502849290.mm", 4000000L);
 		List found = AutosaveRecovery.findCandidates(mDir);
 		assertEquals(1, found.size());
-		assertEquals("freemind.mm",
+		assertEquals("freebranch.mm",
 				((AutosaveRecovery.Candidate) found.get(0)).name);
 	}
 

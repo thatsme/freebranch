@@ -25,7 +25,7 @@ import java.util.regex.Pattern;
 /**
  * macOS: the default shortcuts use Command where the other systems use
  * Control (Cmd+Z, Cmd+C, Cmd+Shift+P, ...). Only the defaults of
- * freemind.properties change: shortcuts the user set in the preferences
+ * freebranch.properties change: shortcuts the user set in the preferences
  * stay as they are.
  *
  * Kept with Control: shortcuts that would become a Command combination

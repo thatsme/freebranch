@@ -28,7 +28,7 @@ import java.util.HashMap;
 
 import javax.swing.ImageIcon;
 
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranchMain;
 import freebranch.main.MapEncryption;
 import freebranch.main.XMLParseException;
 import freebranch.modes.ControllerAdapter;
@@ -59,13 +59,13 @@ public class EncryptedBrowseNode extends BrowseNodeModel {
 
 	/**
 	 */
-	public EncryptedBrowseNode(FreeMindMain frame, ModeController modeController) {
+	public EncryptedBrowseNode(FreeBranchMain frame, ModeController modeController) {
 		this(null, frame, modeController);
 	}
 
 	/**
 	 */
-	public EncryptedBrowseNode(Object userObject, FreeMindMain frame,
+	public EncryptedBrowseNode(Object userObject, FreeBranchMain frame,
 			ModeController modeController) {
 		super(userObject, frame, modeController.getMap());
 		this.mModeController = modeController;

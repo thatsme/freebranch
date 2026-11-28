@@ -25,7 +25,7 @@ import java.awt.Color;
 import javax.swing.UIManager;
 
 /**
- * Default appearance of maps: either the classic FreeMind rendering or the
+ * Default appearance of maps: either the classic FreeBranch rendering or the
  * modern one (branch colors, tapered edges, filled root, theme-aware
  * colors). Only defaults are affected; colors and styles stored in a map
  * always win, and nothing here is written to map files.

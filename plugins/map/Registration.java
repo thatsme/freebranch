@@ -55,8 +55,8 @@ import freebranch.controller.MenuItemEnabledListener;
 import freebranch.controller.actions.generated.instance.PlaceNodeXmlAction;
 import freebranch.controller.actions.generated.instance.XmlAction;
 import freebranch.extensions.HookRegistration;
-import freebranch.main.FreeMind;
-import freebranch.main.FreeMindMain.VersionInformation;
+import freebranch.main.FreeBranch;
+import freebranch.main.FreeBranchMain.VersionInformation;
 import freebranch.main.Resources;
 import freebranch.main.Tools;
 import freebranch.main.Tools.IntHolder;
@@ -68,7 +68,7 @@ import freebranch.modes.mindmapmode.actions.NodeHookAction;
 import freebranch.modes.mindmapmode.actions.xml.ActionFactory;
 import freebranch.modes.mindmapmode.actions.xml.ActionPair;
 import freebranch.modes.mindmapmode.actions.xml.ActorXml;
-import freebranch.preferences.FreemindPropertyContributor;
+import freebranch.preferences.FreeBranchPropertyContributor;
 import freebranch.preferences.layout.OptionPanel;
 
 public class Registration implements HookRegistration, ActorXml,
@@ -202,7 +202,7 @@ public class Registration implements HookRegistration, ActorXml,
 	private IntHolder mCachePurgerSemaphore = new IntHolder(0);
 
 	private static final class MapDialogPropertyContributor implements
-			FreemindPropertyContributor {
+			FreeBranchPropertyContributor {
 
 		private final MindMapController modeController;
 
@@ -220,7 +220,7 @@ public class Registration implements HookRegistration, ActorXml,
 					"node_map_show_tooltip"));
 			controls.add(new DontShowNotificationProperty(
 					"resources_search_for_node_text_without_question.tooltip",
-					FreeMind.RESOURCES_SEARCH_FOR_NODE_TEXT_WITHOUT_QUESTION));
+					FreeBranch.RESOURCES_SEARCH_FOR_NODE_TEXT_WITHOUT_QUESTION));
 			return controls;
 		}
 	}
@@ -255,7 +255,7 @@ public class Registration implements HookRegistration, ActorXml,
 	 */
 	public TileImage getImageForTooltip(Coordinate pPosition, int pZoom,
 			String pTileSource) {
-		TileSource tileSource = FreeMindMapController.changeTileSource(
+		TileSource tileSource = FreeBranchMapController.changeTileSource(
 				pTileSource, null);
 		if (tileSource != null) {
 			mTileSource = tileSource;
@@ -368,9 +368,9 @@ public class Registration implements HookRegistration, ActorXml,
 			logger.info("Using osm tile loader");
 			loader = new OsmTileLoader(mMap);
 		}
-		VersionInformation freemindVersion = controller.getFrame()
-				.getFreemindVersion();
-		loader.headers.put("User-agent", "FreeBranch " + freemindVersion);
+		VersionInformation freebranchVersion = controller.getFrame()
+				.getFreeBranchVersion();
+		loader.headers.put("User-agent", "FreeBranch " + freebranchVersion);
 		return loader;
 	}
 
@@ -385,7 +385,7 @@ public class Registration implements HookRegistration, ActorXml,
 		String directory = Resources.getInstance().getProperty(
 				MapDialog.FILE_TILE_CACHE_DIRECTORY);
 		if (directory.startsWith("%/")) {
-			directory = Resources.getInstance().getFreemindDirectory()
+			directory = Resources.getInstance().getFreeBranchDirectory()
 					+ File.separator + directory.substring(2);
 		}
 		File cacheDir = new File(directory);

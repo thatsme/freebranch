@@ -27,7 +27,7 @@ import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.ListIterator;
 
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranchMain;
 import freebranch.main.HtmlTools;
 import freebranch.modes.MindMap;
 import freebranch.modes.NodeAdapter;
@@ -42,11 +42,11 @@ public class MindMapNodeModel extends NodeAdapter {
 	// Constructors
 	//
 
-	public MindMapNodeModel(FreeMindMain frame, MindMap map) {
+	public MindMapNodeModel(FreeBranchMain frame, MindMap map) {
 		this(null, frame, map);
 	}
 
-	public MindMapNodeModel(Object userObject, FreeMindMain frame, MindMap map) {
+	public MindMapNodeModel(Object userObject, FreeBranchMain frame, MindMap map) {
 		super(userObject, frame, map);
 		children = new LinkedList();
 		setEdge(new MindMapEdgeModel(this, getFrame()));

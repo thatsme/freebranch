@@ -41,7 +41,7 @@ import freebranch.modes.mindmapmode.MindMapController;
 import freebranch.modes.mindmapmode.actions.xml.ActionPair;
 import freebranch.modes.mindmapmode.actions.xml.ActorXml;
 
-public class RemoveArrowLinkAction extends FreemindAction implements ActorXml {
+public class RemoveArrowLinkAction extends FreeBranchAction implements ActorXml {
 
 	private MindMapArrowLinkModel mArrowLink;
 

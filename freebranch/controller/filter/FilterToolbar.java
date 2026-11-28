@@ -44,7 +44,7 @@ import javax.swing.JComboBox;
 import javax.swing.JLabel;
 
 import freebranch.controller.Controller;
-import freebranch.controller.FreeMindToolBar;
+import freebranch.controller.FreeBranchToolBar;
 import freebranch.controller.filter.condition.Condition;
 import freebranch.controller.filter.condition.NoFilteringCondition;
 import freebranch.controller.filter.condition.SelectedViewCondition;
@@ -52,7 +52,7 @@ import freebranch.main.Resources;
 import freebranch.modes.MindMap;
 import freebranch.modes.MindMapNode;
 
-class FilterToolbar extends FreeMindToolBar {
+class FilterToolbar extends FreeBranchToolBar {
 	private FilterController fc;
 	private FilterComposerDialog filterDialog = null;
 	private JComboBox activeFilterConditionComboBox;
@@ -202,9 +202,9 @@ class FilterToolbar extends FreeMindToolBar {
 			}
 		};
 		activeFilterConditionComboBox.setFocusable(false);
-		pathToFilterFile = c.getFrame().getFreemindDirectory() + File.separator
+		pathToFilterFile = c.getFrame().getFreeBranchDirectory() + File.separator
 				+ "auto."
-				+ FilterController.FREEMIND_FILTER_EXTENSION_WITHOUT_DOT;
+				+ FilterController.FREEBRANCH_FILTER_EXTENSION_WITHOUT_DOT;
 
 		btnEdit = add(new EditFilterAction());
 		add(btnEdit);

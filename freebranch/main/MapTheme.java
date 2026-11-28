@@ -48,7 +48,7 @@ public final class MapTheme {
 					0x22D3EE, 0xF472B6, 0xA3E635)
 			.root(0x1F2937, 0xFFFFFF, 0xE5E7EB, 0x111827);
 
-	/** FreeMind's original rendering. */
+	/** FreeBranch's original rendering. */
 	public static final MapTheme CLASSIC = new MapTheme("classic");
 
 	public static final MapTheme BOLD = new MapTheme("bold")
@@ -137,7 +137,7 @@ public final class MapTheme {
 		return mId;
 	}
 
-	/** False for the classic FreeMind rendering. */
+	/** False for the classic FreeBranch rendering. */
 	public boolean isModern() {
 		return this != CLASSIC;
 	}

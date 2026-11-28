@@ -25,10 +25,10 @@ package freebranch.modes.mindmapmode;
 
 import java.util.logging.Logger;
 
-import freebranch.controller.FreeMindPopupMenu;
+import freebranch.controller.FreeBranchPopupMenu;
 import freebranch.controller.StructuredMenuHolder;
 
-public class MindMapPopupMenu extends FreeMindPopupMenu {
+public class MindMapPopupMenu extends FreeBranchPopupMenu {
 
 	private static final String MINDMAPMODE_POPUP = "mindmapmode_popup/";
 

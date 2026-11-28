@@ -40,7 +40,7 @@ import javax.swing.JOptionPane;
 import javax.swing.filechooser.FileFilter;
 
 import freebranch.main.Tools;
-import freebranch.modes.FreeMindFileDialog;
+import freebranch.modes.FreeBranchFileDialog;
 import freebranch.modes.ModeController;
 import freebranch.view.mindmapview.MapView;
 
@@ -67,7 +67,7 @@ public class ExportHook extends ModeControllerHookAdapter {
 			String nameExtension, ModeController controller) {
 		Container component = controller.getFrame().getContentPane();
 		final ImageFilter filter = new ImageFilter(type, description);
-		FreeMindFileDialog chooser = null;
+		FreeBranchFileDialog chooser = null;
 		chooser = controller.getFileChooser(filter);
 		File mmFile = controller.getMap().getFile();
 		if (mmFile != null) {

@@ -24,7 +24,7 @@ import java.lang.reflect.Constructor;
 import java.util.HashMap;
 import java.util.Vector;
 
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranchMain;
 import freebranch.main.XMLElement;
 import freebranch.modes.ArrowLinkAdapter;
 import freebranch.modes.ArrowLinkTarget;
@@ -67,7 +67,7 @@ public class MindMapXMLElement extends XMLElementAdapter {
 				mIdToTarget);
 	}
 
-	protected NodeAdapter createNodeAdapter(FreeMindMain frame, String nodeClass) {
+	protected NodeAdapter createNodeAdapter(FreeBranchMain frame, String nodeClass) {
 		if (nodeClass == null) {
 			return new MindMapNodeModel(frame, getMap());
 		}
@@ -78,7 +78,7 @@ public class MindMapXMLElement extends XMLElementAdapter {
 			// constructed.
 			Class nodeJavaClass = Class.forName(nodeClass, true, loader);
 			Class[] constrArgs = new Class[] { Object.class,
-					FreeMindMain.class, MindMap.class };
+					FreeBranchMain.class, MindMap.class };
 			Object[] constrObjs = new Object[] { null, frame, getMap() };
 			Constructor constructor = nodeJavaClass.getConstructor(constrArgs);
 			NodeAdapter nodeImplementor = (NodeAdapter) constructor
@@ -93,22 +93,22 @@ public class MindMapXMLElement extends XMLElementAdapter {
 		}
 	}
 
-	protected EdgeAdapter createEdgeAdapter(NodeAdapter node, FreeMindMain frame) {
+	protected EdgeAdapter createEdgeAdapter(NodeAdapter node, FreeBranchMain frame) {
 		return new MindMapEdgeModel(node, frame);
 	}
 
 	protected CloudAdapter createCloudAdapter(NodeAdapter node,
-			FreeMindMain frame) {
+			FreeBranchMain frame) {
 		return new MindMapCloudModel(node, frame);
 	}
 
 	protected ArrowLinkAdapter createArrowLinkAdapter(NodeAdapter source,
-			NodeAdapter target, FreeMindMain frame) {
+			NodeAdapter target, FreeBranchMain frame) {
 		return new MindMapArrowLinkModel(source, target, frame);
 	}
 
 	protected ArrowLinkTarget createArrowLinkTarget(NodeAdapter source,
-			NodeAdapter target, FreeMindMain frame) {
+			NodeAdapter target, FreeBranchMain frame) {
 		return new ArrowLinkTarget(source, target, frame);
 	}
 	

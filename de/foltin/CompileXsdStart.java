@@ -47,10 +47,10 @@ import org.xml.sax.helpers.DefaultHandler;
  * 
  */
 public class CompileXsdStart extends DefaultHandler {
-	public static final String FREEMIND_PACKAGE = "freebranch.controller.actions.generated.instance";
+	public static final String FREEBRANCH_PACKAGE = "freebranch.controller.actions.generated.instance";
 	private static final String DESTINATION_DIR = "binding/src/"
-			+ FREEMIND_PACKAGE.replace('.', File.separatorChar);
-	private static final String FREEMIND_ACTIONS_XSD = "freemind_actions.xsd";
+			+ FREEBRANCH_PACKAGE.replace('.', File.separatorChar);
+	private static final String FREEBRANCH_ACTIONS_XSD = "freebranch_actions.xsd";
 	private static final String KEY_PACKAGE = "000_KEY_PACKAGE";
 	private static final String FILE_START = "010_start";
 	private static final String KEY_IMPORT_ARRAY_LIST = "020_import_array_list";
@@ -158,7 +158,7 @@ public class CompileXsdStart extends DefaultHandler {
 
 	public static void main(String[] args) throws Exception {
 		CompileXsdStart cXS = new CompileXsdStart(new BufferedInputStream(
-				new FileInputStream(FREEMIND_ACTIONS_XSD)));
+				new FileInputStream(FREEBRANCH_ACTIONS_XSD)));
 		cXS.generate();
 		cXS.print();
 	}
@@ -464,7 +464,7 @@ public class CompileXsdStart extends DefaultHandler {
 			if (mIsSingle) {
 				mBindingXml
 						.append("      <structure usage=\"optional\" map-as=\""
-								+ FREEMIND_PACKAGE + "." + name + "\"/>\n");
+								+ FREEBRANCH_PACKAGE + "." + name + "\"/>\n");
 				return;
 			}
 			// do multiple choices.
@@ -479,7 +479,7 @@ public class CompileXsdStart extends DefaultHandler {
 							+ "  }\n\n");
 			mBindingXml.append("    <structure field=\"" + memberName
 					+ "\" usage=\"" + "optional" + "\" map-as=\""
-					+ FREEMIND_PACKAGE + "." + name + "\"/>\n");
+					+ FREEBRANCH_PACKAGE + "." + name + "\"/>\n");
 		}
 
 	}
@@ -557,7 +557,7 @@ public class CompileXsdStart extends DefaultHandler {
 				if (isRef) {
 					mBindingXml.append("      <structure field=\"" + memberName
 							+ "\" usage=\"" + optReq + "\" map-as=\""
-							+ FREEMIND_PACKAGE + "." + type + "\"/>\n");
+							+ FREEBRANCH_PACKAGE + "." + type + "\"/>\n");
 				} else {
 					mBindingXml.append("      <value name=\"" + rawName
 							+ "\" field=\"" + memberName + "\" usage=\""
@@ -593,7 +593,7 @@ public class CompileXsdStart extends DefaultHandler {
 				addArrayListImport();
 				mBindingXml.append("    <collection field=\"" + memberName
 						+ "List\">\n" + "      <structure map-as=\""
-						+ FREEMIND_PACKAGE + "." + name + "\"/>\n"
+						+ FREEBRANCH_PACKAGE + "." + name + "\"/>\n"
 						+ "    </collection>\n");
 			}
 		}
@@ -622,7 +622,7 @@ public class CompileXsdStart extends DefaultHandler {
 			if (getClassName() == null) {
 				mRawName = startClass(arg1);
 				// make binding:
-				mBindingXml.append("  <mapping class='" + FREEMIND_PACKAGE
+				mBindingXml.append("  <mapping class='" + FREEBRANCH_PACKAGE
 						+ "." + mClassName + "' type-name='" + mRawName
 						+ "_type' abstract='true'>\n");
 				mIsClassDefinedHere = true;
@@ -643,7 +643,7 @@ public class CompileXsdStart extends DefaultHandler {
 			HashMap/* <String, String> */class1 = createClass(name);
 			mClassName = name;
 			class1.put(FILE_START, "/* " + name + "...*/\n");
-			class1.put(KEY_PACKAGE, "package " + FREEMIND_PACKAGE + ";\n");
+			class1.put(KEY_PACKAGE, "package " + FREEBRANCH_PACKAGE + ";\n");
 			class1.put(KEY_CLASS_START, "public class " + name);
 			mKeyOrder.add(KEY_CLASS_START2);
 			class1.put(KEY_CLASS_START2, " {\n");
@@ -662,7 +662,7 @@ public class CompileXsdStart extends DefaultHandler {
 			if (mIsClassDefinedHere) {
 				String extendString = "";
 				if (getExtendsClassName() != null) {
-					extendString = " extends=\"" + FREEMIND_PACKAGE + "."
+					extendString = " extends=\"" + FREEBRANCH_PACKAGE + "."
 							+ getExtendsClassName() + "\"";
 				}
 				if (mMixed) {
@@ -671,7 +671,7 @@ public class CompileXsdStart extends DefaultHandler {
 				}
 				mBindingXml.append("  </mapping>\n" + "  <mapping name=\""
 						+ mRawName + "\"" + extendString + " class=\""
-						+ FREEMIND_PACKAGE + "." + mClassName
+						+ FREEBRANCH_PACKAGE + "." + mClassName
 						+ "\"><structure map-as=\"" + mRawName
 						+ "_type\"/></mapping>\n" + "\n");
 			}

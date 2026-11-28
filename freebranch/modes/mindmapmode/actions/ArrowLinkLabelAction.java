@@ -34,7 +34,7 @@ import freebranch.modes.mindmapmode.actions.xml.ActorXml;
  * a connector (arrow link). Undoable, and exchanged in shared maps like
  * every action.
  */
-public class ArrowLinkLabelAction extends FreemindAction implements ActorXml {
+public class ArrowLinkLabelAction extends FreeBranchAction implements ActorXml {
 
 	private final MindMapController mController;
 	private final MindMapArrowLink mArrowLink;

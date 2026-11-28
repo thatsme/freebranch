@@ -38,7 +38,7 @@
 		encoding="UTF-8" omit-xml-declaration="no" />
 	<xsl:strip-space elements="*" />
 
-	<!-- fc, 16.2.2009: The following parameter is set by freemind. -->
+	<!-- fc, 16.2.2009: The following parameter is set by freebranch. -->
 	<xsl:param name="date">
 		02.2009
 	</xsl:param>
@@ -310,7 +310,7 @@
 		</xsl:for-each>
 	</xsl:template>
 
-	<!-- "Name: value" (formatted value and totals when exported by FreeMind) -->
+	<!-- "Name: value" (formatted value and totals when exported by FreeBranch) -->
 	<xsl:template name="property-line">
 		<xsl:value-of select="@NAME"/>
 		<xsl:text>: </xsl:text>

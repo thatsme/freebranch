@@ -29,7 +29,7 @@ import freebranch.controller.LastOpenedList;
  * @author foltin
  * @date 27.08.2013
  */
-public class LastOpenedTests extends FreeMindTestBase {
+public class LastOpenedTests extends FreeBranchTestBase {
 	public void testStrangeCharsInList() throws Exception {
 		LastOpenedList list = new LastOpenedList(new Controller(getFrame()), null);
 		String name = "test.mm";

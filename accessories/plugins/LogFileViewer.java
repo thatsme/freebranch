@@ -51,7 +51,7 @@ import freebranch.controller.MenuItemSelectedListener;
 import freebranch.controller.StructuredMenuHolder;
 import freebranch.controller.actions.generated.instance.LogFileViewerConfigurationStorage;
 import freebranch.extensions.HookRegistration;
-import freebranch.main.FreeMind;
+import freebranch.main.FreeBranch;
 import freebranch.main.LogFileLogHandler;
 import freebranch.main.LogFileLogHandler.LogReceiver;
 import freebranch.main.Tools;
@@ -228,9 +228,9 @@ public class LogFileViewer extends MindMapHookAdapter implements
 		mSimpleFormatter = new SimpleFormatter();
 		// retrieve content
 		final String pathname = getMindMapController().getFrame()
-				.getFreemindDirectory()
+				.getFreeBranchDirectory()
 				+ File.separator
-				+ FreeMind.LOG_FILE_NAME + ".0";
+				+ FreeBranch.LOG_FILE_NAME + ".0";
 		String logFileContents = Tools.getFile(new File(pathname));
 		// done.
 		getMindMapController().getController().getMapModuleManager()

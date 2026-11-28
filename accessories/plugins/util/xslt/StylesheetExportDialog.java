@@ -55,14 +55,14 @@ import javax.swing.JTextField;
 import javax.swing.UIManager;
 import javax.swing.filechooser.FileNameExtensionFilter;
 
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranchMain;
 import freebranch.main.Tools;
 import freebranch.modes.MindMap;
 import freebranch.modes.ModeController;
 
 /**
  * File > Export > Using XSLT: choose a stylesheet (your own, from the
- * stylesheets folder in FreeMind's user folder, or a built-in one) and the
+ * stylesheets folder in FreeBranch's user folder, or a built-in one) and the
  * file to write. "Copy to edit" puts a copy of a built-in stylesheet into
  * your folder to change it.
  */
@@ -97,7 +97,7 @@ public class StylesheetExportDialog extends JDialog {
 	}
 
 	private final ModeController mController;
-	private final FreeMindMain mFrame;
+	private final FreeBranchMain mFrame;
 	private final MindMap mMap;
 	private final File mFolder;
 	private final JComboBox<Entry> mStylesheets = new JComboBox<>();
@@ -269,7 +269,7 @@ public class StylesheetExportDialog extends JDialog {
 	 * The stylesheet a map names (map setting "report"): from the user's
 	 * stylesheets folder, else built-in, else next to the map; or null.
 	 */
-	public static Entry resolve(String name, File mapFile, FreeMindMain frame) {
+	public static Entry resolve(String name, File mapFile, FreeBranchMain frame) {
 		File own = new File(userFolder(frame), name);
 		try {
 			if (own.isFile()) {
@@ -295,14 +295,14 @@ public class StylesheetExportDialog extends JDialog {
 	}
 
 	/** The folder for the user's stylesheets (created when missing). */
-	public static File userFolder(FreeMindMain frame) {
-		File folder = new File(frame.getFreemindDirectory(), "stylesheets");
+	public static File userFolder(FreeBranchMain frame) {
+		File folder = new File(frame.getFreeBranchDirectory(), "stylesheets");
 		folder.mkdirs();
 		return folder;
 	}
 
 	/** The user's stylesheets first, then the built-in ones. */
-	static List<Entry> entries(File folder, FreeMindMain frame) {
+	static List<Entry> entries(File folder, FreeBranchMain frame) {
 		List<Entry> list = new ArrayList<>();
 		File[] own = folder.listFiles((dir, name) -> name.toLowerCase(
 				Locale.ROOT).endsWith(".xsl")
@@ -455,7 +455,7 @@ public class StylesheetExportDialog extends JDialog {
 	}
 
 	private void browseStylesheet() {
-		freebranch.modes.FreeMindFileDialog chooser = mController
+		freebranch.modes.FreeBranchFileDialog chooser = mController
 				.getFileChooser(new freebranch.main.ExampleFileFilter(
 						new String[] { "xsl", "xslt" }, "XSLT"));
 		chooser.setCurrentDirectory(mFolder);
@@ -477,7 +477,7 @@ public class StylesheetExportDialog extends JDialog {
 
 	private void browseTarget() {
 		File current = target();
-		freebranch.modes.FreeMindFileDialog chooser = mController
+		freebranch.modes.FreeBranchFileDialog chooser = mController
 				.getFileChooser(null);
 		if (current.getParentFile() != null) {
 			chooser.setCurrentDirectory(current.getParentFile());

@@ -22,7 +22,7 @@ package freebranch.modes;
 
 import java.awt.Point;
 
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranchMain;
 import freebranch.main.Tools;
 import freebranch.main.XMLElement;
 
@@ -42,7 +42,7 @@ public abstract class ArrowLinkAdapter extends LinkAdapter implements
 	protected boolean showControlPointsFlag;
 
 	public ArrowLinkAdapter(MindMapNode source, MindMapNode target,
-			FreeMindMain frame) {
+			FreeBranchMain frame) {
 		super(source, target, frame);
 		startArrow = "None";
 		endArrow = "Default";

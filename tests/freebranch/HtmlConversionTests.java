@@ -33,7 +33,7 @@ import freebranch.modes.mindmapmode.MindMapNodeModel;
  * @author foltin
  * 
  */
-public class HtmlConversionTests extends FreeMindTestBase {
+public class HtmlConversionTests extends FreeBranchTestBase {
 
 	public void testSetHtml() throws Exception {
 		MindMapNodeModel node = new MindMapNodeModel(getFrame(),

@@ -33,10 +33,10 @@ import freebranch.modes.mindmapmode.MindMapController;
 
 /**
  * Plugin registration. For automatic tests, system properties start a
- * session without dialogs: freemind.lan.share=password (share the first
- * map) and freemind.lan.join=password (join the first share found, or the
- * address in freemind.lan.address, e.g. 127.0.0.1:47701). For an encrypted
- * map, freemind.lan.mappassword is its password (the host unlocks the map
+ * session without dialogs: freebranch.lan.share=password (share the first
+ * map) and freebranch.lan.join=password (join the first share found, or the
+ * address in freebranch.lan.address, e.g. 127.0.0.1:47701). For an encrypted
+ * map, freebranch.lan.mappassword is its password (the host unlocks the map
  * with it first).
  */
 public class LanRegistration implements HookRegistration {
@@ -53,8 +53,8 @@ public class LanRegistration implements HookRegistration {
 			if (sAutoStarted) {
 				return;
 			}
-			if (System.getProperty("freemind.lan.share") == null
-					&& System.getProperty("freemind.lan.join") == null) {
+			if (System.getProperty("freebranch.lan.share") == null
+					&& System.getProperty("freebranch.lan.join") == null) {
 				return;
 			}
 			sAutoStarted = true;
@@ -65,12 +65,12 @@ public class LanRegistration implements HookRegistration {
 	}
 
 	/**
-	 * Tests: freemind.lan.edit=text adds a child with that text to the root
+	 * Tests: freebranch.lan.edit=text adds a child with that text to the root
 	 * of the shared map, a few seconds after the session started (the same
 	 * path as an edit by hand).
 	 */
 	private void autoEdit() {
-		final String text = System.getProperty("freemind.lan.edit");
+		final String text = System.getProperty("freebranch.lan.edit");
 		if (text == null) {
 			return;
 		}
@@ -90,7 +90,7 @@ public class LanRegistration implements HookRegistration {
 		autoEdit();
 		MindMapController mc = (MindMapController) mController.getController()
 				.getModeController();
-		String share = System.getProperty("freemind.lan.share");
+		String share = System.getProperty("freebranch.lan.share");
 		if (share != null) {
 			try {
 				if (mapPassword() != null) {
@@ -105,8 +105,8 @@ public class LanRegistration implements HookRegistration {
 			}
 			return;
 		}
-		final String password = System.getProperty("freemind.lan.join");
-		String address = System.getProperty("freemind.lan.address");
+		final String password = System.getProperty("freebranch.lan.join");
+		String address = System.getProperty("freebranch.lan.address");
 		if (address != null) {
 			Thread.ofVirtual().start(() -> {
 				try {
@@ -142,7 +142,7 @@ public class LanRegistration implements HookRegistration {
 
 	/** Tests: the password of an encrypted map, or null. */
 	private static char[] mapPassword() {
-		String pw = System.getProperty("freemind.lan.mappassword");
+		String pw = System.getProperty("freebranch.lan.mappassword");
 		return pw == null ? null : pw.toCharArray();
 	}
 

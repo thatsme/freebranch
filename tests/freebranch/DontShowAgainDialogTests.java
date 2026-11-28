@@ -32,7 +32,7 @@ import freebranch.common.TextTranslator;
  * @author foltin
  * 
  */
-public class DontShowAgainDialogTests extends FreeMindTestBase {
+public class DontShowAgainDialogTests extends FreeBranchTestBase {
 	public void testDialog() throws Exception {
 		int showResult;
 		JFrame frame = new JFrame();

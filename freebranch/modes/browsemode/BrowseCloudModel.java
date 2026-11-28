@@ -20,14 +20,14 @@
 
 package freebranch.modes.browsemode;
 
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranchMain;
 import freebranch.main.XMLElement;
 import freebranch.modes.CloudAdapter;
 import freebranch.modes.MindMapNode;
 
 public class BrowseCloudModel extends CloudAdapter {
 
-	public BrowseCloudModel(MindMapNode node, FreeMindMain frame) {
+	public BrowseCloudModel(MindMapNode node, FreeBranchMain frame) {
 		super(node, frame);
 	}
 

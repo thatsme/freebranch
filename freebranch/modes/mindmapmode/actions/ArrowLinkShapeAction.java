@@ -33,7 +33,7 @@ import freebranch.modes.mindmapmode.actions.xml.ActorXml;
  * points, which are dragged as for the curve. Undoable, and exchanged in
  * shared maps like every action.
  */
-public class ArrowLinkShapeAction extends FreemindAction implements ActorXml {
+public class ArrowLinkShapeAction extends FreeBranchAction implements ActorXml {
 
 	private final MindMapController mController;
 	private final MindMapArrowLink mArrowLink;

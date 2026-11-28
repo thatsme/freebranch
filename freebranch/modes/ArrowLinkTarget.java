@@ -20,7 +20,7 @@
 
 package freebranch.modes;
 
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranchMain;
 import freebranch.main.XMLElement;
 import freebranch.modes.mindmapmode.MindMapArrowLinkModel;
 import freebranch.view.mindmapview.MapView;
@@ -41,7 +41,7 @@ public class ArrowLinkTarget extends ArrowLinkAdapter {
 	 * @param pFrame
 	 */
 	public ArrowLinkTarget(MindMapNode pSource, MindMapNode pTarget,
-			FreeMindMain pFrame) {
+			FreeBranchMain pFrame) {
 		super(pSource, pTarget, pFrame);
 	}
 

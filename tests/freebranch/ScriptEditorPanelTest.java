@@ -39,7 +39,7 @@ import plugins.script.ScriptingEngine.ErrorHandler;
  * @author foltin
  * 
  */
-public class ScriptEditorPanelTest extends FreeMindTestBase {
+public class ScriptEditorPanelTest extends FreeBranchTestBase {
 
 	private static final class TestScriptModel implements ScriptModel {
 		String[] scripts = {
@@ -113,7 +113,7 @@ public class ScriptEditorPanelTest extends FreeMindTestBase {
 
 	public void _testPanel() {
 		ScriptEditorPanel scriptEditor = new ScriptEditorPanel(
-				new TestScriptModel(), new FreeMindMainMock(), true);
+				new TestScriptModel(), new FreeBranchMainMock(), true);
 		scriptEditor.setVisible(true);
 	}
 

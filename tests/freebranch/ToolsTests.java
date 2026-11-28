@@ -32,7 +32,7 @@ import java.util.Iterator;
 import java.util.Properties;
 import java.util.Vector;
 
-import freebranch.main.FreeMindSecurityManager;
+import freebranch.main.FreeBranchSecurityManager;
 import freebranch.main.HtmlTools;
 import freebranch.main.Tools;
 import freebranch.modes.mindmapmode.MindMapMapModel;
@@ -41,7 +41,7 @@ import freebranch.modes.mindmapmode.MindMapMapModel;
  * @author foltin
  * @date 30.06.2011
  */
-public class ToolsTests extends FreeMindTestBase {
+public class ToolsTests extends FreeBranchTestBase {
 
 	/**
 	 * 
@@ -59,7 +59,7 @@ public class ToolsTests extends FreeMindTestBase {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see tests.freebranch.FreeMindTestBase#setUp()
+	 * @see tests.freebranch.FreeBranchTestBase#setUp()
 	 */
 	protected void setUp() throws Exception {
 		super.setUp();
@@ -97,7 +97,7 @@ public class ToolsTests extends FreeMindTestBase {
 				+ "</richcontent>"
 				+ "</node>" + "</node>" + "</map>";
 		Reader updateReader = Tools.getUpdateReader(new StringReader(input),
-				MindMapMapModel.FREEMIND_VERSION_UPDATER_XSLT, mFreeMindMain);
+				MindMapMapModel.FREEBRANCH_VERSION_UPDATER_XSLT, mFreeBranchMain);
 		String result = Tools.getFile(updateReader);
 		result = HtmlTools.unicodeToHTMLUnicodeEntity(result, true);
 		System.out.println(result);
@@ -220,10 +220,10 @@ public class ToolsTests extends FreeMindTestBase {
 			IOException {
 		/**
 		 * Due to a java bug (in version 7 update 4), setting a security manager
-		 * (this is normally done in FreeMind) breaks the update. This is tested
+		 * (this is normally done in FreeBranch) breaks the update. This is tested
 		 * here.
 		 */
-		System.setSecurityManager(new FreeMindSecurityManager());
+		System.setSecurityManager(new FreeBranchSecurityManager());
 		doUpdate();
 	}
 
@@ -233,7 +233,7 @@ public class ToolsTests extends FreeMindTestBase {
 				+ "<node CREATED=\"1337970913625\" ID=\"ID_1753131052\" MODIFIED=\"1337970913625\" TEXT=\"Neue Mindmap\"/>"
 				+ "</map>";
 		Reader updateReader = Tools.getUpdateReader(new StringReader(input),
-				MindMapMapModel.FREEMIND_VERSION_UPDATER_XSLT, getFrame());
+				MindMapMapModel.FREEBRANCH_VERSION_UPDATER_XSLT, getFrame());
 		String output = Tools.getFile(updateReader);
 		assertEquals("Correct output",
 				"<?xml version=\"1.0\" encoding=\"UTF-8\"?>" + input,
@@ -295,7 +295,7 @@ public class ToolsTests extends FreeMindTestBase {
 	}
 
 	public void testKeyDocumentationPathConversion() throws Exception {
-		String file = "c:\\home\\java\\freemind\\0_9_0\\bin\\dist\\doc/FM_Key_Mappings_Quick_Guide.pdf";
+		String file = "c:\\home\\java\\freebranch\\0_9_0\\bin\\dist\\doc/FM_Key_Mappings_Quick_Guide.pdf";
 		System.out.println(Tools.urlToFile(Tools.fileToUrl(new File(file))));
 	}
 	

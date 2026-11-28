@@ -37,7 +37,7 @@ import freebranch.controller.actions.generated.instance.CompoundAction;
 import freebranch.controller.actions.generated.instance.CutNodeAction;
 import freebranch.controller.actions.generated.instance.UndoPasteNodeAction;
 import freebranch.controller.actions.generated.instance.XmlAction;
-import freebranch.main.FreeMind;
+import freebranch.main.FreeBranch;
 import freebranch.modes.MindMapNode;
 import freebranch.modes.mindmapmode.MindMapController;
 import freebranch.modes.mindmapmode.actions.PasteAction.NodeCoordinate;
@@ -75,7 +75,7 @@ public class CutAction extends AbstractAction implements ActorXml {
 				"really_cut_node", "confirmation", mMindMapController,
 				new OptionalDontShowMeAgainDialog.StandardPropertyHandler(
 						mMindMapController.getController(),
-						FreeMind.RESOURCES_CUT_NODES_WITHOUT_QUESTION),
+						FreeBranch.RESOURCES_CUT_NODES_WITHOUT_QUESTION),
 				OptionalDontShowMeAgainDialog.ONLY_OK_SELECTION_IS_STORED)
 				.show().getResult();
 		if (showResult != JOptionPane.OK_OPTION) {

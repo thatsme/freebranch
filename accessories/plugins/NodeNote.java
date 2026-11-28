@@ -23,7 +23,7 @@ import java.awt.KeyboardFocusManager;
 
 import javax.swing.JSplitPane;
 
-import freebranch.main.FreeMind;
+import freebranch.main.FreeBranch;
 import freebranch.modes.mindmapmode.hooks.MindMapNodeHookAdapter;
 
 /**
@@ -77,7 +77,7 @@ public class NodeNote extends MindMapNodeHookAdapter {
 				// splitPane.setLastDividerLocation(currentLoc);
 				registration.hideNotesPanel();
 				getMindMapController().getFrame().setProperty(
-						FreeMind.RESOURCES_USE_SPLIT_PANE, "false");
+						FreeBranch.RESOURCES_USE_SPLIT_PANE, "false");
 			}
 
 		}
@@ -97,7 +97,7 @@ public class NodeNote extends MindMapNodeHookAdapter {
 			registration.showNotesPanel();
 			splitPane = registration.getSplitPane();
 			getMindMapController().getFrame().setProperty(
-					FreeMind.RESOURCES_USE_SPLIT_PANE, "true");
+					FreeBranch.RESOURCES_USE_SPLIT_PANE, "true");
 		}
 		return splitPane;
 	}

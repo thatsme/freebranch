@@ -29,10 +29,10 @@ import java.util.Iterator;
 import java.util.Set;
 
 import freebranch.controller.Controller;
-import freebranch.main.FreeMind;
+import freebranch.main.FreeBranch;
 import freebranch.modes.ControllerAdapter;
 import freebranch.modes.mindmapmode.actions.MindMapActions.MouseWheelEventHandler;
-import freebranch.preferences.FreemindPropertyListener;
+import freebranch.preferences.FreeBranchPropertyListener;
 import freebranch.view.mindmapview.MapView;
 
 /**
@@ -59,17 +59,17 @@ public class MindMapMouseWheelEventHandler implements MouseWheelListener {
 			logger = freebranch.main.Resources.getInstance().getLogger(
 					this.getClass().getName());
 		}
-		Controller.addPropertyChangeListener(new FreemindPropertyListener() {
+		Controller.addPropertyChangeListener(new FreeBranchPropertyListener() {
 
 			public void propertyChanged(String propertyName, String newValue,
 					String oldValue) {
-				if (propertyName.equals(FreeMind.RESOURCES_WHEEL_VELOCITY)) {
+				if (propertyName.equals(FreeBranch.RESOURCES_WHEEL_VELOCITY)) {
 					SCROLL_SKIPS = Integer.parseInt(newValue);
 				}
 			}
 		});
 		SCROLL_SKIPS = controller.getFrame().getIntProperty(
-				FreeMind.RESOURCES_WHEEL_VELOCITY, 8);
+				FreeBranch.RESOURCES_WHEEL_VELOCITY, 8);
 		logger.info("Setting SCROLL_SKIPS to " + SCROLL_SKIPS);
 	}
 

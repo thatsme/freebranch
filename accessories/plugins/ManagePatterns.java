@@ -27,7 +27,7 @@ import javax.swing.JOptionPane;
 
 import accessories.plugins.dialogs.ChooseFormatPopupDialog;
 import accessories.plugins.dialogs.ManagePatternsPopupDialog;
-import freebranch.main.FreeMind;
+import freebranch.main.FreeBranch;
 import freebranch.modes.StylePatternFactory;
 import freebranch.modes.mindmapmode.hooks.MindMapHookAdapter;
 
@@ -45,7 +45,7 @@ public class ManagePatterns extends MindMapHookAdapter {
 	public void startupMapHook() {
 		super.startupMapHook();
 		// start dialog:
-		FreeMind frame = (FreeMind) getController().getFrame();
+		FreeBranch frame = (FreeBranch) getController().getFrame();
 		ManagePatternsPopupDialog formatDialog = new ManagePatternsPopupDialog(
 				frame.getJFrame(), getMindMapController());
 		// formatDialog.pack();
@@ -61,7 +61,7 @@ public class ManagePatterns extends MindMapHookAdapter {
 				getMindMapController().loadPatterns(
 						getMindMapController().getPatternReader());
 				// TODO: seems to be a bad hack:
-				getMindMapController().getFrame().getFreeMindMenuBar()
+				getMindMapController().getFrame().getFreeBranchMenuBar()
 						.updateMenus(getMindMapController());
 			} catch (Exception e) {
 				JOptionPane.showMessageDialog(null, e.getLocalizedMessage());

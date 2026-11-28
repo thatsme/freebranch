@@ -43,15 +43,15 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import freebranch.controller.Controller;
-import freebranch.main.FreeMindCommon;
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranchCommon;
+import freebranch.main.FreeBranchMain;
 import freebranch.main.Resources;
 import freebranch.modes.MindMap;
 import freebranch.modes.ModeController;
 
 /**
  * Offers, at startup, to restore maps from automatic saves that a previous
- * session left behind (FreeMind deletes them on a normal exit, so leftovers
+ * session left behind (FreeBranch deletes them on a normal exit, so leftovers
  * mean it crashed or was killed). For each map only the newest automatic
  * save counts, and only if it is newer than the map file itself.
  */
@@ -79,7 +79,7 @@ public final class AutosaveRecovery {
 	}
 
 	/** Called once the main window is shown. */
-	public static void offer(FreeMindMain frame) {
+	public static void offer(FreeBranchMain frame) {
 		File dir = MindMapMapModel.automaticSaveDirectory(frame);
 		if (dir == null) {
 			return;
@@ -102,7 +102,7 @@ public final class AutosaveRecovery {
 			File f = files[i];
 			String fileName = f.getName();
 			if (!f.isFile() || !fileName.startsWith("FM_")
-					|| !fileName.endsWith(FreeMindCommon.FREEMIND_FILE_EXTENSION)) {
+					|| !fileName.endsWith(FreeBranchCommon.FREEBRANCH_FILE_EXTENSION)) {
 				continue;
 			}
 			File original = readOrigin(f);
@@ -162,7 +162,7 @@ public final class AutosaveRecovery {
 
 	/** "FM_My map.mm12345.mm" becomes "My map.mm". */
 	public static String guessName(String fileName) {
-		String ext = FreeMindCommon.FREEMIND_FILE_EXTENSION;
+		String ext = FreeBranchCommon.FREEBRANCH_FILE_EXTENSION;
 		String name = fileName.substring(3, fileName.length() - ext.length());
 		name = name.replaceAll("\\d+$", "");
 		return name.length() == 0 ? fileName : name;
@@ -176,7 +176,7 @@ public final class AutosaveRecovery {
 		}
 	}
 
-	private static void showDialog(final FreeMindMain frame, final List candidates) {
+	private static void showDialog(final FreeBranchMain frame, final List candidates) {
 		final JDialog dialog = new JDialog(frame.getJFrame(),
 				frame.getResourceString("recovery_title"), true);
 		JPanel content = new JPanel(new BorderLayout(0, 12));
@@ -236,7 +236,7 @@ public final class AutosaveRecovery {
 	}
 
 	/** Opens the newest automatic save as the original map. */
-	private static void restore(FreeMindMain frame, Candidate c) {
+	private static void restore(FreeBranchMain frame, Candidate c) {
 		Controller controller = frame.getController();
 		try {
 			ModeController current = controller.getModeController();

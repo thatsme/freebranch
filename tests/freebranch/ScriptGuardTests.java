@@ -126,7 +126,7 @@ public class ScriptGuardTests extends TestCase {
 	}
 
 	public void testOnlyUnknownScriptsNeedConfirmation() {
-		FreeMindMainMock frame = new FreeMindMainMock();
+		FreeBranchMainMock frame = new FreeBranchMainMock();
 		frame.getProperties().setProperty(ScriptTrust.PROPERTY,
 				ScriptTrust.fingerprint("known()"));
 		assertTrue(ScriptTrust.isTrusted(frame, "known()"));

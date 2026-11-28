@@ -80,13 +80,13 @@ import freebranch.controller.StructuredMenuHolder;
 import freebranch.controller.actions.generated.instance.MindmapLastStateStorage;
 import freebranch.controller.actions.generated.instance.NodeListMember;
 import freebranch.extensions.PermanentNodeHook;
-import freebranch.main.FreeMindCommon;
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranchCommon;
+import freebranch.main.FreeBranchMain;
 import freebranch.main.Resources;
 import freebranch.main.Tools;
 import freebranch.main.XMLElement;
 import freebranch.main.XMLParseException;
-import freebranch.modes.FreeMindFileDialog.DirectoryResultListener;
+import freebranch.modes.FreeBranchFileDialog.DirectoryResultListener;
 import freebranch.modes.attributes.AttributeController;
 import freebranch.modes.common.listeners.MindMapMouseWheelEventHandler;
 import freebranch.view.MapModule;
@@ -450,7 +450,7 @@ public abstract class ControllerAdapter implements ModeController,
 			final MapAdapter model) {
 		// restore zoom, etc.
 		String lastStateMapXml = getFrame().getProperty(
-				FreeMindCommon.MINDMAP_LAST_STATE_MAP_STORAGE);
+				FreeBranchCommon.MINDMAP_LAST_STATE_MAP_STORAGE);
 		LastStateStorageManagement management = new LastStateStorageManagement(
 				lastStateMapXml);
 		MindmapLastStateStorage store = management.getStorage(model
@@ -571,7 +571,7 @@ public abstract class ControllerAdapter implements ModeController,
 			String extension = Tools.getExtension(absolute.toString());
 			if ((extension != null)
 					&& extension
-							.equals(freebranch.main.FreeMindCommon.FREEMIND_FILE_EXTENSION_WITHOUT_DOT)) { // ----
+							.equals(freebranch.main.FreeBranchCommon.FREEBRANCH_FILE_EXTENSION_WITHOUT_DOT)) { // ----
 																											// Open
 																											// Mind
 																											// Map
@@ -828,7 +828,7 @@ public abstract class ControllerAdapter implements ModeController,
 	//
 
 	public void open() {
-		FreeMindFileDialog chooser = getFileChooser();
+		FreeBranchFileDialog chooser = getFileChooser();
 		// fc, 24.4.2008: multi selection has problems as setTitle in Controller
 		// doesn't works
 		// chooser.setMultiSelectionEnabled(true);
@@ -858,7 +858,7 @@ public abstract class ControllerAdapter implements ModeController,
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * freebranch.modes.FreeMindFileDialog.DirectoryResultListener#setChosenDirectory
+	 * freebranch.modes.FreeBranchFileDialog.DirectoryResultListener#setChosenDirectory
 	 * (java.io.File)
 	 */
 	public void setChosenDirectory(File pDir) {
@@ -868,16 +868,16 @@ public abstract class ControllerAdapter implements ModeController,
 	/**
 	 * Creates a file chooser with the last selected directory as default.
 	 */
-	public FreeMindFileDialog getFileChooser(FileFilter filter) {
-		FreeMindFileDialog chooser;
+	public FreeBranchFileDialog getFileChooser(FileFilter filter) {
+		FreeBranchFileDialog chooser;
 		if (!"false".equals(getFrame().getProperty("native_file_dialog"))) {
 			// the system's own Open/Save dialogs (Windows, macOS, Linux)
-			chooser = new FreeMindSystemFileDialog();
+			chooser = new FreeBranchSystemFileDialog();
 		} else if (!Tools.isMacOsX()) {
-			chooser = new FreeMindJFileDialog();
+			chooser = new FreeBranchJFileDialog();
 		} else {
 			// only for mac
-			chooser = new FreeMindAwtFileDialog();
+			chooser = new FreeBranchAwtFileDialog();
 		}
 		chooser.registerDirectoryResultListener(this);
 		File parentFile = getMapsParentFile();
@@ -894,7 +894,7 @@ public abstract class ControllerAdapter implements ModeController,
 		return chooser;
 	}
 
-	public FreeMindFileDialog getFileChooser() {
+	public FreeBranchFileDialog getFileChooser() {
 		return getFileChooser(getFileFilter());
 	}
 
@@ -928,10 +928,10 @@ public abstract class ControllerAdapter implements ModeController,
 	 */
 	public boolean saveAs() {
 		File f;
-		FreeMindFileDialog chooser = getFileChooser();
+		FreeBranchFileDialog chooser = getFileChooser();
 		if (getMapsParentFile() == null) {
 			chooser.setSelectedFile(new File(getFileNameProposal()
-					+ freebranch.main.FreeMindCommon.FREEMIND_FILE_EXTENSION));
+					+ freebranch.main.FreeBranchCommon.FREEBRANCH_FILE_EXTENSION));
 		}
 		chooser.setDialogTitle(getText("save_as"));
 		boolean repeatSaveAsQuestion;
@@ -947,9 +947,9 @@ public abstract class ControllerAdapter implements ModeController,
 			lastCurrentDir = f.getParentFile();
 			// Force the extension to be .mm
 			String ext = Tools.getExtension(f.getName());
-			if (!ext.equals(freebranch.main.FreeMindCommon.FREEMIND_FILE_EXTENSION_WITHOUT_DOT)) {
+			if (!ext.equals(freebranch.main.FreeBranchCommon.FREEBRANCH_FILE_EXTENSION_WITHOUT_DOT)) {
 				f = new File(f.getParent(), f.getName()
-						+ freebranch.main.FreeMindCommon.FREEMIND_FILE_EXTENSION);
+						+ freebranch.main.FreeBranchCommon.FREEBRANCH_FILE_EXTENSION);
 			}
 
 			if (f.exists()) { // If file exists, ask before overwriting.
@@ -1030,7 +1030,7 @@ public abstract class ControllerAdapter implements ModeController,
 		}
 		LastStateStorageManagement management = new LastStateStorageManagement(
 				getFrame().getProperty(
-						FreeMindCommon.MINDMAP_LAST_STATE_MAP_STORAGE));
+						FreeBranchCommon.MINDMAP_LAST_STATE_MAP_STORAGE));
 		String restorable = getModel().getRestorable();
 		if (restorable != null) {
 			MindmapLastStateStorage store = management.getStorage(restorable);
@@ -1056,7 +1056,7 @@ public abstract class ControllerAdapter implements ModeController,
 			}
 			management.changeOrAdd(store);
 			getFrame().setProperty(
-					FreeMindCommon.MINDMAP_LAST_STATE_MAP_STORAGE,
+					FreeBranchCommon.MINDMAP_LAST_STATE_MAP_STORAGE,
 					management.getXml());
 		}
 
@@ -1198,7 +1198,7 @@ public abstract class ControllerAdapter implements ModeController,
 		return getMode().getController();
 	}
 
-	public FreeMindMain getFrame() {
+	public FreeBranchMain getFrame() {
 		return getController().getFrame();
 	}
 

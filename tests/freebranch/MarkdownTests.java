@@ -34,14 +34,14 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
 
-import freebranch.main.FreeMind;
+import freebranch.main.FreeBranch;
 import freebranch.modes.MindMapNode;
 import freebranch.modes.mindmapmode.MarkdownConverter;
 import freebranch.view.mindmapview.IndependantMapViewCreator;
 import freebranch.view.mindmapview.MapView;
 
 /** Markdown export, import and pasting. */
-public class MarkdownTests extends FreeMindTestBase {
+public class MarkdownTests extends FreeBranchTestBase {
 
 	private static final String SAMPLE = "# Trip\n" + "\n"
 			+ "Plan for **next** summer.\n" + "\n" + "## Places\n" + "\n"
@@ -166,13 +166,13 @@ public class MarkdownTests extends FreeMindTestBase {
 	}
 
 	public void testHelpMapExports() throws Exception {
-		MindMapNode root = loadFile("doc/freemind.mm");
+		MindMapNode root = loadFile("doc/freebranch.mm");
 		String md = MarkdownConverter.toMarkdown(root);
 		assertTrue(md.length() > 1000);
 		// every node is in the Markdown again
 		Document back = parse(MarkdownConverter.toMapXml(md, "x"));
 		Document original = parse(new String(java.nio.file.Files
-				.readAllBytes(new File("doc/freemind.mm").toPath()), "UTF-8"));
+				.readAllBytes(new File("doc/freebranch.mm").toPath()), "UTF-8"));
 		assertEquals(original.getElementsByTagName("node").getLength(), back
 				.getElementsByTagName("node").getLength());
 	}
@@ -189,12 +189,12 @@ public class MarkdownTests extends FreeMindTestBase {
 	}
 
 	private MindMapNode loadFile(String path) throws Exception {
-		mFreeMindMain.getProperties().setProperty(
-				FreeMind.RESOURCES_CONVERT_TO_CURRENT_VERSION, "true");
+		mFreeBranchMain.getProperties().setProperty(
+				FreeBranch.RESOURCES_CONVERT_TO_CURRENT_VERSION, "true");
 		JPanel parent = new JPanel();
 		parent.setBounds(new Rectangle(0, 0, 400, 600));
 		MapView view = new IndependantMapViewCreator().createMapViewForFile(
-				path, parent, mFreeMindMain);
+				path, parent, mFreeBranchMain);
 		return view.getModel().getRootNode();
 	}
 

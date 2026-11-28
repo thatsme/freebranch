@@ -42,13 +42,13 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.border.EmptyBorder;
 
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranchMain;
 
 /**
  * A dialog for getting shortcut keys.
  */
 public class GrabKeyDialog extends JDialog {
-	private final FreeMindMain fmMain;
+	private final FreeBranchMain fmMain;
 
 	private static class Buffer {
 
@@ -127,12 +127,12 @@ public class GrabKeyDialog extends JDialog {
 	 *            debug info will be dumped to this buffer (may be null)
 	 * @since jEdit 4.1pre7
 	 */
-	public GrabKeyDialog(FreeMindMain fmMain, Dialog parent,
+	public GrabKeyDialog(FreeBranchMain fmMain, Dialog parent,
 			KeyBinding binding, Vector allBindings, Buffer debugBuffer) {
 		this(fmMain, parent, binding, allBindings, debugBuffer, 0);
 	}
 
-	public GrabKeyDialog(FreeMindMain fmMain, Dialog parent,
+	public GrabKeyDialog(FreeBranchMain fmMain, Dialog parent,
 			KeyBinding binding, Vector allBindings, Buffer debugBuffer,
 			int modifierMask) {
 		super(parent, (/* FIXME: getText */("grab-key.title")), true);

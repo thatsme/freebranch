@@ -69,7 +69,7 @@ public class MapMouseMotionListener implements MouseMotionListener,
 			}
 			if (popup == null) { // no context popup found:
 				// normal popup:
-				popup = c.getFrame().getFreeMindMenuBar().getMapsPopupMenu();
+				popup = c.getFrame().getFreeBranchMenuBar().getMapsPopupMenu();
 			}
 			popup.show(e.getComponent(), e.getX(), e.getY());
 			popup.setVisible(true);

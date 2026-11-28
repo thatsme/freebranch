@@ -41,7 +41,7 @@ import javax.swing.JScrollPane;
 import javax.swing.ScrollPaneConstants;
 import javax.swing.SwingUtilities;
 
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranchMain;
 
 /**
  * The node icons as a floating palette window instead of a column at the
@@ -59,13 +59,13 @@ class FloatingIconPalette extends JComponent {
 	private static final String PROPERTY_BOUNDS = "icon_palette_bounds";
 	private static final int BUTTON_SIZE = 30;
 
-	private final FreeMindMain mFrame;
+	private final FreeBranchMain mFrame;
 	private final JPanel mGrid = new JPanel();
 	private final List mActions = new ArrayList();
 	private JDialog mDialog;
 	private int mColumns = 5;
 
-	FloatingIconPalette(FreeMindMain frame) {
+	FloatingIconPalette(FreeBranchMain frame) {
 		mFrame = frame;
 		mGrid.setBorder(BorderFactory.createEmptyBorder(4, 4, 4, 4));
 		setPreferredSize(new Dimension(0, 0));
@@ -73,7 +73,7 @@ class FloatingIconPalette extends JComponent {
 	}
 
 	/** True if the palette should float (default), false for the column. */
-	static boolean isFloating(FreeMindMain frame) {
+	static boolean isFloating(FreeBranchMain frame) {
 		return !"docked".equals(frame.getProperty(PROPERTY_MODE));
 	}
 

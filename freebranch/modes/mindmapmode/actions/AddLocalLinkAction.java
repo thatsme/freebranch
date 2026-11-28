@@ -33,7 +33,7 @@ import freebranch.modes.mindmapmode.MindMapController;
  * @author foltin
  * 
  */
-public class AddLocalLinkAction extends FreemindAction {
+public class AddLocalLinkAction extends FreeBranchAction {
 
 	private final MindMapController modeController;
 

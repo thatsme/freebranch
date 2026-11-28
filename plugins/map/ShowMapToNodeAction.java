@@ -49,7 +49,7 @@ public class ShowMapToNodeAction extends MindMapNodeHookAdapter {
 			}
 			mapDialog = registration.getMapDialog();
 			if (mapDialog != null) {
-				mapDialog.getFreeMindMapController().showSelectedNodes();
+				mapDialog.getFreeBranchMapController().showSelectedNodes();
 				mapDialog.getMapDialog().requestFocus();
 			} else {
 				logger.warning("Can't find dialog to connect to!");

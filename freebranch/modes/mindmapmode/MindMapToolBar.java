@@ -30,23 +30,23 @@ import javax.swing.JComboBox;
 import javax.swing.JToolBar;
 
 import freebranch.controller.Controller;
-import freebranch.controller.FreeMindToolBar;
+import freebranch.controller.FreeBranchToolBar;
 import freebranch.controller.StructuredMenuHolder;
 import freebranch.controller.ZoomListener;
 import freebranch.main.Tools;
 
-public class MindMapToolBar extends FreeMindToolBar implements ZoomListener {
+public class MindMapToolBar extends FreeBranchToolBar implements ZoomListener {
 
 	/**
 	 * A combo box that doesn't fill the complete screen.
 	 * See http://stackoverflow.com/questions/13345640/does-anyone-know-how-to-layout-a-jtoolbar-that-doest-move-or-re-size-any-compon
 	 */
-	private final class FreeMindComboBox extends JComboBox {
-		private FreeMindComboBox(Vector pItems) {
+	private final class FreeBranchComboBox extends JComboBox {
+		private FreeBranchComboBox(Vector pItems) {
 			super(pItems);
 		}
 
-		public FreeMindComboBox(String[] pItems) {
+		public FreeBranchComboBox(String[] pItems) {
 			super(pItems);
 		}
 
@@ -80,11 +80,11 @@ public class MindMapToolBar extends FreeMindToolBar implements ZoomListener {
 					this.getClass().getName());
 		}
 		this.setRollover(true);
-		fonts = new FreeMindComboBox(Tools.getAvailableFontFamilyNamesAsVector());
+		fonts = new FreeBranchComboBox(Tools.getAvailableFontFamilyNamesAsVector());
 		fonts.setFocusable(false);
-		size = new FreeMindComboBox(sizes);
+		size = new FreeBranchComboBox(sizes);
 		size.setFocusable(false);
-		iconToolBar = new FreeMindToolBar();
+		iconToolBar = new FreeBranchToolBar();
 		iconToolBarScrollPane = new JAutoScrollBarPane(iconToolBar);
 		iconToolBar.setOrientation(JToolBar.VERTICAL);
 		iconToolBar.setRollover(true);
@@ -133,7 +133,7 @@ public class MindMapToolBar extends FreeMindToolBar implements ZoomListener {
 		size.addItemListener(sizeListener);
 		userDefinedZoom = controller.getText("user_defined_zoom");
 
-		zoom = new FreeMindComboBox(controller.getController().getZooms());
+		zoom = new FreeBranchComboBox(controller.getController().getZooms());
 		zoom.setSelectedItem("100%");
 		zoom.addItem(userDefinedZoom);
 		// Focus fix.

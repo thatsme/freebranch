@@ -33,7 +33,7 @@ import java.util.Vector;
 
 import freebranch.controller.actions.generated.instance.Plugin;
 import freebranch.controller.actions.generated.instance.PluginClasspath;
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranchMain;
 import freebranch.main.Tools;
 
 /**
@@ -41,14 +41,14 @@ import freebranch.main.Tools;
  * 
  */
 public class HookDescriptorBase {
-	public static final String FREEMIND_BASE_DIR_STRING = "${freemind.base.dir}";
+	public static final String FREEBRANCH_BASE_DIR_STRING = "${freebranch.base.dir}";
 
 	// Logging:
 	private static java.util.logging.Logger logger = null;
 
 	protected final Plugin pluginBase;
 
-	protected final FreeMindMain frame;
+	protected final FreeBranchMain frame;
 
 	protected final String mXmlPluginFile;
 
@@ -58,7 +58,7 @@ public class HookDescriptorBase {
 	 * @param xmlPluginFile
 	 */
 	public HookDescriptorBase(final Plugin pluginBase,
-			final FreeMindMain frame, final String xmlPluginFile) {
+			final FreeBranchMain frame, final String xmlPluginFile) {
 		super();
 		this.pluginBase = pluginBase;
 		this.frame = frame;
@@ -94,7 +94,7 @@ public class HookDescriptorBase {
 	 * @return the relative/absolute(?) position of the plugin xml file.
 	 */
 	private String getPluginDirectory() {
-		return frame.getFreemindBaseDir() + "/"
+		return frame.getFreeBranchBaseDir() + "/"
 				+ new File(mXmlPluginFile).getParent();
 	}
 
@@ -150,9 +150,9 @@ public class HookDescriptorBase {
 			for (Iterator i = pluginClasspathList.iterator(); i.hasNext();) {
 				PluginClasspath classPath = (PluginClasspath) i.next();
 				String jarString = classPath.getJar();
-				// if(jarString.startsWith(FREEMIND_BASE_DIR_STRING)){
-				// jarString = frame.getFreemindBaseDir() +
-				// jarString.substring(FREEMIND_BASE_DIR_STRING.length());
+				// if(jarString.startsWith(FREEBRANCH_BASE_DIR_STRING)){
+				// jarString = frame.getFreeBranchBaseDir() +
+				// jarString.substring(FREEBRANCH_BASE_DIR_STRING.length());
 				// }
 				// new version of classpath resolution suggested by ewl under
 				// patch [ 1154510 ] Be able to give absolute classpath entries
@@ -167,7 +167,7 @@ public class HookDescriptorBase {
 				urls[j++] = Tools.fileToUrl(file);
 			}
 			ClassLoader loader = new URLClassLoader(urls,
-					frame.getFreeMindClassLoader());
+					frame.getFreeBranchClassLoader());
 			classLoaderCache.put(key, loader);
 			return loader;
 		} catch (MalformedURLException e) {

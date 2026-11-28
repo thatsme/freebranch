@@ -258,7 +258,7 @@ public final class MarkdownConverter {
 	}
 
 	/**
-	 * Markdown as FreeMind node XML: one &lt;node&gt; per top-level item (for
+	 * Markdown as FreeBranch node XML: one &lt;node&gt; per top-level item (for
 	 * pasting).
 	 */
 	public static String toNodesXml(String markdown) {

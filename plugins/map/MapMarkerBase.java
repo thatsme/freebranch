@@ -77,7 +77,7 @@ public abstract class MapMarkerBase extends JLabel implements MapMarker {
 		}
 		Point newPoint = adjustToTextfieldLocation(position);
 		final JCursorMapViewer map = mMapDialog.getMap();
-		int inversZoom = map.getFreeMindMapController().getMaxZoom()
+		int inversZoom = map.getFreeBranchMapController().getMaxZoom()
 				- map.getZoom();
 		inversZoom = Math.min(mTextWidthShorteningPerZoom.length-1, inversZoom);
 		final int destWidth = Math.min(this.getWidth(), map.getWidth());

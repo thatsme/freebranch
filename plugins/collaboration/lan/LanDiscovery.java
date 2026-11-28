@@ -48,7 +48,7 @@ public final class LanDiscovery {
 
 	static final String GROUP = "239.255.77.77";
 	static final int PORT = 47700;
-	private static final String MAGIC = "FREEMIND-SHARE/1";
+	private static final String MAGIC = "FREEBRANCH-SHARE/1";
 	private static final String CODE_PREFIX = "FM1-";
 
 	/** A share heard on the network. */

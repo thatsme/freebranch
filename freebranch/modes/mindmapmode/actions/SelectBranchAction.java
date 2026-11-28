@@ -25,7 +25,7 @@ import java.awt.event.ActionEvent;
 import freebranch.modes.mindmapmode.MindMapController;
 
 /** */
-public class SelectBranchAction extends FreemindAction {
+public class SelectBranchAction extends FreeBranchAction {
 
 	/**
      *

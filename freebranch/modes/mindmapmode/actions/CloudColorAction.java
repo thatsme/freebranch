@@ -43,7 +43,7 @@ import freebranch.modes.mindmapmode.MindMapNodeModel;
 import freebranch.modes.mindmapmode.actions.xml.ActionPair;
 import freebranch.modes.mindmapmode.actions.xml.ActorXml;
 
-public class CloudColorAction extends FreemindAction implements ActorXml,
+public class CloudColorAction extends FreeBranchAction implements ActorXml,
 		MenuItemEnabledListener {
 	private final MindMapController controller;
 

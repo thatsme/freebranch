@@ -28,7 +28,7 @@ import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.RenderingHints;
 
-import freebranch.main.FreeMind;
+import freebranch.main.FreeBranch;
 import freebranch.main.MapTheme;
 import freebranch.main.Resources;
 import freebranch.main.Tools;
@@ -152,7 +152,7 @@ class RootMainView extends MainView {
 	 */
 	String getStyle() {
 		return Resources.getInstance().getProperty(
-				FreeMind.RESOURCES_ROOT_NODE_STYLE);
+				FreeBranch.RESOURCES_ROOT_NODE_STYLE);
 	}
 
 	/**

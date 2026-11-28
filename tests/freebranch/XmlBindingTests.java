@@ -19,7 +19,7 @@ import freebranch.common.XmlBinding;
  * {@link BindingSamples}, for the XML files of the program (menus, plugins,
  * patterns) and for {@link XmlBindingProbes}.
  *
- * When freemind_actions.xsd gets new elements, their samples have no golden
+ * When freebranch_actions.xsd gets new elements, their samples have no golden
  * entry yet: testEveryGoldenSampleExists lists them. Their XML is new, so
  * there is nothing to stay compatible with; add the lines printed by the
  * failure to the golden file after checking them. Samples that change only

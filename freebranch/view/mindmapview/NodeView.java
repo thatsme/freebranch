@@ -52,8 +52,8 @@ import javax.swing.event.TreeModelListener;
 import javax.swing.tree.TreeNode;
 
 import freebranch.controller.Controller;
-import freebranch.main.FreeMind;
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranch;
+import freebranch.main.FreeBranchMain;
 import freebranch.main.HtmlTools;
 import freebranch.main.MapStyle;
 import freebranch.main.MapTheme;
@@ -64,7 +64,7 @@ import freebranch.modes.MindMapCloud;
 import freebranch.modes.MindMapNode;
 import freebranch.modes.ModeController;
 import freebranch.modes.NodeAdapter;
-import freebranch.preferences.FreemindPropertyListener;
+import freebranch.preferences.FreeBranchPropertyListener;
 import freebranch.view.mindmapview.attributeview.AttributeView;
 
 /**
@@ -103,7 +103,7 @@ public class NodeView extends JComponent implements TreeModelListener {
 
 	final private static Point zeroPoint = new Point(0, 0);
 	private static Logger logger;
-	private static FreemindPropertyListener sListener;
+	private static FreeBranchPropertyListener sListener;
 	//
 	// Constructors
 	//
@@ -125,16 +125,16 @@ public class NodeView extends JComponent implements TreeModelListener {
 					.getLogger(this.getClass().getName());
 		}
 		if(sListener == null){
-			sListener = new FreemindPropertyListener() {
+			sListener = new FreeBranchPropertyListener() {
 				
 				public void propertyChanged(String pPropertyName,
 						String pNewValue, String pOldValue) {
 					if (Tools.safeEquals(pPropertyName,
-							FreeMind.TOOLTIP_DISPLAY_TIME)) {
+							FreeBranch.TOOLTIP_DISPLAY_TIME)) {
 						// control tooltip times:
 						ToolTipManager.sharedInstance().setDismissDelay(
 								Resources.getInstance().getIntProperty(
-										FreeMind.TOOLTIP_DISPLAY_TIME, 4000));
+										FreeBranch.TOOLTIP_DISPLAY_TIME, 4000));
 					}
 				}
 			};
@@ -204,7 +204,7 @@ public class NodeView extends JComponent implements TreeModelListener {
 		mainView.addMouseMotionListener(this.map.getNodeMouseMotionListener());
 		addDragListener(map.getNodeDragListener());
 		addDropListener(map.getNodeDropListener());
-		if (!model.isRoot() && "true".equals(map.getController().getProperty(FreeMindMain.ENABLE_NODE_MOVEMENT))) {
+		if (!model.isRoot() && "true".equals(map.getController().getProperty(FreeBranchMain.ENABLE_NODE_MOVEMENT))) {
 			motionListenerView = new NodeMotionListenerView(this);
 			add(motionListenerView);
 		}
@@ -394,7 +394,7 @@ public class NodeView extends JComponent implements TreeModelListener {
 		return getMap().getModel().getModeController();
 	}
 
-	protected FreeMindMain getFrame() {
+	protected FreeBranchMain getFrame() {
 		return getController().getFrame();
 	}
 
@@ -1000,7 +1000,7 @@ public class NodeView extends JComponent implements TreeModelListener {
 		boolean iconPresent = false;
 		/* fc, 06.10.2003: images? */
 
-		FreeMindMain frame = getFrame();
+		FreeBranchMain frame = getFrame();
 		Map stateIcons = (getModel()).getStateIcons();
 		for (Iterator i = stateIcons.keySet().iterator(); i.hasNext();) {
 			String key = (String) i.next();

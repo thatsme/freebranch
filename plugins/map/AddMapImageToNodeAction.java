@@ -44,7 +44,7 @@ public class AddMapImageToNodeAction extends MindMapNodeHookAdapter {
 			MindMapNode node = (MindMapNode) it.next();
 			MapNodePositionHolder hook = MapNodePositionHolder.getHook(node);
 			if(hook != null) {
-				FreeMindMapController.addPictureToNode(hook, getMindMapController());
+				FreeBranchMapController.addPictureToNode(hook, getMindMapController());
 			}
 		}
 

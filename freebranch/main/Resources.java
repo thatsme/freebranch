@@ -31,32 +31,32 @@ import java.util.ResourceBundle;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-import tests.freebranch.FreeMindMainMock;
+import tests.freebranch.FreeBranchMainMock;
 import freebranch.common.NamedObject;
 import freebranch.common.TextTranslator;
-import freebranch.main.FreeMindMain.VersionInformation;
+import freebranch.main.FreeBranchMain.VersionInformation;
 
 /**
  * @author Dimitri Polivaev 12.07.2005
  */
 public class Resources implements TextTranslator {
-	private FreeMindMain main;
+	private FreeBranchMain main;
 	static Resources resourcesInstance = null;
 	private HashMap countryMap;
 	private Logger logger = null;
 
-	private Resources(FreeMindMain frame) {
+	private Resources(FreeBranchMain frame) {
 		this.main = frame;
 		if (logger == null) {
 			logger = main.getLogger(this.getClass().getName());
 		}
 	}
 
-	static public void createInstance(FreeMindMain frame) {
+	static public void createInstance(FreeBranchMain frame) {
 		// the program window replaces a stand-in made by an early
 		// getInstance(), so that its settings are the ones used
 		if (resourcesInstance == null
-				|| (resourcesInstance.main instanceof FreeMindMainMock && !(frame instanceof FreeMindMainMock))) {
+				|| (resourcesInstance.main instanceof FreeBranchMainMock && !(frame instanceof FreeBranchMainMock))) {
 			resourcesInstance = new Resources(frame);
 		}
 	}
@@ -75,18 +75,18 @@ public class Resources implements TextTranslator {
 
 	static public Resources getInstance() {
 		if(resourcesInstance == null) {
-			createInstance(new FreeMindMainMock());
-			System.err.println("Resources without FreeMind called.");
+			createInstance(new FreeBranchMainMock());
+			System.err.println("Resources without FreeBranch called.");
 		}
 		return resourcesInstance;
 	}
 
-	public String getFreemindDirectory() {
-		return main.getFreemindDirectory();
+	public String getFreeBranchDirectory() {
+		return main.getFreeBranchDirectory();
 	}
 
-	public VersionInformation getFreemindVersion() {
-		return main.getFreemindVersion();
+	public VersionInformation getFreeBranchVersion() {
+		return main.getFreeBranchVersion();
 	}
 
 	public int getIntProperty(String key, int defaultValue) {

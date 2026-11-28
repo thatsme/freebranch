@@ -44,7 +44,7 @@ import freebranch.modes.mindmapmode.MindMapController;
 import freebranch.modes.mindmapmode.actions.xml.ActionPair;
 import freebranch.modes.mindmapmode.actions.xml.ActorXml;
 
-public class SetLinkByTextFieldAction extends FreemindAction implements
+public class SetLinkByTextFieldAction extends FreeBranchAction implements
 		ActorXml {
 	private final MindMapController controller;
 

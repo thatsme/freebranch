@@ -36,7 +36,7 @@ import freebranch.controller.actions.generated.instance.Searchresults;
  * @author foltin
  * 
  */
-public class MarshallerTests extends FreeMindTestBase {
+public class MarshallerTests extends FreeBranchTestBase {
 	/**
 	 * Newlines in Jibx attributes are handled correctly.
 	 */

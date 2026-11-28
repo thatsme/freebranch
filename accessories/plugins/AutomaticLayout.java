@@ -58,8 +58,8 @@ import freebranch.modes.ModeController;
 import freebranch.modes.StylePatternFactory;
 import freebranch.modes.mindmapmode.MindMapController;
 import freebranch.modes.mindmapmode.hooks.PermanentMindMapNodeHookAdapter;
-import freebranch.preferences.FreemindPropertyContributor;
-import freebranch.preferences.FreemindPropertyListener;
+import freebranch.preferences.FreeBranchPropertyContributor;
+import freebranch.preferences.FreeBranchPropertyListener;
 import freebranch.preferences.layout.OptionPanel;
 
 /**
@@ -81,14 +81,14 @@ public class AutomaticLayout extends PermanentMindMapNodeHookAdapter {
 
 		private final MindMapController modeController;
 
-		private static FreemindPropertyListener listener = null;
+		private static FreeBranchPropertyListener listener = null;
 
 		public Registration(ModeController controller, MindMap map) {
 			modeController = (MindMapController) controller;
 		}
 
-		static class MyFreemindPropertyListener implements
-				FreemindPropertyListener {
+		static class MyFreeBranchPropertyListener implements
+				FreeBranchPropertyListener {
 			public void propertyChanged(String propertyName, String newValue,
 					String oldValue) {
 				if (propertyName.startsWith(AUTOMATIC_FORMAT_LEVEL)) {
@@ -100,7 +100,7 @@ public class AutomaticLayout extends PermanentMindMapNodeHookAdapter {
 		public void register() {
 			// add listener:
 			if (listener == null) {
-				listener = new MyFreemindPropertyListener();
+				listener = new MyFreeBranchPropertyListener();
 			}
 			Controller.addPropertyChangeListener(listener);
 
@@ -346,7 +346,7 @@ public class AutomaticLayout extends PermanentMindMapNodeHookAdapter {
 	}
 
 	private static final class AutomaticLayoutPropertyContributor implements
-			FreemindPropertyContributor {
+			FreeBranchPropertyContributor {
 
 		private final MindMapController modeController;
 

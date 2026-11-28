@@ -20,13 +20,13 @@
 
 package freebranch.modes.mindmapmode;
 
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranchMain;
 import freebranch.modes.CloudAdapter;
 import freebranch.modes.MindMapNode;
 
 public class MindMapCloudModel extends CloudAdapter {
 
-	public MindMapCloudModel(MindMapNode node, FreeMindMain frame) {
+	public MindMapCloudModel(MindMapNode node, FreeBranchMain frame) {
 		super(node, frame);
 	}
 

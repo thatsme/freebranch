@@ -314,7 +314,7 @@ public class BrowseController extends ViewControllerAdapter {
 	// String type = Tools.getExtension(absolute.getFile());
 	// try {
 	// if
-	// (type.equals(freebranch.main.FreeMindCommon.FREEMIND_FILE_EXTENSION_WITHOUT_DOT))
+	// (type.equals(freebranch.main.FreeBranchCommon.FREEBRANCH_FILE_EXTENSION_WITHOUT_DOT))
 	// {
 	// getFrame().setWaitingCursor(true);
 	// load(absolute);

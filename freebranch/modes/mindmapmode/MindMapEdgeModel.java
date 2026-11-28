@@ -20,13 +20,13 @@
 
 package freebranch.modes.mindmapmode;
 
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranchMain;
 import freebranch.modes.EdgeAdapter;
 import freebranch.modes.MindMapNode;
 
 public class MindMapEdgeModel extends EdgeAdapter {
 
-	public MindMapEdgeModel(MindMapNode node, FreeMindMain frame) {
+	public MindMapEdgeModel(MindMapNode node, FreeBranchMain frame) {
 		super(node, frame);
 	}
 

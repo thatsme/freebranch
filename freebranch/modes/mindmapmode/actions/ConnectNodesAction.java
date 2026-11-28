@@ -26,7 +26,7 @@ import freebranch.modes.mindmapmode.MindMapController;
  * Node context menu > Connect to...: the next node clicked gets a connector
  * (arrow link) from the selected node. A click on empty map space cancels.
  */
-public class ConnectNodesAction extends FreemindAction {
+public class ConnectNodesAction extends FreeBranchAction {
 
 	private final MindMapController mController;
 	/** the node the connector starts at, while waiting for the click */

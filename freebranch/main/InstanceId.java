@@ -23,9 +23,9 @@ package freebranch.main;
 import java.util.UUID;
 
 /**
- * The unique id of this running FreeMind: a random UUID made when the
+ * The unique id of this running FreeBranch: a random UUID made when the
  * program starts (a new one each start). Collaboration uses it to tell the
- * participants of a shared map apart, also two FreeMinds on one computer.
+ * participants of a shared map apart, also two FreeBranchs on one computer.
  */
 public final class InstanceId {
 

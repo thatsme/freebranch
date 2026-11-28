@@ -122,14 +122,14 @@ public class Tools {
 	/**
 	 * 
 	 */
-	public static final String FREEMIND_LIB_FREEMIND_JAR = "lib/freebranch.jar";
+	public static final String FREEBRANCH_LIB_FREEBRANCH_JAR = "lib/freebranch.jar";
 
 	private static java.util.logging.Logger logger = null;
 	static {
 		logger = freebranch.main.Resources.getInstance().getLogger("Tools");
 	}
 
-	public static final String CONTENTS_JAVA_FREEMIND_JAR = "Contents/Java/freebranch.jar";
+	public static final String CONTENTS_JAVA_FREEBRANCH_JAR = "Contents/Java/freebranch.jar";
 
 	public static final String FREE_MIND_APP_CONTENTS_RESOURCES_JAVA = "Contents/Resources/Java/";
 
@@ -264,6 +264,37 @@ public class Tools {
 		return file;
 	}
 
+	private static String buildNumber;
+
+	/**
+	 * The build number the build writes into version.properties (packed in
+	 * freebranch.jar), or null when it is not available.
+	 */
+	public static synchronized String getBuildNumber() {
+		if (buildNumber == null) {
+			URL url = Tools.class.getClassLoader().getResource(
+					"version.properties");
+			if (url == null) {
+				return null;
+			}
+			try (InputStream in = url.openStream()) {
+				Properties props = new Properties();
+				props.load(in);
+				buildNumber = props.getProperty("build.number");
+			} catch (IOException ex) {
+				return null;
+			}
+		}
+		return buildNumber;
+	}
+
+	/** "1.0.0 (build 240)", or just the version when there is no build number. */
+	public static String getVersionWithBuild(Object version) {
+		String build = getBuildNumber();
+		return build == null ? String.valueOf(version) : version + " (build "
+				+ build + ")";
+	}
+
 	/** Sizes of the application icon shipped as images/FreeBranchIcon-&lt;size&gt;.png. */
 	private static final int[] APPLICATION_ICON_SIZES = { 16, 24, 32, 48, 64, 128, 256 };
 
@@ -323,7 +354,7 @@ public class Tools {
 	/**
 	 * Returns the lowercase of the extension of a file. Example:
 	 * getExtension("fork.pork.MM") ==
-	 * freebranch.main.FreeMindCommon.FREEMIND_FILE_EXTENSION_WITHOUT_DOT
+	 * freebranch.main.FreeBranchCommon.FREEBRANCH_FILE_EXTENSION_WITHOUT_DOT
 	 */
 	public static String getExtension(File f) {
 		return getExtension(f.toString());
@@ -332,7 +363,7 @@ public class Tools {
 	/**
 	 * Returns the lowercase of the extension of a file name. Example:
 	 * getExtension("fork.pork.MM") ==
-	 * freebranch.main.FreeMindCommon.FREEMIND_FILE_EXTENSION_WITHOUT_DOT
+	 * freebranch.main.FreeBranchCommon.FREEBRANCH_FILE_EXTENSION_WITHOUT_DOT
 	 */
 	public static String getExtension(String s) {
 		int i = s.lastIndexOf('.');
@@ -1061,7 +1092,7 @@ public class Tools {
 	 * @throws IOException
 	 */
 	public static Reader getUpdateReader(Reader pReader, String xsltScript,
-			FreeMindMain frame) throws IOException {
+			FreeBranchMain frame) throws IOException {
 		StringWriter writer = null;
 		InputStream inputStream = null;
 		final java.util.logging.Logger logger = frame.getLogger(Tools.class
@@ -1274,10 +1305,10 @@ public class Tools {
 	 */
 	public static String removeTranslateComment(String inputString) {
 		if (inputString != null
-				&& inputString.endsWith(FreeMindCommon.POSTFIX_TRANSLATE_ME)) {
+				&& inputString.endsWith(FreeBranchCommon.POSTFIX_TRANSLATE_ME)) {
 			// remove POSTFIX_TRANSLATE_ME:
 			inputString = inputString.substring(0, inputString.length()
-					- FreeMindCommon.POSTFIX_TRANSLATE_ME.length());
+					- FreeBranchCommon.POSTFIX_TRANSLATE_ME.length());
 		}
 		return inputString;
 	}
@@ -2041,20 +2072,20 @@ public class Tools {
 		}
 	}
 
-	public static String getFreeMindBasePath()
+	public static String getFreeBranchBasePath()
 			throws UnsupportedEncodingException {
-		String path = FreeMindStarter.class.getProtectionDomain()
+		String path = FreeBranchStarter.class.getProtectionDomain()
 				.getCodeSource().getLocation().getPath();
 		String decodedPath = URLDecoder.decode(path, "UTF-8");
 		logger.info("Path: " + decodedPath);
-		if (decodedPath.endsWith(CONTENTS_JAVA_FREEMIND_JAR)) {
+		if (decodedPath.endsWith(CONTENTS_JAVA_FREEBRANCH_JAR)) {
 			decodedPath = decodedPath.substring(0, decodedPath.length()
-					- CONTENTS_JAVA_FREEMIND_JAR.length());
+					- CONTENTS_JAVA_FREEBRANCH_JAR.length());
 			decodedPath = decodedPath + FREE_MIND_APP_CONTENTS_RESOURCES_JAVA;
 			logger.info("macPath: " + decodedPath);
-		} else if (decodedPath.endsWith(FREEMIND_LIB_FREEMIND_JAR)) {
+		} else if (decodedPath.endsWith(FREEBRANCH_LIB_FREEBRANCH_JAR)) {
 			decodedPath = decodedPath.substring(0, decodedPath.length()
-					- FREEMIND_LIB_FREEMIND_JAR.length());
+					- FREEBRANCH_LIB_FREEBRANCH_JAR.length());
 			logger.info("reducded Path: " + decodedPath);
 		}
 		return decodedPath;

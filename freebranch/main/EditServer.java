@@ -1,5 +1,5 @@
 /*
- * EditServer.java - FreeMind server
+ * EditServer.java - FreeBranch server
  * :tabSize=8:indentSize=8:noTabs=false:
  * :folding=explicit:collapseFolds=1:
  *
@@ -51,7 +51,7 @@ import javax.swing.SwingUtilities;
  * as four bytes in network byte order, followed by the length of the BeanShell
  * script as two bytes in network byte order, followed by the script in UTF8
  * encoding. After the socked is closed, the BeanShell script will be executed
- * by FreeMind.
+ * by FreeBranch.
  * <p>
  * 
  * The snippet is executed in the AWT thread. None of the usual BeanShell
@@ -68,10 +68,10 @@ import javax.swing.SwingUtilities;
  */
 public class EditServer extends Thread {
 	protected static java.util.logging.Logger logger = null;
-	private final FreeMindMain mFrame;
+	private final FreeBranchMain mFrame;
 
 	// {{{ EditServer constructor
-	EditServer(String portFile, FreeMindMain pFrame) {
+	EditServer(String portFile, FreeBranchMain pFrame) {
 		super("FreeBranch server daemon [" + portFile + "]");
 		mFrame = pFrame;
 		if (logger == null) {
@@ -112,7 +112,7 @@ public class EditServer extends Thread {
 
 			ok = true;
 
-			logger.info("FreeMind server started on port "
+			logger.info("FreeBranch server started on port "
 					+ socket.getLocalPort());
 			logger.info("Authorization key is " + authKey);
 		} catch (IOException io) {

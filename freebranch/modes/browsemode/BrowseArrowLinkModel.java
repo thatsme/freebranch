@@ -20,7 +20,7 @@
 
 package freebranch.modes.browsemode;
 
-import freebranch.main.FreeMindMain;
+import freebranch.main.FreeBranchMain;
 import freebranch.main.XMLElement;
 import freebranch.modes.ArrowLinkAdapter;
 import freebranch.modes.MindMapNode;
@@ -29,7 +29,7 @@ import freebranch.view.mindmapview.MapView;
 public class BrowseArrowLinkModel extends ArrowLinkAdapter {
 
 	public BrowseArrowLinkModel(MindMapNode source, MindMapNode target,
-			FreeMindMain frame) {
+			FreeBranchMain frame) {
 		super(source, target, frame);
 	}
 

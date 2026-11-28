@@ -29,13 +29,13 @@ import javax.swing.Action;
 import javax.swing.Icon;
 
 import freebranch.modes.mindmapmode.MindMapController;
-import freebranch.modes.mindmapmode.actions.FreemindAction;
+import freebranch.modes.mindmapmode.actions.FreeBranchAction;
 
 /**
  * @author foltin
  * 
  */
-public abstract class AbstractXmlAction extends FreemindAction {
+public abstract class AbstractXmlAction extends FreeBranchAction {
 
 	private ActorXml actor;
 
