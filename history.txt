@@ -1,11 +1,11 @@
 ===============================
-Changes since FreeMind 1.0.1 (not yet released)
+FreeBranch 1.0.0: changes since FreeMind 1.0.1
 ===============================
 Platform
 * Builds and runs on Java 21 (source/target 21). Apache Ant 1.10.15 is
   bundled in tools/ (tools/ant.cmd, tools/ant.sh).
 * New Ant target "package": self-contained Windows application
-  (FreeMind.exe with its own Java runtime) and a zip of it.
+  (FreeBranch.exe with its own Java runtime) and a zip of it.
 * Scripting uses Groovy 5.1.3 instead of Groovy 1.5.6.
 * macOS: the build compiles again on Java 21. The macOS integration
   (application menu About, Preferences and Quit, maps opened from the
@@ -19,7 +19,7 @@ Platform
 * The XML binding of actions, patterns, menus, plugin descriptions and
   stored window state no longer uses JiBX, whose binding compiler does not
   run on current Java: the build generates the classes from
-  freemind_actions.xsd and freebranch.common.XmlBinding writes and reads
+  freebranch_actions.xsd and freebranch.common.XmlBinding writes and reads
   the same XML as JiBX did (tested against JiBX's output). Changes to the
   schema, such as new undoable actions, take effect with the next build.
   lib/bindings.jar and the JiBX and XPP3 libraries are gone.
@@ -37,6 +37,18 @@ Platform
   editor and Format new nodes plugins, and the old release targets of
   build.xml (AppBundler/JarBundler app, mkdmg.sh, Inno Setup
   installers). jpackage builds the application on all platforms.
+* FreeMind is renamed FreeBranch in the program, its files and folders:
+  classes, settings folder ~/.freebranch, freebranch.properties, the
+  manuals doc/freebranch*.mm. The map file format keeps FreeMind's names
+  (freemind.xsd, MIME type application/x-freemind), so maps stay
+  compatible.
+* The splash screen shows the release and build number, as Help > About
+  does: "1.0.0 (build 243)".
+* No folder paths on screen: the window title shows the map name only,
+  File > Recent files lists file names (with the folder name where two
+  have the same name).
+* Links to a file on another Windows drive than the map stay absolute
+  (before: a broken "../../o:/..." link).
 Security
 * Encrypted nodes and maps use AES-256-GCM with PBKDF2-HMAC-SHA256
   (600,000 iterations) instead of password-based DES. Content encrypted
@@ -168,7 +180,7 @@ Features
   grouping_separator (user's locale) and can embed pictures
   (embed_images).
 * New "Export using a stylesheet" dialog (File > Export > Using XSLT):
-  your stylesheets from the stylesheets folder in FreeMind's user folder
+  your stylesheets from the stylesheets folder in the .freebranch folder
   (Open my stylesheets folder) and the built-in ones in one list, "Copy to
   edit" to customize a built-in one, the file name suggested from the map
   with the right extension. The map no longer has to be saved first.
@@ -204,11 +216,11 @@ Features
   map. While a map is shared, encrypted nodes cannot be locked or added.
   Before, guests got a locked copy, edits inside it failed and their copy
   was replaced from the host over and over.
-* Each running FreeMind has its own unique id (a random UUID made at
+* Each running FreeBranch has its own unique id (a random UUID made at
   start), used to tell participants apart.
 * Help (Help > Documentation): new chapter "Encryption and sharing" in
   English and Italian (Italian now has its own help map,
-  doc/freemind_it.mm), replacing the page on FreeMind 1.0's network
+  doc/freebranch_it.mm), replacing the page on FreeMind 1.0's network
   collaboration. Installation describes FreeBranch; the applet chapters are
   gone; FreeMind's own release notes are kept under "FreeMind history".
   No help map links to FreeMind's web sites any more; FreeBranch's own
@@ -237,7 +249,7 @@ Features
   builds the application), Eclipse project files, and the code of the
   windows replaced above (time scheduler list, old calendar, Attribute
   Manager).
-* Offers to restore unsaved changes from automatic saves after FreeMind
+* Offers to restore unsaved changes from automatic saves after FreeBranch
   was not closed normally.
 * Markdown export (map or branch), import, and pasting of Markdown
   headings and lists as branches.
@@ -246,6 +258,13 @@ Features
 * Maps in older formats are converted on open without asking (can be
   changed in the preferences).
 Fixes
+* A map whose selected node has a note was marked as changed as soon as
+  it was opened (the notes panel took its own reformatting of the note
+  for an edit). Only real edits of a note mark the map now.
+* Maps with a dark background under a light look and feel (Blueprint
+  theme): property labels and totals use readable colours, and dark
+  icons such as the question mark get a light backing. Dark icons get it
+  on every dark map.
 * OPML export: real title, link URLs, text of formatted nodes, notes;
   OPML import no longer adds an extra root node or forces styling.
 * TaskCoach (mm2tsk.xsl) and TWiki-with-headings exports could not run.

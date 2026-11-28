@@ -43,6 +43,7 @@ import javax.swing.KeyStroke;
 import javax.swing.SwingUtilities;
 
 import freebranch.main.FreeBranch;
+import freebranch.main.Tools;
 import freebranch.modes.ModeController;
 import freebranch.view.MapModule;
 
@@ -336,9 +337,18 @@ public class MenuBar extends JMenuBar {
 				FILE_MENU + "last/.");
 		boolean firstElement = true;
 		LastOpenedList lst = c.getLastOpenedList();
+		// file names only, no folder paths on screen; the folder name is
+		// added where two recent maps have the same name
+		java.util.Map<String, Integer> nameCount = new java.util.HashMap<>();
+		for (ListIterator it = lst.listIterator(); it.hasNext();) {
+			String name = recentFileName((String) it.next(), false);
+			nameCount.merge(name, 1, Integer::sum);
+		}
 		for (ListIterator it = lst.listIterator(); it.hasNext();) {
 			String key = (String) it.next();
-			JMenuItem item = new JMenuItem(key);
+			String name = recentFileName(key, false);
+			JMenuItem item = new JMenuItem(nameCount.get(name) > 1
+					? recentFileName(key, true) : name);
 			if (firstElement) {
 				firstElement = false;
 				item.setAccelerator(KeyStroke.getKeyStroke(c.getFrame()
@@ -350,6 +360,24 @@ public class MenuBar extends JMenuBar {
 			menuHolder.addMenuItem(item,
 					FILE_MENU + "last/" + (key.replace('/', '_')));
 		}
+	}
+
+	/**
+	 * "map.mm" for a recent-files entry ("MindMap:/folder/map.mm"), or with
+	 * pWithFolder "map.mm (folder)".
+	 */
+	static String recentFileName(String pRestorable, boolean pWithFolder) {
+		String fileName = Tools.getFileNameFromRestorable(pRestorable);
+		if (fileName == null) {
+			return pRestorable;
+		}
+		File file = new File(fileName);
+		String name = file.getName();
+		File parent = file.getParentFile();
+		if (pWithFolder && parent != null && parent.getName().length() > 0) {
+			name += " (" + parent.getName() + ")";
+		}
+		return name;
 	}
 
 	private void updateEditMenu() {

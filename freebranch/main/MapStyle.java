@@ -135,6 +135,14 @@ public final class MapStyle {
 		return result;
 	}
 
+	/**
+	 * True for a dark color, e.g. the background of a map with a dark theme
+	 * (Blueprint) while the look and feel is light.
+	 */
+	public static boolean isDark(Color c) {
+		return c != null && luminance(c) < 0.5d;
+	}
+
 	private static double contrast(Color a, Color b) {
 		double la = relativeLuminance(a) + 0.05d;
 		double lb = relativeLuminance(b) + 0.05d;

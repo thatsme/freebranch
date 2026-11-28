@@ -121,12 +121,7 @@ public class NodeNoteRegistration implements HookRegistration, ActorXml,
 			if (getMindMapController().getMap().isSaved()) {
 				// now test, if different:
 				String documentText = normalizeString(getDocumentText());
-				String noteText = normalizeString(mNode.getNoteText());
-				logger.fine("Old doc =\n'" + noteText
-						+ "', Current document: \n'" + documentText
-						+ "'. Comparison: '"
-						+ Tools.compareText(noteText, documentText) + "'.");
-				if (!Tools.safeEquals(noteText, documentText)) {
+				if (!Tools.safeEquals(mLoadedDocumentText, documentText)) {
 					logger.finest("Making map dirty.");
 					// make map dirty in order to enable automatic save on note
 					// change.
@@ -196,6 +191,7 @@ public class NodeNoteRegistration implements HookRegistration, ActorXml,
 				noteViewerComponent.setCurrentDocumentContent("");
 				mLastContentEmpty = true;
 			}
+			mLoadedDocumentText = normalizeString(getDocumentText());
 			mNoteDocumentListener.setNode(node);
 			document.addDocumentListener(mNoteDocumentListener);
 			updateAutomaticNotesPanel(note != null);
@@ -231,13 +227,17 @@ public class NodeNoteRegistration implements HookRegistration, ActorXml,
 			// "', Current document: \n'" + documentText.replaceAll("\n",
 			// "\\\\n") + "', empty="+editorContentEmpty);
 			controller.deregisterNodeSelectionListener(this);
-			if (noteViewerComponent.needsSaving()) {
+			String normalized = normalizeString(documentText);
+			if (noteViewerComponent.needsSaving()
+					&& !Tools.safeEquals(mLoadedDocumentText, normalized)) {
 				if (editorContentEmpty) {
 					changeNoteText(null, node);
 				} else {
 					changeNoteText(documentText, node);
 				}
 				mLastContentEmpty = editorContentEmpty;
+				// saved: later comparisons start from this text
+				mLoadedDocumentText = normalized;
 			}
 			controller.registerNodeSelectionListener(this, false);
 			try {
@@ -278,6 +278,14 @@ public class NodeNoteRegistration implements HookRegistration, ActorXml,
 	 * content. The typical content will be empty, so this state is saved here.
 	 */
 	private static boolean mLastContentEmpty = true;
+
+	/**
+	 * The note as the editor shows it right after loading it (normalized).
+	 * The editor writes HTML differently from how it was stored, and it
+	 * reports style changes (e.g. the default font rule) as document
+	 * changes; only a difference to this text is an edit of the note.
+	 */
+	private String mLoadedDocumentText;
 
 	private final MindMapController controller;
 
@@ -486,6 +494,7 @@ public class NodeNoteRegistration implements HookRegistration, ActorXml,
 								.getDocumentText()))) {
 					getHtmlEditorPanel().setCurrentDocumentContent(
 							newText == null ? "" : newText);
+					mLoadedDocumentText = normalizeString(getDocumentText());
 				}
 				setStateIcon(node, !(newText == null || newText.equals("")));
 				controller.nodeChanged(node);

@@ -588,7 +588,7 @@ public class MindMapController extends ControllerAdapter implements
 							"<html>The pattern file format has changed, <br>"
 									+ "and it seems, that your pattern file<br>"
 									+ "'"
-									+ patternsFile.getAbsolutePath()
+									+ patternsFile.getName()
 									+ "'<br> is formatted in the old way. <br>"
 									+ "Should I try to repair the pattern file <br>"
 									+ "(otherwise, you should update it by hand or delete it)?",

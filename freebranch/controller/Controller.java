@@ -982,10 +982,8 @@ public class Controller implements MapModuleChangeObserver {
 					+ title
 					+ (model.isReadOnly() ? " ("
 							+ getResourceString("read_only") + ")" : "");
-			File file = model.getFile();
-			if (file != null) {
-				title += " " + file.getAbsolutePath();
-			}
+			// no folder path: the title shows up in screenshots and when
+			// the screen is shared
 			for (Iterator iterator = mMapTitleContributorSet.iterator(); iterator
 					.hasNext();) {
 				MapModuleManager.MapTitleContributor contributor = (MapModuleManager.MapTitleContributor) iterator

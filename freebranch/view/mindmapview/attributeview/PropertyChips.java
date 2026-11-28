@@ -213,12 +213,16 @@ class PropertyChips extends JComponent {
 		MindMapNode node = mView.getNode();
 		Color branch = node.getEdge().getColor();
 		Color background = mView.getMapView().getBackground();
-		Color fill = MapStyle.tint(branch, background, MapStyle.isDark() ? 0.25f
-				: 0.12f);
+		// the map's own background decides, as a theme may draw a dark map
+		// (Blueprint) under a light look and feel
+		Color fill = MapStyle.tint(branch, background,
+				MapStyle.isDark(background) ? 0.25f : 0.12f);
 		Color border = MapStyle.tint(branch, background, 0.45f);
 		Color text = MapView.standardNodeTextColor != null ? MapView.standardNodeTextColor
 				: Color.BLACK;
-		Color dimText = MapStyle.tint(text, background, 0.6f);
+		text = MapStyle.ensureContrast(text, fill);
+		Color dimText = MapStyle.ensureContrast(
+				MapStyle.tint(text, fill, 0.6f), fill);
 		int maxWidth = getWidth();
 		int x = 0, y = top;
 		for (int i = 0; i < labels.size(); i++) {

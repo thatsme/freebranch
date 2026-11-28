@@ -41,6 +41,64 @@ public class MultipleImage extends ImageIcon {
 		isDirty = true;
 	};
 
+	/** Color behind dark icons on dark maps. */
+	private static final java.awt.Color BACKING = new java.awt.Color(0xE8,
+			0xEE, 0xF5, 235);
+
+	/** Whether an icon image is dark (cached per image). */
+	private static final java.util.Map<Image, Boolean> DARK_ICONS = new java.util.WeakHashMap<>();
+
+	private boolean mLightBacking;
+
+	/**
+	 * With true, dark icons get a light rounded backing, so that they stay
+	 * visible on a dark map background.
+	 */
+	public void setLightBacking(boolean pLightBacking) {
+		if (mLightBacking != pLightBacking) {
+			mLightBacking = pLightBacking;
+			isDirty = true;
+		}
+	}
+
+	/** True when the visible pixels of the image are dark on average. */
+	static boolean isDarkIcon(Image pImage) {
+		synchronized (DARK_ICONS) {
+			Boolean cached = DARK_ICONS.get(pImage);
+			if (cached != null) {
+				return cached.booleanValue();
+			}
+		}
+		int w = pImage.getWidth(null), h = pImage.getHeight(null);
+		boolean dark = false;
+		if (w > 0 && h > 0) {
+			BufferedImage copy = new BufferedImage(w, h,
+					BufferedImage.TYPE_INT_ARGB);
+			Graphics2D g = copy.createGraphics();
+			g.drawImage(pImage, 0, 0, null);
+			g.dispose();
+			double sum = 0, weight = 0;
+			for (int y = 0; y < h; y++) {
+				for (int x = 0; x < w; x++) {
+					int argb = copy.getRGB(x, y);
+					double alpha = ((argb >>> 24) & 0xff) / 255d;
+					if (alpha < 0.3d) {
+						continue;
+					}
+					double lum = (0.299d * ((argb >> 16) & 0xff) + 0.587d
+							* ((argb >> 8) & 0xff) + 0.114d * (argb & 0xff)) / 255d;
+					sum += lum * alpha;
+					weight += alpha;
+				}
+			}
+			dark = weight > 0 && sum / weight < 0.4d;
+		}
+		synchronized (DARK_ICONS) {
+			DARK_ICONS.put(pImage, Boolean.valueOf(dark));
+		}
+		return dark;
+	}
+
 	public int getImageCount() {
 		return mImages.size();
 	};
@@ -71,6 +129,15 @@ public class MultipleImage extends ImageIcon {
 			double pwidth = (currentIcon.getIconWidth() * zoomFactor);
 			AffineTransform inttrans = AffineTransform.getScaleInstance(
 					zoomFactor, zoomFactor);
+			if (mLightBacking && isDarkIcon(currentIcon.getImage())) {
+				double ph = currentIcon.getIconHeight() * zoomFactor;
+				int arc = (int) Math.round(Math.min(pwidth, ph) / 2);
+				g.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING,
+						java.awt.RenderingHints.VALUE_ANTIALIAS_ON);
+				g.setColor(BACKING);
+				g.fillRoundRect(0, 0, (int) Math.round(pwidth),
+						(int) Math.round(ph), arc, arc);
+			}
 			g.drawImage(currentIcon.getImage(), inttrans, null);
 			g.translate(pwidth, 0);
 			myX += pwidth;
@@ -82,6 +149,13 @@ public class MultipleImage extends ImageIcon {
 	}
 
 	public void paintIcon(Component c, Graphics g, int x, int y) {
+		// decided when painting: the map gets its theme's background after
+		// its nodes are built
+		MapView map = (MapView) javax.swing.SwingUtilities.getAncestorOfClass(
+				MapView.class, c);
+		if (map != null) {
+			setLightBacking(freebranch.main.MapStyle.isDark(map.getBackground()));
+		}
 		if (getImage() != null) {
 			super.paintIcon(c, g, x, y);
 		}
