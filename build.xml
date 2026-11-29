@@ -354,6 +354,17 @@
 		     their own class loaders, browser/ is not part of the application) -->
 		<replaceregexp file="${package}/FreeBranch.app/Contents/app/FreeBranch.cfg" flags="g"
 			match="app\.classpath=\$APPDIR/(plugins|browser)/[^\r\n]*\r?\n" replace="" />
+		<!-- jpackage sealed the bundle before the change above; an app whose
+		     seal is broken counts as damaged once downloaded. Sealed again
+		     with an ad-hoc signature (no certificate) and checked. -->
+		<exec executable="codesign" failonerror="true">
+			<arg value="--force" /><arg value="--deep" /><arg value="--sign" /><arg value="-" />
+			<arg file="${package}/FreeBranch.app" />
+		</exec>
+		<exec executable="codesign" failonerror="true">
+			<arg value="--verify" /><arg value="--deep" /><arg value="--strict" />
+			<arg file="${package}/FreeBranch.app" />
+		</exec>
 		<exec executable="${java.home}/bin/jpackage" failonerror="true">
 			<arg value="--type" /><arg value="dmg" />
 			<arg value="--name" /><arg value="FreeBranch" />

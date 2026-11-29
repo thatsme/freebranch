@@ -38,7 +38,7 @@ shapes, the elbow edge style), it uses the attribute names Freeplane uses.
 |---|---|---|
 | Windows 10 and 11 (x64) | `FreeBranch-<version>-windows-x64.msi` | Installs FreeBranch with its own Java runtime. |
 | Windows, without installing | `FreeBranch-<version>-windows.zip` | Unpack anywhere and start `FreeBranch.exe`. |
-| macOS (Apple silicon or Intel) | `FreeBranch-<version>-macos-<arch>.dmg` | Drag FreeBranch to Applications; `.mm` files then open with a double-click. The app is not signed: open it the first time with right-click > Open. |
+| macOS (Apple silicon or Intel) | `FreeBranch-<version>-macos-<arch>.dmg` | Drag FreeBranch to Applications; `.mm` files then open with a double-click. The app is not signed by Apple, see [First start on macOS](#first-start-on-macos). |
 | Linux, or any system with Java 21 | `bin/dist` of a source build | Start `freebranch.sh`. |
 
 The packages contain their own Java runtime; no separate Java installation
@@ -47,6 +47,20 @@ package can also be built from source (see [Building](#building)).
 
 Preferences, automatic saves and logs are kept in the `.freebranch` folder
 in the user's home folder.
+
+### First start on macOS
+
+The macOS app is not signed with an Apple developer certificate, so macOS
+blocks the first start of a downloaded copy with the message that Apple
+could not verify FreeBranch:
+
+1. Click **Done** in that message.
+2. Open **System Settings > Privacy & Security**.
+3. Under **Security**, click **Open Anyway** next to the line about
+   FreeBranch, and confirm.
+
+Later starts need no confirmation. An app built from source on the same Mac
+is not blocked.
 
 ## Examples
 
