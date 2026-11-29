@@ -39,6 +39,7 @@ shapes, the elbow edge style), it uses the attribute names Freeplane uses.
 | Windows 10 and 11 (x64) | `FreeBranch-<version>-windows-x64.msi` | Installs FreeBranch with its own Java runtime. |
 | Windows, without installing | `FreeBranch-<version>-windows.zip` | Unpack anywhere and start `FreeBranch.exe`. |
 | macOS (Apple silicon or Intel) | `FreeBranch-<version>-macos-<arch>.dmg` | Drag FreeBranch to Applications; `.mm` files then open with a double-click. The app is not signed by Apple, see [First start on macOS](#first-start-on-macos). |
+| Linux | not packaged | Build with `tools/ant.sh dist` (JDK 21+), then start `bin/dist/freebranch.sh`. See [Building](#building). |
 
 The packages contain their own Java runtime; no separate Java installation
 is needed. Every package is built from source (see [Building](#building));
