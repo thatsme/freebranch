@@ -154,6 +154,12 @@ public class LanCollaboration extends MindMapHookAdapter {
 			final boolean encrypted = !EncryptedNodes.find(
 					mc.getMap().getRootNode()).isEmpty();
 			final JPasswordField mapPassword = new JPasswordField(22);
+			// one network only, the one to other networks first
+			final javax.swing.JComboBox<LanDiscovery.Network> network = new javax.swing.JComboBox<>(
+					LanDiscovery.networks().toArray(new LanDiscovery.Network[0]));
+			// off unless chosen: the title and the name go to everyone there
+			final javax.swing.JCheckBox announce = new javax.swing.JCheckBox(
+					text(c, "lan_announce"), false);
 			JPanel form = form();
 			int y = 0;
 			row(form, y++, text(c, "lan_your_name"), name);
@@ -161,6 +167,8 @@ public class LanCollaboration extends MindMapHookAdapter {
 			if (encrypted) {
 				row(form, y++, text(c, "lan_map_password"), mapPassword);
 			}
+			row(form, y++, text(c, "lan_network"), network);
+			row(form, y++, null, announce);
 			row(form, y++, null, hint(text(c, "lan_share_hint")));
 			if (encrypted) {
 				row(form, y++, null, hint(text(c, "lan_share_hint_encrypted")));
@@ -170,8 +178,12 @@ public class LanCollaboration extends MindMapHookAdapter {
 			cancel.addActionListener(e -> mDialog.dispose());
 			start.addActionListener(e -> {
 				if (name.getText().trim().isEmpty()
-						|| password.getPassword().length < 4) {
+						|| password.getPassword().length < 8) {
 					error(mDialog, c, "lan_error_fields");
+					return;
+				}
+				if (network.getSelectedItem() == null) {
+					error(mDialog, c, "lan_error_network");
 					return;
 				}
 				char[] mapPw = null;
@@ -188,7 +200,9 @@ public class LanCollaboration extends MindMapHookAdapter {
 				mc.getFrame().setProperty(NAME_PROPERTY, name.getText().trim());
 				try {
 					LanHost host = new LanHost(mc, name.getText().trim(),
-							password.getPassword(), mapPw, mapTitle(mc));
+							password.getPassword(), mapPw, mapTitle(mc),
+							((LanDiscovery.Network) network.getSelectedItem()).address,
+							announce.isSelected());
 					mDialog.dispose();
 					new SessionDialog(mc, host).setVisible(true);
 				} catch (Exception ex) {
@@ -262,7 +276,9 @@ public class LanCollaboration extends MindMapHookAdapter {
 				codeRow.add(codeField, BorderLayout.CENTER);
 				codeRow.add(copy, BorderLayout.EAST);
 				row(form, y++, text(c, "lan_code"), codeRow);
-				row(form, y++, null, hint(text(c, "lan_session_hint_host")));
+				row(form, y++, null, hint(text(c, ((LanHost) session)
+						.isAnnounced() ? "lan_session_hint_host"
+						: "lan_session_hint_host_hidden")));
 			} else {
 				row(form, y++, null, hint(text(c, "lan_session_hint_guest")));
 			}
@@ -409,8 +425,11 @@ public class LanCollaboration extends MindMapHookAdapter {
 				SwingUtilities.invokeAndWait(() -> {
 					JPasswordField field = new JPasswordField(22);
 					JPanel p = new JPanel(new BorderLayout(0, 6));
-					p.add(new JLabel(MessageFormat.format(text(c,
-							"lan_ask_map_password"), title)), BorderLayout.NORTH);
+					// the host does not send the title before the password
+					p.add(new JLabel(title == null || title.isEmpty() ? text(c,
+							"lan_ask_map_password_untitled") : MessageFormat.format(
+							text(c, "lan_ask_map_password"), title)),
+							BorderLayout.NORTH);
 					p.add(field, BorderLayout.CENTER);
 					javax.swing.JOptionPane pane = new javax.swing.JOptionPane(p,
 							javax.swing.JOptionPane.QUESTION_MESSAGE,

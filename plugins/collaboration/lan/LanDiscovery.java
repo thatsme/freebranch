@@ -80,14 +80,19 @@ public final class LanDiscovery {
 	// ------------------------------------------------------------------
 	// announcing
 
-	/** Announces a share until stop() is called on the returned handle. */
+	/**
+	 * Announces a share on the network of pFrom (the address the share
+	 * listens on) until the returned handle is run.
+	 */
 	public static Runnable announce(String id, String title, String host,
-			int port) {
+			int port, final InetAddress pFrom) {
 		final boolean[] running = { true };
 		byte[] data = String.join("\n", MAGIC, id, clean(title), clean(host),
 				Integer.toString(port)).getBytes(StandardCharsets.UTF_8);
 		Thread.ofVirtual().name("lan-announce").start(() -> {
-			try (DatagramSocket socket = new DatagramSocket()) {
+			// sent from that address only: the other networks hear nothing
+			try (DatagramSocket socket = new DatagramSocket(
+					new java.net.InetSocketAddress(pFrom, 0))) {
 				socket.setBroadcast(true);
 				InetAddress group = InetAddress.getByName(GROUP);
 				InetAddress broadcast = InetAddress.getByName("255.255.255.255");
@@ -179,16 +184,9 @@ public final class LanDiscovery {
 	// ------------------------------------------------------------------
 	// invitation codes
 
-	/** "FM1-..." with the host's network addresses and port. */
-	public static String invitationCode(int port) {
-		StringBuilder addresses = new StringBuilder();
-		for (InetAddress a : localAddresses()) {
-			if (addresses.length() > 0) {
-				addresses.append(',');
-			}
-			addresses.append(a.getHostAddress());
-		}
-		String raw = addresses + ";" + port;
+	/** "FM1-..." with the address the share listens on, and its port. */
+	public static String invitationCode(InetAddress address, int port) {
+		String raw = address.getHostAddress() + ";" + port;
 		return CODE_PREFIX
 				+ Base64.getUrlEncoder().withoutPadding().encodeToString(
 						raw.getBytes(StandardCharsets.UTF_8));
@@ -221,9 +219,28 @@ public final class LanDiscovery {
 		return result.isEmpty() ? null : result;
 	}
 
-	/** IPv4 addresses of the up, non-loopback network interfaces. */
-	static List<InetAddress> localAddresses() {
-		List<InetAddress> result = new ArrayList<>();
+	/** A network of this computer: the interface's name and address. */
+	public static final class Network {
+		public final String name;
+		public final InetAddress address;
+
+		Network(String name, InetAddress address) {
+			this.name = name;
+			this.address = address;
+		}
+
+		public String toString() {
+			return name + " (" + address.getHostAddress() + ")";
+		}
+	}
+
+	/**
+	 * The networks a share can listen on; the one the computer uses to
+	 * reach other networks (its default route) first.
+	 */
+	public static List<Network> networks() {
+		List<Network> result = new ArrayList<>();
+		InetAddress preferred = defaultAddress();
 		try {
 			Enumeration<NetworkInterface> e = NetworkInterface
 					.getNetworkInterfaces();
@@ -234,7 +251,12 @@ public final class LanDiscovery {
 				}
 				for (InetAddress a : Collections.list(ni.getInetAddresses())) {
 					if (a instanceof Inet4Address && !a.isLinkLocalAddress()) {
-						result.add(a);
+						Network n = new Network(ni.getDisplayName(), a);
+						if (a.equals(preferred)) {
+							result.add(0, n);
+						} else {
+							result.add(n);
+						}
 					}
 				}
 			}
@@ -242,5 +264,19 @@ public final class LanDiscovery {
 			// none
 		}
 		return result;
+	}
+
+	/**
+	 * The local address of the default route. Connecting a UDP socket
+	 * sends nothing; it only picks the route. Null when there is none.
+	 */
+	static InetAddress defaultAddress() {
+		try (DatagramSocket s = new DatagramSocket()) {
+			s.connect(InetAddress.getByName("192.0.2.1"), 9);
+			InetAddress a = s.getLocalAddress();
+			return a == null || a.isAnyLocalAddress() ? null : a;
+		} catch (Exception e) {
+			return null;
+		}
 	}
 }

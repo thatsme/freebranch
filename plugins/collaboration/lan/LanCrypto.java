@@ -82,9 +82,21 @@ public final class LanCrypto {
 
 	/** nonce + ciphertext (with authentication tag). */
 	public byte[] seal(byte[] plain) throws GeneralSecurityException {
+		return seal(plain, null);
+	}
+
+	/**
+	 * As seal(plain), and the message is bound to pContext (authenticated,
+	 * not sent): it opens only with the same context.
+	 */
+	public byte[] seal(byte[] plain, byte[] pContext)
+			throws GeneralSecurityException {
 		byte[] nonce = random(NONCE_LENGTH);
 		Cipher c = Cipher.getInstance("AES/GCM/NoPadding");
 		c.init(Cipher.ENCRYPT_MODE, mKey, new GCMParameterSpec(TAG_BITS, nonce));
+		if (pContext != null) {
+			c.updateAAD(pContext);
+		}
 		byte[] sealed = c.doFinal(plain);
 		byte[] out = new byte[NONCE_LENGTH + sealed.length];
 		System.arraycopy(nonce, 0, out, 0, NONCE_LENGTH);
@@ -94,12 +106,21 @@ public final class LanCrypto {
 
 	/** Throws when the data was not sealed with the same key or changed. */
 	public byte[] open(byte[] data) throws GeneralSecurityException {
+		return open(data, null);
+	}
+
+	/** As open(data), for a message sealed with the context pContext. */
+	public byte[] open(byte[] data, byte[] pContext)
+			throws GeneralSecurityException {
 		if (data.length < NONCE_LENGTH + TAG_BITS / 8) {
 			throw new GeneralSecurityException("message too short");
 		}
 		Cipher c = Cipher.getInstance("AES/GCM/NoPadding");
 		c.init(Cipher.DECRYPT_MODE, mKey, new GCMParameterSpec(TAG_BITS, data,
 				0, NONCE_LENGTH));
+		if (pContext != null) {
+			c.updateAAD(pContext);
+		}
 		return c.doFinal(data, NONCE_LENGTH, data.length - NONCE_LENGTH);
 	}
 }

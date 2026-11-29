@@ -43,7 +43,8 @@ import freebranch.modes.mindmapmode.MindMapController;
 public final class LanHost extends LanSession {
 
 	public static final int FIRST_PORT = 47701;
-	static final String PROTOCOL = "1";
+	/** 2: sealed messages bound to session, direction and number. */
+	static final String PROTOCOL = "2";
 
 	private final ServerSocket mServer;
 	private final byte[] mSalt = LanCrypto.random(LanCrypto.SALT_LENGTH);
@@ -52,6 +53,9 @@ public final class LanHost extends LanSession {
 			.nextLong());
 	private final String mTitle;
 	private final List<LanConnection> mGuests = new CopyOnWriteArrayList<>();
+	private final LanAttempts mAttempts = new LanAttempts();
+	/** The address the share listens on (one network). */
+	private final java.net.InetAddress mAddress;
 	private Runnable mStopAnnouncing;
 	private final Timer mCheck;
 	private long mSeq;
@@ -65,9 +69,12 @@ public final class LanHost extends LanSession {
 	 * Starts sharing the controller's map (EDT). For a map with encrypted
 	 * nodes, mapPassword is their password; they must all be unlocked. It
 	 * is part of the session key, and guests unlock their copy with it.
+	 * The share listens only on pAddress (one network of this computer);
+	 * with pAnnounce it is also announced on that network.
 	 */
 	public LanHost(MindMapController controller, String myName,
-			char[] password, char[] mapPassword, String title) throws Exception {
+			char[] password, char[] mapPassword, String title,
+			java.net.InetAddress pAddress, boolean pAnnounce) throws Exception {
 		super(controller.getController(), freebranch.main.InstanceId.get(),
 				myName);
 		mTitle = title;
@@ -78,26 +85,34 @@ public final class LanHost extends LanSession {
 		} finally {
 			Arrays.fill(secret, '\u0000');
 		}
-		mServer = openServer();
+		mServer = openServer(pAddress);
+		mAddress = mServer.getInetAddress();
 		mPeople.put(mMyId, new Person(mMyId, myName, LanSession.COLORS[0]
 				.getRGB(), true));
 		bind(controller);
-		mStopAnnouncing = LanDiscovery.announce(mShareId, title, myName,
-				getPort());
+		if (pAnnounce) {
+			mStopAnnouncing = LanDiscovery.announce(mShareId, title, myName,
+					getPort(), mAddress);
+		}
 		Thread.ofVirtual().name("lan-accept").start(this::acceptLoop);
 		mCheck = new Timer(5000, e -> sendCheck());
 		mCheck.start();
 	}
 
 	/**
-	 * The listening socket on the first free port from FIRST_PORT. The
-	 * system property freebranch.lan.bind limits it to one address (tests use
-	 * 127.0.0.1: no firewall question, no other computer).
+	 * The listening socket on pAddress, on the first free port from
+	 * FIRST_PORT. The system property freebranch.lan.bind replaces the
+	 * address (tests use 127.0.0.1: no firewall question, no other
+	 * computer).
 	 */
-	private static ServerSocket openServer() throws IOException {
+	private static ServerSocket openServer(java.net.InetAddress pAddress)
+			throws IOException {
 		String bind = System.getProperty("freebranch.lan.bind");
-		java.net.InetAddress address = bind == null ? null
-				: java.net.InetAddress.getByName(bind);
+		java.net.InetAddress address = bind != null ? java.net.InetAddress
+				.getByName(bind) : pAddress;
+		if (address == null || address.isAnyLocalAddress()) {
+			throw new IOException("no network chosen");
+		}
 		String fixed = System.getProperty("freebranch.lan.port");
 		if (fixed != null) {
 			// tests: a port of their own
@@ -118,11 +133,16 @@ public final class LanHost extends LanSession {
 	}
 
 	public String invitationCode() {
-		return LanDiscovery.invitationCode(getPort());
+		return LanDiscovery.invitationCode(mAddress, getPort());
 	}
 
 	public boolean isHost() {
 		return true;
+	}
+
+	/** Whether the share is announced on its network. */
+	public boolean isAnnounced() {
+		return mStopAnnouncing != null;
 	}
 
 	// ------------------------------------------------------------------
@@ -145,6 +165,16 @@ public final class LanHost extends LanSession {
 
 	private void handshake(Socket socket) {
 		LanConnection c = null;
+		java.net.InetAddress from = socket.getInetAddress();
+		if (!mAttempts.begin(from)) {
+			// too many wrong passwords from there: refused for a while
+			try {
+				socket.close();
+			} catch (IOException e) {
+				// closed
+			}
+			return;
+		}
 		try {
 			// the guest of an encrypted map types the map password first
 			socket.setSoTimeout(mEncrypted ? 180000 : 20000);
@@ -153,14 +183,17 @@ public final class LanHost extends LanSession {
 			Base64.Encoder b64 = Base64.getEncoder();
 			c.sendNow(new LanMessage(LanMessage.HELLO).put("protocol",
 					PROTOCOL).put("salt", b64.encodeToString(mSalt)).put(
-					"challenge", b64.encodeToString(challenge)).put("title",
-					mTitle).put("encrypted", mEncrypted ? "1" : "0"), false);
-			c.setCrypto(mCrypto);
+					"challenge", b64.encodeToString(challenge)).put(
+					"encrypted", mEncrypted ? "1" : "0"), false);
+			// the title is not sent in clear: only to those who join
+			c.setCrypto(mCrypto, challenge, true);
 			LanMessage join;
 			try {
 				join = c.readNow(false);
 			} catch (java.security.GeneralSecurityException wrongPassword) {
-				c.setCrypto(null);
+				// slows down guessing; the attempts are counted in begin()
+				Thread.sleep(1000);
+				c.setCrypto(null, null, true);
 				c.sendNow(new LanMessage(LanMessage.DENIED), false);
 				c.close(null);
 				return;
@@ -172,6 +205,7 @@ public final class LanHost extends LanSession {
 				return;
 			}
 			socket.setSoTimeout(0);
+			mAttempts.succeeded(from);
 			final LanConnection connection = c;
 			final String name = join.get("name").isEmpty() ? "?" : join
 					.get("name");

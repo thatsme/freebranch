@@ -199,10 +199,14 @@ addition:
   is lost, the guest's copy stays open and can be saved.
 - Everything sent is encrypted (AES-256-GCM, key derived from the share
   password); the password itself is never sent.
-- While a map is shared, its title and the host's name are announced on
-  the local network every two seconds, and connections are accepted on
-  every network the computer is connected to. Someone who records a guest
-  joining can try passwords offline, so the share password should be long.
+- A share listens on one network, chosen when sharing starts, and is
+  joined with an invitation code. Only if the host ticks "Show this map to
+  everyone on this network" are the map's title and the host's name
+  announced there. Share passwords have at least 8 characters; after 5
+  wrong passwords a computer is refused for a while. Messages are bound to
+  their session, direction and order, so recorded traffic cannot be played
+  back. Someone who records a guest joining can still try passwords
+  offline, so the share password should be long.
 - **Encrypted maps and nodes** use AES-256-GCM with PBKDF2-HMAC-SHA256
   (600,000 iterations). Maps encrypted with FreeMind 1.0 still open and are
   re-encrypted on the next save, after which they open only in FreeBranch

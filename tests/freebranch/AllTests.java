@@ -69,6 +69,7 @@ public class AllTests {
 		suite.addTest(new TestSuite(XmlSecurityTests.class));
 		suite.addTest(new TestSuite(LinkSafetyTests.class));
 		suite.addTest(new TestSuite(HtmlSafetyTests.class));
+		suite.addTest(new TestSuite(LanSecurityTests.class));
 		// $JUnit-END$
 		return suite;
 	}

@@ -98,8 +98,16 @@ public class LanRegistration implements HookRegistration {
 							.getMap().getRootNode(), new StringBuffer()
 							.append(mapPassword()));
 				}
+				// freebranch.lan.bind (tests: 127.0.0.1) replaces the network;
+				// without it the first network, announced there
+				boolean fixed = System.getProperty("freebranch.lan.bind") != null;
+				java.util.List<LanDiscovery.Network> networks = LanDiscovery
+						.networks();
+				java.net.InetAddress address = fixed || networks.isEmpty() ? java.net.InetAddress
+						.getLoopbackAddress()
+						: networks.get(0).address;
 				new LanHost(mc, "Host", share.toCharArray(), mapPassword(),
-						LanCollaboration.mapTitle(mc));
+						LanCollaboration.mapTitle(mc), address, !fixed);
 			} catch (Exception e) {
 				freebranch.main.Resources.getInstance().logException(e);
 			}

@@ -251,6 +251,14 @@ Features
 * Pictures, backgrounds and style sheets in node and note HTML are loaded
   only from this computer or from the computer the map is stored on, never
   from the web or other computers.
+* Shared maps, protocol 2: a share listens on one chosen network and is
+  announced there only when the host ticks "Show this map to everyone on
+  this network"; the map title is no longer sent before the password; share
+  passwords have at least 8 characters; after 5 wrong passwords a computer
+  is refused for a minute, then longer each time; every sealed message is
+  bound to its session, direction and number (no replay, reflection or
+  reordering); a guest accepts the host's welcome only when it is sealed
+  with the password.
 * Shared maps: a guest's copy that is replaced by the host's map is saved
   first in the shared-backups folder of the .freebranch folder.
 * Password dialog rewritten: sized to its content and centred, labels

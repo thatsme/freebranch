@@ -39,6 +39,7 @@ import plugins.collaboration.lan.LanMessage;
 public class LanCollaborationTests extends TestCase {
 
 	private static final byte[] SALT = "0123456789abcdef".getBytes();
+	private static final byte[] SESSION = "session-challeng".getBytes();
 
 	public void testEncryptionNeedsTheSamePassword() throws Exception {
 		LanCrypto a = new LanCrypto("secret".toCharArray(), SALT);
@@ -118,8 +119,8 @@ public class LanCollaborationTests extends TestCase {
 			// handshake: a plain hello, then everything sealed
 			a.sendNow(new LanMessage(LanMessage.HELLO).put("salt", "x"), false);
 			assertEquals(LanMessage.HELLO, b.readNow(true).type);
-			a.setCrypto(crypto);
-			b.setCrypto(crypto);
+			a.setCrypto(crypto, SESSION, false);
+			b.setCrypto(crypto, SESSION, true);
 			final BlockingQueue<Object> got = new LinkedBlockingQueue<>();
 			b.start(new LanConnection.Listener() {
 				public void received(LanConnection c, LanMessage m) {
@@ -157,7 +158,7 @@ public class LanCollaborationTests extends TestCase {
 					.getLocalPort());
 			LanConnection a = new LanConnection(client);
 			LanConnection b = new LanConnection(server.accept());
-			b.setCrypto(new LanCrypto("pw".toCharArray(), SALT));
+			b.setCrypto(new LanCrypto("pw".toCharArray(), SALT), SESSION, true);
 			a.sendNow(new LanMessage(LanMessage.EDIT), false);
 			try {
 				b.readNow(false);
@@ -170,12 +171,14 @@ public class LanCollaborationTests extends TestCase {
 	}
 
 	public void testInvitationCodes() {
-		String code = LanDiscovery.invitationCode(47701);
+		String code = LanDiscovery.invitationCode(InetAddress
+				.getLoopbackAddress(), 47701);
 		assertTrue(code, code.startsWith("FM1-"));
 		List<InetSocketAddress> to = LanDiscovery.parseCode(code);
-		if (to != null) { // a computer without network has no address
-			assertEquals(47701, to.get(0).getPort());
-		}
+		// only the address the share listens on
+		assertEquals(1, to.size());
+		assertEquals(47701, to.get(0).getPort());
+		assertEquals(InetAddress.getLoopbackAddress(), to.get(0).getAddress());
 		List<InetSocketAddress> direct = LanDiscovery
 				.parseCode("192.168.1.20:47702");
 		assertEquals(1, direct.size());

@@ -57,6 +57,17 @@ public final class LanConnection {
 	private final DataOutputStream mOut;
 	private final BlockingQueue<byte[]> mQueue = new LinkedBlockingQueue<>();
 	private volatile LanCrypto mCrypto;
+	/*
+	 * Every sealed message is bound to the session (the host's random
+	 * challenge), to its direction and to its number in that direction, so
+	 * a recorded message cannot be played again, sent back to its sender or
+	 * moved to another connection: it would not open.
+	 */
+	private byte[] mSession = new byte[0];
+	private byte mSendDirection, mReceiveDirection;
+	private long mSent, mReceived;
+	private final Object mSendLock = new Object();
+	private volatile boolean mLastSealed;
 	private volatile Listener mListener;
 	private volatile boolean mClosed;
 	/** Session data kept with the connection (participant id...). */
@@ -70,9 +81,37 @@ public final class LanConnection {
 				.getOutputStream()));
 	}
 
-	/** From now on messages are sealed and must arrive sealed. */
-	public void setCrypto(LanCrypto crypto) {
-		mCrypto = crypto;
+	/**
+	 * From now on messages are sealed and must arrive sealed, bound to the
+	 * session pSession (the host's challenge) and numbered in each
+	 * direction. pHost: this end is the host. A null crypto goes back to
+	 * plain messages (the host's refusal of a wrong password).
+	 */
+	public void setCrypto(LanCrypto crypto, byte[] pSession, boolean pHost) {
+		synchronized (mSendLock) {
+			mCrypto = crypto;
+			mSession = pSession == null ? new byte[0] : pSession.clone();
+			mSendDirection = (byte) (pHost ? 'H' : 'G');
+			mReceiveDirection = (byte) (pHost ? 'G' : 'H');
+			mSent = 0;
+			mReceived = 0;
+		}
+	}
+
+	/** Whether the last message read was sealed (not plain). */
+	public boolean lastWasSealed() {
+		return mLastSealed;
+	}
+
+	/** The authenticated context of message number pNumber in pDirection. */
+	private byte[] context(byte pDirection, long pNumber) {
+		byte[] c = new byte[mSession.length + 9];
+		System.arraycopy(mSession, 0, c, 0, mSession.length);
+		c[mSession.length] = pDirection;
+		for (int i = 0; i < 8; i++) {
+			c[mSession.length + 1 + i] = (byte) (pNumber >>> (56 - 8 * i));
+		}
+		return c;
 	}
 
 	/** Starts the reader and writer threads. */
@@ -91,9 +130,14 @@ public final class LanConnection {
 	}
 
 	/** Writes one message on the calling thread (handshake). */
-	public synchronized void sendNow(LanMessage message, boolean seal)
-			throws Exception {
-		writeFrame(frame(message, seal));
+	public void sendNow(LanMessage message, boolean seal) throws Exception {
+		byte[] frame;
+		synchronized (mSendLock) {
+			frame = frame(message, seal);
+		}
+		synchronized (this) {
+			writeFrame(frame);
+		}
 	}
 
 	/** Queues a message (sealed when a key is set). */
@@ -102,15 +146,20 @@ public final class LanConnection {
 			return;
 		}
 		try {
-			mQueue.add(frame(message, mCrypto != null));
+			// numbered and queued together: the numbers stay in send order
+			synchronized (mSendLock) {
+				mQueue.add(frame(message, mCrypto != null));
+			}
 		} catch (Exception e) {
 			close(e);
 		}
 	}
 
+	/** Under mSendLock: a sealed frame takes the next number. */
 	private byte[] frame(LanMessage message, boolean seal) throws Exception {
 		byte[] body = deflate(message.encode());
-		byte[] payload = seal ? mCrypto.seal(body) : body;
+		byte[] payload = seal ? mCrypto.seal(body, context(mSendDirection,
+				mSent++)) : body;
 		byte[] frame = new byte[payload.length + 1];
 		frame[0] = seal ? SEALED : PLAIN;
 		System.arraycopy(payload, 0, frame, 1, payload.length);
@@ -137,9 +186,14 @@ public final class LanConnection {
 			if (mCrypto == null) {
 				throw new IOException("unexpected sealed frame");
 			}
-			body = mCrypto.open(payload);
+			// only the next message from the other side opens
+			body = mCrypto.open(payload, context(mReceiveDirection,
+					mReceived));
+			mReceived++;
+			mLastSealed = true;
 		} else if (plainAllowed || mCrypto == null) {
 			body = payload;
+			mLastSealed = false;
 		} else {
 			throw new IOException("plain frame in a sealed session");
 		}

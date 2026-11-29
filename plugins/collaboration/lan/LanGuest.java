@@ -122,7 +122,8 @@ public final class LanGuest extends LanSession {
 			Base64.Decoder b64 = Base64.getDecoder();
 			char[] secret = LanCrypto.secret(password, mapPassword);
 			try {
-				c.setCrypto(new LanCrypto(secret, b64.decode(hello.get("salt"))));
+				c.setCrypto(new LanCrypto(secret, b64.decode(hello.get("salt"))),
+						b64.decode(hello.get("challenge")), false);
 			} finally {
 				java.util.Arrays.fill(secret, '\u0000');
 			}
@@ -134,7 +135,9 @@ public final class LanGuest extends LanSession {
 				c.close(null);
 				throw new JoinException(wrongPassword, null);
 			}
-			if (!LanMessage.WELCOME.equals(welcome.type)) {
+			// only a host that knows the password can seal the welcome (and
+			// the map in it): a plain one comes from someone else
+			if (!LanMessage.WELCOME.equals(welcome.type) || !c.lastWasSealed()) {
 				c.close(null);
 				throw new JoinException("lan_error_protocol", null);
 			}
