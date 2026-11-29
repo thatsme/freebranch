@@ -239,6 +239,20 @@ Features
   links, drag and drop, HTML and other exports, pictures and the key table
   rewritten for the current program; the chapters on file mode, Internet
   Explorer favorites and MindManager import removed.
+* XML from other people loads nothing external: maps (also old-format maps
+  converted on opening), OPML files, node HTML and all XSLT exports are read
+  without DTDs or external entities, and stylesheets cannot fetch other
+  files or web addresses. Xalan 2.7.1, Xerces and xml-apis removed from the
+  program; XSLT uses the engine of the Java runtime.
+* Links: a link to a file, a folder, a program or any address that is not
+  a web page or an e-mail address is shown before it opens; a link to a
+  file on another computer always shows a warning (Windows could hand that
+  computer the user's sign-in); in a shared map every link is shown first.
+* Pictures, backgrounds and style sheets in node and note HTML are loaded
+  only from this computer or from the computer the map is stored on, never
+  from the web or other computers.
+* Shared maps: a guest's copy that is replaced by the host's map is saved
+  first in the shared-backups folder of the .freebranch folder.
 * Password dialog rewritten: sized to its content and centred, labels
   beside the fields with a button to show the password, a hint instead of
   a tooltip, at least 8 characters for new passwords, and a wrong

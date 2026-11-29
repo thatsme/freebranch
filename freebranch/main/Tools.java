@@ -1136,14 +1136,14 @@ public class Tools {
 
 				public void run() {
 					// create an instance of TransformerFactory
-					TransformerFactory transFact = TransformerFactory
-							.newInstance();
+					TransformerFactory transFact = XmlSecurity
+							.transformerFactory();
 					logger.info("TransformerFactory class: "
 							+ transFact.getClass());
 					Transformer trans;
 					try {
 						trans = transFact.newTransformer(xsltSource);
-						trans.transform(sr, result);
+						trans.transform(XmlSecurity.input(sr), result);
 						successful = true;
 					} catch (Exception ex) {
 						freebranch.main.Resources.getInstance().logException(ex);

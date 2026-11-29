@@ -40,7 +40,7 @@ $prefLines += $Prefs
 if ($prefLines.Count -gt 0) {
   Set-Content -Encoding ascii (Join-Path $fmHome '.freebranch\auto.properties') $prefLines
 }
-$cp = 'lib\freebranch.jar;lib\forms-1.0.5.jar;lib\xalan.jar;lib\serializer.jar;lib\xml-apis.jar;lib\xercesImpl.jar;lib\jortho.jar;lib\flatlaf-3.8.jar;lib\flatlaf-extras-3.8.jar;lib\jsvg-2.2.0.jar'
+$cp = 'lib\freebranch.jar;lib\forms-1.0.5.jar;lib\jortho.jar;lib\flatlaf-3.8.jar;lib\flatlaf-extras-3.8.jar;lib\jsvg-2.2.0.jar'
 $log = Join-Path $root "bin\$Out.log"
 $javaArgs = @('-Djava.security.manager=allow', "-Duser.home=$fmHome",
   '-Xmx512M', '-Xss8M') + $JvmArgs + @('-cp', $cp, 'freebranch.main.FreeBranchStarter')

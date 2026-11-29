@@ -71,10 +71,37 @@ public class XmlExporter {
 		}
 	}
 
+	/** The message with its line, also when only the cause knows the line. */
+	static String describe(TransformerException e) {
+		String text = e.getMessageAndLocation();
+		if (e.getLocator() == null) {
+			for (Throwable c = e.getCause(); c != null; c = c.getCause()) {
+				if (c instanceof org.xml.sax.SAXParseException) {
+					org.xml.sax.SAXParseException p = (org.xml.sax.SAXParseException) c;
+					if (p.getLineNumber() > 0) {
+						return text + " (line " + p.getLineNumber() + ", column "
+								+ p.getColumnNumber() + ")";
+					}
+				}
+			}
+		}
+		return text;
+	}
+
+	/** The first problem that names a line, else the last (the cause). */
+	static String mostUseful(java.util.List<String> problems) {
+		for (String p : problems) {
+			if (p.matches("(?s).*\\b[Ll]ine\\b.*")) {
+				return p;
+			}
+		}
+		return problems.get(problems.size() - 1);
+	}
+
 	/** Like transform(map, file, result) for a stylesheet at an URL. */
 	public String transform(MindMap map, java.net.URL xslt, File resultFile) {
-		// the first problem the processor reports (it names the line)
-		final String[] first = new String[1];
+		// the problems the processor reports; the one naming a line is shown
+		final java.util.List<String> problems = new java.util.ArrayList<>();
 		javax.xml.transform.ErrorListener listener = new javax.xml.transform.ErrorListener() {
 			public void warning(TransformerException e) {
 			}
@@ -92,15 +119,15 @@ public class XmlExporter {
 			}
 
 			private void remember(TransformerException e) {
-				if (first[0] == null) {
-					first[0] = e.getMessageAndLocation();
-				}
+				problems.add(describe(e));
 			}
 		};
 		try {
 			StringWriter xml = new StringWriter();
 			NodeAttributeTableModel.exportXml(map, xml);
-			TransformerFactory factory = TransformerFactory.newInstance();
+			// own report stylesheets may include local files next to them
+			TransformerFactory factory = freebranch.main.XmlSecurity
+					.transformerFactory(true);
 			factory.setErrorListener(listener);
 			// the URL as system id: xsl:include/import resolve next to it
 			Transformer trans = factory.newTransformer(new StreamSource(xslt
@@ -112,8 +139,8 @@ public class XmlExporter {
 			trans.setParameter("grouping_separator", String.valueOf(symbols
 					.getGroupingSeparator()));
 			try (FileOutputStream out = new FileOutputStream(resultFile)) {
-				trans.transform(new StreamSource(new StringReader(xml
-						.toString())), new StreamResult(out));
+				trans.transform(freebranch.main.XmlSecurity.input(new StreamSource(
+						new StringReader(xml.toString()))), new StreamResult(out));
 			}
 			if (isHtml(resultFile)) {
 				File mapFile = map.getFile();
@@ -125,13 +152,14 @@ public class XmlExporter {
 			}
 			return null;
 		} catch (TransformerException e) {
-			return first[0] != null ? first[0] : e.getMessageAndLocation();
+			problems.add(describe(e));
+			return mostUseful(problems);
 		} catch (StackOverflowError e) {
 			// e.g. a template that calls itself without end
 			return "The stylesheet recursed too deeply (a template that never stops calling itself?).";
 		} catch (Exception e) {
 			freebranch.main.Resources.getInstance().logException(e);
-			return first[0] != null ? first[0] : e.toString();
+			return problems.isEmpty() ? e.toString() : mostUseful(problems);
 		}
 	}
 

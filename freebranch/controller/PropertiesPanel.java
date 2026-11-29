@@ -576,7 +576,12 @@ public class PropertiesPanel extends JPanel implements SideBar.Tab {
 
 	private void openLink(String text) {
 		try {
-			mController.getFrame().openDocument(new URL(text.trim()));
+			URL url = new URL(text.trim());
+			if (freebranch.main.LinkSafety.confirm(mController.getFrame(), url,
+					mNode != null && freebranch.modes.mindmapmode.EncryptedNodes.isShared(mNode
+							.getMap()), false)) {
+				mController.getFrame().openDocument(url);
+			}
 		} catch (Exception e) {
 			mController.errorMessage(e.getLocalizedMessage());
 		}

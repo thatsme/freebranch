@@ -151,7 +151,7 @@ public class ExportVectorGraphic extends ExportHook {
 		// create an instance of TransformerFactory
 		try {
 			// System.out.println("make transform instance");
-			TransformerFactory transFact = TransformerFactory.newInstance();
+			TransformerFactory transFact = freebranch.main.XmlSecurity.transformerFactory();
 
 			Transformer trans = transFact.newTransformer(xsltSource);
 			// set parameter:
@@ -161,7 +161,7 @@ public class ExportVectorGraphic extends ExportHook {
 			trans.setParameter("area_code", areaCode);
 			trans.setParameter("folding_type", getController().getFrame()
 					.getProperty("html_export_folding"));
-			trans.transform(xmlSource, result);
+			trans.transform(freebranch.main.XmlSecurity.input(xmlSource), result);
 		} catch (Exception e) {
 			// System.err.println("error applying the xslt file "+e);
 			freebranch.main.Resources.getInstance().logException(e);

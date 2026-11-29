@@ -41,18 +41,18 @@
 	<property name="spellLib" location="lib/jortho.jar"/>
 	<property name="lafLib" location="lib/flatlaf-3.8.jar"/>
 	<property name="svgLib" location="lib/flatlaf-extras-3.8.jar:lib/jsvg-2.2.0.jar"/>
-	<property name="xsltLib" location="lib/xalan.jar"/>
-	<property name="xsltLib2" location="lib/serializer.jar"/>
-	<property name="xsltLib3" location="lib/xml-apis.jar"/>
-	<property name="xsltLib4" location="lib/xercesImpl.jar"/>
 
-	<property name="classpath" value="${lafLib}:${svgLib}:${formsLib}:${simplyHtml}:${spellLib}:${xsltLib}:${xsltLib2}:${xsltLib3}:${xsltLib4}"/>
+	<property name="classpath" value="${lafLib}:${svgLib}:${formsLib}:${simplyHtml}:${spellLib}"/>
 	<path id="jars.path">
 	  <fileset dir="${src}">
 	    <include name="**/*.jar" />
 	    <!-- not build output (an older freebranch.jar would shadow the classes under test) -->
 	    <exclude name="bin/**" />
 	    <exclude name="tools/**" />
+	    <!-- the SVG plugin's old Xerces and DOM API stay in its own class loader:
+	         on the shared class path they would replace the XML parser of Java -->
+	    <exclude name="plugins/svg/xerces_2_5_0.jar" />
+	    <exclude name="plugins/svg/xml-apis.jar" />
 	  </fileset>
 	</path>
 
@@ -203,10 +203,6 @@
 				<include name="flatlaf-3.8.jar"/>
 				<include name="flatlaf-extras-3.8.jar"/>
 				<include name="jsvg-2.2.0.jar"/>
-				<include name="xalan.jar"/>
-				<include name="serializer.jar"/>
-				<include name="xml-apis.jar"/>
-				<include name="xercesImpl.jar"/>
 				<include name="forms-1.0.5.jar"/>
 				<include name="SimplyHTML/gnu-regexp-1.1.4.jar"/>
 				<include name="SimplyHTML/SimplyHTML.jar"/>
@@ -386,7 +382,7 @@
 			<attribute name="Built-Number" value="${build.number}" />
 			<attribute name="Created-By" value="Joerg Mueller, Daniel Polansky, Christian Foltin, Dimitry Polivaev, and others." />
 			<attribute name="Main-Class" value="freebranch.main.FreeBranchStarter" />
-			<attribute name="Class-Path" value="freebranch.jar .. flatlaf-3.8.jar flatlaf-extras-3.8.jar jsvg-2.2.0.jar commons-lang-2.0.jar forms-1.0.5.jar jortho.jar xalan.jar serializer.jar xml-apis.jar xercesImpl.jar SimplyHTML/gnu-regexp-1.1.4.jar gnu-regexp-1.1.4.jar SimplyHTML/SimplyHTML.jar SimplyHTML.jar"/>
+			<attribute name="Class-Path" value="freebranch.jar .. flatlaf-3.8.jar flatlaf-extras-3.8.jar jsvg-2.2.0.jar commons-lang-2.0.jar forms-1.0.5.jar jortho.jar SimplyHTML/gnu-regexp-1.1.4.jar gnu-regexp-1.1.4.jar SimplyHTML/SimplyHTML.jar SimplyHTML.jar"/>
 		</manifest>
 		<jar jarfile="${FM.jar}"
 		     manifest="${temp.manifest.file}"

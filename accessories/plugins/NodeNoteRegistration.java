@@ -181,11 +181,15 @@ public class NodeNoteRegistration implements HookRegistration, ActorXml,
 				document.setBase(node.getMap().getFile().toURI().toURL());
 			} catch (Exception e) {
 			}
+			// pictures only from this computer (or the map's own)
+			document.putProperty(freebranch.main.HtmlSafety.IMAGE_CACHE,
+					freebranch.main.HtmlSafety.imageCache(document.getBase()));
 
 			// logger.info("onReceiveFocuse for node " + node.toString());
 			String note = node.getNoteText();
 			if (note != null) {
-				noteViewerComponent.setCurrentDocumentContent(note);
+				noteViewerComponent.setCurrentDocumentContent(
+						freebranch.main.HtmlSafety.forEditor(note, document.getBase()));
 				mLastContentEmpty = false;
 			} else if (!mLastContentEmpty) {
 				noteViewerComponent.setCurrentDocumentContent("");
@@ -439,8 +443,12 @@ public class NodeNoteRegistration implements HookRegistration, ActorXml,
 
 			public void actionPerformed(ActionEvent pE) {
 				try {
-					getMindMapController().getFrame().openDocument(
-							new URL(pE.getActionCommand()));
+					URL url = new URL(pE.getActionCommand());
+					if (freebranch.main.LinkSafety.confirm(getMindMapController()
+							.getFrame(), url, freebranch.modes.mindmapmode.EncryptedNodes.isShared(
+							getMindMapController().getMap()), false)) {
+						getMindMapController().getFrame().openDocument(url);
+					}
 				} catch (Exception e) {
 					freebranch.main.Resources.getInstance().logException(e);
 				}
@@ -493,7 +501,8 @@ public class NodeNoteRegistration implements HookRegistration, ActorXml,
 						&& (!Tools.safeEquals(newText, getHtmlEditorPanel()
 								.getDocumentText()))) {
 					getHtmlEditorPanel().setCurrentDocumentContent(
-							newText == null ? "" : newText);
+							newText == null ? "" : freebranch.main.HtmlSafety
+									.forEditor(newText, getDocument().getBase()));
 					mLoadedDocumentText = normalizeString(getDocumentText());
 				}
 				setStateIcon(node, !(newText == null || newText.equals("")));

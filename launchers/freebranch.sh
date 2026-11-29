@@ -202,10 +202,6 @@ ${freedir}/lib/jortho.jar:\
 ${freedir}/lib/flatlaf-3.8.jar:\
 ${freedir}/lib/flatlaf-extras-3.8.jar:\
 ${freedir}/lib/jsvg-2.2.0.jar:\
-${freedir}/lib/xalan.jar:\
-${freedir}/lib/serializer.jar:\
-${freedir}/lib/xml-apis.jar:\
-${freedir}/lib/xercesImpl.jar:\
 ${freedir}"
 if [ "${JAVA_TYPE}" = "sun" ]
 then

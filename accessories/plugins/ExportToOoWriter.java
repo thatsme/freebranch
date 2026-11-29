@@ -123,7 +123,7 @@ public class ExportToOoWriter extends ExportHook {
 					.toString());
 
 			// System.out.println("make transform instance");
-			TransformerFactory transFact = TransformerFactory.newInstance();
+			TransformerFactory transFact = freebranch.main.XmlSecurity.transformerFactory();
 
 			Transformer trans = transFact.newTransformer(xsltSource);
 			trans.setParameter(
@@ -131,7 +131,8 @@ public class ExportToOoWriter extends ExportHook {
 					DateFormat.getDateInstance(DateFormat.SHORT).format(
 							new Date()));
 
-			trans.transform(new StreamSource(reader), result);
+			trans.transform(freebranch.main.XmlSecurity.input(new StreamSource(
+					reader)), result);
 			return true;
 		} catch (Exception e) {
 			// System.err.println("error applying the xslt file "+e);

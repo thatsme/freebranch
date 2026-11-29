@@ -346,7 +346,7 @@ public class ExportWithXSLT extends ExportHook {
 		// closed afterwards (an open file stays locked on Windows)
 		try (FileOutputStream out = new FileOutputStream(resultFile)) {
 			Result result = new StreamResult(out);
-			TransformerFactory transFact = TransformerFactory.newInstance();
+			TransformerFactory transFact = freebranch.main.XmlSecurity.transformerFactory();
 
 			Transformer trans = transFact.newTransformer(xsltSource);
 			// set parameter:
@@ -363,7 +363,7 @@ public class ExportWithXSLT extends ExportHook {
 					.getDecimalSeparator()));
 			trans.setParameter("grouping_separator", String.valueOf(symbols
 					.getGroupingSeparator()));
-			trans.transform(xmlSource, result);
+			trans.transform(freebranch.main.XmlSecurity.input(xmlSource), result);
 		} catch (Exception e) {
 			// System.err.println("error applying the xslt file "+e);
 			freebranch.main.Resources.getInstance().logException(e);

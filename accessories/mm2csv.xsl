@@ -8,11 +8,10 @@
 <xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 	<xsl:output method="text" encoding="UTF-8"/>
 
-	<xsl:key name="property" match="attribute" use="@NAME"/>
-
-	<!-- property names in order of first use -->
+	<!-- property names in order of first use (no key(): the XSLT engine of
+	     Java does not apply keys in global variables) -->
 	<xsl:variable name="names"
-		select="//attribute[generate-id() = generate-id(key('property', @NAME)[1])]/@NAME"/>
+		select="//attribute[not(@NAME = preceding::attribute/@NAME)]/@NAME"/>
 
 	<!-- number of level columns -->
 	<xsl:variable name="levels">

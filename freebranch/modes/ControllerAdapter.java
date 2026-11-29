@@ -576,6 +576,10 @@ public abstract class ControllerAdapter implements ModeController,
 																											// Mind
 																											// Map
 				logger.info("Trying to open mind map " + absolute);
+				if (!freebranch.main.LinkSafety.confirm(getFrame(), absolute,
+						freebranch.modes.mindmapmode.EncryptedNodes.isShared(getMap()), true)) {
+					return;
+				}
 				MapModuleManager mapModuleManager = getController()
 						.getMapModuleManager();
 				/*
@@ -608,6 +612,10 @@ public abstract class ControllerAdapter implements ModeController,
 				}
 			} else {
 				// ---- Open URL in browser
+				if (!freebranch.main.LinkSafety.confirm(getFrame(), originalURL,
+						freebranch.modes.mindmapmode.EncryptedNodes.isShared(getMap()), false)) {
+					return;
+				}
 				getFrame().openDocument(originalURL);
 			}
 		} catch (MalformedURLException ex) {

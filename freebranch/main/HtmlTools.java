@@ -571,13 +571,10 @@ public class HtmlTools {
 	public boolean isWellformedXml(String xml) {
 		try {
 			// Create a builder factory
-			SAXParserFactory factory = SAXParserFactory.newInstance();
-			factory.setValidating(false);
-
-			// Create the builder and parse the file
-			factory.newSAXParser().parse(
-					new InputSource(new StringReader(xml)),
-					new DefaultHandler());
+			// node text can come from other people: nothing external is loaded
+			org.xml.sax.XMLReader reader = XmlSecurity.reader(true);
+			reader.setContentHandler(new DefaultHandler());
+			reader.parse(new InputSource(new StringReader(xml)));
 			return true;
 		} catch (SAXParseException e) {
 			logger.log(

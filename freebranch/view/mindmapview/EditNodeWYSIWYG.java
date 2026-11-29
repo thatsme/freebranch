@@ -107,8 +107,12 @@ public class EditNodeWYSIWYG extends EditNodeBase {
 			htmlEditorPanel.setOpenHyperlinkHandler(new ActionListener() {
 				public void actionPerformed(ActionEvent pE) {
 					try {
-						getBase().getController().getFrame()
-								.openDocument(new URL(pE.getActionCommand()));
+						URL url = new URL(pE.getActionCommand());
+						if (freebranch.main.LinkSafety.confirm(getBase().getFrame(),
+								url, freebranch.modes.mindmapmode.EncryptedNodes.isShared(getBase()
+										.getModeController().getMap()), false)) {
+							getBase().getController().getFrame().openDocument(url);
+						}
 					} catch (Exception e) {
 						freebranch.main.Resources.getInstance().logException(e);
 					}
@@ -273,6 +277,9 @@ public class EditNodeWYSIWYG extends EditNodeBase {
 			document.getStyleSheet().addRule(rule);
 			try {
 				document.setBase(node.getMap().getModel().getURL());
+				// pictures only from this computer (or the map's own)
+				document.putProperty(freebranch.main.HtmlSafety.IMAGE_CACHE,
+						freebranch.main.HtmlSafety.imageCache(document.getBase()));
 			} catch (MalformedURLException e) {
 			}
 
@@ -300,7 +307,8 @@ public class EditNodeWYSIWYG extends EditNodeBase {
 			if (!HtmlTools.isHtmlNode(content)) {
 				content = HtmlTools.plainToHTML(content);
 			}
-			htmlEditorPanel.setCurrentDocumentContent(content);
+			htmlEditorPanel.setCurrentDocumentContent(freebranch.main.HtmlSafety
+					.forEditor(content, document.getBase()));
 			if (firstEvent instanceof KeyEvent) {
 				final KeyEvent firstKeyEvent = (KeyEvent) firstEvent;
 				final JTextComponent currentPane = htmlEditorPanel

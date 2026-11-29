@@ -294,16 +294,47 @@ public final class LanGuest extends LanSession {
 		mReplacing = true;
 		try {
 			unbind();
+			// the own copy differed from the host's: kept as a backup
+			java.io.File backup = backup(old);
 			MindMapController controller = openUnlocked(xml);
 			closeMap(old);
 			bind(controller);
 			mSeq = seq;
 			mPending = 0;
-			mMain.getFrame().out(mMain.getResourceString("lan_resynced"));
+			mMain.getFrame().out(backup == null ? mMain
+					.getResourceString("lan_resynced") : MessageFormat.format(
+					mMain.getResourceString("lan_resynced_backup"), backup
+							.getPath()));
 		} catch (Exception e) {
 			freebranch.main.Resources.getInstance().logException(e);
 		} finally {
 			mReplacing = false;
+		}
+	}
+
+	/**
+	 * Saves the own copy, as it is saved normally (an encrypted map stays
+	 * encrypted), in the shared-backups folder of the user directory before
+	 * the host's map replaces it. Null when it cannot be saved (EDT).
+	 */
+	private java.io.File backup(MindMap old) {
+		try {
+			java.io.File dir = new java.io.File(mMain.getFrame()
+					.getFreeBranchDirectory(), "shared-backups");
+			dir.mkdirs();
+			String name = mTitle.replaceAll("[^\\p{L}\\p{N} ._-]", "_").trim();
+			java.io.File file = new java.io.File(dir, (name.isEmpty() ? "map"
+					: name) + "-" + new java.text.SimpleDateFormat(
+					"yyyyMMdd-HHmmss").format(new java.util.Date()) + ".mm");
+			try (java.io.Writer w = new java.io.OutputStreamWriter(
+					new java.io.FileOutputStream(file),
+					java.nio.charset.StandardCharsets.UTF_8)) {
+				((freebranch.modes.mindmapmode.MindMapMapModel) old).getXml(w);
+			}
+			return file;
+		} catch (Exception e) {
+			freebranch.main.Resources.getInstance().logException(e);
+			return null;
 		}
 	}
 

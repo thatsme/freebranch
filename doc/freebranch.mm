@@ -1336,6 +1336,9 @@ c.registerNodeSelectionListener(newListener);</pre>
 </node>
 </node>
 <node COLOR="#407000" CREATED="1124560950717" FOLDED="true" ID="Freemind_Link_203858515" MODIFIED="1246861665297" POSITION="right" TEXT="Adding hyperlinks">
+<node CREATED="1795790000000" ID="ID_1795795300" MODIFIED="1795790000000" TEXT="Before FreeBranch follows a link to a file, a folder, a program or any address that is not a web page or an e-mail address, it shows where the link goes and asks; a link you confirmed opens without asking again until FreeBranch is closed. Linked maps on your computer open directly."/>
+<node CREATED="1795790000000" ID="ID_1795795301" MODIFIED="1795790000000" TEXT="A link to a file on another computer (\\server\share\...) is always shown with a warning: opening it makes your computer sign in to that computer, which can hand it your Windows sign-in. In a map shared on the network, every link is shown before it opens, web pages included."/>
+<node CREATED="1795790000000" ID="ID_1795795302" MODIFIED="1795790000000" TEXT="Pictures in nodes and notes are loaded only from your computer, or from the computer the map itself is stored on. Pictures, backgrounds and style sheets from the web or from other computers are not loaded and show as missing pictures, so that a map cannot tell anyone that you opened it."/>
 <node CREATED="1225954212343" ID="ID_1101307863" MODIFIED="1246861653502" TEXT="Usual Hyperlinks point to">
 <node CREATED="1225954232570" ID="ID_1162864540" LINK="https://www.wikipedia.org/" MODIFIED="1225954246192" TEXT="Web pages"/>
 <node CREATED="1225954247489" ID="ID_988448955" LINK="freebranch_de.mm" MODIFIED="1225954280306" TEXT="Other maps"/>
@@ -1810,7 +1813,7 @@ c.registerNodeSelectionListener(newListener);</pre>
 </node>
 <node COLOR="#407000" CREATED="1795790000000" FOLDED="true" ID="ID_1795790014" MODIFIED="1795790000000" TEXT="How strong the encryption is">
 <node CREATED="1795790000000" ID="ID_1795790015" MODIFIED="1795790000000" TEXT="The content is encrypted with AES-256-GCM. The key is derived from the password with PBKDF2-HMAC-SHA256 and 600,000 iterations, which makes guessing passwords slow. A changed file is detected and does not open."/>
-<node CREATED="1795790000000" ID="ID_1795790016" MODIFIED="1795790000000" TEXT="Maps encrypted with FreeMind 1.0 still open. The next save uses the current method, and from then on FreeMind 1.0 cannot open them."/>
+<node CREATED="1795790000000" ID="ID_1795790016" MODIFIED="1795790000000" TEXT="Maps encrypted with FreeMind 1.0 still open. The next save uses the current method, and from then on FreeMind 1.0 cannot open them. Freeplane cannot open them either: encrypted maps open only in FreeBranch."/>
 <node CREATED="1795790000000" ID="ID_1795790017" MODIFIED="1795790000000" TEXT="The protection depends almost completely on the password: use a long one that you do not use anywhere else."/>
 </node>
 <node COLOR="#407000" CREATED="1795790000000" FOLDED="true" ID="ID_1795790018" MODIFIED="1795790000000" TEXT="What encryption does not protect">
@@ -1826,7 +1829,7 @@ c.registerNodeSelectionListener(newListener);</pre>
 <node CREATED="1795790000000" ID="ID_1795790025" MODIFIED="1795790000000" TEXT="The Shared map window shows who is connected and an invitation code. Others on your local network find the map in their list. Where they cannot (for example over a VPN), send them the invitation code and, separately, the password."/>
 <node CREATED="1795790000000" ID="ID_1795790026" MODIFIED="1795790000000" TEXT="To join, use Tools &gt; Join a shared map... Choose the map under On your network, or type the invitation code (or an address such as 192.168.1.20:47701) under Or invitation code. Enter your name and the room password, then click Join."/>
 <node CREATED="1795790000000" ID="ID_1795790027" MODIFIED="1795790000000" TEXT="Edits appear on every copy at once; the host puts them in one order. A colored dot shows the node each person has selected, and the tab says shared (n people)."/>
-<node CREATED="1795790000000" ID="ID_1795790028" MODIFIED="1795790000000" TEXT="If two people change the same node at the same moment, the copies can differ for a few seconds. The guest's copy is then refreshed from the host, and the status bar says: Your copy of the shared map was updated from the host."/>
+<node CREATED="1795790000000" ID="ID_1795790028" MODIFIED="1795790000000" TEXT="If two people change the same node at the same moment, the change that reaches the host last is kept on every copy. When a guest&apos;s copy differs from the host&apos;s, it is replaced by the host&apos;s map. The replaced copy is saved first in the shared-backups folder inside the .freebranch folder of your home folder, and the status bar names the file."/>
 <node CREATED="1795790000000" ID="ID_1795790029" MODIFIED="1795790000000" TEXT="To end, open Tools &gt; Share this map on the network... again: it now shows the Shared map window. The host clicks Stop sharing, which ends the session for everyone; a guest clicks Leave. Closing the shared map has the same effect."/>
 <node CREATED="1795790000000" ID="ID_1795790030" MODIFIED="1795790000000" TEXT="When the session ends, a guest's copy stays open as an unsaved map and FreeBranch offers to save it. Its pictures are saved next to it."/>
 </node>
@@ -1834,6 +1837,7 @@ c.registerNodeSelectionListener(newListener);</pre>
 <node CREATED="1795790000000" ID="ID_1795790032" MODIFIED="1795790000000" TEXT="Everything sent is encrypted with AES-256-GCM, with a key derived from the room password. The password itself is never sent."/>
 <node CREATED="1795790000000" ID="ID_1795790033" MODIFIED="1795790000000" TEXT="Anyone who knows the room password and can reach your computer on the network can join. Choose a strong password and pass it on privately, not in the same message as the invitation code."/>
 <node CREATED="1795790000000" ID="ID_1795790034" MODIFIED="1795790000000" TEXT="The room password is the only proof of who is on the other end. Share only on networks you trust, and stop sharing when you are done."/>
+<node CREATED="1795790000000" ID="ID_1795795200" MODIFIED="1795790000000" TEXT="While a map is shared, its title and your name are announced on the local network every two seconds, so everyone on that network can see them, and FreeBranch accepts connections on every network the computer is connected to. Someone who records the network traffic while a guest joins can try passwords on their own computer, as many as they like: use a long room password."/>
 </node>
 <node COLOR="#407000" CREATED="1795790000000" FOLDED="true" ID="ID_1795790035" MODIFIED="1795790000000" TEXT="Sharing an encrypted map">
 <node CREATED="1795790000000" ID="ID_1795790036" MODIFIED="1795790000000" TEXT="Before sharing, unlock the map and all its encrypted branches. While anything is locked, sharing is refused, because every copy must have the same nodes."/>

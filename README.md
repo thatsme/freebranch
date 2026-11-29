@@ -18,6 +18,7 @@ network, and native packages for Windows and macOS.
 
 Maps are stored in FreeMind's `.mm` format: maps made with FreeMind 1.0
 open in FreeBranch, and FreeBranch maps open in FreeMind and Freeplane.
+Encrypted maps are the exception: they open only in FreeBranch.
 Where FreeBranch adds something to the format (arrow link labels and
 shapes, the elbow edge style), it uses the attribute names Freeplane uses.
 
@@ -190,13 +191,24 @@ addition:
   each participant's selected node is marked in their colour, and pictures
   travel with the map. A share is found on the network or joined with an
   invitation code, for example over a VPN.
+- The host puts all edits in one order: when two people change the same
+  node at the same moment, the change that reaches the host last is kept
+  on every copy. A guest's copy that differs from the host's is replaced
+  by the host's map; the replaced copy is saved first in the
+  `shared-backups` folder of the `.freebranch` folder. When the connection
+  is lost, the guest's copy stays open and can be saved.
 - Everything sent is encrypted (AES-256-GCM, key derived from the share
   password); the password itself is never sent.
+- While a map is shared, its title and the host's name are announced on
+  the local network every two seconds, and connections are accepted on
+  every network the computer is connected to. Someone who records a guest
+  joining can try passwords offline, so the share password should be long.
 - **Encrypted maps and nodes** use AES-256-GCM with PBKDF2-HMAC-SHA256
   (600,000 iterations). Maps encrypted with FreeMind 1.0 still open and are
-  re-encrypted on the next save. Encrypted maps can be shared too: they
-  open unlocked on every copy, and the session key comes from both
-  passwords.
+  re-encrypted on the next save, after which they open only in FreeBranch
+  (neither FreeMind nor Freeplane reads them). Encrypted maps can be
+  shared too: they open unlocked on every copy, and the session key comes
+  from both passwords.
 - **Scripts in maps** are shown before they run for the first time (run
   once, always trust, cancel); a changed script is shown again. Restricted
   scripts may not use files, the network or other programs, and are

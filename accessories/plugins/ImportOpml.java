@@ -93,10 +93,12 @@ public class ImportOpml extends ModeControllerHookAdapter {
 	/** The OPML file as FreeBranch map XML. */
 	public static byte[] toMap(File opml, URL opml2mm) throws Exception {
 		try (InputStream xsl = opml2mm.openStream()) {
-			Transformer t = TransformerFactory.newInstance().newTransformer(
+			Transformer t = freebranch.main.XmlSecurity.transformerFactory().newTransformer(
 					new StreamSource(xsl));
 			ByteArrayOutputStream out = new ByteArrayOutputStream();
-			t.transform(new StreamSource(opml), new StreamResult(out));
+			// OPML of other programs may carry a DOCTYPE: accepted, never loaded
+			t.transform(freebranch.main.XmlSecurity.input(new StreamSource(opml),
+					true), new StreamResult(out));
 			return out.toByteArray();
 		}
 	}

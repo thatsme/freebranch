@@ -122,7 +122,8 @@ public final class XmlBinding {
 			if (in == null) {
 				throw new BindingException(BINDING_RESOURCE + " not found");
 			}
-			load(DocumentBuilderFactory.newInstance().newDocumentBuilder()
+			load(freebranch.main.XmlSecurity.documentBuilderFactory()
+					.newDocumentBuilder()
 					.parse(in), pLoader);
 		} catch (BindingException e) {
 			throw e;

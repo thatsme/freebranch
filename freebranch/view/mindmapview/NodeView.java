@@ -918,6 +918,10 @@ public class NodeView extends JComponent implements TreeModelListener {
 				} catch (MalformedURLException e) {
 				}
 			}
+			// pictures and style sheets only from this computer (or the
+			// map's own), never from the web or another computer
+			nodeText = freebranch.main.HtmlSafety.forDisplay(nodeText,
+					mapUrl());
 			// If user does not want us to set the width automatically, he'll
 			// use <body width="">,
 			// <body width="800">, or avoid the <body> tag altogether.
@@ -1091,12 +1095,22 @@ public class NodeView extends JComponent implements TreeModelListener {
 				String value = (String) tooltips.get(key);
 				// no html end inside the value:
 				value = value.replaceAll("</html>", "");
+				value = freebranch.main.HtmlSafety.forDisplay(value, mapUrl());
 				text.append("<tr><td>");
 				text.append(value);
 				text.append("</td></tr>");
 			}
 			text.append("</table></html>");
 			mainView.setToolTipText(text.toString());
+		}
+	}
+
+	/** The address of the map, null while it has none. */
+	private java.net.URL mapUrl() {
+		try {
+			return map.getModel().getURL();
+		} catch (Exception e) {
+			return null;
 		}
 	}
 
