@@ -118,6 +118,10 @@ addition:
   with its branch and the other selected nodes; dropped on another node,
   it becomes its child. Format > Reset Position restores the automatic
   layout.
+- **Templates**: File > New from Template starts a map from a template
+  (blank, book summary, brainstorming, decision, meeting notes, project
+  plan, study notes, SWOT analysis, weekly planner); File > Save as
+  Template adds the current map to the user's own templates.
 - **Connectors**: right-click a node > Connect to..., then click the other
   node. Connectors can have a label (double-click the connector) and be
   drawn as a curve, a polyline or a straight line.
