@@ -24,43 +24,20 @@
   </body>
 </html></richcontent>
 <font NAME="Dialog" SIZE="18"/>
-<node CREATED="1124560950701" ID="ID_91518160" MODIFIED="1124560950701" POSITION="left" TEXT="Home page of FreeBranch: tbd">
+<node CREATED="1124560950701" LINK="https://github.com/thatsme/freebranch" ID="ID_91518160" MODIFIED="1795790000000" POSITION="left" TEXT="Sito di FreeBranch: github.com/thatsme/freebranch">
 <font NAME="SansSerif" SIZE="12"/>
 </node>
 <node COLOR="#006699" CREATED="1124560950701" FOLDED="true" ID="_Freemind_Link_1091417446" MODIFIED="1256324974012" POSITION="left" TEXT="Table of key mappings">
-<node CREATED="1124560950701" ID="ID_1069493165" MODIFIED="1225862919412" TEXT="File commands:New map      - Ctrl+NOpen map     - Ctrl+OSave map     - Ctrl+SSave as      - Ctrl+Shift+SPrint        - Ctrl+PClose        - Ctrl+WQuit         - Ctrl+QPrevious map - Alt+Shift+LEFTNext Map     - Alt+Shift+RIGHTExport file to HTML          - Ctrl+EExport branch to HTML        - Ctrl+HExport branch to new MM file - Alt+Shift+AOpen first file in history   - Ctrl+Shift+WEdit commands:Find        - Ctrl+FFind next   - Ctrl+GCut         - Ctrl+XCopy        - Ctrl+CCopy single - Ctrl+Shift+CPaste       - Ctrl+VMode commands:MindMap mode - Alt+1Browse mode  - Alt+2 File mode    - Alt+3Node formatting commands:Italicize                 - Ctrl+IBold                      - Ctrl+BCloud                     - Ctrl+Shift+BChange node color         - Alt+Shift+FBlend node color          - Alt+Shift+BChange node edge color    - Alt+Shift+EIncrease node font size   - Ctrl+&apos;+&apos;decrease node font size   - Ctrl+&apos;-&apos;Node navigation commands:Go to root  - ESCAPEMove up     - UPMove down   - DOWNMove left   - LEFTMove right  - RIGHTFollow link - Ctrl+ENTERZoom out    - Alt+UPZoom in     - Alt+DOWNNode movement commands:Move node up              - Ctrl+UPMove node down            - Ctrl+DOWNMove node left            - Ctrl+LEFTMove node right           - Ctrl+RIGHTNew node commands:Add sibling node   - ENTERAdd child node     - INSERTAdd sibling before - Shift+ENTERAdd new parent     - Shift+INSERTNode editing commands:Edit selected node        - F2Edit long node            - Alt+ENTERJoin nodes                - Ctrl+JToggle folded             - SPACEToggle children folded    - Ctrl+SPACESet link by filechooser   - Ctrl+Shift+KSet link by text entry    - Ctrl+KSet image by filechooser  - Alt+K">
+<node CREATED="1124560950701" ID="ID_1069493165" MODIFIED="1795790000000" TEXT="Comandi file:&#xa;Nuova mappa - Ctrl+N&#xa;Apri mappa - Ctrl+O&#xa;Salva mappa - Ctrl+S&#xa;Salva con nome - Ctrl+Maiusc+S&#xa;Stampa - Ctrl+P&#xa;Chiudi - Ctrl+W&#xa;Esci - Alt+F4 (macOS: Cmd+Q)&#xa;Mappa precedente - Ctrl+PageUp&#xa;Mappa successiva - Ctrl+PageDown&#xa;Esporta mappa in HTML - Ctrl+E&#xa;Esporta ramo in HTML - Ctrl+H&#xa;Esporta ramo in nuova mappa - Alt+Maiusc+A&#xa;Apri il primo file recente - Ctrl+Maiusc+W&#xa;&#xa;Comandi di modifica:&#xa;Annulla - Ctrl+Z&#xa;Ripeti - Ctrl+Y (macOS: Cmd+Maiusc+Z)&#xa;Trova - Ctrl+F&#xa;Trova successivo - Ctrl+G&#xa;Trova e sostituisci - Ctrl+Maiusc+F&#xa;Taglia - Ctrl+X&#xa;Copia - Ctrl+C&#xa;Copia singolo - Ctrl+Maiusc+C&#xa;Incolla - Ctrl+V&#xa;&#xa;Pannelli e strumenti:&#xa;Tavolozza comandi - Ctrl+Maiusc+P&#xa;Struttura - Ctrl+Maiusc+O&#xa;Pannello di ricerca - Ctrl+Maiusc+H&#xa;Propriet&#xe0; - Ctrl+Maiusc+E&#xa;Tabella proprieta - Ctrl+Maiusc+T&#xa;Attivit&#xe0; - Ctrl+Maiusc+D&#xa;Promemoria - Ctrl+T&#xa;Vai alla nota - Ctrl+&lt;&#xa;Mostra o nascondi le note - Ctrl+Maiusc+&lt;&#xa;&#xa;Formattazione dei nodi:&#xa;Corsivo - Ctrl+I&#xa;Grassetto - Ctrl+B&#xa;Nuvola - Ctrl+Maiusc+B&#xa;Colore del nodo - Alt+Maiusc+F&#xa;Sfuma colore del nodo - Alt+Maiusc+B&#xa;Colore del bordo - Alt+Maiusc+E&#xa;Carattere pi&#xf9; grande - Ctrl+&apos;+&apos;&#xa;Carattere pi&#xf9; piccolo - Ctrl+&apos;-&apos;&#xa;Copia formato - Alt+C&#xa;Incolla formato - Alt+V&#xa;&#xa;Navigazione:&#xa;Vai al nodo centrale - Esc&#xa;Sposta la selezione - tasti freccia&#xa;Segui collegamento - Ctrl+Invio&#xa;Ingrandisci - Alt+Up&#xa;Riduci - Alt+Down&#xa;&#xa;Spostamento dei nodi:&#xa;Sposta nodo su - Ctrl+Up&#xa;Sposta nodo gi&#xf9; - Ctrl+Down&#xa;Sposta nodo a sinistra - Ctrl+Left&#xa;Sposta nodo a destra - Ctrl+Right&#xa;&#xa;Nuovi nodi:&#xa;Nodo fratello - Invio&#xa;Nodo figlio - Insert&#xa;Nodo fratello prima - Maiusc+Invio&#xa;Nuovo nodo padre - Maiusc+Insert&#xa;&#xa;Modifica dei nodi:&#xa;Modifica nodo - F2&#xa;Modifica nodo lungo - Alt+Invio&#xa;Unisci nodi - Ctrl+J&#xa;Chiudi o apri - Spazio&#xa;Chiudi o apri i figli - Ctrl+Spazio&#xa;Collegamento a un file - Ctrl+Maiusc+K&#xa;Collegamento ipertestuale - Ctrl+K&#xa;Immagine - Alt+K&#xa;Icona - Alt+I">
 <font NAME="Dialog" SIZE="12"/>
 </node>
 </node>
 <node COLOR="#006633" CREATED="1124560950701" FOLDED="true" ID="_Freemind_Link_904501221" MODIFIED="1795790000000" POSITION="left" TEXT="Installazione">
 <node CREATED="1795790000000" ID="ID_1795791001" MODIFIED="1795790000000" TEXT="Su Windows esegui FreeBranch-&lt;versione&gt;-windows-x64.msi. Installa FreeBranch in Programmi con un collegamento nel menu Start; un pacchetto pi&#xf9; recente sostituisce quello precedente. Non serve installare Java a parte."/>
 <node CREATED="1795790000000" ID="ID_1795791002" MODIFIED="1795790000000" TEXT="Senza installazione: estrai FreeBranch-&lt;versione&gt;-windows.zip in una cartella qualsiasi e avvia FreeBranch.exe. Contiene il proprio Java."/>
-<node CREATED="1795790000000" ID="ID_1795791003" MODIFIED="1795790000000" TEXT="Su Linux e macOS: con Java 21 o successivo installato, avvia freebranch.sh dalla cartella del programma. Pacchetti per questi sistemi: tbd."/>
-<node CREATED="1795790000000" ID="ID_1795791004" MODIFIED="1795790000000" TEXT="Download: tbd"/>
+<node CREATED="1795790000000" ID="ID_1795791003" MODIFIED="1795790000000" TEXT="Su macOS apri FreeBranch-&lt;version&gt;-macos-&lt;arch&gt;.dmg e trascina FreeBranch in Applicazioni; i file .mm si aprono poi con un doppio clic. L&apos;app non &#xe8; firmata: la prima volta aprila con clic destro &gt; Apri."/>
+<node CREATED="1795790000000" LINK="https://github.com/thatsme/freebranch/releases" ID="ID_1795791004" MODIFIED="1795790000000" TEXT="Download: la pagina Releases di github.com/thatsme/freebranch"/>
 <node CREATED="1795790000000" ID="ID_1795791005" MODIFIED="1795790000000" TEXT="Impostazioni, salvataggi automatici e log si trovano nella cartella .freebranch della tua cartella utente."/>
-</node>
-<node COLOR="#006633" CREATED="1225863316581" FOLDED="true" ID="ID_1456000876" MODIFIED="1225953492481" POSITION="left" STYLE="fork" TEXT="Modes">
-<edge COLOR="#808080" STYLE="bezier" WIDTH="thin"/>
-<node COLOR="#407000" CREATED="1124560950701" ID="_Freemind_Link_353522063" MODIFIED="1225908860203" TEXT="Browsing the files on your computer">
-<node CREATED="1124560950701" ID="ID_653735925" MODIFIED="1124560950701" TEXT="To browse files on your computer, switch to file mode in pull-down menu using Modes &gt; File."/>
-<node CREATED="1124560950701" ID="ID_1006047039" MODIFIED="1124560950701" TEXT="You browse the file tree as if it was a mind map."/>
-<node CREATED="1124560950701" ID="ID_40350635" MODIFIED="1124560950701" TEXT="To make a folder the central node of the map, in node context menu use Center."/>
-<node CREATED="1124560950701" ID="ID_615569950" MODIFIED="1124560950701" TEXT="To view, edit or execute a file, follow the link of its node."/>
-<node CREATED="1124560950701" ID="_Freemind_Link_279880616" MODIFIED="1225863254957" TEXT="The file mode is currently not very useful. It is a demonstration that it&apos;s not too difficult to feed data into the tree from other source than mind map. But some people seem to use this mode."/>
-</node>
-<node COLOR="#407000" CREATED="1124560950701" ID="_Freemind_Link_1530607683" MODIFIED="1225908860212" TEXT="Browsing mind maps">
-<node CREATED="1124560950701" MODIFIED="1124560950701" TEXT="La modalit&#xe0; Sfoglia mostra una mappa senza modificarla. La guida che stai leggendo &#xe8; mostrata in questa modalit&#xe0;."/>
-</node>
-<node COLOR="#407000" CREATED="1124560950701" ID="_Freemind_Link_1136088046" MODIFIED="1225908860221" TEXT="About modes">
-<edge WIDTH="thin"/>
-<font NAME="SansSerif" SIZE="12"/>
-<node CREATED="1124560950701" ID="_Freemind_Link_1713057526" MODIFIED="1124560950701" TEXT="Although FreeBranch is primarily a tool for editing mind maps, it is designed to be able to view data coming from various data sources.  To make a specific data source available for viewing in FreeBranch, a programmer has to write a so called mode for that data source. File mode is an example. We do not know of any other modes implemented. It is not clear if anyone would really want to make use of this architecture; it&apos;s here to be exploited if someone wants to.">
-<font NAME="SansSerif" SIZE="12"/>
-</node>
-<node CREATED="1124560950701" ID="_Freemind_Link_700085988" MODIFIED="1124560950701" TEXT="There is code almost ready for scheme mode which enables you to edit scheme programs. Again, the usefulness is far from clear. Unlike mind map mode, other modes are more of a demonstration of what is possible rather than something actually in use.">
-<font NAME="SansSerif" SIZE="12"/>
-</node>
-</node>
 </node>
 <node COLOR="#006633" CREATED="1795790000000" FOLDED="true" ID="ID_1795792000" MODIFIED="1795790000000" POSITION="left" TEXT="Storia di FreeBranch">
 <node CREATED="1795790000000" ID="ID_1795792001" MODIFIED="1795790000000" TEXT="FreeBranch continua FreeMind 1.0.1. Queste sono le note di FreeBranch sulle sue versioni precedenti; le modifiche fatte in FreeBranch sono elencate nel file history.txt."/>
@@ -989,12 +966,25 @@ c.registerNodeSelectionListener(newListener);</pre>
 </node>
 </node>
 </node>
-<node COLOR="#0033ff" CREATED="1124560950701" ID="ID_1238769160" MODIFIED="1124560950701" POSITION="right" TEXT="Press Ctrl + F to search. Press Ctrl + G to find next. To make the search global, press Esc before searching."/>
+<node COLOR="#0033ff" CREATED="1124560950701" ID="ID_1238769160" MODIFIED="1795790000000" POSITION="right" TEXT="Premi Ctrl + F per cercare: il Pannello di ricerca elenca tutti i nodi trovati, anche quelli chiusi. Premi Ctrl + G per il risultato successivo."/>
 <node COLOR="#0033ff" CREATED="1124560950701" ID="ID_182998712" MODIFIED="1124560950701" POSITION="right" TEXT=" Press right arrow to unfold a text box."/>
 <node COLOR="#407000" CREATED="1124560950701" FOLDED="true" ID="_Freemind_Link_1596161299" MODIFIED="1225908903311" POSITION="right" TEXT="Introduction">
 <node CREATED="1124560950701" ID="ID_1959910954" MODIFIED="1124560950701" TEXT="FreeBranch makes it possible to create so called mind maps. Still, many people use it as an alternative to a tabbed notebook or a personal information manager."/>
 <node CREATED="1124560950701" ID="ID_1998652100" MODIFIED="1124560950701" TEXT="Information is stored in text boxes, called nodes. Nodes are connected together using curved lines called edges."/>
-<node CREATED="1124560950701" ID="ID_982860994" MODIFIED="1225908901973" TEXT="This is a documentation for FreeMind 0.9.0. Keyboard mappings and positions of functions in menus can change from version to version."/>
+<node CREATED="1124560950701" ID="ID_982860994" MODIFIED="1795790000000" TEXT="Questo manuale descrive FreeBranch 1.0. Su macOS, nelle scorciatoie Cmd prende il posto di Ctrl (Cmd + Z, Cmd + Maiusc + P...)."/>
+</node>
+<node COLOR="#407000" CREATED="1795790000000" FOLDED="true" ID="ID_1795795006" MODIFIED="1795790000000" POSITION="right" TEXT="Esempi">
+<node CREATED="1795790000000" ID="ID_1795795001" MODIFIED="1795790000000" TEXT="Aiuto &gt; Esempi apre quattro mappe di esempio (in inglese). Ognuna ha un ramo &quot;Try this&quot; con brevi passi da seguire."/>
+<node CREATED="1795790000000" ID="ID_1795795002" MODIFIED="1795790000000" TEXT="Brainstorming: un caff&#xe8; per studenti. Colori, caratteri, bolle, una nuvola, icone per idee, domande e rischi, e collegamenti con etichetta."/>
+<node CREATED="1795790000000" ID="ID_1795795003" MODIFIED="1795790000000" TEXT="Specifica software: un&apos;app per prenotare sale. Requisiti con propriet&#xe0; (priorit&#xe0;, stato, stima, scadenza), le stime sommate sui rami, dipendenze come collegamenti, criteri di accettazione nelle note."/>
+<node CREATED="1795790000000" ID="ID_1795795004" MODIFIED="1795790000000" TEXT="Studio: la fotosintesi. Termini chiave, un&apos;autoverifica con risposte nascoste, un piano di ripasso con scadenze nella scheda Attivit&#xe0;, e rami a gomito."/>
+<node CREATED="1795790000000" ID="ID_1795795005" MODIFIED="1795790000000" TEXT="Intervento di assistenza: la riparazione di una caldaia. Dati del cliente, foto prima e dopo, una distinta dei materiali e un rapporto stampabile: File &gt; Esporta &gt; Report: ticket-report."/>
+</node>
+<node COLOR="#407000" CREATED="1795790000000" FOLDED="true" ID="ID_1795795100" MODIFIED="1795790000000" POSITION="right" TEXT="Modelli">
+<node CREATED="1795790000000" ID="ID_1795795101" MODIFIED="1795790000000" TEXT="File &gt; Nuova da modello... mostra i modelli come schede con un&apos;anteprima e una breve descrizione. Sceglierne uno e fare clic su Crea: diventa una nuova mappa senza titolo, e il modello resta invariato."/>
+<node CREATED="1795790000000" ID="ID_1795795102" MODIFIED="1795790000000" TEXT="Modelli forniti con FreeBranch (i nomi sono in inglese): Blank, Book summary, Brainstorming, Decision, Meeting notes, Project plan, Study notes, SWOT analysis e Weekly planner. Ognuno ha il proprio tema della mappa."/>
+<node CREATED="1795790000000" ID="ID_1795795103" MODIFIED="1795790000000" TEXT="File &gt; Salva come modello... conserva la mappa corrente come modello personale. Indicare un nome e, se si vuole, una descrizione; l&apos;anteprima viene creata dalla mappa. Un modello con lo stesso nome viene sostituito solo dopo conferma."/>
+<node CREATED="1795790000000" ID="ID_1795795104" MODIFIED="1795790000000" TEXT="I modelli personali compaiono sotto &quot;I miei modelli&quot; nella stessa finestra, dove si possono anche eliminare. Sono salvati nella cartella templates dentro la cartella .freebranch della cartella utente, quindi si possono copiare su un altro computer."/>
 </node>
 <node COLOR="#996600" CREATED="1124560950701" FOLDED="true" ID="_Freemind_Link_706084071" MODIFIED="1354297085451" POSITION="right" TEXT="Demonstration of some features">
 <font NAME="SansSerif" SIZE="12"/>
@@ -1427,6 +1417,9 @@ c.registerNodeSelectionListener(newListener);</pre>
 </node>
 </node>
 <node COLOR="#407000" CREATED="1124560950717" FOLDED="true" ID="_Freemind_Link_1996597932" MODIFIED="1246861704629" POSITION="right" TEXT="Adding graphical links">
+<node CREATED="1795790000000" ID="ID_1795795049" MODIFIED="1795790000000" TEXT="Per collegare due nodi, fai clic destro sul primo e scegli Collega a..., poi fai clic sull&apos;altro nodo. Un clic su uno spazio vuoto della mappa annulla."/>
+<node CREATED="1795790000000" ID="ID_1795795050" MODIFIED="1795790000000" TEXT="Il collegamento sotto il mouse viene evidenziato. Un doppio clic su un collegamento permette di scrivere un&apos;etichetta al centro, oppure fai clic destro e scegli Etichetta collegamento a freccia...."/>
+<node CREATED="1795790000000" ID="ID_1795795051" MODIFIED="1795790000000" TEXT="Con il clic destro su un collegamento lo si disegna come Curva, Linea spezzata o Linea retta. La linea spezzata si piega nei due punti di controllo mostrati quando il collegamento &#xe8; selezionato; trascinali per spostare le pieghe."/>
 <node CREATED="1124560950717" ID="ID_985897417" MODIFIED="1225992180068" TEXT="To create a graphical link between two nodes, drag a node and drop it to another node holding both shift and control keys; release the mouse button before releasing shift and control keys.">
 <arrowlink COLOR="#66ff00" DESTINATION="_Freemind_Link_266716332" ENDARROW="Default" ENDINCLINATION="255;0;" ID="Freemind_Arrow_Link_1428344028" STARTARROW="None" STARTINCLINATION="255;0;"/>
 </node>
@@ -1461,82 +1454,10 @@ c.registerNodeSelectionListener(newListener);</pre>
 </node>
 <node COLOR="#407000" CREATED="1124560950717" FOLDED="true" ID="Freemind_Link_423038022" MODIFIED="1246861923877" POSITION="right" TEXT="Searching">
 <font NAME="SansSerif" SIZE="12"/>
-<node CREATED="1124560950717" ID="ID_966700848" MODIFIED="1216753988326" TEXT="To find text in a node and all its descendant nodes, press Ctrl + F or in the &quot;edit&quot; menu use Find.">
-<font NAME="SansSerif" SIZE="12"/>
-</node>
-<node CREATED="1124560950717" ID="ID_1646223708" MODIFIED="1246861759637" TEXT="To find the next match of your search, press Ctrl + G or in the &quot;edit&quot; menu Find Next.">
-<font NAME="SansSerif" SIZE="12"/>
-</node>
-<node CREATED="1124560950717" ID="ID_488311689" MODIFIED="1246861822586" TEXT="To search the whole map, select the central node by pressing Escape before searching."/>
-<node CREATED="1124560950717" ID="ID_829330412" MODIFIED="1246861867297" TEXT="The search is a breadth-first search. This is because the deeper a node, the greater the detail described in the node."/>
-<node CREATED="1124560950717" ID="ID_779591913" MODIFIED="1246861910801" TEXT="Search will only search the selected node and its descendants. To search the entire mind map, either select the central node directly, or press &lt;ESC&gt; before searching to automatically search from the central node. "/>
-<node CREATED="1226637605339" ID="ID_1101500438" MODIFIED="1226638002746" TEXT="If you enter multiple words into the find dialog, then each word must occur (but not necessarily in that order)"/>
-<node CREATED="1226637638394" ID="ID_411031708" MODIFIED="1226638251632" TEXT="If you want to search for a given sentence then put it into quotation marks.">
-<node CREATED="1226637681207" ID="ID_2993422" MODIFIED="1226637683498" TEXT="Example">
-<node CREATED="1226637700062" ID="ID_1547412773" MODIFIED="1226637700062" TEXT="one">
-<node CREATED="1226637700063" MODIFIED="1226637700063" TEXT="one one"/>
-<node CREATED="1226637700063" ID="ID_7046300" MODIFIED="1226638280369" TEXT="one two">
-<arrowlink DESTINATION="ID_1194260195" ENDARROW="None" ENDINCLINATION="233;0;" ID="Arrow_ID_229096619" STARTARROW="Default" STARTINCLINATION="233;0;"/>
-</node>
-</node>
-<node CREATED="1226637700064" ID="ID_1598660477" MODIFIED="1226637700064" TEXT="two">
-<node CREATED="1226637700064" ID="ID_210133237" MODIFIED="1226638276527" TEXT="two one">
-<arrowlink DESTINATION="ID_1194260195" ENDARROW="None" ENDINCLINATION="226;0;" ID="Arrow_ID_836438693" STARTARROW="Default" STARTINCLINATION="226;0;"/>
-</node>
-<node CREATED="1226637700065" MODIFIED="1226637700065" TEXT="two two"/>
-</node>
-</node>
-<node CREATED="1226638251611" ID="ID_1059444785" MODIFIED="1226638262979" TEXT="Searching for ...">
-<node CREATED="1226637703016" ID="ID_677636492" MODIFIED="1226638246061" TEXT="one one (without quotations), you&apos;ll get four hits."/>
-<node CREATED="1226637912635" ID="ID_1194260195" MODIFIED="1226638280370" TEXT="one two (without quotations), you&apos;ll get two hits.">
-<linktarget COLOR="#b0b0b0" DESTINATION="ID_1194260195" ENDARROW="None" ENDINCLINATION="233;0;" ID="Arrow_ID_229096619" SOURCE="ID_7046300" STARTARROW="Default" STARTINCLINATION="233;0;"/>
-<linktarget COLOR="#b0b0b0" DESTINATION="ID_1194260195" ENDARROW="None" ENDINCLINATION="226;0;" ID="Arrow_ID_836438693" SOURCE="ID_210133237" STARTARROW="Default" STARTINCLINATION="226;0;"/>
-</node>
-<node CREATED="1226637732850" ID="ID_1924951486" MODIFIED="1226638246062" TEXT="&quot;one one&quot;, you&apos;ll get only one hit."/>
-</node>
-</node>
-<node CREATED="1225992288920" ID="ID_1494764055" MODIFIED="1225992763939" TEXT="New interactive search">
-<richcontent TYPE="NOTE"><html>
-  <head>
-    
-  </head>
-  <body>
-    <p>
-      A&#xa0;new&#xa0;search&#xa0;and&#xa0;replace&#xa0;dialog&#xa0;enables&#xa0;to&#xa0;quickly&#xa0;search&#xa0;for&#xa0;text&#xa0;&#xa0; fragments&#xa0;and&#xa0;to&#xa0;replace&#xa0;them.
-    </p>
-    <p>
-      Its&#xa0;functionality&#xa0;includes
-    </p>
-    <ul>
-      <li>
-        Find&#xa0;as&#xa0;you&#xa0;type:&#xa0;when&#xa0;you&#xa0;start&#xa0;to&#xa0;specify&#xa0;your&#xa0;search&#xa0;text,&#xa0;it&#xa0;&#xa0; starts&#xa0;to&#xa0;reduce&#xa0;the&#xa0;amount&#xa0;of&#xa0;displayed&#xa0;nodes.&#xa0;It&#xa0;searches&#xa0;for&#xa0;the&#xa0;&#xa0; text&#xa0;inside&#xa0;the&#xa0;nodes&#xa0;text&#xa0;only&#xa0;(attached&#xa0;notes&#xa0;are&#xa0;currently&#xa0;not&#xa0;&#xa0; searched).
-      </li>
-      <li>
-        Sortable&#xa0;node&#xa0;list:&#xa0;the&#xa0;main&#xa0;table&#xa0;is&#xa0;sortable&#xa0;by&#xa0;each&#xa0;criterion.&#xa0;Even&#xa0; &#xa0;by&#xa0;Icon.&#xa0;Thus,&#xa0;it&#xa0;is&#xa0;easy&#xa0;to&#xa0;find&#xa0;all&#xa0;nodes&#xa0;with&#xa0;attached&#xa0;note&#xa0;for&#xa0;&#xa0; example.&#xa0;Or&#xa0;to&#xa0;sort&#xa0;them&#xa0;by&#xa0;creation&#xa0;date&#xa0;to&#xa0;get&#xa0;the&#xa0;latest&#xa0;changes&#xa0;to&#xa0; &#xa0;the&#xa0;map!
-      </li>
-      <li>
-        Cursor&#xa0;support:&#xa0;moving&#xa0;down&#xa0;moves&#xa0;from&#xa0;the&#xa0;search&#xa0;field&#xa0;to&#xa0;the&#xa0;replace&#xa0; &#xa0;field&#xa0;and&#xa0;then&#xa0;into&#xa0;the&#xa0;list.
-      </li>
-      <li>
-        Node&#xa0;Path&#xa0;display:&#xa0;if&#xa0;you&#xa0;select&#xa0;a&#xa0;line,&#xa0;its&#xa0;path&#xa0;from&#xa0;the&#xa0;root&#xa0;of&#xa0;the&#xa0; &#xa0;map&#xa0;is&#xa0;displayed&#xa0;below.
-      </li>
-      <li>
-        Direct&#xa0;access:&#xa0;if&#xa0;you&#xa0;press&#xa0;enter&#xa0;inside&#xa0;the&#xa0;table,&#xa0;the&#xa0;mind&#xa0;map&#xa0;&#xa0; displays&#xa0;the&#xa0;selected&#xa0;node&#xa0;(menu&#xa0;item&#xa0;"select"&#xa0;and&#xa0;"select&#xa0;and&#xa0;close").
-      </li>
-      <li>
-        Replace:&#xa0;it&#xa0;is&#xa0;possible&#xa0;to&#xa0;replace&#xa0;all&#xa0;occurences&#xa0;or&#xa0;only&#xa0;the&#xa0;nodes&#xa0;&#xa0; belonging&#xa0;to&#xa0;the&#xa0;selected&#xa0;lines.
-      </li>
-      <li>
-        Export:&#xa0;new&#xa0;striking&#xa0;possibility.&#xa0;Select&#xa0;some&#xa0;nodes&#xa0;and&#xa0;export&#xa0;them&#xa0;to&#xa0; &#xa0;a&#xa0;new&#xa0;mindmap.&#xa0;This&#xa0;makes&#xa0;it&#xa0;easy&#xa0;to&#xa0;generate&#xa0;a&#xa0;todo&#xa0;list&#xa0;from&#xa0;a&#xa0;&#xa0; hierachical&#xa0;mind&#xa0;map.&#xa0;For&#xa0;example,&#xa0;if&#xa0;you&#xa0;mark&#xa0;every&#xa0;todo&#xa0;item&#xa0;with&#xa0;&#xa0; the&#xa0;bell&#xa0;sign,&#xa0;then&#xa0;simply&#xa0;sort&#xa0;this&#xa0;list&#xa0;by&#xa0;icon&#xa0;and&#xa0;mark&#xa0;those&#xa0;&#xa0; containing&#xa0;the&#xa0;bell.&#xa0;Then&#xa0;press&#xa0;"export"&#xa0;and&#xa0;you&#xa0;get&#xa0;all&#xa0;these&#xa0;nodes&#xa0;&#xa0; as&#xa0;single&#xa0;nodes&#xa0;in&#xa0;a&#xa0;new&#xa0;map.
-      </li>
-    </ul>
-  </body>
-</html></richcontent>
-<node CREATED="1225992295568" ID="ID_1824791396" MODIFIED="1225992320146" TEXT="Using CONTROL+SHIFT+F you&apos;ll see the new search and replace dialog"/>
-<node CREATED="1225992321346" ID="ID_1972806259" MODIFIED="1225992332265" TEXT="It searches the whole mindmap."/>
-<node CREATED="1225992332834" ID="ID_680695596" MODIFIED="1225992346044" TEXT="It supports regular expressions."/>
-<node CREATED="1225992346645" ID="ID_1884013644" MODIFIED="1225992355419" TEXT="It finds when you type."/>
-</node>
+<node CREATED="1795790000000" ID="ID_1795795045" MODIFIED="1795790000000" TEXT="Premi Ctrl + F (Modifica &gt; Trova...) per aprire il Pannello di ricerca della barra laterale. Elenca tutti i nodi della mappa che contengono il testo, anche quelli chiusi; un clic su un risultato seleziona il suo nodo."/>
+<node CREATED="1795790000000" ID="ID_1795795046" MODIFIED="1795790000000" TEXT="Spunta Anche nelle note per cercare anche nelle note."/>
+<node CREATED="1795790000000" ID="ID_1795795047" MODIFIED="1795790000000" TEXT="Premi Ctrl + G (Modifica &gt; Trova successivo) per selezionare il risultato successivo; dopo l&apos;ultimo ricomincia dal primo."/>
+<node CREATED="1795790000000" ID="ID_1795795048" MODIFIED="1795790000000" TEXT="Per sostituire un testo in tutta la mappa premi Ctrl + Maiusc + F o il pulsante nella casella di ricerca (Trova e sostituisci)."/>
 </node>
 <node COLOR="#407000" CREATED="1124560950717" FOLDED="true" ID="Freemind_Link_653540280" MODIFIED="1225992800611" POSITION="right" TEXT="Selecting multiple nodes">
 <font NAME="SansSerif" SIZE="12"/>
@@ -1555,6 +1476,7 @@ c.registerNodeSelectionListener(newListener);</pre>
 <node COLOR="#407000" CREATED="1124560950717" FOLDED="true" ID="Freemind_Link_1024903226" MODIFIED="1225992887213" POSITION="right" TEXT="Dragging and dropping">
 <edge WIDTH="thin"/>
 <font NAME="SansSerif" SIZE="12"/>
+<node CREATED="1795790000000" ID="ID_1795795052" MODIFIED="1795790000000" TEXT="Per spostare un nodo in un altro punto della mappa, rilascialo su uno spazio vuoto: resta dove viene rilasciato, con il suo ramo e gli altri nodi selezionati, e rimane figlio del suo nodo padre. Formato &gt; Azzera posizione ripristina la posizione automatica."/>
 <node CREATED="1124560950717" MODIFIED="1124560950717" TEXT="You can move nodes around using drag and drop.">
 <font NAME="SansSerif" SIZE="12"/>
 </node>
@@ -1673,9 +1595,8 @@ c.registerNodeSelectionListener(newListener);</pre>
 </node>
 <node COLOR="#407000" CREATED="1124560950732" FOLDED="true" ID="Freemind_Link_22510332" MODIFIED="1225993105623" POSITION="right" TEXT="Exporting to HTML">
 <font NAME="SansSerif" SIZE="12"/>
-<node CREATED="1124560950732" MODIFIED="1124560950732" TEXT="To export a branch to HTML, press Control + H. Exported HTML page may contain folding support, depending on the settings in preferences."/>
-<node CREATED="1124560950732" MODIFIED="1124560950732" TEXT="To use another exporting function, in pull-down menu use Export &gt; As XHTML (Javascript version)."/>
-<node CREATED="1124560950732" MODIFIED="1124560950732" TEXT="To export a map with an overview picture to HTML, in pull-down menu use Export &gt; As XHTML (Clickable image map version)."/>
+<node CREATED="1795790000000" ID="ID_1795795053" MODIFIED="1795790000000" TEXT="Per esportare la mappa come pagina web usa File &gt; Esporta &gt; Come HTML e scegli dove salvarla. Per esportare solo il ramo selezionato premi Ctrl + H."/>
+<node CREATED="1795790000000" ID="ID_1795795054" MODIFIED="1795790000000" TEXT="L&apos;esportazione HTML mantiene le propriet&#xe0; dei nodi e mostra i totali delle propriet&#xe0; numeriche."/>
 </node>
 <node COLOR="#407000" CREATED="1124560950732" FOLDED="true" ID="Freemind_Link_1908686168" MODIFIED="1225993134213" POSITION="right" TEXT="Exporting as bitmap or vector picture">
 <node CREATED="1124560950732" MODIFIED="1124560950732" TEXT="To export the map as PNG picture, in pull-down menu use File &gt; Export &gt; As PNG."/>
@@ -1683,9 +1604,17 @@ c.registerNodeSelectionListener(newListener);</pre>
 <node CREATED="1124560950732" ID="ID_1202313102" MODIFIED="1124560950732" TEXT="To export the map as SVG, in pull-down menu use File &gt; Export &gt; As SVG. This function is only available if you have installed SVG plug-in."/>
 <node CREATED="1124560950732" ID="ID_409116907" MODIFIED="1225993131992" TEXT="To export the map as PDF, in pull-down menu use File &gt; Export &gt; As PDF. This function is only available if you have installed SVG plug-in."/>
 </node>
-<node COLOR="#407000" CREATED="1124560950732" FOLDED="true" ID="Freemind_Link_329770204" MODIFIED="1246895035591" POSITION="right" TEXT="Exporting to other XML formats">
-<node CREATED="1124560950732" ID="ID_584012187" MODIFIED="1246895034487" TEXT="To export the map to another XML format for which you have an XSLT transformation sheet, in pull-down menu use File &gt; Export &gt; Using XSLT."/>
-<node CREATED="1124560950732" ID="ID_1996107309" MODIFIED="1225993159635" TEXT="To export the map to an OpenOffice Writer document, in pull-down menu use File &gt; Export &gt; As OpenOffice Writer Document."/>
+<node COLOR="#407000" CREATED="1124560950732" FOLDED="true" ID="Freemind_Link_329770204" MODIFIED="1795790000000" POSITION="right" TEXT="Esportare in documenti e altri formati">
+<node CREATED="1795790000000" ID="ID_1795795055" MODIFIED="1795790000000" TEXT="File &gt; Esporta &gt; Come documento Word (.docx)... e Come cartella Excel (.xlsx)...: le celle di Excel contengono veri numeri, date e valori s&#xec;/no."/>
+<node CREATED="1795790000000" ID="ID_1795795056" MODIFIED="1795790000000" TEXT="File &gt; Esporta scrive anche documenti OpenOffice Writer e Impress, Markdown (la mappa o il ramo selezionato), CSV con una colonna per propriet&#xe0;, OPML, LaTeX, e file di attivit&#xe0; e risorse per TaskJuggler."/>
+<node CREATED="1795790000000" ID="ID_1795795057" MODIFIED="1795790000000" TEXT="Ogni esportazione mantiene le propriet&#xe0; dei nodi, formattate, con i totali delle propriet&#xe0; numeriche."/>
+<node CREATED="1795790000000" ID="ID_1795795058" MODIFIED="1795790000000" TEXT="File &gt; Esporta &gt; Uso di XSLT... elenca i fogli di stile predefiniti e i tuoi (Apri la mia cartella dei fogli di stile). Copia per modificare copia un foglio di stile predefinito per poterlo cambiare. Gli errori di un foglio di stile sono mostrati con la loro riga."/>
+<node CREATED="1795790000000" ID="ID_1795795059" MODIFIED="1795790000000" TEXT="Una mappa pu&#xf2; indicare un proprio rapporto: nella finestra Uso di XSLT scegli Usa come rapporto di questa mappa. File &gt; Esporta mostra allora Report: nome solo per quella mappa. L&apos;esempio dell&apos;intervento di assistenza funziona cos&#xec;."/>
+</node>
+<node COLOR="#407000" CREATED="1795790000000" FOLDED="true" ID="ID_1795795039" MODIFIED="1795790000000" POSITION="right" TEXT="Importare Markdown e OPML">
+<node CREATED="1795790000000" ID="ID_1795795036" MODIFIED="1795790000000" TEXT="File &gt; Importa &gt; Markdown... legge un file Markdown: titoli ed elementi di elenco diventano nodi. Le propriet&#xe0; scritte dall&apos;esportazione Markdown vengono rilette."/>
+<node CREATED="1795790000000" ID="ID_1795795037" MODIFIED="1795790000000" TEXT="File &gt; Importa &gt; OPML... legge le strutture di altri programmi di outline, con note e propriet&#xe0;."/>
+<node CREATED="1795790000000" ID="ID_1795795038" MODIFIED="1795790000000" TEXT="Titoli ed elenchi Markdown incollati dagli appunti (Ctrl + V) diventano rami."/>
 </node>
 <node COLOR="#407000" CREATED="1124560950732" FOLDED="true" ID="Freemind_Link_1841136119" MODIFIED="1225993172546" POSITION="right" TEXT="Importing folder structure">
 <font NAME="Dialog" SIZE="12"/>
@@ -1722,26 +1651,6 @@ c.registerNodeSelectionListener(newListener);</pre>
 <node CREATED="1124560950732" LINK="file:/C:/Program%20Files/Microsoft%20Office/Office/Bitmaps/Styles/STONE.BMP" MODIFIED="1124560950732" TEXT="STONE.BMP"/>
 </node>
 </node>
-</node>
-<node COLOR="#407000" CREATED="1124560950732" FOLDED="true" ID="Freemind_Link_269203785" MODIFIED="1226522318586" POSITION="right" TEXT="Importing Internet Explorer favorites">
-<edge WIDTH="thin"/>
-<font NAME="SansSerif" SIZE="12"/>
-<node CREATED="1124560950732" ID="Freemind_Link_260446736" MODIFIED="1150322748620">
-<richcontent TYPE="NODE"><html>
-  <head>
-    
-  </head>
-  <body>
-    To import Internet Explorer favorites into FreeBranch, in pull-down menu use File &gt; Import &gt; Explorer Favorites. You'll be asked to enter the path to the folder where the favorites are stored. The folder's name is "Favorites" and you can find on it your disk. On Windows 2000, the path is C:\Documents and Settings\&lt;user&gt;\Favorites.
-  </body>
-</html></richcontent>
-</node>
-<node COLOR="#999999" CREATED="1124560950732" ID="ID_41235661" MODIFIED="1124560950732" TEXT="Key words: Microsoft Internet Explorer, MSIE, MS IE.">
-<font NAME="Dialog" SIZE="10"/>
-</node>
-</node>
-<node COLOR="#407000" CREATED="1124560950732" FOLDED="true" ID="Freemind_Link_1709974530" MODIFIED="1226522334074" POSITION="right" TEXT="Importing MindManager X5 mind map">
-<node CREATED="1124560950732" MODIFIED="1124560950732" TEXT="To import MindManager X5 mind map, in pull-down menu use File &gt; Import &gt; MindManager X5 map."/>
 </node>
 <node COLOR="#407000" CREATED="1124560950732" FOLDED="true" ID="Freemind_Link_913645795" MODIFIED="1226522354447" POSITION="right" TEXT="Integration with Word or Outlook">
 <font NAME="SansSerif" SIZE="12"/>
@@ -1831,104 +1740,57 @@ c.registerNodeSelectionListener(newListener);</pre>
   </body>
 </html></richcontent>
 </node>
-<node CREATED="1124560950732" ID="ID_538807612" MODIFIED="1226522678653" TEXT="There is on very limited support for HTML nodes and pictures in exporting to text or RTF (Word, Wordpad). At least, using HTML is convenient for publication on the Web using FreeBranch&apos;s Applet.">
+<node CREATED="1124560950732" ID="ID_538807612" MODIFIED="1226522678653" TEXT="There is on very limited support for HTML nodes and pictures in exporting to text or RTF (Word, Wordpad).">
 <font NAME="SansSerif" SIZE="12"/>
 </node>
 </node>
 <node COLOR="#407000" CREATED="1124560950732" FOLDED="true" ID="Freemind_Link_271176250" MODIFIED="1246895008657" POSITION="right" TEXT="Using pictures in nodes">
 <font NAME="SansSerif" SIZE="12"/>
-<node CREATED="1124560950732" ID="ID_379945000" MODIFIED="1246862074330" TEXT="Pictures in FreeBranch are a preliminary feature. "/>
-<node CREATED="1246862074332" ID="ID_1187828296" MODIFIED="1246862103714" TEXT="To insert a picture into FreeBranch, press Alt + K, or in node context menu use Insert &gt; Image. By inserting a picture, you overwrite the text you had in the node before. "/>
-<node CREATED="1246862103719" ID="ID_1616281596" MODIFIED="1246862113482" TEXT="Limitations: ">
-<node CREATED="1246862113482" ID="ID_1394847108" MODIFIED="1246862113483" TEXT="Images inserted in this way are not correctly pasted outside FreeBranch and they need not to be correctly exported to HTML."/>
-<node CREATED="1124560950732" ID="ID_1852594271" MODIFIED="1124560950732" TEXT="Supported picture formats are PNG, JPEG and GIF."/>
+<node CREATED="1795790000000" ID="ID_1795795060" MODIFIED="1795790000000" TEXT="Per aggiungere un&apos;immagine copiala (per esempio una schermata) e incollala su un nodo con Ctrl + V. FreeBranch la salva come file PNG nella cartella &lt;nome mappa&gt;_files accanto alla mappa e la collega in modo relativo, cos&#xec; mappa e cartella si possono spostare insieme."/>
+<node CREATED="1795790000000" ID="ID_1795795061" MODIFIED="1795790000000" TEXT="Inserisci &gt; Immagine (selettore file o collegamento)... (Alt + K) aggiunge un file immagine esistente al nodo selezionato."/>
+<node CREATED="1795790000000" ID="ID_1795795062" MODIFIED="1795790000000" TEXT="Le immagini grandi sono mostrate ridotte sulla mappa. Le immagini viaggiano insieme a una mappa condivisa."/>
 </node>
-<node CREATED="1124560950732" ID="ID_1470160159" MODIFIED="1124560950732" TEXT="To turn links to images into visible images, press Alt + K. You can drag and drop several image files into FreeBranch, select them as multiple nodes, and turn them into images by pressing Alt + K."/>
-<node COLOR="#000000" CREATED="1124560950732" ID="ID_974514047" MODIFIED="1124560950732" TEXT="A more technical and not so user friendly way to insert an image follows. It is possible to include HTML in nodes. You have to start the node content with the tag &lt;html&gt;. This way, you can have pictures in the nodes.">
-<font NAME="SansSerif" SIZE="12"/>
+<node COLOR="#407000" CREATED="1795790000000" FOLDED="true" ID="ID_1795795011" MODIFIED="1795790000000" POSITION="right" TEXT="Temi e aspetto">
+<node CREATED="1795790000000" ID="ID_1795795007" MODIFIED="1795790000000" TEXT="Formato &gt; Tema della mappa imposta l&apos;aspetto di tutta la mappa: Modern (predefinito), Classic (l&apos;aspetto di FreeMind), Bold, Notebook, Blueprint e Pastel."/>
+<node CREATED="1795790000000" ID="ID_1795795008" MODIFIED="1795790000000" TEXT="Il tema viene salvato nella mappa. I nuovi nodi lo seguono; colori, caratteri e stili impostati su un nodo hanno la precedenza. Annulla torna al tema precedente."/>
+<node CREATED="1795790000000" ID="ID_1795795009" MODIFIED="1795790000000" TEXT="Formato &gt; Stili bordo &gt; A gomito disegna le linee verso i nodi figli orizzontali, verticali, orizzontali, con angoli arrotondati. Impostato sul nodo centrale, vale per tutta la mappa."/>
+<node CREATED="1795790000000" ID="ID_1795795010" MODIFIED="1795790000000" TEXT="L&apos;aspetto del programma (Light, Dark, IntelliJ, Darcula) si sceglie in Strumenti &gt; Preferenze. Con un aspetto scuro, le mappe sono disegnate su sfondo scuro."/>
 </node>
-<node CREATED="1124560950732" ID="ID_1720461225" MODIFIED="1124560950732" TEXT="For example  &lt;html&gt;&lt;img src=&quot;linked/Apple.png&quot;&gt;  &lt;html&gt;&lt;img src=&quot;file://C:/Users/My Documents/Mind Maps/Linked/Apple.png&quot;&gt;">
-<font NAME="SansSerif" SIZE="12"/>
+<node COLOR="#407000" CREATED="1795790000000" FOLDED="true" ID="ID_1795795019" MODIFIED="1795790000000" POSITION="right" TEXT="Tavolozza comandi e barra laterale">
+<node CREATED="1795790000000" ID="ID_1795795012" MODIFIED="1795790000000" TEXT="Aiuto &gt; Tavolozza comandi (Ctrl + Maiusc + P) esegue qualsiasi comando dei menu: scrivi parte del nome, sceglilo con le frecce e premi Invio."/>
+<node CREATED="1795790000000" ID="ID_1795795017" MODIFIED="1795790000000" TEXT="La barra laterale ha quattro schede, anche nel menu Visualizza:">
+<node CREATED="1795790000000" ID="ID_1795795013" MODIFIED="1795790000000" TEXT="Struttura (Ctrl + Maiusc + O): la mappa come elenco rientrato."/>
+<node CREATED="1795790000000" ID="ID_1795795014" MODIFIED="1795790000000" TEXT="Pannello di ricerca (Ctrl + Maiusc + H): tutti i nodi che contengono il testo, anche quelli chiusi."/>
+<node CREATED="1795790000000" ID="ID_1795795015" MODIFIED="1795790000000" TEXT="Propriet&#xe0; (Ctrl + Maiusc + E): le propriet&#xe0; del nodo selezionato."/>
+<node CREATED="1795790000000" ID="ID_1795795016" MODIFIED="1795790000000" TEXT="Attivit&#xe0; (Ctrl + Maiusc + D): i nodi con una scadenza o uno stato."/>
 </node>
-<node CREATED="1124560950732" ID="ID_542611066" MODIFIED="1124560950732" TEXT="You can use relative links in the images.">
-<edge WIDTH="thin"/>
-<font NAME="SansSerif" SIZE="12"/>
+<node CREATED="1795790000000" ID="ID_1795795018" MODIFIED="1795790000000" TEXT="Un clic su una voce di Struttura, Ricerca o Attivit&#xe0; seleziona il suo nodo nella mappa."/>
 </node>
-<node COLOR="#996600" CREATED="1124560950732" FOLDED="true" ID="Freemind_Link_1825247742" MODIFIED="1246862044437" TEXT="Example of pictures, working on some Windows distributions">
-<font BOLD="true" NAME="SansSerif" SIZE="12"/>
-<node CREATED="1124560950732" ID="ID_34949965" MODIFIED="1124560950732">
-<richcontent TYPE="NODE"><html>
-  <head>
-    
-  </head>
-  <body>
-    <img src="file:/C:/Program Files/Microsoft Office/Office/Bitmaps/Styles/ACBLENDS.GIF"/>
-  </body>
-</html></richcontent>
+<node COLOR="#407000" CREATED="1795790000000" FOLDED="true" ID="ID_1795795027" MODIFIED="1795790000000" POSITION="right" TEXT="Propriet&#xe0;">
+<node CREATED="1795790000000" ID="ID_1795795020" MODIFIED="1795790000000" TEXT="I nodi possono avere propriet&#xe0;: un nome e un valore, come Status: done o Due: 10 dic 2026. Ogni propriet&#xe0; ha un tipo: testo, numero, data, s&#xec;/no, scelta o collegamento."/>
+<node CREATED="1795790000000" ID="ID_1795795021" MODIFIED="1795790000000" TEXT="Per aggiungere e modificare propriet&#xe0; apri la scheda Propriet&#xe0; della barra laterale (Visualizza &gt; Propriet&#xe0;, Ctrl + Maiusc + E). Offre un editor per ogni tipo: un calendario per le date, una casella per s&#xec;/no, un elenco per le scelte."/>
+<node CREATED="1795790000000" ID="ID_1795795022" MODIFIED="1795790000000" TEXT="Le propriet&#xe0; sono mostrate come piccole etichette sotto il testo del nodo; un clic su di esse apre la scheda Propriet&#xe0;."/>
+<node CREATED="1795790000000" ID="ID_1795795023" MODIFIED="1795790000000" TEXT="Totali: un nodo senza un proprio valore di una propriet&#xe0; numerica mostra la somma dei valori sotto di esso, con &#x3a3; e un bordo tratteggiato. I totali sono calcolati, mai salvati. Per disattivarli per una propriet&#xe0; usa Somma sui nodi padre nel suo menu del tipo."/>
+<node CREATED="1795790000000" ID="ID_1795795024" MODIFIED="1795790000000" TEXT="Visualizza &gt; Tabella propriet&#xe0; (Ctrl + Maiusc + T) mostra tutti i nodi con propriet&#xe0; in una finestra, una colonna per propriet&#xe0;. Un clic sull&apos;intestazione ordina, il clic destro imposta il tipo; Ctrl + F filtra le righe; scrivendo in una cella la si modifica e Spazio inverte s&#xec;/no. Solo il ramo selezionato limita la tabella al nodo selezionato e ai nodi sotto di esso. Le modifiche si possono annullare."/>
+<node CREATED="1795790000000" ID="ID_1795795025" MODIFIED="1795790000000" TEXT="Impostazioni della mappa: le propriet&#xe0; del nodo centrale il cui nome inizia con map: (per esempio map:theme o map:report) valgono per tutta la mappa. Non compaiono come etichette, nelle tabelle o nelle esportazioni; la scheda Propriet&#xe0; le mostra nella sezione Impostazioni della mappa."/>
+<node CREATED="1795790000000" ID="ID_1795795026" MODIFIED="1795790000000" TEXT="Le propriet&#xe0; sono salvate come attributi di FreeMind: FreeMind e Freeplane le mostrano come testo semplice."/>
 </node>
-<node CREATED="1124560950732" ID="ID_1540419106" MODIFIED="1124560950732">
-<richcontent TYPE="NODE"><html>
-  <head>
-    
-  </head>
-  <body>
-    <img src="file:/C:/Program Files/Microsoft Office/Office/Bitmaps/Styles/ACBLUPRT.GIF"/>
-  </body>
-</html></richcontent>
+<node COLOR="#407000" CREATED="1795790000000" FOLDED="true" ID="ID_1795795031" MODIFIED="1795790000000" POSITION="right" TEXT="Attivit&#xe0; e promemoria">
+<node CREATED="1795790000000" ID="ID_1795795028" MODIFIED="1795790000000" TEXT="Visualizza &gt; Attivit&#xe0; (Ctrl + Maiusc + D) elenca i nodi che hanno una propriet&#xe0; data, come Due, o una propriet&#xe0; Status, raggruppati per scadute, oggi, prossimi 7 giorni, pi&#xf9; avanti e senza scadenza."/>
+<node CREATED="1795790000000" ID="ID_1795795029" MODIFIED="1795790000000" TEXT="Spunta un&apos;attivit&#xe0;, o premi Spazio, per segnarla come completata: FreeBranch imposta la sua propriet&#xe0; Done o il suo Status. Mostra completate elenca anche le attivit&#xe0; finite. Un clic su un&apos;attivit&#xe0; seleziona il suo nodo."/>
+<node CREATED="1795790000000" ID="ID_1795795030" MODIFIED="1795790000000" TEXT="Strumenti &gt; Promemoria... (Ctrl + T) imposta un promemoria sul nodo selezionato: scelte rapide come tra 1 ora o domani alle 9:00, un calendario del mese e un campo per l&apos;ora. La data pu&#xf2; anche essere inserita nel testo del nodo. I nodi con un promemoria compaiono anche nella scheda Attivit&#xe0;."/>
 </node>
-<node CREATED="1124560950732" ID="ID_1790939630" MODIFIED="1124560950732">
-<richcontent TYPE="NODE"><html>
-  <head>
-    
-  </head>
-  <body>
-    <img src="file:/C:/Program Files/Microsoft Office/Office/Bitmaps/Styles/ACEXPDTN.GIF"/>
-  </body>
-</html></richcontent>
-<node CREATED="1124560950732" ID="ID_1044042471" MODIFIED="1124560950732">
-<richcontent TYPE="NODE"><html>
-  <head>
-    
-  </head>
-  <body>
-    <img src="file:/C:/Program Files/Microsoft Office/Office/Bitmaps/Styles/ACINDSTR.GIF"/>
-  </body>
-</html></richcontent>
+<node COLOR="#407000" CREATED="1795790000000" FOLDED="true" ID="ID_1795795035" MODIFIED="1795790000000" POSITION="right" TEXT="Collegamenti tra mappe">
+<node CREATED="1795790000000" ID="ID_1795795032" MODIFIED="1795790000000" TEXT="Inserisci &gt; Collegamento a mappa elenca le altre mappe aperte; sceglierne una collega i nodi selezionati a quella mappa. Un clic sul collegamento la apre."/>
+<node CREATED="1795790000000" ID="ID_1795795033" MODIFIED="1795790000000" TEXT="I collegamenti ai file sono salvati relativi alla mappa, cos&#xec; una cartella di mappe si pu&#xf2; spostare o condividere tutta insieme."/>
+<node CREATED="1795790000000" ID="ID_1795795034" MODIFIED="1795790000000" TEXT="Un file su un&apos;altra unit&#xe0; Windows rispetto alla mappa mantiene un collegamento assoluto: tra unit&#xe0; diverse non esiste un percorso relativo."/>
 </node>
+<node COLOR="#407000" CREATED="1795790000000" FOLDED="true" ID="ID_1795795042" MODIFIED="1795790000000" POSITION="right" TEXT="Script nelle mappe">
+<node CREATED="1795790000000" ID="ID_1795795040" MODIFIED="1795790000000" TEXT="Le mappe possono contenere script Groovy. Prima che gli script di una mappa vengano eseguiti la prima volta, FreeBranch li mostra: Esegui una volta, Considera sempre attendibili, oppure Annulla. Uno script attendibile che &#xe8; stato modificato viene mostrato di nuovo."/>
+<node CREATED="1795790000000" ID="ID_1795795041" MODIFIED="1795790000000" TEXT="Con le restrizioni degli script attive (Strumenti &gt; Preferenze), uno script che usa file, la rete o altri programmi viene rifiutato prima dell&apos;esecuzione."/>
 </node>
-<node CREATED="1124560950732" ID="ID_1708754086" MODIFIED="1124560950732">
-<richcontent TYPE="NODE"><html>
-  <head>
-    
-  </head>
-  <body>
-    <img src="file:/C:/Program Files/Microsoft Office/Office/Bitmaps/Styles/ACRICEPR.GIF"/>
-  </body>
-</html></richcontent>
-<node CREATED="1124560950732" ID="ID_1195451489" MODIFIED="1124560950732">
-<richcontent TYPE="NODE"><html>
-  <head>
-    
-  </head>
-  <body>
-    <img src="file:/C:/Program Files/Microsoft Office/Office/Bitmaps/Styles/ACSNDSTN.GIF"/>
-  </body>
-</html></richcontent>
-<node CREATED="1124560950732" ID="ID_143800358" MODIFIED="1124560950732">
-<richcontent TYPE="NODE"><html>
-  <head>
-    
-  </head>
-  <body>
-    <img src="file:/C:/Program Files/Microsoft Office/Office/Bitmaps/Styles/ACSUMIPT.GIF"/>
-  </body>
-</html></richcontent>
-</node>
-</node>
-</node>
-<node CREATED="1124560950732" LINK="file:/C:/Program%20Files/Microsoft%20Office/Office/Bitmaps/Styles/GLOBE.WMF" MODIFIED="1124560950732" TEXT="GLOBE.WMF"/>
-<node CREATED="1124560950732" LINK="file:/C:/Program%20Files/Microsoft%20Office/Office/Bitmaps/Styles/STONE.BMP" MODIFIED="1124560950732" TEXT="STONE.BMP"/>
-</node>
+<node COLOR="#407000" CREATED="1795790000000" FOLDED="true" ID="ID_1795795044" MODIFIED="1795790000000" POSITION="right" TEXT="Ripristinare le modifiche non salvate">
+<node CREATED="1795790000000" ID="ID_1795795043" MODIFIED="1795790000000" TEXT="FreeBranch salva automaticamente le mappe aperte a intervalli regolari. Se non &#xe8; stato chiuso normalmente, all&apos;avvio successivo elenca le mappe con modifiche non salvate: Ripristina le apre con le modifiche, Elimina scarta le modifiche, Decidi dopo lo chiede di nuovo all&apos;avvio successivo."/>
 </node>
 <node COLOR="#407000" CREATED="1795790000000" FOLDED="true" ID="ID_1795790001" MODIFIED="1795790000000" POSITION="right" TEXT="Cifratura e condivisione">
 <node CREATED="1795790000000" ID="ID_1795790051" MODIFIED="1795790000000" TEXT="FreeBranch protegge le mappe con una password e permette a pi&#xf9; persone di modificare insieme una mappa nella rete locale. Questo capitolo spiega entrambe le cose, come funzionano insieme e che cosa non proteggono."/>
@@ -1993,7 +1855,7 @@ c.registerNodeSelectionListener(newListener);</pre>
 </node>
 </node>
 <node COLOR="#407000" CREATED="1124560950732" FOLDED="true" ID="ID_733394968" MODIFIED="1246861980988" POSITION="right" TEXT="Using experimental file locking">
-<node CREATED="1124560950732" MODIFIED="1124560950732" TEXT="Current version of FreeMind has experimental file locking, disabled by default. Current implementation does not perfectly prevent race conditions, but it should be fine for most of practical purposes."/>
+<node CREATED="1124560950732" MODIFIED="1124560950732" TEXT="FreeBranch ha un blocco dei file sperimentale, disabled by default. Current implementation does not perfectly prevent race conditions, but it should be fine for most of practical purposes."/>
 <node CREATED="1124560950732" ID="ID_1632174512" MODIFIED="1246861979254" TEXT="File locking makes sure that multiple users do not edit the same map at the same time, preventing them from accidentally overwriting the information from each other."/>
 <node CREATED="1124560950732" MODIFIED="1124560950732" TEXT="To enable experimental file locking, in pull-down menu use Tools &gt; Preferences."/>
 </node>

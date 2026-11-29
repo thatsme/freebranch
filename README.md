@@ -4,7 +4,7 @@
 
 <h1 align="center">FreeBranch</h1>
 
-<p align="center">Mind mapping for Windows, macOS and Linux, based on FreeMind</p>
+<p align="center">Mind mapping for Windows and macOS, based on FreeMind</p>
 
 <p align="center">
   <img src="doc/screenshots/brainstorming.png" alt="FreeBranch with the Brainstorming example map" width="900">
@@ -39,11 +39,10 @@ shapes, the elbow edge style), it uses the attribute names Freeplane uses.
 | Windows 10 and 11 (x64) | `FreeBranch-<version>-windows-x64.msi` | Installs FreeBranch with its own Java runtime. |
 | Windows, without installing | `FreeBranch-<version>-windows.zip` | Unpack anywhere and start `FreeBranch.exe`. |
 | macOS (Apple silicon or Intel) | `FreeBranch-<version>-macos-<arch>.dmg` | Drag FreeBranch to Applications; `.mm` files then open with a double-click. The app is not signed by Apple, see [First start on macOS](#first-start-on-macos). |
-| Linux, or any system with Java 21 | `bin/dist` of a source build | Start `freebranch.sh`. |
 
 The packages contain their own Java runtime; no separate Java installation
-is needed. They are attached to the releases of this repository, and every
-package can also be built from source (see [Building](#building)).
+is needed. Every package is built from source (see [Building](#building));
+released versions are published on the Releases page of this repository.
 
 Preferences, automatic saves and logs are kept in the `.freebranch` folder
 in the user's home folder.
@@ -181,7 +180,7 @@ addition:
   stylesheet errors with their line. A map can name its own report, which
   then appears in its Export menu.
 - **Import**: Markdown files and OPML (notes and properties kept).
-- The system's own Open and Save dialogs on Windows, macOS and Linux.
+- The system's own Open and Save dialogs on Windows and macOS.
 
 ### Sharing and security
 

@@ -232,6 +232,13 @@ Features
   No help map links to FreeMind's web sites any more; FreeBranch's own
   pages are marked "tbd" until they exist. The share dialog now names the
   right menu (Tools > Join a shared map).
+* Help (Help > Documentation), English and Italian: new chapters Examples,
+  Map themes and look, Command palette and side bar, Properties, Tasks and
+  reminders, Links between maps, Templates, Importing Markdown and OPML,
+  Scripts in maps and Restoring unsaved changes; Searching, graphical
+  links, drag and drop, HTML and other exports, pictures and the key table
+  rewritten for the current program; the chapters on file mode, Internet
+  Explorer favorites and MindManager import removed.
 * Password dialog rewritten: sized to its content and centred, labels
   beside the fields with a button to show the password, a hint instead of
   a tooltip, at least 8 characters for new passwords, and a wrong
