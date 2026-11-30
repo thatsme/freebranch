@@ -37,14 +37,15 @@ shapes, the elbow edge style), it uses the attribute names Freeplane uses.
 
 | Platform | Package | Notes |
 |---|---|---|
-| Windows 10 and 11 (x64) | `FreeBranch-<version>-windows-x64.msi` | Installs FreeBranch with its own Java runtime. |
+| Windows 10 and 11 (x64) | [`FreeBranch-1.0.0-windows-x64.msi`](https://github.com/thatsme/freebranch/releases/download/v1.0.0/FreeBranch-1.0.0-windows-x64.msi) | Installs FreeBranch with its own Java runtime. |
 | Windows, without installing | `FreeBranch-<version>-windows.zip` | Unpack anywhere and start `FreeBranch.exe`. |
-| macOS (Apple silicon or Intel) | `FreeBranch-<version>-macos-<arch>.dmg` | Drag FreeBranch to Applications; `.mm` files then open with a double-click. The app is not signed by Apple, see [First start on macOS](#first-start-on-macos). |
+| macOS (Apple silicon) | [`FreeBranch-1.0.0-macos-arm64.dmg`](https://github.com/thatsme/freebranch/releases/download/v1.0.0/FreeBranch-1.0.0-macos-arm64.dmg) | Drag FreeBranch to Applications; `.mm` files then open with a double-click. The app is not signed by Apple, see [First start on macOS](#first-start-on-macos). |
 | Linux | not packaged | Build with `tools/ant.sh dist` (JDK 21+), then start `bin/dist/freebranch.sh`. See [Building](#building). |
 
 The packages contain their own Java runtime; no separate Java installation
 is needed. Every package is built from source (see [Building](#building));
-released versions are published on the Releases page of this repository.
+released versions are published on the
+[Releases page](https://github.com/thatsme/freebranch/releases/latest).
 
 Preferences, automatic saves and logs are kept in the `.freebranch` folder
 in the user's home folder.
